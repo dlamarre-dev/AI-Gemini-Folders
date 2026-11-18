@@ -4,57 +4,81 @@
     "jffchdehoapigpmifkmleglfimjiilik": {
       "history": [
         {
-          "collected_at": "2026-09-07",
-          "period_start": "2026-08-08",
-          "period_end": "2026-09-06",
-          "installs": 777,
-          "uninstalls": 346,
-          "weekly_users": 2053,
-          "impressions": 2490,
+          "collected_at": "2026-11-18",
+          "period_start": "2026-10-19",
+          "period_end": "2026-11-17",
+          "installs": 1080,
+          "uninstalls": 330,
+          "weekly_users": 3359,
+          "impressions": 1880,
           "installs_by_country": {
-            "Brazil": 15,
-            "United States": 14,
-            "South Korea": 9,
-            "Other": 62
+            "Romania": 40,
+            "United States": 8,
+            "Brazil": 8,
+            "Other": 44
           },
           "installs_by_language": {
-            "English (United States)": 17,
+            "English (United States)": 15,
             "Portuguese (Brazil)": 14,
-            "Spanish": 13,
-            "Other": 56
+            "Korean": 14,
+            "Other": 57
           },
           "installs_by_os": {
-            "Windows": 73,
-            "macOS": 14,
-            "ChromeOS": 8,
-            "Other": 4
+            "Windows": 46,
+            "macOS": 7,
+            "ChromeOS": 4,
+            "Other": 44
           },
-          "uninstalls_by_country": null,
-          "uninstalls_by_language": null,
-          "uninstalls_by_os": null,
+          "uninstalls_by_country": {
+            "South Korea": 17,
+            "Brazil": 13,
+            "United States": 7,
+            "Other": 63
+          },
+          "uninstalls_by_language": {
+            "English (United States)": 17,
+            "Korean": 17,
+            "Portuguese (Brazil)": 12,
+            "Other": 54
+          },
+          "uninstalls_by_os": {
+            "Windows": 83,
+            "macOS": 13,
+            "Linux": 4,
+            "Other": 0
+          },
           "users_by_country": {
             "Brazil": 14,
-            "South Korea": 14,
-            "Japan": 10,
-            "Other": 62
+            "South Korea": 12,
+            "Spain": 10,
+            "Other": 64
           },
           "users_by_language": {
-            "Spanish": 17,
-            "Korean": 15,
+            "Spanish": 16,
             "English (United States)": 15,
-            "Other": 53
+            "Portuguese (Brazil)": 13,
+            "Other": 55
           },
-          "users_by_os": null,
+          "users_by_os": {
+            "Windows": 83,
+            "macOS": 15,
+            "Linux": 2,
+            "Other": 1
+          },
           "active_versions": [
-            "2.1.0.0",
             "4.2.0.0",
-            "4.2.2.0",
             "4.5.1.0",
             "4.5.2.0",
             "4.5.3.0",
             "4.5.4.0",
             "4.5.5.0",
-            "4.6.0.0"
+            "4.6.0.0",
+            "4.6.3.0",
+            "4.6.4.0",
+            "4.6.5.0",
+            "4.7.0.0",
+            "4.8.0.0",
+            "4.8.1.0"
           ]
         }
       ],
@@ -3257,79 +3281,587 @@
           "uninstalls": 9,
           "weekly_users": 2008,
           "impressions": 339
+        },
+        {
+          "date": "2026-09-06",
+          "installs": 21,
+          "uninstalls": 5,
+          "weekly_users": 2053,
+          "impressions": 356
+        },
+        {
+          "date": "2026-09-07",
+          "installs": 34,
+          "uninstalls": 16,
+          "weekly_users": 2089,
+          "impressions": 417
+        },
+        {
+          "date": "2026-09-08",
+          "installs": 40,
+          "uninstalls": 17,
+          "weekly_users": 2128,
+          "impressions": 417
+        },
+        {
+          "date": "2026-09-09",
+          "installs": 30,
+          "uninstalls": 13,
+          "weekly_users": 2156,
+          "impressions": 417
+        },
+        {
+          "date": "2026-09-10",
+          "installs": 32,
+          "uninstalls": 11,
+          "weekly_users": 2171,
+          "impressions": 356
+        },
+        {
+          "date": "2026-09-11",
+          "installs": 43,
+          "uninstalls": 7,
+          "weekly_users": 2201,
+          "impressions": 372
+        },
+        {
+          "date": "2026-09-12",
+          "installs": 24,
+          "uninstalls": 10,
+          "weekly_users": 2228,
+          "impressions": 307
+        },
+        {
+          "date": "2026-09-13",
+          "installs": 39,
+          "uninstalls": 12,
+          "weekly_users": 2261,
+          "impressions": 375
+        },
+        {
+          "date": "2026-09-14",
+          "installs": 40,
+          "uninstalls": 18,
+          "weekly_users": 2305,
+          "impressions": 432
+        },
+        {
+          "date": "2026-09-15",
+          "installs": 39,
+          "uninstalls": 18,
+          "weekly_users": 2331,
+          "impressions": 482
+        },
+        {
+          "date": "2026-09-16",
+          "installs": 41,
+          "uninstalls": 15,
+          "weekly_users": 2360,
+          "impressions": 454
+        },
+        {
+          "date": "2026-09-17",
+          "installs": 52,
+          "uninstalls": 17,
+          "weekly_users": 2395,
+          "impressions": 531
+        },
+        {
+          "date": "2026-09-18",
+          "installs": 30,
+          "uninstalls": 13,
+          "weekly_users": 2427,
+          "impressions": 402
+        },
+        {
+          "date": "2026-09-19",
+          "installs": 25,
+          "uninstalls": 11,
+          "weekly_users": 2438,
+          "impressions": 316
+        },
+        {
+          "date": "2026-09-20",
+          "installs": 22,
+          "uninstalls": 10,
+          "weekly_users": 2453,
+          "impressions": 461
+        },
+        {
+          "date": "2026-09-21",
+          "installs": 26,
+          "uninstalls": 10,
+          "weekly_users": 2476,
+          "impressions": 571
+        },
+        {
+          "date": "2026-09-22",
+          "installs": 29,
+          "uninstalls": 7,
+          "weekly_users": 2501,
+          "impressions": 521
+        },
+        {
+          "date": "2026-09-23",
+          "installs": 30,
+          "uninstalls": 11,
+          "weekly_users": 2526,
+          "impressions": 419
+        },
+        {
+          "date": "2026-09-24",
+          "installs": 33,
+          "uninstalls": 17,
+          "weekly_users": 2561,
+          "impressions": 399
+        },
+        {
+          "date": "2026-09-25",
+          "installs": 18,
+          "uninstalls": 6,
+          "weekly_users": 2568,
+          "impressions": 349
+        },
+        {
+          "date": "2026-09-26",
+          "installs": 24,
+          "uninstalls": 9,
+          "weekly_users": 2581,
+          "impressions": 299
+        },
+        {
+          "date": "2026-09-27",
+          "installs": 22,
+          "uninstalls": 5,
+          "weekly_users": 2605,
+          "impressions": 340
+        },
+        {
+          "date": "2026-09-28",
+          "installs": 29,
+          "uninstalls": 9,
+          "weekly_users": 2639,
+          "impressions": 420
+        },
+        {
+          "date": "2026-09-29",
+          "installs": 16,
+          "uninstalls": 9,
+          "weekly_users": 2665,
+          "impressions": 423
+        },
+        {
+          "date": "2026-09-30",
+          "installs": 19,
+          "uninstalls": 6,
+          "weekly_users": 2689,
+          "impressions": 417
+        },
+        {
+          "date": "2026-10-01",
+          "installs": 26,
+          "uninstalls": 15,
+          "weekly_users": 2682,
+          "impressions": 363
+        },
+        {
+          "date": "2026-10-02",
+          "installs": 15,
+          "uninstalls": 8,
+          "weekly_users": 2716,
+          "impressions": 319
+        },
+        {
+          "date": "2026-10-03",
+          "installs": 16,
+          "uninstalls": 6,
+          "weekly_users": 2739,
+          "impressions": 327
+        },
+        {
+          "date": "2026-10-04",
+          "installs": 18,
+          "uninstalls": 4,
+          "weekly_users": 2763,
+          "impressions": 297
+        },
+        {
+          "date": "2026-10-05",
+          "installs": 27,
+          "uninstalls": 14,
+          "weekly_users": 2784,
+          "impressions": 419
+        },
+        {
+          "date": "2026-10-06",
+          "installs": 26,
+          "uninstalls": 16,
+          "weekly_users": 2797,
+          "impressions": 438
+        },
+        {
+          "date": "2026-10-07",
+          "installs": 35,
+          "uninstalls": 10,
+          "weekly_users": 2796,
+          "impressions": 428
+        },
+        {
+          "date": "2026-10-08",
+          "installs": 27,
+          "uninstalls": 9,
+          "weekly_users": 2808,
+          "impressions": 405
+        },
+        {
+          "date": "2026-10-09",
+          "installs": 23,
+          "uninstalls": 7,
+          "weekly_users": 2803,
+          "impressions": 380
+        },
+        {
+          "date": "2026-10-10",
+          "installs": 21,
+          "uninstalls": 1,
+          "weekly_users": 2826,
+          "impressions": 346
+        },
+        {
+          "date": "2026-10-11",
+          "installs": 24,
+          "uninstalls": 7,
+          "weekly_users": 2863,
+          "impressions": 407
+        },
+        {
+          "date": "2026-10-12",
+          "installs": 25,
+          "uninstalls": 11,
+          "weekly_users": 2875,
+          "impressions": 391
+        },
+        {
+          "date": "2026-10-13",
+          "installs": 24,
+          "uninstalls": 5,
+          "weekly_users": 2889,
+          "impressions": 408
+        },
+        {
+          "date": "2026-10-14",
+          "installs": 37,
+          "uninstalls": 19,
+          "weekly_users": 2926,
+          "impressions": 497
+        },
+        {
+          "date": "2026-10-15",
+          "installs": 30,
+          "uninstalls": 12,
+          "weekly_users": 2934,
+          "impressions": 505
+        },
+        {
+          "date": "2026-10-16",
+          "installs": 20,
+          "uninstalls": 6,
+          "weekly_users": 2942,
+          "impressions": 415
+        },
+        {
+          "date": "2026-10-17",
+          "installs": 24,
+          "uninstalls": 10,
+          "weekly_users": 2955,
+          "impressions": 295
+        },
+        {
+          "date": "2026-10-18",
+          "installs": 21,
+          "uninstalls": 10,
+          "weekly_users": 2977,
+          "impressions": 397
+        },
+        {
+          "date": "2026-10-19",
+          "installs": 23,
+          "uninstalls": 9,
+          "weekly_users": 3012,
+          "impressions": 356
+        },
+        {
+          "date": "2026-10-20",
+          "installs": 31,
+          "uninstalls": 15,
+          "weekly_users": 3031,
+          "impressions": 460
+        },
+        {
+          "date": "2026-10-21",
+          "installs": 24,
+          "uninstalls": 12,
+          "weekly_users": 3044,
+          "impressions": 425
+        },
+        {
+          "date": "2026-10-22",
+          "installs": 29,
+          "uninstalls": 18,
+          "weekly_users": 3040,
+          "impressions": 524
+        },
+        {
+          "date": "2026-10-23",
+          "installs": 20,
+          "uninstalls": 4,
+          "weekly_users": 3056,
+          "impressions": 355
+        },
+        {
+          "date": "2026-10-24",
+          "installs": 16,
+          "uninstalls": 9,
+          "weekly_users": 3068,
+          "impressions": 321
+        },
+        {
+          "date": "2026-10-25",
+          "installs": 21,
+          "uninstalls": 4,
+          "weekly_users": 3069,
+          "impressions": 307
+        },
+        {
+          "date": "2026-10-26",
+          "installs": 22,
+          "uninstalls": 14,
+          "weekly_users": 3102,
+          "impressions": 443
+        },
+        {
+          "date": "2026-10-27",
+          "installs": 25,
+          "uninstalls": 12,
+          "weekly_users": 3131,
+          "impressions": 459
+        },
+        {
+          "date": "2026-10-28",
+          "installs": 25,
+          "uninstalls": 17,
+          "weekly_users": 3141,
+          "impressions": 420
+        },
+        {
+          "date": "2026-10-29",
+          "installs": 20,
+          "uninstalls": 12,
+          "weekly_users": 3140,
+          "impressions": 410
+        },
+        {
+          "date": "2026-10-30",
+          "installs": 31,
+          "uninstalls": 12,
+          "weekly_users": 3127,
+          "impressions": 283
+        },
+        {
+          "date": "2026-10-31",
+          "installs": 34,
+          "uninstalls": 4,
+          "weekly_users": 3122,
+          "impressions": 241
+        },
+        {
+          "date": "2026-11-01",
+          "installs": 43,
+          "uninstalls": 7,
+          "weekly_users": 3132,
+          "impressions": 380
+        },
+        {
+          "date": "2026-11-02",
+          "installs": 50,
+          "uninstalls": 15,
+          "weekly_users": 3142,
+          "impressions": 476
+        },
+        {
+          "date": "2026-11-03",
+          "installs": 54,
+          "uninstalls": 14,
+          "weekly_users": 3161,
+          "impressions": 426
+        },
+        {
+          "date": "2026-11-04",
+          "installs": 46,
+          "uninstalls": 13,
+          "weekly_users": 3195,
+          "impressions": 397
+        },
+        {
+          "date": "2026-11-05",
+          "installs": 43,
+          "uninstalls": 10,
+          "weekly_users": 3206,
+          "impressions": 361
+        },
+        {
+          "date": "2026-11-06",
+          "installs": 42,
+          "uninstalls": 8,
+          "weekly_users": 3224,
+          "impressions": 408
+        },
+        {
+          "date": "2026-11-07",
+          "installs": 36,
+          "uninstalls": 9,
+          "weekly_users": 3243,
+          "impressions": 243
+        },
+        {
+          "date": "2026-11-08",
+          "installs": 48,
+          "uninstalls": 21,
+          "weekly_users": 3250,
+          "impressions": 315
+        },
+        {
+          "date": "2026-11-09",
+          "installs": 49,
+          "uninstalls": 14,
+          "weekly_users": 3285,
+          "impressions": 531
+        },
+        {
+          "date": "2026-11-10",
+          "installs": 49,
+          "uninstalls": 16,
+          "weekly_users": 3291,
+          "impressions": 576
+        },
+        {
+          "date": "2026-11-11",
+          "installs": 54,
+          "uninstalls": 11,
+          "weekly_users": 3317,
+          "impressions": 485
+        },
+        {
+          "date": "2026-11-12",
+          "installs": 52,
+          "uninstalls": 15,
+          "weekly_users": 3350,
+          "impressions": 469
+        },
+        {
+          "date": "2026-11-13",
+          "installs": 42,
+          "uninstalls": 9,
+          "weekly_users": 3359,
+          "impressions": 520
+        },
+        {
+          "date": "2026-11-14",
+          "installs": 47,
+          "uninstalls": 13,
+          "weekly_users": 3351,
+          "impressions": 558
+        },
+        {
+          "date": "2026-11-15",
+          "installs": 52,
+          "uninstalls": 9,
+          "weekly_users": 3359,
+          "impressions": 531
+        },
+        {
+          "date": "2026-11-16",
+          "installs": 52,
+          "uninstalls": 4,
+          "weekly_users": 3369,
+          "impressions": 597
         }
       ]
     },
     "kjmgfajofolnfeaahchpmkpecfimcppf": {
       "history": [
         {
-          "collected_at": "2026-09-07",
-          "period_start": "2026-08-08",
-          "period_end": "2026-09-06",
-          "installs": 134,
-          "uninstalls": 50,
-          "weekly_users": 161,
-          "impressions": 266,
+          "collected_at": "2026-11-18",
+          "period_start": "2026-10-19",
+          "period_end": "2026-11-17",
+          "installs": 557,
+          "uninstalls": 43,
+          "weekly_users": 328,
+          "impressions": 318,
           "installs_by_country": {
-            "United States": 43,
-            "Germany": 8,
-            "Brazil": 7,
-            "Other": 42
+            "Romania": 76,
+            "United States": 9,
+            "Japan": 2,
+            "Other": 12
           },
           "installs_by_language": {
-            "English (United States)": 28,
+            "English (United States)": 33,
             "German": 10,
-            "Portuguese (Brazil)": 8,
-            "Other": 53
+            "Chinese (Taiwan)": 9,
+            "Other": 48
           },
           "installs_by_os": {
-            "Windows": 63,
-            "ChromeOS": 25,
-            "macOS": 7,
-            "Other": 6
+            "Windows": 13,
+            "ChromeOS": 4,
+            "macOS": 1,
+            "Other": 81
           },
           "uninstalls_by_country": {
-            "United States": 16,
-            "Brazil": 14,
-            "Japan": 10,
-            "Other": 60
+            "South Korea": 12,
+            "Russia": 10,
+            "Brazil": 10,
+            "Other": 69
           },
           "uninstalls_by_language": {
-            "English (United States)": 26,
-            "Portuguese (Brazil)": 12,
-            "Chinese (China)": 12,
-            "Other": 50
+            "English (United States)": 36,
+            "German": 12,
+            "Italian": 10,
+            "Other": 43
           },
           "uninstalls_by_os": {
-            "Windows": 76,
-            "macOS": 16,
-            "ChromeOS": 6,
-            "Other": 2
+            "Windows": 74,
+            "macOS": 14,
+            "Linux": 12
           },
           "users_by_country": {
             "United States": 13,
-            "Spain": 10,
-            "Germany": 8,
-            "Other": 69
+            "Spain": 12,
+            "South Korea": 10,
+            "Other": 66
           },
           "users_by_language": {
-            "English (United States)": 27,
-            "Spanish": 13,
-            "Korean": 7,
-            "Other": 53
+            "English (United States)": 21,
+            "Spanish": 14,
+            "Korean": 10,
+            "Other": 54
           },
           "users_by_os": {
-            "Windows": 77,
-            "macOS": 15,
-            "Linux": 4,
+            "Windows": 83,
+            "macOS": 10,
+            "Linux": 5,
             "Other": 3
           },
           "active_versions": [
-            "1.5.1.0",
+            "1.6.0.0",
             "1.6.1.0",
-            "1.6.2.0",
-            "1.6.3.0",
-            "1.7.0.0"
+            "1.7.0.0",
+            "1.7.3.0",
+            "1.7.4.0",
+            "1.7.5.0",
+            "1.7.6.0",
+            "1.8.0.0",
+            "1.9.0.0",
+            "1.9.1.0"
           ]
         }
       ],
@@ -6531,6 +7063,510 @@
           "uninstalls": 0,
           "weekly_users": 160,
           "impressions": 65
+        },
+        {
+          "date": "2026-09-06",
+          "installs": 5,
+          "uninstalls": 3,
+          "weekly_users": 161,
+          "impressions": 74
+        },
+        {
+          "date": "2026-09-07",
+          "installs": 4,
+          "uninstalls": 1,
+          "weekly_users": 163,
+          "impressions": 110
+        },
+        {
+          "date": "2026-09-08",
+          "installs": 4,
+          "uninstalls": 0,
+          "weekly_users": 165,
+          "impressions": 96
+        },
+        {
+          "date": "2026-09-09",
+          "installs": 4,
+          "uninstalls": 0,
+          "weekly_users": 167,
+          "impressions": 93
+        },
+        {
+          "date": "2026-09-10",
+          "installs": 7,
+          "uninstalls": 3,
+          "weekly_users": 174,
+          "impressions": 101
+        },
+        {
+          "date": "2026-09-11",
+          "installs": 1,
+          "uninstalls": 2,
+          "weekly_users": 177,
+          "impressions": 71
+        },
+        {
+          "date": "2026-09-12",
+          "installs": 2,
+          "uninstalls": 1,
+          "weekly_users": 179,
+          "impressions": 57
+        },
+        {
+          "date": "2026-09-13",
+          "installs": 5,
+          "uninstalls": 1,
+          "weekly_users": 178,
+          "impressions": 73
+        },
+        {
+          "date": "2026-09-14",
+          "installs": 2,
+          "uninstalls": 1,
+          "weekly_users": 185,
+          "impressions": 135
+        },
+        {
+          "date": "2026-09-15",
+          "installs": 4,
+          "uninstalls": 2,
+          "weekly_users": 183,
+          "impressions": 97
+        },
+        {
+          "date": "2026-09-16",
+          "installs": 3,
+          "uninstalls": 1,
+          "weekly_users": 189,
+          "impressions": 91
+        },
+        {
+          "date": "2026-09-17",
+          "installs": 8,
+          "uninstalls": 2,
+          "weekly_users": 190,
+          "impressions": 107
+        },
+        {
+          "date": "2026-09-18",
+          "installs": 6,
+          "uninstalls": 0,
+          "weekly_users": 190,
+          "impressions": 95
+        },
+        {
+          "date": "2026-09-19",
+          "installs": 4,
+          "uninstalls": 1,
+          "weekly_users": 193,
+          "impressions": 53
+        },
+        {
+          "date": "2026-09-20",
+          "installs": 7,
+          "uninstalls": 1,
+          "weekly_users": 201,
+          "impressions": 95
+        },
+        {
+          "date": "2026-09-21",
+          "installs": 6,
+          "uninstalls": 6,
+          "weekly_users": 203,
+          "impressions": 113
+        },
+        {
+          "date": "2026-09-22",
+          "installs": 9,
+          "uninstalls": 2,
+          "weekly_users": 213,
+          "impressions": 147
+        },
+        {
+          "date": "2026-09-23",
+          "installs": 6,
+          "uninstalls": 2,
+          "weekly_users": 216,
+          "impressions": 115
+        },
+        {
+          "date": "2026-09-24",
+          "installs": 6,
+          "uninstalls": 1,
+          "weekly_users": 222,
+          "impressions": 79
+        },
+        {
+          "date": "2026-09-25",
+          "installs": 4,
+          "uninstalls": 2,
+          "weekly_users": 216,
+          "impressions": 74
+        },
+        {
+          "date": "2026-09-26",
+          "installs": 7,
+          "uninstalls": 0,
+          "weekly_users": 214,
+          "impressions": 72
+        },
+        {
+          "date": "2026-09-27",
+          "installs": 3,
+          "uninstalls": 1,
+          "weekly_users": 211,
+          "impressions": 120
+        },
+        {
+          "date": "2026-09-28",
+          "installs": 4,
+          "uninstalls": 1,
+          "weekly_users": 211,
+          "impressions": 154
+        },
+        {
+          "date": "2026-09-29",
+          "installs": 3,
+          "uninstalls": 5,
+          "weekly_users": 206,
+          "impressions": 139
+        },
+        {
+          "date": "2026-09-30",
+          "installs": 4,
+          "uninstalls": 2,
+          "weekly_users": 203,
+          "impressions": 127
+        },
+        {
+          "date": "2026-10-01",
+          "installs": 4,
+          "uninstalls": 3,
+          "weekly_users": 211,
+          "impressions": 128
+        },
+        {
+          "date": "2026-10-02",
+          "installs": 6,
+          "uninstalls": 5,
+          "weekly_users": 214,
+          "impressions": 88
+        },
+        {
+          "date": "2026-10-03",
+          "installs": 5,
+          "uninstalls": 5,
+          "weekly_users": 215,
+          "impressions": 134
+        },
+        {
+          "date": "2026-10-04",
+          "installs": 5,
+          "uninstalls": 0,
+          "weekly_users": 222,
+          "impressions": 89
+        },
+        {
+          "date": "2026-10-05",
+          "installs": 5,
+          "uninstalls": 1,
+          "weekly_users": 222,
+          "impressions": 185
+        },
+        {
+          "date": "2026-10-06",
+          "installs": 3,
+          "uninstalls": 1,
+          "weekly_users": 227,
+          "impressions": 164
+        },
+        {
+          "date": "2026-10-07",
+          "installs": 7,
+          "uninstalls": 3,
+          "weekly_users": 233,
+          "impressions": 131
+        },
+        {
+          "date": "2026-10-08",
+          "installs": 4,
+          "uninstalls": 0,
+          "weekly_users": 231,
+          "impressions": 143
+        },
+        {
+          "date": "2026-10-09",
+          "installs": 3,
+          "uninstalls": 1,
+          "weekly_users": 225,
+          "impressions": 101
+        },
+        {
+          "date": "2026-10-10",
+          "installs": 13,
+          "uninstalls": 1,
+          "weekly_users": 230,
+          "impressions": 123
+        },
+        {
+          "date": "2026-10-11",
+          "installs": 8,
+          "uninstalls": 2,
+          "weekly_users": 242,
+          "impressions": 108
+        },
+        {
+          "date": "2026-10-12",
+          "installs": 5,
+          "uninstalls": 0,
+          "weekly_users": 244,
+          "impressions": 135
+        },
+        {
+          "date": "2026-10-13",
+          "installs": 4,
+          "uninstalls": 0,
+          "weekly_users": 245,
+          "impressions": 115
+        },
+        {
+          "date": "2026-10-14",
+          "installs": 5,
+          "uninstalls": 2,
+          "weekly_users": 243,
+          "impressions": 146
+        },
+        {
+          "date": "2026-10-15",
+          "installs": 5,
+          "uninstalls": 2,
+          "weekly_users": 249,
+          "impressions": 123
+        },
+        {
+          "date": "2026-10-16",
+          "installs": 3,
+          "uninstalls": 3,
+          "weekly_users": 252,
+          "impressions": 78
+        },
+        {
+          "date": "2026-10-17",
+          "installs": 1,
+          "uninstalls": 0,
+          "weekly_users": 251,
+          "impressions": 73
+        },
+        {
+          "date": "2026-10-18",
+          "installs": 10,
+          "uninstalls": 4,
+          "weekly_users": 260,
+          "impressions": 131
+        },
+        {
+          "date": "2026-10-19",
+          "installs": 3,
+          "uninstalls": 1,
+          "weekly_users": 265,
+          "impressions": 130
+        },
+        {
+          "date": "2026-10-20",
+          "installs": 5,
+          "uninstalls": 1,
+          "weekly_users": 269,
+          "impressions": 145
+        },
+        {
+          "date": "2026-10-21",
+          "installs": 3,
+          "uninstalls": 1,
+          "weekly_users": 266,
+          "impressions": 125
+        },
+        {
+          "date": "2026-10-22",
+          "installs": 3,
+          "uninstalls": 2,
+          "weekly_users": 268,
+          "impressions": 127
+        },
+        {
+          "date": "2026-10-23",
+          "installs": 2,
+          "uninstalls": 1,
+          "weekly_users": 262,
+          "impressions": 115
+        },
+        {
+          "date": "2026-10-24",
+          "installs": 2,
+          "uninstalls": 0,
+          "weekly_users": 265,
+          "impressions": 71
+        },
+        {
+          "date": "2026-10-25",
+          "installs": 5,
+          "uninstalls": 3,
+          "weekly_users": 267,
+          "impressions": 122
+        },
+        {
+          "date": "2026-10-26",
+          "installs": 1,
+          "uninstalls": 2,
+          "weekly_users": 273,
+          "impressions": 143
+        },
+        {
+          "date": "2026-10-27",
+          "installs": 2,
+          "uninstalls": 0,
+          "weekly_users": 269,
+          "impressions": 154
+        },
+        {
+          "date": "2026-10-28",
+          "installs": 2,
+          "uninstalls": 2,
+          "weekly_users": 272,
+          "impressions": 136
+        },
+        {
+          "date": "2026-10-29",
+          "installs": 4,
+          "uninstalls": 1,
+          "weekly_users": 275,
+          "impressions": 119
+        },
+        {
+          "date": "2026-10-30",
+          "installs": 17,
+          "uninstalls": 1,
+          "weekly_users": 275,
+          "impressions": 82
+        },
+        {
+          "date": "2026-10-31",
+          "installs": 27,
+          "uninstalls": 1,
+          "weekly_users": 276,
+          "impressions": 85
+        },
+        {
+          "date": "2026-11-01",
+          "installs": 32,
+          "uninstalls": 0,
+          "weekly_users": 276,
+          "impressions": 95
+        },
+        {
+          "date": "2026-11-02",
+          "installs": 29,
+          "uninstalls": 0,
+          "weekly_users": 272,
+          "impressions": 176
+        },
+        {
+          "date": "2026-11-03",
+          "installs": 35,
+          "uninstalls": 0,
+          "weekly_users": 283,
+          "impressions": 130
+        },
+        {
+          "date": "2026-11-04",
+          "installs": 28,
+          "uninstalls": 3,
+          "weekly_users": 283,
+          "impressions": 107
+        },
+        {
+          "date": "2026-11-05",
+          "installs": 29,
+          "uninstalls": 3,
+          "weekly_users": 285,
+          "impressions": 164
+        },
+        {
+          "date": "2026-11-06",
+          "installs": 28,
+          "uninstalls": 3,
+          "weekly_users": 284,
+          "impressions": 138
+        },
+        {
+          "date": "2026-11-07",
+          "installs": 28,
+          "uninstalls": 0,
+          "weekly_users": 288,
+          "impressions": 92
+        },
+        {
+          "date": "2026-11-08",
+          "installs": 36,
+          "uninstalls": 1,
+          "weekly_users": 295,
+          "impressions": 106
+        },
+        {
+          "date": "2026-11-09",
+          "installs": 28,
+          "uninstalls": 4,
+          "weekly_users": 301,
+          "impressions": 178
+        },
+        {
+          "date": "2026-11-10",
+          "installs": 27,
+          "uninstalls": 2,
+          "weekly_users": 303,
+          "impressions": 199
+        },
+        {
+          "date": "2026-11-11",
+          "installs": 32,
+          "uninstalls": 3,
+          "weekly_users": 308,
+          "impressions": 158
+        },
+        {
+          "date": "2026-11-12",
+          "installs": 33,
+          "uninstalls": 2,
+          "weekly_users": 314,
+          "impressions": 141
+        },
+        {
+          "date": "2026-11-13",
+          "installs": 29,
+          "uninstalls": 2,
+          "weekly_users": 320,
+          "impressions": 158
+        },
+        {
+          "date": "2026-11-14",
+          "installs": 27,
+          "uninstalls": 3,
+          "weekly_users": 322,
+          "impressions": 189
+        },
+        {
+          "date": "2026-11-15",
+          "installs": 30,
+          "uninstalls": 1,
+          "weekly_users": 328,
+          "impressions": 198
+        },
+        {
+          "date": "2026-11-16",
+          "installs": 30,
+          "uninstalls": 0,
+          "weekly_users": 329,
+          "impressions": 240
         }
       ]
     }
