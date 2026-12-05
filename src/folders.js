@@ -58,6 +58,7 @@ function wireGlobalDragHandlers() {
 //   rowKind             the `kind` of a row's drag payload
 //   tabGroups           offer "open as tab group"
 //   deleteConfirm()     the "folder is not empty" question
+//   deleteConfirmSub(n) the same, when n sub-folders go with it
 //   emptyState()        element shown when there is no folder at all
 // Every action below takes its store last and defaults to conversations, which
 // is what they were before the prompt tree existed.
@@ -112,6 +113,11 @@ const CONVERSATIONS = {
   deleteConfirm() {
     return chrome.i18n.getMessage("confirmDeleteFolder")
       || "This folder contains conversations. Are you sure you want to delete it?";
+  },
+  deleteConfirmSub(count) {
+    return (chrome.i18n.getMessage("confirmDeleteFolderSub")
+      || "This folder, its {count} sub-folder(s) and all their conversations will be deleted. Are you sure?")
+      .replace("{count}", count);
   },
   emptyState() {
     const empty = document.createElement('div');
@@ -380,9 +386,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     // the user cannot see from the header.
     if (descendantCount > 0) {
       const isSure = await window.showCustomModal({
-        title: (chrome.i18n.getMessage("confirmDeleteFolderSub")
-          || "This folder, its {count} sub-folder(s) and all their conversations will be deleted. Are you sure?")
-          .replace("{count}", descendantCount),
+        title: store.deleteConfirmSub(descendantCount),
         type: 'confirm'
       });
       if (!isSure) return;

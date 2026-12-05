@@ -15,7 +15,7 @@
     "message": "Sök en prompt..."
   },
   "folderPlaceholder": {
-    "message": "Mappnamn (t.ex. Kodprojekt)"
+    "message": "Välj en mapp…"
   },
   "chatPlaceholder": {
     "message": "Konversationstitel"
@@ -243,7 +243,7 @@
     "message": "Skriv din prompt här..."
   },
   "syncPromptsTooltip": {
-    "message": "Synkronisera prompter"
+    "message": "Synkronisera även texten i dina prompter. Mappar och titlar synkroniseras alltid."
   },
   "promptRenamePrompt": {
     "message": "Nytt promptnamn:"
@@ -294,7 +294,7 @@
     "message": "Spara den i en mapp"
   },
   "welcomeSaveBody": {
-    "message": "Klicka på tilläggets ikon, skriv ett mappnamn och tryck på {b}."
+    "message": "Klicka på tilläggets ikon, välj en mapp och tryck på {b}."
   },
   "welcomeCta": {
     "message": "Uppfattat"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Nyheter"
   },
-  "whatsNewNestTitle": {
-    "message": "Undermappar i flera nivåer"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mappar för dina prompter"
   },
-  "whatsNewNestBody": {
-    "message": "Mappar kan nu kapslas upp till 4 nivåer. Dra en mapp till en annan, eller klicka på en mapp innan du sparar för att spara direkt i den."
+  "whatsNewPromptFoldersBody": {
+    "message": "Dina prompter ligger nu i mappar och undermappar, precis som dina konversationer. Du hittar dem i Allmänt, och de du hade fäst i Viktigt. Fäst en mapp för att hålla den överst."
   },
-  "whatsNewScrollTitle": {
-    "message": "En stabilare sidopanel"
+  "whatsNewSaveFormTitle": {
+    "message": "Välj en mapp när du sparar"
   },
-  "whatsNewScrollBody": {
-    "message": "I sidopanelen stannar sökningen och knapparna för att lägga till högst upp och sidfoten längst ned: bara dina mappar och prompter rullar."
+  "whatsNewSaveFormBody": {
+    "message": "Ange en titel och välj sedan en befintlig mapp bland förslagen, eller lämna fältet tomt för att spara i Allmänt. Mappknappen bredvid lägg till-knappen skapar mappar och undermappar."
   },
-  "whatsNewHoverTitle": {
-    "message": "Ett lättare utseende"
+  "whatsNewPromptSyncTitle": {
+    "message": "Dina mappar och titlar, överallt"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikonerna bredvid mappar, konversationer och prompter visas nu när pekaren vilar på dem och tonas bort när den lämnar."
+  "whatsNewPromptSyncBody": {
+    "message": "Mappar och prompttitlar synkroniseras nu alltid. Texten i dina prompter synkroniseras bara i de webbläsare där du slår på det, i sidfoten."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klick: återanvänd den senaste fliken"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Öppna i sidopanelen"
+  },
+  "promptFolderImportant": {
+    "message": "Viktigt"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Den här mappen innehåller prompter. Är du säker på att du vill ta bort den?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Den här mappen, dess {count} undermappar och alla deras prompter tas bort. Är du säker?"
+  },
+  "errorFolderNotFound": {
+    "message": "Det finns ingen mapp med det namnet. Välj en i listan eller skapa den med mappknappen."
+  },
+  "promptBodyElsewhere": {
+    "message": "Texten till den här prompten är sparad i en annan webbläsare. Skriv här för att ge den en text i den här webbläsaren."
+  },
+  "syncConflictTitle": {
+    "message": "Vissa prompter skiljer sig mellan molnet och den här webbläsaren"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(er) har olika text i molnet och i den här webbläsaren. Vilken version ska behållas?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Molnversionen (ändrad {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Den här webbläsarens version (ändrad {date})"
+  },
+  "syncConflictNever": {
+    "message": "okänt datum"
+  },
+  "untitledPrompt": {
+    "message": "Namnlös prompt"
   }
 }

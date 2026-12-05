@@ -15,7 +15,7 @@
     "message": "Rechercher un prompt..."
   },
   "folderPlaceholder": {
-    "message": "Nom du dossier (ex: Projets Code)"
+    "message": "Choisir un dossier…"
   },
   "chatPlaceholder": {
     "message": "Titre de la conversation"
@@ -237,7 +237,7 @@
     "message": "Écrivez votre prompt ici..."
   },
   "syncPromptsTooltip": {
-    "message": "Synchroniser les prompts"
+    "message": "Synchroniser aussi le texte de vos prompts. Les dossiers et les titres sont toujours synchronisés."
   },
   "promptRenamePrompt": {
     "message": "Nouveau nom du prompt :"
@@ -342,7 +342,7 @@
     "message": "Enregistrez-la dans un dossier"
   },
   "welcomeSaveBody": {
-    "message": "Cliquez sur l'icône de l'extension, saisissez un nom de dossier et appuyez sur {b}."
+    "message": "Cliquez sur l'icône de l'extension, choisissez un dossier et appuyez sur {b}."
   },
   "welcomeCta": {
     "message": "J'ai compris"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Quoi de neuf"
   },
-  "whatsNewNestTitle": {
-    "message": "Des sous-dossiers sur plusieurs niveaux"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Des dossiers pour vos prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Les dossiers s'imbriquent maintenant jusqu'à 4 niveaux. Glissez un dossier sur un autre, ou cliquez sur un dossier avant d'enregistrer pour y enregistrer directement."
+  "whatsNewPromptFoldersBody": {
+    "message": "Vos prompts sont maintenant rangés dans des dossiers et des sous-dossiers, comme vos conversations. Vous les trouverez dans Général, et ceux que vous aviez épinglés dans Important. Épinglez un dossier pour le garder en haut."
   },
-  "whatsNewScrollTitle": {
-    "message": "Un panneau latéral plus stable"
+  "whatsNewSaveFormTitle": {
+    "message": "Choisissez un dossier en enregistrant"
   },
-  "whatsNewScrollBody": {
-    "message": "Dans le panneau latéral, la recherche et les boutons d'ajout restent en haut et le pied de page en bas : seuls vos dossiers et vos prompts défilent."
+  "whatsNewSaveFormBody": {
+    "message": "Donnez un titre, puis choisissez un dossier existant parmi les suggestions, ou laissez le champ vide pour enregistrer dans Général. Le bouton Dossier, à côté du bouton d'ajout, crée des dossiers et des sous-dossiers."
   },
-  "whatsNewHoverTitle": {
-    "message": "Une interface plus légère"
+  "whatsNewPromptSyncTitle": {
+    "message": "Vos dossiers et vos titres, partout"
   },
-  "whatsNewHoverBody": {
-    "message": "Les icônes à côté des dossiers, des conversations et des prompts apparaissent maintenant quand le pointeur s'y attarde, et s'effacent quand il s'éloigne."
+  "whatsNewPromptSyncBody": {
+    "message": "Les dossiers et les titres des prompts sont maintenant toujours synchronisés. Le texte de vos prompts n'est synchronisé que dans les navigateurs où vous l'activez, depuis le pied de page."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic : réutiliser le dernier onglet"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Ouvrir dans le panneau latéral"
+  },
+  "promptFolderImportant": {
+    "message": "Important"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Ce dossier contient des prompts. Voulez-vous vraiment le supprimer?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Ce dossier, ses {count} sous-dossiers et tous leurs prompts seront supprimés. Voulez-vous continuer?"
+  },
+  "errorFolderNotFound": {
+    "message": "Aucun dossier ne porte ce nom. Choisissez-en un dans la liste ou créez-le avec le bouton Dossier."
+  },
+  "promptBodyElsewhere": {
+    "message": "Le texte de ce prompt est enregistré dans un autre navigateur. Écrivez ici pour lui en donner un dans ce navigateur."
+  },
+  "syncConflictTitle": {
+    "message": "Certains prompts diffèrent entre le cloud et ce navigateur"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(s) ont un texte différent dans le cloud et dans ce navigateur. Quelle version voulez-vous garder?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Version du cloud (modification : {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Version de ce navigateur (modification : {date})"
+  },
+  "syncConflictNever": {
+    "message": "date inconnue"
+  },
+  "untitledPrompt": {
+    "message": "Prompt sans titre"
   }
 }

@@ -27,8 +27,8 @@ Gemini Folders becomes your true Gemini cockpit: organize your conversations int
 📝 Personal Prompt Library: Switch to Prompt Mode with a single click on the toggle in the header. Save your best prompts with a title and full text, then find them instantly with search and sort (newest, oldest, A-Z).
 ▶ One-Click Injection: No more copy-pasting. Click the play button (▶) on any saved prompt to inject it directly into Gemini's input field. The extension detects whether you're on a Gemini page and notifies you if not.
 ✏️ Inline Editing: Click a prompt to expand it and edit the text directly. Changes auto-save after a short pause and the sort order updates accordingly.
-☁️ Prompt Sync: Enable cloud sync for your prompt library independently from your folders.
-📌 Pinned Prompts: Pin your essential prompts with one click to keep them at the top of your library, separated from the rest by a visual divider.
+☁️ Prompt Sync: Your prompt folders and titles always sync; choose on each browser whether the text of your prompts syncs too.
+📂 Prompt Folders: Organize your prompts into folders and sub-folders, just like your conversations. Pin your essential folders to keep them at the top, separated from the rest by a visual divider.
 ⌨️ Prompt Trigger with Live Suggestions: Type # in Gemini's chat field to instantly see all your saved prompts — filtered in real time as you type. Use ↓/↑ to cycle through suggestions, press Space on a unique match to autocomplete, or on an exact match to inject directly.
 
 🛠️ HOW DOES IT WORK?
@@ -44,9 +44,9 @@ Reopening: click a conversation to switch to the tab already showing it; Ctrl+cl
 
 Prompt Mode:
 Click 📝 on the toggle button in the top right of the extension.
-Click ➕ Add Prompt, enter a title and your text, and save.
+Click ➕ Add Prompt, enter a title, choose a folder, type your text, and save.
 To use a prompt: expand it and click ▶ — it injects directly into Gemini, ready to send.
-To pin a prompt: click 📍 — it moves to the top of the list and stays within easy reach.
+To pin a folder: click 📍 — it moves to the top of the list and stays within easy reach.
 Prompt Trigger: Type # to instantly see all your saved prompts, or keep typing to filter in real time. Use ↓/↑ to cycle through suggestions. Press Space on a unique match to autocomplete, or on an exact match to inject.
 
 🔒 PRIVACY & SECURITY

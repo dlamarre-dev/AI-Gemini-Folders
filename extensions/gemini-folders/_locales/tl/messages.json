@@ -15,7 +15,7 @@
     "message": "Maghanap ng prompt..."
   },
   "folderPlaceholder": {
-    "message": "Pangalan ng folder (hal. Mga Proyekto sa Code)"
+    "message": "Pumili ng folder…"
   },
   "chatPlaceholder": {
     "message": "Pamagat ng pag-uusap"
@@ -243,7 +243,7 @@
     "message": "Isulat ang iyong prompt dito..."
   },
   "syncPromptsTooltip": {
-    "message": "I-sync ang mga prompt"
+    "message": "I-sync din ang teksto ng iyong mga prompt. Laging naka-sync ang mga folder at pamagat."
   },
   "promptRenamePrompt": {
     "message": "Bagong pangalan ng prompt:"
@@ -294,7 +294,7 @@
     "message": "I-save ito sa isang folder"
   },
   "welcomeSaveBody": {
-    "message": "I-click ang icon ng extension, mag-type ng pangalan ng folder at pindutin ang {b}."
+    "message": "I-click ang icon ng extension, pumili ng folder at pindutin ang {b}."
   },
   "welcomeCta": {
     "message": "Nakuha ko"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Ano ang bago"
   },
-  "whatsNewNestTitle": {
-    "message": "Mga subfolder sa maraming antas"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mga folder para sa iyong mga prompt"
   },
-  "whatsNewNestBody": {
-    "message": "Puwede na ngayong ipaloob ang mga folder nang hanggang 4 na antas. I-drag ang isang folder papunta sa iba, o i-click ang isang folder bago mag-save para direktang mag-save doon."
+  "whatsNewPromptFoldersBody": {
+    "message": "Nasa mga folder at subfolder na ngayon ang iyong mga prompt, gaya ng iyong mga pag-uusap. Makikita mo sila sa Pangkalahatan, at ang mga naka-pin mo dati sa Mahalaga. I-pin ang isang folder para manatili ito sa itaas."
   },
-  "whatsNewScrollTitle": {
-    "message": "Mas matatag na side panel"
+  "whatsNewSaveFormTitle": {
+    "message": "Pumili ng folder habang nagse-save"
   },
-  "whatsNewScrollBody": {
-    "message": "Sa side panel, nananatili sa itaas ang paghahanap at ang mga button sa pagdaragdag, at nasa ibaba ang footer: ang mga folder at prompt mo lang ang nag-i-scroll."
+  "whatsNewSaveFormBody": {
+    "message": "Maglagay ng pamagat, saka pumili ng kasalukuyang folder mula sa mga mungkahi, o iwanang blangko ang field para mag-save sa Pangkalahatan. Ang button ng folder sa tabi ng add button ay gumagawa ng mga folder at subfolder."
   },
-  "whatsNewHoverTitle": {
-    "message": "Mas magaan na itsura"
+  "whatsNewPromptSyncTitle": {
+    "message": "Ang iyong mga folder at pamagat, kahit saan"
   },
-  "whatsNewHoverBody": {
-    "message": "Lumalabas na ngayon ang mga icon sa tabi ng mga folder, pag-uusap at prompt kapag huminto ang pointer sa mga ito, at unti-unting nawawala kapag umalis ito."
+  "whatsNewPromptSyncBody": {
+    "message": "Laging naka-sync na ngayon ang mga folder at pamagat ng prompt. Ang teksto ng iyong mga prompt ay nagsi-sync lang sa mga browser kung saan mo ito in-on, mula sa footer."
   },
   "chatLinkReuseHint": {
     "message": "{k} + click: gamitin muli ang huling tab"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Buksan sa side panel"
+  },
+  "promptFolderImportant": {
+    "message": "Mahalaga"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Ang folder na ito ay may mga prompt. Sigurado ka bang gusto mo itong tanggalin?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Buburahin ang folder na ito, ang {count} subfolder nito, at lahat ng prompt sa loob. Sigurado ka ba?"
+  },
+  "errorFolderNotFound": {
+    "message": "Walang folder na may ganoong pangalan. Pumili mula sa listahan, o gumawa nito gamit ang button ng folder."
+  },
+  "promptBodyElsewhere": {
+    "message": "Naka-save sa ibang browser ang teksto ng prompt na ito. Mag-type dito para bigyan ito ng teksto sa browser na ito."
+  },
+  "syncConflictTitle": {
+    "message": "May mga prompt na magkaiba sa cloud at sa browser na ito"
+  },
+  "syncConflictBody": {
+    "message": "May {n} prompt na magkaiba ang teksto sa cloud at sa browser na ito. Aling bersyon ang itatago?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Bersyon sa cloud (binago noong {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Bersyon sa browser na ito (binago noong {date})"
+  },
+  "syncConflictNever": {
+    "message": "hindi alam na petsa"
+  },
+  "untitledPrompt": {
+    "message": "Prompt na walang pamagat"
   }
 }

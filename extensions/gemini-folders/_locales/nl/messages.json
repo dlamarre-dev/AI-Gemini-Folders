@@ -15,7 +15,7 @@
     "message": "Zoek een prompt..."
   },
   "folderPlaceholder": {
-    "message": "Mapnaam (bijv. Codeprojecten)"
+    "message": "Kies een map…"
   },
   "chatPlaceholder": {
     "message": "Gesprekstitel"
@@ -243,7 +243,7 @@
     "message": "Schrijf hier uw prompt..."
   },
   "syncPromptsTooltip": {
-    "message": "Prompts synchroniseren"
+    "message": "Synchroniseer ook de tekst van uw prompts. Mappen en titels worden altijd gesynchroniseerd."
   },
   "promptRenamePrompt": {
     "message": "Nieuwe promptnaam:"
@@ -294,7 +294,7 @@
     "message": "Sla het op in een map"
   },
   "welcomeSaveBody": {
-    "message": "Klik op het pictogram van de extensie, typ een mapnaam en klik op {b}."
+    "message": "Klik op het pictogram van de extensie, kies een map en klik op {b}."
   },
   "welcomeCta": {
     "message": "Duidelijk"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Wat is er nieuw"
   },
-  "whatsNewNestTitle": {
-    "message": "Submappen op meerdere niveaus"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mappen voor uw prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Mappen kunnen nu tot 4 niveaus diep worden genest. Sleep een map op een andere, of klik op een map voordat u opslaat om er direct in op te slaan."
+  "whatsNewPromptFoldersBody": {
+    "message": "Uw prompts staan nu in mappen en submappen, net als uw gesprekken. U vindt ze in Algemeen, en de prompts die u had vastgezet in Belangrijk. Zet een map vast om hem bovenaan te houden."
   },
-  "whatsNewScrollTitle": {
-    "message": "Een rustiger zijpaneel"
+  "whatsNewSaveFormTitle": {
+    "message": "Kies een map bij het opslaan"
   },
-  "whatsNewScrollBody": {
-    "message": "In het zijpaneel blijven het zoekveld en de knoppen om toe te voegen bovenaan en de voettekst onderaan: alleen uw mappen en prompts scrollen."
+  "whatsNewSaveFormBody": {
+    "message": "Geef een titel en kies dan een bestaande map uit de suggesties, of laat het veld leeg om in Algemeen op te slaan. Met de mapknop naast de knop Toevoegen maakt u mappen en submappen aan."
   },
-  "whatsNewHoverTitle": {
-    "message": "Een lichtere weergave"
+  "whatsNewPromptSyncTitle": {
+    "message": "Uw mappen en titels, overal"
   },
-  "whatsNewHoverBody": {
-    "message": "De pictogrammen naast mappen, gesprekken en prompts verschijnen nu wanneer de aanwijzer erop blijft rusten, en vervagen zodra hij weggaat."
+  "whatsNewPromptSyncBody": {
+    "message": "Mappen en prompttitels worden nu altijd gesynchroniseerd. De tekst van uw prompts wordt alleen gesynchroniseerd in de browsers waarin u dat onderaan het venster inschakelt."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: laatste tabblad hergebruiken"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Openen in zijpaneel"
+  },
+  "promptFolderImportant": {
+    "message": "Belangrijk"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Deze map bevat prompts. Weet u zeker dat u hem wilt verwijderen?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Deze map, de {count} submappen en al hun prompts worden verwijderd. Weet u het zeker?"
+  },
+  "errorFolderNotFound": {
+    "message": "Er is geen map met die naam. Kies er een uit de lijst of maak hem aan met de mapknop."
+  },
+  "promptBodyElsewhere": {
+    "message": "De tekst van deze prompt is opgeslagen in een andere browser. Typ hier om hem in deze browser een tekst te geven."
+  },
+  "syncConflictTitle": {
+    "message": "Sommige prompts verschillen tussen de cloud en deze browser"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(s) hebben een andere tekst in de cloud dan in deze browser. Welke versie wilt u behouden?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Cloudversie (gewijzigd {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Versie van deze browser (gewijzigd {date})"
+  },
+  "syncConflictNever": {
+    "message": "onbekende datum"
+  },
+  "untitledPrompt": {
+    "message": "Naamloze prompt"
   }
 }

@@ -36,8 +36,8 @@ Carpetas IA se integra de forma nativa con todos los principales asistentes de c
 ▶ Inyección con un clic: Se acabó copiar y pegar. Haz clic en el botón de reproducción (▶) de cualquier prompt guardado para inyectarlo directamente en el campo de texto de la IA activa.
 ✏️ Edición en línea: Haz clic en un prompt para desplegarlo y editar el texto directamente. Los cambios se guardan automáticamente tras una breve pausa y el orden se actualiza en consecuencia.
 🔀 Botones de Nueva Conversación: Inicia una nueva conversación en cualquiera de los servicios web compatibles directamente desde el Modo Prompt — con un solo toque.
-☁️ Sincronización de prompts: Activa la sincronización en la nube para tu biblioteca de prompts, de forma independiente a tus carpetas.
-📌 Prompts fijados: Fija tus prompts esenciales con un clic para mantenerlos en la parte superior de tu biblioteca, separados del resto por un divisor visual.
+☁️ Sincronización de prompts: Las carpetas y los títulos de tus prompts se sincronizan siempre; elige en cada navegador si también se sincroniza el texto de tus prompts.
+📂 Carpetas de prompts: Organiza tus prompts en carpetas y subcarpetas, igual que tus conversaciones. Fija tus carpetas esenciales para mantenerlas en la parte superior, separadas del resto por un divisor visual.
 ⌨️ Disparador de prompts con sugerencias en vivo: Escribe # en el campo de chat de cualquier IA para ver al instante todos tus prompts guardados — filtrados en tiempo real mientras escribes. Usa ↓/↑ para navegar entre sugerencias, pulsa Espacio en una coincidencia única para autocompletar, o en una coincidencia exacta para inyectar directamente.
 
 🛠️ ¿CÓMO FUNCIONA?
@@ -53,9 +53,9 @@ Reapertura: haz clic en una conversación para cambiar a la pestaña que ya la m
 
 Modo Prompts:
 Haz clic en 📝 en el botón de alternancia en la esquina superior derecha de la extensión.
-Haz clic en ➕ Añadir Prompt, escribe un título y tu texto, y guarda.
+Haz clic en ➕ Añadir Prompt, introduce un título, elige una carpeta, escribe tu texto y guarda.
 Para usar un prompt: despliégalo y haz clic en ▶ — se inyecta directamente en la IA activa, listo para enviar.
-Para fijar un prompt: haz clic en 📍 — sube al principio de la lista y siempre está a mano.
+Para fijar una carpeta: haz clic en 📍 — sube al principio de la lista y siempre está a mano.
 Disparador de prompts: Escribe # para ver al instante todos tus prompts guardados, o sigue escribiendo para filtrar en tiempo real. Pulsa Espacio en una coincidencia única para autocompletar, o en una coincidencia exacta para inyectar.
 
 🔒 PRIVACIDAD Y SEGURIDAD

@@ -15,7 +15,7 @@
     "message": "Pretraži upit..."
   },
   "folderPlaceholder": {
-    "message": "Naziv mape (npr. Kodni projekti)"
+    "message": "Odaberite mapu…"
   },
   "chatPlaceholder": {
     "message": "Naslov razgovora"
@@ -237,7 +237,7 @@
     "message": "Napiši ovdje svoj upit..."
   },
   "syncPromptsTooltip": {
-    "message": "Sinkroniziraj upite"
+    "message": "Sinkroniziraj i tekst upita. Mape i naslovi uvijek se sinkroniziraju."
   },
   "promptRenamePrompt": {
     "message": "Novi naziv upita:"
@@ -342,7 +342,7 @@
     "message": "Spremite ga u mapu"
   },
   "welcomeSaveBody": {
-    "message": "Kliknite ikonu proširenja, upišite naziv mape i pritisnite {b}."
+    "message": "Kliknite ikonu proširenja, odaberite mapu i pritisnite {b}."
   },
   "welcomeCta": {
     "message": "Razumijem"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Što je novo"
   },
-  "whatsNewNestTitle": {
-    "message": "Podmape na više razina"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mape za vaše upite"
   },
-  "whatsNewNestBody": {
-    "message": "Mape se sada mogu ugnijezditi do 4 razine. Povucite mapu na drugu ili kliknite mapu prije spremanja da biste spremili izravno u nju."
+  "whatsNewPromptFoldersBody": {
+    "message": "Vaši se upiti sada nalaze u mapama i podmapama, baš kao vaši razgovori. Pronaći ćete ih u mapi Opće, a one koje ste prikvačili u mapi Važno. Prikvačite mapu da ostane na vrhu."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilnija bočna ploča"
+  "whatsNewSaveFormTitle": {
+    "message": "Odaberite mapu pri spremanju"
   },
-  "whatsNewScrollBody": {
-    "message": "Na bočnoj ploči pretraživanje i gumbi za dodavanje ostaju na vrhu, a podnožje na dnu: pomiču se samo mape i upiti."
+  "whatsNewSaveFormBody": {
+    "message": "Upišite naslov, zatim odaberite postojeću mapu među prijedlozima ili ostavite polje prazno za spremanje u mapu Opće. Gumb za mapu pokraj gumba za dodavanje stvara mape i podmape."
   },
-  "whatsNewHoverTitle": {
-    "message": "Lakši izgled"
+  "whatsNewPromptSyncTitle": {
+    "message": "Vaše mape i naslovi, posvuda"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikone pokraj mapa, razgovora i upita sada se pojavljuju kad se pokazivač zadrži na njima i nestaju kad se udalji."
+  "whatsNewPromptSyncBody": {
+    "message": "Mape i naslovi upita sada se uvijek sinkroniziraju. Tekst vaših upita sinkronizira se samo u preglednicima u kojima to uključite, u podnožju."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: ponovno koristi posljednju karticu"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Otvori na bočnoj ploči"
+  },
+  "promptFolderImportant": {
+    "message": "Važno"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Ova mapa sadrži upite. Jeste li sigurni da je želite izbrisati?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Ova mapa, njezinih {count} podmapa i svi njihovi upiti bit će izbrisani. Jeste li sigurni?"
+  },
+  "errorFolderNotFound": {
+    "message": "Ne postoji mapa s tim nazivom. Odaberite jednu s popisa ili je stvorite gumbom za mapu."
+  },
+  "promptBodyElsewhere": {
+    "message": "Tekst ovog upita spremljen je u drugom pregledniku. Upišite ovdje kako biste mu dali tekst u ovom pregledniku."
+  },
+  "syncConflictTitle": {
+    "message": "Neki se upiti razlikuju u oblaku i u ovom pregledniku"
+  },
+  "syncConflictBody": {
+    "message": "Broj upita s različitim tekstom u oblaku i u ovom pregledniku: {n}. Koju verziju želite zadržati?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Verzija iz oblaka (izmijenjeno: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Verzija iz ovog preglednika (izmijenjeno: {date})"
+  },
+  "syncConflictNever": {
+    "message": "nepoznat datum"
+  },
+  "untitledPrompt": {
+    "message": "Upit bez naslova"
   }
 }

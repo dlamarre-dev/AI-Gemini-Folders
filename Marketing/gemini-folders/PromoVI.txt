@@ -27,8 +27,8 @@ Thư mục Gemini trở thành buồng lái Gemini thực sự của bạn: tổ
 📝 Thư viện Prompt cá nhân: Chuyển sang Chế độ Prompt chỉ với một cú nhấp vào nút chuyển đổi ở tiêu đề. Lưu các prompt tốt nhất của bạn với tiêu đề và toàn bộ nội dung, sau đó tìm lại ngay lập tức với tính năng tìm kiếm và sắp xếp (mới nhất, cũ nhất, A-Z).
 ▶ Chèn một cú nhấp: Không cần sao chép dán nữa. Nhấn nút phát (▶) trên bất kỳ prompt đã lưu nào để chèn trực tiếp vào ô nhập của Gemini. Tiện ích phát hiện bạn có đang ở trang Gemini hay không và thông báo nếu chưa.
 ✏️ Chỉnh sửa tại chỗ: Nhấp vào prompt để mở rộng và chỉnh sửa văn bản trực tiếp. Thay đổi được tự động lưu sau một khoảng dừng ngắn và thứ tự sắp xếp cập nhật theo.
-☁️ Đồng bộ Prompt: Bật đồng bộ đám mây cho thư viện prompt độc lập với thư mục.
-📌 Ghim Prompt: Ghim các prompt thiết yếu bằng một cú nhấp để giữ chúng ở đầu thư viện, ngăn cách với phần còn lại bằng đường phân cách trực quan.
+☁️ Đồng bộ Prompt: Thư mục và tiêu đề prompt luôn được đồng bộ; bạn chọn trên từng trình duyệt có đồng bộ cả nội dung prompt hay không.
+📂 Thư mục Prompt: Sắp xếp prompt vào thư mục và thư mục con, giống như các cuộc trò chuyện. Ghim các thư mục thiết yếu để giữ chúng ở đầu, ngăn cách với phần còn lại bằng đường phân cách trực quan.
 ⌨️ Trình kích hoạt Prompt với Gợi ý Trực tiếp: Nhập # vào trường trò chuyện của Gemini để xem ngay lập tức tất cả prompt đã lưu — được lọc theo thời gian thực khi bạn gõ. Dùng ↓/↑ để điều hướng, nhấn Dấu cách trên kết quả khớp duy nhất để tự động hoàn thành, hoặc trên kết quả khớp chính xác để chèn trực tiếp.
 
 🛠️ CÁCH HOẠT ĐỘNG?
@@ -44,9 +44,9 @@ Mở lại: nhấp vào một cuộc trò chuyện để chuyển sang thẻ đa
 
 Chế độ Prompt:
 Nhấp 📝 trên nút chuyển đổi ở góc trên bên phải tiện ích.
-Nhấp ➕ Thêm Prompt, nhập tiêu đề và nội dung, lưu lại.
+Nhấp ➕ Thêm Prompt, nhập tiêu đề, chọn thư mục, nhập nội dung, lưu lại.
 Để dùng prompt: mở rộng và nhấp ▶ — chèn trực tiếp vào Gemini, sẵn sàng gửi.
-Nhấp 📍 để ghim prompt — nó di chuyển lên đầu danh sách và luôn dễ truy cập.
+Nhấp 📍 để ghim thư mục — nó di chuyển lên đầu danh sách và luôn dễ truy cập.
 Trình kích hoạt Prompt: Nhập # để xem ngay lập tức tất cả prompt đã lưu, hoặc tiếp tục gõ để lọc theo thời gian thực. Nhấn Dấu cách trên kết quả khớp duy nhất để tự động hoàn thành, hoặc trên kết quả khớp chính xác để chèn.
 
 🔒 QUYỀN RIÊNG TƯ & BẢO MẬT

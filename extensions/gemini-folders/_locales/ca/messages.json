@@ -15,7 +15,7 @@
     "message": "Cerca un prompt..."
   },
   "folderPlaceholder": {
-    "message": "Nom de la carpeta (p. ex. Projectes de codi)"
+    "message": "Tria una carpeta…"
   },
   "chatPlaceholder": {
     "message": "Títol de la conversa"
@@ -243,7 +243,7 @@
     "message": "Escriu el teu prompt aquí..."
   },
   "syncPromptsTooltip": {
-    "message": "Sincronitza els prompts"
+    "message": "Sincronitza també el text dels prompts. Les carpetes i els títols se sincronitzen sempre."
   },
   "promptRenamePrompt": {
     "message": "Nou nom del prompt:"
@@ -294,7 +294,7 @@
     "message": "Desa-la en una carpeta"
   },
   "welcomeSaveBody": {
-    "message": "Fes clic a la icona de l'extensió, escriu un nom de carpeta i prem {b}."
+    "message": "Fes clic a la icona de l'extensió, tria una carpeta i prem {b}."
   },
   "welcomeCta": {
     "message": "Entesos"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Novetats"
   },
-  "whatsNewNestTitle": {
-    "message": "Subcarpetes de diversos nivells"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Carpetes per als vostres prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Ara les carpetes es poden imbricar fins a 4 nivells. Arrossegueu una carpeta sobre una altra, o feu clic en una carpeta abans de desar per desar-hi directament."
+  "whatsNewPromptFoldersBody": {
+    "message": "Ara els vostres prompts són en carpetes i subcarpetes, igual que les converses. Els trobareu a General, i els que teníeu fixats, a Importants. Fixeu una carpeta per mantenir-la a dalt de tot."
   },
-  "whatsNewScrollTitle": {
-    "message": "Un plafó lateral més estable"
+  "whatsNewSaveFormTitle": {
+    "message": "Trieu una carpeta en desar"
   },
-  "whatsNewScrollBody": {
-    "message": "Al plafó lateral, la cerca i els botons per afegir es queden a dalt i el peu a baix: només es desplacen les carpetes i els prompts."
+  "whatsNewSaveFormBody": {
+    "message": "Escriviu un títol i trieu una carpeta existent dels suggeriments, o deixeu el camp buit per desar a General. El botó de carpeta, al costat del botó d'afegir, crea carpetes i subcarpetes."
   },
-  "whatsNewHoverTitle": {
-    "message": "Una interfície més lleugera"
+  "whatsNewPromptSyncTitle": {
+    "message": "Les vostres carpetes i títols, a tot arreu"
   },
-  "whatsNewHoverBody": {
-    "message": "Les icones al costat de les carpetes, les converses i els prompts ara apareixen quan el punter s'hi atura i s'esvaeixen quan se n'allunya."
+  "whatsNewPromptSyncBody": {
+    "message": "Les carpetes i els títols dels prompts ara se sincronitzen sempre. El text dels prompts només se sincronitza als navegadors on ho activeu, des del peu."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilitza la darrera pestanya"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Obre al plafó lateral"
+  },
+  "promptFolderImportant": {
+    "message": "Importants"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Aquesta carpeta conté prompts. Estàs segur que vols eliminar-la?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "S'eliminaran aquesta carpeta, les seves {count} subcarpetes i tots els seus prompts. Segur?"
+  },
+  "errorFolderNotFound": {
+    "message": "No hi ha cap carpeta amb aquest nom. Tria'n una de la llista o crea-la amb el botó de carpeta."
+  },
+  "promptBodyElsewhere": {
+    "message": "El text d'aquest prompt està desat en un altre navegador. Escriu aquí per donar-li un text en aquest navegador."
+  },
+  "syncConflictTitle": {
+    "message": "Alguns prompts són diferents al núvol i en aquest navegador"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(s) tenen un text diferent al núvol i en aquest navegador. Quina versió vols conservar?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Versió del núvol (modificada el {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Versió d'aquest navegador (modificada el {date})"
+  },
+  "syncConflictNever": {
+    "message": "data desconeguda"
+  },
+  "untitledPrompt": {
+    "message": "Prompt sense títol"
   }
 }

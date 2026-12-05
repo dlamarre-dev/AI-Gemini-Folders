@@ -27,8 +27,8 @@ Gemini-mappar blir din verkliga Gemini-cockpit: organisera konversationer i mapp
 📝 Personligt promptbibliotek: Växla till Promptläge med ett klick på reglaget i sidhuvudet. Spara dina bästa prompter med titel och text, hitta dem direkt med sökning och sortering (nyaste, äldsta, A–Ö).
 ▶ Injicering med ett klick: Klicka på uppspelningsknappen (▶) på en sparad prompt för att injicera den direkt i Geminis inmatningsfält. Tillägget meddelar dig om du inte är på en Gemini-sida.
 ✏️ Inline-redigering: Klicka för att expandera en prompt och redigera texten direkt. Ändringar sparas automatiskt efter en kort paus.
-☁️ Promptsynkronisering: Aktivera molnsynkronisering för promptbiblioteket oberoende av mapparna.
-📌 Fästa prompter: Fäst viktiga prompter längst upp i biblioteket, åtskilda från resten med en visuell avdelare.
+☁️ Promptsynkronisering: Dina promptmappar och titlar synkroniseras alltid; välj i varje webbläsare om även texten i dina prompter ska synkroniseras.
+📂 Promptmappar: Organisera dina prompter i mappar och undermappar, precis som dina konversationer. Fäst dina viktigaste mappar så att de ligger längst upp, åtskilda från resten med en visuell avdelare.
 ⌨️ Promptutlösare med live-förslag: Skriv # i Geminis chattfält för att omedelbart se alla dina sparade prompter — filtrerade i realtid medan du skriver. Använd ↓/↑ för att navigera, tryck på mellanslag vid en unik matchning för autofullbordning, eller vid en exakt matchning för direkt injektion.
 
 🛠️ HUR FUNGERAR DET?
@@ -44,9 +44,9 @@ Använd kryssrutor för massåtgärder, öppna mappar som flikgrupper (📑), dr
 
 Promptläge:
 Klicka på 📝 på reglaget längst upp till höger i tillägget.
-Klicka ➕ Lägg till prompt, ange titel och text och spara.
+Klicka ➕ Lägg till prompt, ange en titel, välj en mapp, skriv din text och spara.
 Att använda en prompt: expandera den och klicka ▶ – den injiceras direkt i Gemini, redo att skicka.
-Att fästa en prompt: klicka 📍 – den flyttas längst upp i listan och är alltid lätt att hitta.
+Att fästa en mapp: klicka 📍 – den flyttas längst upp i listan och är alltid lätt att hitta.
 Promptutlösare: Skriv # för att omedelbart se alla dina sparade prompter, eller fortsätt skriva för att filtrera i realtid. Tryck på mellanslag vid en unik matchning för autofullbordning, eller vid en exakt matchning för att injicera.
 
 🔒 INTEGRITET OCH SÄKERHET

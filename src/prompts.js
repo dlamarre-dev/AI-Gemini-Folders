@@ -217,6 +217,11 @@ const PROMPTS = {
     return chrome.i18n.getMessage("confirmDeletePromptFolder")
       || "This folder contains prompts. Are you sure you want to delete it?";
   },
+  deleteConfirmSub(count) {
+    return (chrome.i18n.getMessage("confirmDeletePromptFolderSub")
+      || "This folder, its {count} sub-folder(s) and all their prompts will be deleted. Are you sure?")
+      .replace("{count}", count);
+  },
   emptyState() {
     return Object.assign(document.createElement('div'), {
       className: 'empty-state prompt-empty',

@@ -27,8 +27,8 @@ Gemini Kaustadest saab sinu tõeline Gemini cockpit: korralda vestlused kaustade
 📝 Isiklik promptide kogu: Lülitu Prompti režiimile, klõpsates päise lülitit. Salvesta oma parimad promptid pealkirja ja tekstiga, leia need koheselt otsingu ja sortimisega (uusimad, vanimad, A–Z).
 ▶ Lisa ühe klikiga: Klõpsa salvestatud prompti esitamisnuppu (▶), et lisada see otse Gemini sisestusväljale.
 ✏️ Otsene redigeerimine: Klõpsa prompti laiendamiseks ja redigeeri teksti otse. Muudatused salvestatakse automaatselt lühikese pausi järel.
-☁️ Promptide sünkroonimine: Luba pilvsünkroonimine promptide kogule sõltumatult kaustadest.
-📌 Kinnitatud promptid: Kinnita olulised promptid kogu ülaossa.
+☁️ Promptide sünkroonimine: Promptide kaustad ja pealkirjad sünkroonitakse alati; vali igas brauseris, kas sünkroonitakse ka promptide tekst.
+📂 Promptide kaustad: Korralda promptid kaustadesse ja alamkaustadesse, täpselt nagu vestlused. Kinnita olulisemad kaustad, et need jääksid üles, ülejäänutest visuaalse eraldajaga eraldatuna.
 ⌨️ Viipete käivitaja reaalajas soovitustega: Sisestage # Gemini vestlusväljale, et näha kohe kõiki oma salvestatud viipeid — reaalajas filtreeritud kirjutamise ajal. Kasutage ↓/↑ navigeerimiseks, vajutage tühikut unikaalse vaste korral automaatseks täitmiseks või täpse vaste korral otseseks sisestamiseks.
 
 🛠️ KUIDAS SEE TÖÖTAB?
@@ -43,9 +43,9 @@ Taasavamine: klõpsa vestlusel, et minna vahekaardile, kus see on juba avatud; C
 
 Prompti režiim:
 Klõpsa 📝 laienduse paremas ülanurgas asuval lülitil.
-Klõpsa ➕ Lisa prompt, sisesta pealkiri ja tekst ning salvesta.
+Klõpsa ➕ Lisa prompt, sisesta pealkiri, vali kaust, kirjuta tekst ning salvesta.
 Prompti kasutamiseks: laienda see ja klõpsa ▶ – see lisatakse otse Geminisse.
-Prompti kinnitamiseks: klõpsa 📍 – see liigub loendi ülaossa.
+Kausta kinnitamiseks: klõpsa 📍 – see liigub loendi ülaossa.
 Viipete käivitaja: Sisestage #, et näha kohe kõiki oma salvestatud viipeid, või jätkake kirjutamist reaalajas filtreerimiseks. Vajutage tühikut unikaalse vaste korral automaatseks täitmiseks või täpse vaste korral sisestamiseks.
 
 🔒 PRIVAATSUS JA TURVALISUS

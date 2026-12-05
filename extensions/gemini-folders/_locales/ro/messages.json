@@ -15,7 +15,7 @@
     "message": "Căutați un prompt..."
   },
   "folderPlaceholder": {
-    "message": "Nume folder (ex: Proiecte Cod)"
+    "message": "Alegeți un folder…"
   },
   "chatPlaceholder": {
     "message": "Titlul conversației"
@@ -243,7 +243,7 @@
     "message": "Scrieți promptul dvs. aici..."
   },
   "syncPromptsTooltip": {
-    "message": "Sincronizați prompturile"
+    "message": "Sincronizați și textul prompturilor. Folderele și titlurile sunt sincronizate mereu."
   },
   "promptRenamePrompt": {
     "message": "Noul nume al promptului:"
@@ -294,7 +294,7 @@
     "message": "Salvează-o într-un folder"
   },
   "welcomeSaveBody": {
-    "message": "Dă clic pe pictograma extensiei, scrie un nume de folder și apasă {b}."
+    "message": "Dă clic pe pictograma extensiei, alege un folder și apasă {b}."
   },
   "welcomeCta": {
     "message": "Am înțeles"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Ce este nou"
   },
-  "whatsNewNestTitle": {
-    "message": "Subdosare pe mai multe niveluri"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Foldere pentru prompturile tale"
   },
-  "whatsNewNestBody": {
-    "message": "Dosarele pot fi acum imbricate pe până la 4 niveluri. Trage un dosar peste altul sau dă clic pe un dosar înainte de salvare pentru a salva direct în el."
+  "whatsNewPromptFoldersBody": {
+    "message": "Prompturile tale stau acum în foldere și subfoldere, la fel ca și conversațiile. Le găsești în General, iar pe cele fixate în Important. Fixează un folder pentru a-l păstra în partea de sus."
   },
-  "whatsNewScrollTitle": {
-    "message": "Un panou lateral mai stabil"
+  "whatsNewSaveFormTitle": {
+    "message": "Alege un folder când salvezi"
   },
-  "whatsNewScrollBody": {
-    "message": "În panoul lateral, căutarea și butoanele de adăugare rămân sus, iar subsolul jos: doar dosarele și prompturile se derulează."
+  "whatsNewSaveFormBody": {
+    "message": "Dă un titlu, apoi alege un folder existent din sugestii sau lasă câmpul gol pentru a salva în General. Butonul de folder de lângă butonul de adăugare creează foldere și subfoldere."
   },
-  "whatsNewHoverTitle": {
-    "message": "O interfață mai aerisită"
+  "whatsNewPromptSyncTitle": {
+    "message": "Folderele și titlurile tale, peste tot"
   },
-  "whatsNewHoverBody": {
-    "message": "Pictogramele de lângă dosare, conversații și prompturi apar acum când cursorul zăbovește pe ele și dispar când acesta se îndepărtează."
+  "whatsNewPromptSyncBody": {
+    "message": "Folderele și titlurile prompturilor se sincronizează acum mereu. Textul prompturilor se sincronizează doar în browserele în care activezi opțiunea, din subsolul ferestrei."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilizează ultima filă"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Deschide în panoul lateral"
+  },
+  "promptFolderImportant": {
+    "message": "Important"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Acest folder conține prompturi. Sigur doriți să-l ștergeți?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Acest folder, cele {count} subfoldere ale sale și toate prompturile lor vor fi șterse. Sigur?"
+  },
+  "errorFolderNotFound": {
+    "message": "Nu există niciun folder cu acest nume. Alegeți unul din listă sau creați-l cu butonul de folder."
+  },
+  "promptBodyElsewhere": {
+    "message": "Textul acestui prompt este salvat în alt browser. Scrieți aici pentru a-i da un text în acest browser."
+  },
+  "syncConflictTitle": {
+    "message": "Unele prompturi diferă între cloud și acest browser"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(uri) au text diferit în cloud și în acest browser. Ce versiune doriți să păstrați?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Versiunea din cloud (modificată la {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Versiunea din acest browser (modificată la {date})"
+  },
+  "syncConflictNever": {
+    "message": "dată necunoscută"
+  },
+  "untitledPrompt": {
+    "message": "Prompt fără titlu"
   }
 }

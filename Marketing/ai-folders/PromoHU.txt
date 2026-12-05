@@ -36,8 +36,8 @@ Helyi AI modellt futtat (Ollama, LM Studio, Jan vagy más)? Konfigurálja a(z) M
 ▶ Egyetlen kattintásos beillesztés: Nincs több másolás-beillesztés. Kattintson a lejátszás gombra (▶) bármely mentett promptnál, hogy közvetlenül az aktív AI beviteli mezőjébe illessze be.
 ✏️ Helyszíni szerkesztés: Kattintson egy promptra a kibontáshoz és a szöveg közvetlen szerkesztéséhez. A módosítások rövid szünet után automatikusan mentődnek, a rendezési sorrend frissül.
 🔀 Új Beszélgetés Gombok: Indítson új beszélgetést a támogatott webszolgáltatások bármelyikén közvetlenül a Prompt módból — egyetlen koppintással.
-☁️ Prompt-szinkronizálás: Engedélyezze a felhőszinkronizálást a promptkönyvtárhoz a mappáktól függetlenül.
-📌 Rögzített promptok: Rögzítse lényeges promptjait egy kattintással, hogy a könyvtár tetején maradjanak, vizuális elválasztóval elkülönítve a többitől.
+☁️ Prompt-szinkronizálás: A promptmappák és a promptok nevei mindig szinkronizálódnak; minden böngészőben eldöntheti, hogy a promptok szövege is szinkronizálódjon-e.
+📂 Promptmappák: Rendszerezze promptjait mappákba és almappákba, akárcsak a beszélgetéseit. Rögzítse lényeges mappáit, hogy a lista tetején maradjanak, vizuális elválasztóval elkülönítve a többitől.
 ⌨️ Prompt-aktiváló élő javaslatokkal: Gépelje be a # jelet bármelyik MI csevegőmezőjébe, hogy azonnal lássa az összes mentett promptját — valós időben szűrve gépelés közben. Használja a ↓/↑ billentyűket a navigáláshoz, majd nyomja meg a szóközt egyedi egyezésnél az automatikus kiegészítéshez, vagy pontos egyezésnél a közvetlen beillesztéshez.
 
 🛠️ HOGYAN MŰKÖDIK?
@@ -53,9 +53,9 @@ Használja a jelölőnégyzeteket tömeges műveletekhez, nyissa meg a mappákat
 
 Promptüzemmód:
 Kattintson a 📝 gombra a bővítmény jobb felső sarkában lévő kapcsolón.
-Kattintson a ➕ Prompt hozzáadása gombra, adjon meg egy nevet és szöveget, majd mentse el.
+Kattintson a ➕ Prompt hozzáadása gombra, adjon meg egy nevet, válasszon mappát, írja be a szöveget, majd mentse el.
 Prompt használatához: bontsa ki, és kattintson a ▶ gombra — közvetlenül az aktív AI-ba illeszti be, küldésre készen.
-Prompt rögzítéséhez: kattintson a 📍 gombra — a lista tetejére kerül, és könnyen elérhető marad.
+Mappa rögzítéséhez: kattintson a 📍 gombra — a lista tetejére kerül.
 Prompt-aktiváló: Gépelje be a # jelet az összes mentett promptja azonnali megjelenítéséhez, vagy folytassa a gépelést a valós idejű szűréshez. Nyomja meg a szóközt egyedi egyezésnél az automatikus kiegészítéshez, vagy pontos egyezésnél a beillesztéshez.
 
 🔒 ADATVÉDELEM ÉS BIZTONSÁG

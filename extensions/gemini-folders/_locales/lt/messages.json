@@ -15,7 +15,7 @@
     "message": "Ieškoti prompto..."
   },
   "folderPlaceholder": {
-    "message": "Aplanko pavadinimas (pvz. Kodo projektai)"
+    "message": "Pasirinkite aplanką…"
   },
   "chatPlaceholder": {
     "message": "Pokalbio pavadinimas"
@@ -243,7 +243,7 @@
     "message": "Rašyk savo promptą čia..."
   },
   "syncPromptsTooltip": {
-    "message": "Sinchronizuoti promptus"
+    "message": "Sinchronizuoti ir promptų tekstą. Aplankai ir pavadinimai sinchronizuojami visada."
   },
   "promptRenamePrompt": {
     "message": "Naujas prompto pavadinimas:"
@@ -294,7 +294,7 @@
     "message": "Išsaugokite jį aplanke"
   },
   "welcomeSaveBody": {
-    "message": "Spustelėkite plėtinio piktogramą, įrašykite aplanko pavadinimą ir paspauskite „{b}“."
+    "message": "Spustelėkite plėtinio piktogramą, pasirinkite aplanką ir paspauskite „{b}“."
   },
   "welcomeCta": {
     "message": "Supratau"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Kas nauja"
   },
-  "whatsNewNestTitle": {
-    "message": "Poaplankiai keliuose lygiuose"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Aplankai jūsų promptams"
   },
-  "whatsNewNestBody": {
-    "message": "Aplankus dabar galima įdėti iki 4 lygių. Nuvilkite aplanką ant kito arba prieš įrašydami spustelėkite aplanką, kad įrašytumėte tiesiai į jį."
+  "whatsNewPromptFoldersBody": {
+    "message": "Jūsų promptai dabar laikomi aplankuose ir poaplankiuose, kaip ir pokalbiai. Juos rasite aplanke Bendra, o prisegtuosius – aplanke Svarbūs. Prisekite aplanką, kad jis liktų viršuje."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilesnis šoninis skydelis"
+  "whatsNewSaveFormTitle": {
+    "message": "Pasirinkite aplanką išsaugodami"
   },
-  "whatsNewScrollBody": {
-    "message": "Šoniniame skydelyje paieška ir pridėjimo mygtukai lieka viršuje, o poraštė – apačioje: slenka tik aplankai ir promptai."
+  "whatsNewSaveFormBody": {
+    "message": "Įveskite pavadinimą, tada pasiūlymuose pasirinkite esamą aplanką arba palikite lauką tuščią, kad išsaugotumėte aplanke Bendra. Aplanko mygtukas šalia pridėjimo mygtuko kuria aplankus ir poaplankius."
   },
-  "whatsNewHoverTitle": {
-    "message": "Lengvesnė išvaizda"
+  "whatsNewPromptSyncTitle": {
+    "message": "Jūsų aplankai ir pavadinimai visur"
   },
-  "whatsNewHoverBody": {
-    "message": "Piktogramos šalia aplankų, pokalbių ir promptų dabar atsiranda, kai žymeklis ties jais stabteli, ir išnyksta, kai jis nutolsta."
+  "whatsNewPromptSyncBody": {
+    "message": "Aplankai ir promptų pavadinimai dabar sinchronizuojami visada. Promptų tekstas sinchronizuojamas tik tose naršyklėse, kuriose tai įjungiate poraštėje."
   },
   "chatLinkReuseHint": {
     "message": "{k} + spustelėjimas: naudoti paskutinį skirtuką"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Atidaryti šoniniame skydelyje"
+  },
+  "promptFolderImportant": {
+    "message": "Svarbūs"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Šiame aplanke yra promptų. Ar tikrai norite jį ištrinti?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Šis aplankas, jo {count} poaplankiai ir visi juose esantys promptai bus ištrinti. Ar tikrai?"
+  },
+  "errorFolderNotFound": {
+    "message": "Tokio pavadinimo aplanko nėra. Pasirinkite jį iš sąrašo arba sukurkite aplanko mygtuku."
+  },
+  "promptBodyElsewhere": {
+    "message": "Šio prompto tekstas išsaugotas kitoje naršyklėje. Rašykite čia, kad suteiktumėte jam tekstą šioje naršyklėje."
+  },
+  "syncConflictTitle": {
+    "message": "Kai kurie promptai debesyje ir šioje naršyklėje skiriasi"
+  },
+  "syncConflictBody": {
+    "message": "Promptų, kurių tekstas debesyje ir šioje naršyklėje skiriasi: {n}. Kurią versiją palikti?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Debesies versija (pakeista: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Šios naršyklės versija (pakeista: {date})"
+  },
+  "syncConflictNever": {
+    "message": "data nežinoma"
+  },
+  "untitledPrompt": {
+    "message": "Promptas be pavadinimo"
   }
 }

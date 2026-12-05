@@ -36,8 +36,8 @@ Koristite lokalni AI model (Ollama, LM Studio, Jan ili drugi)? Konfigurišite VI
 ▶ Ubacivanje jednim klikom: Klikni dugme za reprodukciju (▶) na sačuvanom promptu da ga ubaciš direktno u polje za unos aktivnog AI-ja.
 ✏️ Uređivanje na mestu: Klikni da proširiš prompt i uredi tekst direktno. Promene se automatski čuvaju nakon kratke pauze.
 🔀 Dugmad za novi razgovor: Pokrenite novi razgovor na bilo kojem od podržanih veb servisa direktno iz režima promptova — jednim dodirom.
-☁️ Sinhronizacija promptova: Aktiviraj sinhronizaciju u oblaku za biblioteku promptova nezavisno od foldera.
-📌 Zakačeni promptovi: Zakači važne promptove na vrh biblioteke.
+☁️ Sinhronizacija promptova: Folderi i naslovi promptova se uvek sinhronizuju; u svakom pregledaču biraš da li se sinhronizuje i tekst promptova.
+📂 Folderi za promptove: Organizuj promptove u foldere i podfoldere, baš kao razgovore. Zakači najvažnije foldere da ostanu na vrhu, odvojeni od ostalih vizuelnim razdelnikom.
 ⌨️ Okidač prompta sa sugestijama uživo: Ukucaj # u polje za chat bilo kog AI da odmah vidiš sve sačuvane promptove — filtrirani u realnom vremenu dok kucaš. Koristi ↓/↑ za navigaciju, pritisni razmak pri jedinstvenom poklapanju za automatsko dovršavanje ili pri tačnom poklapanju za direktno ubacivanje.
 
 🛠️ KAKO TO FUNKCIONIŠE?
@@ -52,9 +52,9 @@ Ponovno otvaranje: kliknite razgovor da biste prešli na karticu koja ga već pr
 
 Mod promptova:
 Klikni 📝 na prekidaču gore desno u proširenju.
-Klikni ➕ Dodaj prompt, unesi naslov i tekst i sačuvaj.
+Klikni ➕ Dodaj prompt, unesi naslov, izaberi folder, upiši tekst i sačuvaj.
 Za korišćenje prompta: proširi ga i klikni ▶ – ubacuje se direktno u aktivni AI.
-Za zakačivanje prompta: klikni 📍 – premješta se na vrh liste.
+Za zakačivanje foldera: klikni 📍 – premješta se na vrh liste.
 Okidač prompta: Upiši # da odmah vidiš sve sačuvane promptove, ili nastavi da kucaš za filtriranje u realnom vremenu. Pritisni razmak pri jedinstvenom poklapanju za automatsko dovršavanje ili pri tačnom poklapanju za ubacivanje.
 
 🔒 PRIVATNOST I SIGURNOST

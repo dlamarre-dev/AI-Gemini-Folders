@@ -15,7 +15,7 @@
     "message": "프롬프트 검색..."
   },
   "folderPlaceholder": {
-    "message": "폴더 이름 (예: 코딩 프로젝트)"
+    "message": "폴더 선택…"
   },
   "chatPlaceholder": {
     "message": "대화 제목"
@@ -243,7 +243,7 @@
     "message": "여기에 프롬프트를 입력하세요..."
   },
   "syncPromptsTooltip": {
-    "message": "프롬프트 동기화"
+    "message": "프롬프트 내용도 동기화합니다. 폴더와 제목은 항상 동기화됩니다."
   },
   "promptRenamePrompt": {
     "message": "새 프롬프트 이름:"
@@ -294,7 +294,7 @@
     "message": "폴더에 저장합니다"
   },
   "welcomeSaveBody": {
-    "message": "확장 프로그램 아이콘을 클릭하고 폴더 이름을 입력한 뒤 [{b}]를 누르세요."
+    "message": "확장 프로그램 아이콘을 클릭하고 폴더를 선택한 뒤 [{b}]를 누르세요."
   },
   "welcomeCta": {
     "message": "확인"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "새로운 기능"
   },
-  "whatsNewNestTitle": {
-    "message": "여러 단계의 하위 폴더"
+  "whatsNewPromptFoldersTitle": {
+    "message": "프롬프트용 폴더"
   },
-  "whatsNewNestBody": {
-    "message": "이제 폴더를 최대 4단계까지 중첩할 수 있습니다. 폴더를 다른 폴더로 끌어다 놓거나, 저장하기 전에 폴더를 클릭하면 그 폴더에 바로 저장됩니다."
+  "whatsNewPromptFoldersBody": {
+    "message": "이제 프롬프트도 대화처럼 폴더와 하위 폴더에 정리됩니다. 기존 프롬프트는 일반에, 고정했던 프롬프트는 중요에 있습니다. 폴더를 고정하면 맨 위에 유지됩니다."
   },
-  "whatsNewScrollTitle": {
-    "message": "더 안정적인 사이드 패널"
+  "whatsNewSaveFormTitle": {
+    "message": "저장할 때 폴더 선택"
   },
-  "whatsNewScrollBody": {
-    "message": "사이드 패널에서 검색과 추가 버튼은 위에, 하단 영역은 아래에 고정되고 폴더와 프롬프트만 스크롤됩니다."
+  "whatsNewSaveFormBody": {
+    "message": "제목을 입력한 다음 추천 목록에서 기존 폴더를 선택하거나, 칸을 비워 두면 일반에 저장됩니다. 추가 버튼 옆의 폴더 버튼으로 폴더와 하위 폴더를 만들 수 있습니다."
   },
-  "whatsNewHoverTitle": {
-    "message": "더 가벼워진 화면"
+  "whatsNewPromptSyncTitle": {
+    "message": "폴더와 제목을 어디서나"
   },
-  "whatsNewHoverBody": {
-    "message": "폴더, 대화, 프롬프트 옆의 아이콘이 이제 포인터가 잠시 머물면 나타나고, 벗어나면 사라집니다."
+  "whatsNewPromptSyncBody": {
+    "message": "이제 폴더와 프롬프트 제목은 항상 동기화됩니다. 프롬프트 내용은 하단 영역에서 동기화를 켠 브라우저에서만 동기화됩니다."
   },
   "chatLinkReuseHint": {
     "message": "{k} + 클릭: 마지막 탭 재사용"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "사이드 패널에서 열기"
+  },
+  "promptFolderImportant": {
+    "message": "중요"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "이 폴더에는 프롬프트가 포함되어 있습니다. 정말 삭제하시겠습니까?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "이 폴더와 하위 폴더 {count}개, 그 안의 모든 프롬프트가 삭제됩니다. 계속할까요?"
+  },
+  "errorFolderNotFound": {
+    "message": "해당 이름의 폴더가 없습니다. 목록에서 선택하거나 폴더 버튼으로 만드세요."
+  },
+  "promptBodyElsewhere": {
+    "message": "이 프롬프트의 내용은 다른 브라우저에 저장되어 있습니다. 이 브라우저에서도 내용을 넣으려면 여기에 입력하세요."
+  },
+  "syncConflictTitle": {
+    "message": "일부 프롬프트가 클라우드와 이 브라우저에서 서로 다릅니다"
+  },
+  "syncConflictBody": {
+    "message": "프롬프트 {n}개의 내용이 클라우드와 이 브라우저에서 다릅니다. 어느 버전을 유지할까요?"
+  },
+  "syncConflictUseCloud": {
+    "message": "클라우드 버전 (수정: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "이 브라우저의 버전 (수정: {date})"
+  },
+  "syncConflictNever": {
+    "message": "날짜 알 수 없음"
+  },
+  "untitledPrompt": {
+    "message": "제목 없는 프롬프트"
   }
 }

@@ -15,7 +15,7 @@
     "message": "Søg efter en prompt..."
   },
   "folderPlaceholder": {
-    "message": "Mappenavn (f.eks. Kodeprojekter)"
+    "message": "Vælg en mappe…"
   },
   "chatPlaceholder": {
     "message": "Samtaletitel"
@@ -237,7 +237,7 @@
     "message": "Skriv din prompt her..."
   },
   "syncPromptsTooltip": {
-    "message": "Synkronisér prompts"
+    "message": "Synkronisér også teksten i dine prompts. Mapper og titler synkroniseres altid."
   },
   "promptRenamePrompt": {
     "message": "Nyt promptnavn:"
@@ -342,7 +342,7 @@
     "message": "Gem den i en mappe"
   },
   "welcomeSaveBody": {
-    "message": "Klik på udvidelsens ikon, skriv et mappenavn og tryk på {b}."
+    "message": "Klik på udvidelsens ikon, vælg en mappe og tryk på {b}."
   },
   "welcomeCta": {
     "message": "Forstået"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Nyheder"
   },
-  "whatsNewNestTitle": {
-    "message": "Undermapper i flere niveauer"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mapper til dine prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Mapper kan nu indlejres op til 4 niveauer. Træk en mappe over på en anden, eller klik på en mappe, før du gemmer, for at gemme direkte i den."
+  "whatsNewPromptFoldersBody": {
+    "message": "Dine prompts ligger nu i mapper og undermapper, ligesom dine samtaler. Du finder dem i Generelt, og dem, du havde fastgjort, i Vigtigt. Fastgør en mappe for at holde den øverst."
   },
-  "whatsNewScrollTitle": {
-    "message": "Et roligere sidepanel"
+  "whatsNewSaveFormTitle": {
+    "message": "Vælg en mappe, når du gemmer"
   },
-  "whatsNewScrollBody": {
-    "message": "I sidepanelet bliver søgningen og knapperne til at tilføje øverst og bundlinjen nederst: kun dine mapper og prompts ruller."
+  "whatsNewSaveFormBody": {
+    "message": "Angiv en titel, og vælg derefter en eksisterende mappe blandt forslagene, eller lad feltet stå tomt for at gemme i Generelt. Mappeknappen ved siden af tilføj-knappen opretter mapper og undermapper."
   },
-  "whatsNewHoverTitle": {
-    "message": "Et lettere udtryk"
+  "whatsNewPromptSyncTitle": {
+    "message": "Dine mapper og titler overalt"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikonerne ved siden af mapper, samtaler og prompts vises nu, når markøren hviler på dem, og toner ud, når den bevæger sig væk."
+  "whatsNewPromptSyncBody": {
+    "message": "Mapper og prompttitler synkroniseres nu altid. Teksten i dine prompts synkroniseres kun i de browsere, hvor du slår det til i sidefoden."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: genbrug den seneste fane"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Åbn i sidepanelet"
+  },
+  "promptFolderImportant": {
+    "message": "Vigtigt"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Denne mappe indeholder prompts. Er du sikker på, at du vil slette den?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Denne mappe, dens {count} undermapper og alle deres prompts slettes. Er du sikker?"
+  },
+  "errorFolderNotFound": {
+    "message": "Der er ingen mappe med det navn. Vælg en fra listen, eller opret den med mappeknappen."
+  },
+  "promptBodyElsewhere": {
+    "message": "Teksten til denne prompt er gemt i en anden browser. Skriv her for at give den en tekst i denne browser."
+  },
+  "syncConflictTitle": {
+    "message": "Nogle prompts er forskellige i skyen og i denne browser"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(s) har forskellig tekst i skyen og i denne browser. Hvilken version skal beholdes?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Skyversionen (ændret {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Denne browsers version (ændret {date})"
+  },
+  "syncConflictNever": {
+    "message": "ukendt dato"
+  },
+  "untitledPrompt": {
+    "message": "Prompt uden titel"
   }
 }

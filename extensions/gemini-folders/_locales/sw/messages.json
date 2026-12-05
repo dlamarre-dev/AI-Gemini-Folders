@@ -15,7 +15,7 @@
     "message": "Tafuta kidokezo..."
   },
   "folderPlaceholder": {
-    "message": "Jina la folda (mfano: Miradi ya Msimbo)"
+    "message": "Chagua folda…"
   },
   "chatPlaceholder": {
     "message": "Kichwa cha mazungumzo"
@@ -243,7 +243,7 @@
     "message": "Andika kidokezo chako hapa..."
   },
   "syncPromptsTooltip": {
-    "message": "Sawazisha vidokezo"
+    "message": "Sawazisha pia maandishi ya vidokezo vyako. Folda na vichwa husawazishwa kila wakati."
   },
   "promptRenamePrompt": {
     "message": "Jina jipya la kidokezo:"
@@ -294,7 +294,7 @@
     "message": "Yahifadhi kwenye folda"
   },
   "welcomeSaveBody": {
-    "message": "Bofya aikoni ya kiendelezi, andika jina la folda, kisha bonyeza {b}."
+    "message": "Bofya aikoni ya kiendelezi, chagua folda, kisha bonyeza {b}."
   },
   "welcomeCta": {
     "message": "Nimeelewa"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Yaliyo mapya"
   },
-  "whatsNewNestTitle": {
-    "message": "Folda ndogo za viwango kadhaa"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Folda za vidokezo vyako"
   },
-  "whatsNewNestBody": {
-    "message": "Sasa folda zinaweza kupachikwa hadi viwango 4. Buruta folda juu ya nyingine, au bofya folda kabla ya kuhifadhi ili kuhifadhi moja kwa moja ndani yake."
+  "whatsNewPromptFoldersBody": {
+    "message": "Sasa vidokezo vyako viko kwenye folda na folda ndogo, kama mazungumzo yako. Utavipata katika Jumla, na vile ulivyobandika katika Muhimu. Bandika folda ili ibaki juu."
   },
-  "whatsNewScrollTitle": {
-    "message": "Paneli ya pembeni iliyo thabiti zaidi"
+  "whatsNewSaveFormTitle": {
+    "message": "Chagua folda unapohifadhi"
   },
-  "whatsNewScrollBody": {
-    "message": "Kwenye paneli ya pembeni, utafutaji na vitufe vya kuongeza vinabaki juu na sehemu ya chini inabaki chini: folda na vidokezo vyako pekee ndivyo vinavyosogea."
+  "whatsNewSaveFormBody": {
+    "message": "Andika kichwa, kisha chagua folda iliyopo kutoka kwenye mapendekezo, au acha sehemu tupu ili kuhifadhi katika Jumla. Kitufe cha folda kilicho kando ya kitufe cha kuongeza huunda folda na folda ndogo."
   },
-  "whatsNewHoverTitle": {
-    "message": "Mwonekano mwepesi zaidi"
+  "whatsNewPromptSyncTitle": {
+    "message": "Folda na vichwa vyako, kila mahali"
   },
-  "whatsNewHoverBody": {
-    "message": "Aikoni zilizo kando ya folda, mazungumzo na vidokezo sasa zinaonekana kielekezi kinaposimama juu yake, na hufifia kinapoondoka."
+  "whatsNewPromptSyncBody": {
+    "message": "Folda na vichwa vya vidokezo sasa husawazishwa kila wakati. Maandishi ya vidokezo vyako husawazishwa tu kwenye vivinjari ambapo umeuwasha usawazishaji huo, kutoka sehemu ya chini."
   },
   "chatLinkReuseHint": {
     "message": "{k} + bofya: tumia tena kichupo cha mwisho"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Fungua kwenye paneli ya pembeni"
+  },
+  "promptFolderImportant": {
+    "message": "Muhimu"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Folda hii ina vidokezo. Je, una uhakika unataka kuifuta?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Folda hii, folda zake ndogo {count} na vidokezo vyake vyote vitafutwa. Una uhakika?"
+  },
+  "errorFolderNotFound": {
+    "message": "Hakuna folda yenye jina hilo. Chagua moja kutoka kwenye orodha, au iunde kwa kitufe cha folda."
+  },
+  "promptBodyElsewhere": {
+    "message": "Maandishi ya kidokezo hiki yamehifadhiwa kwenye kivinjari kingine. Andika hapa ili kukipa maandishi kwenye kivinjari hiki."
+  },
+  "syncConflictTitle": {
+    "message": "Baadhi ya vidokezo vinatofautiana kati ya wingu na kivinjari hiki"
+  },
+  "syncConflictBody": {
+    "message": "Vidokezo {n} vina maandishi tofauti kwenye wingu na kwenye kivinjari hiki. Toleo lipi lihifadhiwe?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Toleo la wingu (lilibadilishwa {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Toleo la kivinjari hiki (lilibadilishwa {date})"
+  },
+  "syncConflictNever": {
+    "message": "tarehe haijulikani"
+  },
+  "untitledPrompt": {
+    "message": "Kidokezo kisicho na kichwa"
   }
 }

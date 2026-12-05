@@ -15,7 +15,7 @@
     "message": "Search a prompt..."
   },
   "folderPlaceholder": {
-    "message": "Folder name (e.g. Code Projects)"
+    "message": "Choose a folder…"
   },
   "chatPlaceholder": {
     "message": "Conversation title"
@@ -228,7 +228,7 @@
     "message": "Write your prompt here..."
   },
   "syncPromptsTooltip": {
-    "message": "Sync prompts"
+    "message": "Also sync the text of your prompts. Folders and titles are always synced."
   },
   "promptRenamePrompt": {
     "message": "New prompt name:"
@@ -342,7 +342,7 @@
     "message": "Save it to a folder"
   },
   "welcomeSaveBody": {
-    "message": "Click the extension icon, type a folder name and press {b}."
+    "message": "Click the extension icon, pick a folder and press {b}."
   },
   "welcomeCta": {
     "message": "Got it"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "What's new"
   },
-  "whatsNewNestTitle": {
-    "message": "Sub-folders, several levels deep"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Folders for your prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Folders now nest up to 4 levels deep. Drag a folder onto another, or click a folder before saving to save straight into it."
+  "whatsNewPromptFoldersBody": {
+    "message": "Your prompts now live in folders and sub-folders, just like your conversations. You will find them in General, and the ones you had pinned in Important. Pin a folder to keep it on top."
   },
-  "whatsNewScrollTitle": {
-    "message": "A steadier side panel"
+  "whatsNewSaveFormTitle": {
+    "message": "Choose a folder as you save"
   },
-  "whatsNewScrollBody": {
-    "message": "In the side panel, search and the add buttons stay at the top and the footer at the bottom: only your folders and prompts scroll."
+  "whatsNewSaveFormBody": {
+    "message": "Give a title, then pick an existing folder from the suggestions, or leave the field empty to save to General. The folder button next to the add button creates folders and sub-folders."
   },
-  "whatsNewHoverTitle": {
-    "message": "A lighter look"
+  "whatsNewPromptSyncTitle": {
+    "message": "Your folders and titles, everywhere"
   },
-  "whatsNewHoverBody": {
-    "message": "The icons beside folders, conversations and prompts now appear when your pointer rests on them, and fade away when it leaves."
+  "whatsNewPromptSyncBody": {
+    "message": "Folders and prompt titles now always sync. The text of your prompts syncs only on the browsers where you turn it on, from the footer."
   },
   "chatLinkReuseHint": {
     "message": "{k}-click: reuse the last tab"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Open in side panel"
+  },
+  "promptFolderImportant": {
+    "message": "Important"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "This folder contains prompts. Are you sure you want to delete it?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "This folder, its {count} sub-folder(s) and all their prompts will be deleted. Are you sure?"
+  },
+  "errorFolderNotFound": {
+    "message": "No folder by that name. Pick one from the list, or create it with the folder button."
+  },
+  "promptBodyElsewhere": {
+    "message": "The text of this prompt is saved in another browser. Type here to give it one in this browser."
+  },
+  "syncConflictTitle": {
+    "message": "Some prompts differ between the cloud and this browser"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(s) have different text in the cloud and in this browser. Which version should be kept?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Cloud version (modified {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "This browser's version (modified {date})"
+  },
+  "syncConflictNever": {
+    "message": "unknown date"
+  },
+  "untitledPrompt": {
+    "message": "Untitled prompt"
   }
 }

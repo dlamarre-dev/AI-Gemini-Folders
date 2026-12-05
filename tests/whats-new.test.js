@@ -1,10 +1,9 @@
 // The what's-new page (src/whats-new.html + whats-new.js) opens itself on update,
 // so the same rules as the welcome page apply: it must localize in all 43 locales
 // and touch neither the network nor storage — a tab the user did not ask for that
-// phoned home would be indefensible. 1.9.0 / 4.8.0 carry three cards — sub-folders
-// several levels deep (#117), the side panel's fixed controls (#119) and the
-// hover-revealed row actions — worded product-neutrally so both extensions ship
-// the same strings.
+// phoned home would be indefensible. 1.10.0 / 4.9.0 carry three cards — prompt
+// folders, the folder picker in the save forms, and what syncs now — worded
+// product-neutrally so both extensions ship the same strings.
 const fs = require('fs');
 const path = require('path');
 
@@ -12,18 +11,21 @@ const ROOT = path.join(__dirname, '..');
 const HTML = fs.readFileSync(path.join(ROOT, 'src/whats-new.html'), 'utf8');
 
 const SHARED_KEYS = [
-  'whatsNewHeading', 'whatsNewNestTitle', 'whatsNewNestBody', 'whatsNewScrollTitle',
-  'whatsNewScrollBody', 'whatsNewHoverTitle', 'whatsNewHoverBody',
+  'whatsNewHeading', 'whatsNewPromptFoldersTitle', 'whatsNewPromptFoldersBody',
+  'whatsNewSaveFormTitle', 'whatsNewSaveFormBody', 'whatsNewPromptSyncTitle', 'whatsNewPromptSyncBody',
 ];
-const CARD_IDS = ['nNestTitle', 'nNestBody', 'nScrollTitle', 'nScrollBody', 'nHoverTitle', 'nHoverBody'];
-// Earlier releases' cards (1.7.0 / 4.6.0, then the 1.8.0 / 4.7.0 side panel).
+const CARD_IDS = ['nFoldersTitle', 'nFoldersBody', 'nSaveTitle', 'nSaveBody', 'nSyncTitle', 'nSyncBody'];
+// Earlier releases' cards (1.7.0 / 4.6.0, the 1.8.0 / 4.7.0 side panel, then
+// 1.9.0 / 4.8.0's sub-folders, steadier panel and lighter look).
 // Their strings must not linger in 86 files.
 const RETIRED_KEYS = [
   'whatsNewNestedTitle', 'whatsNewNestedBody', 'whatsNewReuseTitle', 'whatsNewReuseBody',
   'whatsNewBaiduTitle', 'whatsNewBaiduBody', 'whatsNewPanelTitle', 'whatsNewPanelBody',
+  'whatsNewNestTitle', 'whatsNewNestBody', 'whatsNewScrollTitle', 'whatsNewScrollBody',
+  'whatsNewHoverTitle', 'whatsNewHoverBody',
 ];
 
-function load({ lang = 'en', missingI18n = false, messages, version = '1.9.0' } = {}) {
+function load({ lang = 'en', missingI18n = false, messages, version = '1.10.0' } = {}) {
   jest.resetModules();
   chrome.i18n.getUILanguage = jest.fn(() => lang);
   chrome.i18n.getMessage = missingI18n
@@ -59,11 +61,11 @@ describe('what\'s-new page rendering', () => {
   });
 
   test('the version chip comes from the manifest, never from a translation', () => {
-    load({ version: '4.8.0' });
-    expect(txt('nVersion')).toBe('v4.8.0');
+    load({ version: '4.9.0' });
+    expect(txt('nVersion')).toBe('v4.9.0');
   });
 
-  test('three cards: nested sub-folders, the steadier panel, the lighter look', () => {
+  test('three cards: prompt folders, the folder picker, what syncs', () => {
     load();
     expect(document.querySelectorAll('.step')).toHaveLength(3);
     for (const id of CARD_IDS) expect(document.getElementById(id)).not.toBeNull();
@@ -79,10 +81,10 @@ describe('what\'s-new page rendering', () => {
   test('a locale that fails to load still renders readable English, never blanks', () => {
     load({ missingI18n: true });
     expect(txt('nHeading')).toBe("What's new");
-    expect(txt('nNestTitle')).toBe('Sub-folders, several levels deep');
-    expect(txt('nNestBody')).toContain('4 levels');
-    expect(txt('nScrollTitle')).toBe('A steadier side panel');
-    expect(txt('nHoverBody')).toContain('pointer rests');
+    expect(txt('nFoldersTitle')).toBe('Folders for your prompts');
+    expect(txt('nFoldersBody')).toContain('Important');
+    expect(txt('nSaveTitle')).toBe('Choose a folder as you save');
+    expect(txt('nSyncBody')).toContain('footer');
     expect(txt('nCta')).toBe('Got it');
   });
 

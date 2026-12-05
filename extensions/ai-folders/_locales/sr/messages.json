@@ -15,7 +15,7 @@
     "message": "Pretraži prompt..."
   },
   "folderPlaceholder": {
-    "message": "Naziv foldera (npr. Kodni projekti)"
+    "message": "Izaberite fasciklu…"
   },
   "chatPlaceholder": {
     "message": "Naslov razgovora"
@@ -237,7 +237,7 @@
     "message": "Napiši ovde svoj prompt..."
   },
   "syncPromptsTooltip": {
-    "message": "Sinhronizuj promptove"
+    "message": "Sinhronizuj i tekst promptova. Fascikle i naslovi se uvek sinhronizuju."
   },
   "promptRenamePrompt": {
     "message": "Novi naziv prompta:"
@@ -342,7 +342,7 @@
     "message": "Sačuvajte ga u fasciklu"
   },
   "welcomeSaveBody": {
-    "message": "Kliknite na ikonu proširenja, upišite naziv fascikle i pritisnite {b}."
+    "message": "Kliknite na ikonu proširenja, izaberite fasciklu i pritisnite {b}."
   },
   "welcomeCta": {
     "message": "Razumem"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Šta je novo"
   },
-  "whatsNewNestTitle": {
-    "message": "Podfascikle na više nivoa"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Fascikle za vaše promptove"
   },
-  "whatsNewNestBody": {
-    "message": "Fascikle sada mogu da se ugnežđuju do 4 nivoa. Prevucite fasciklu na drugu ili kliknite na fasciklu pre čuvanja da biste sačuvali direktno u nju."
+  "whatsNewPromptFoldersBody": {
+    "message": "Vaši promptovi su sada u fasciklama i podfasciklama, baš kao i vaši razgovori. Naći ćete ih u fascikli Opšte, a one koje ste zakačili u fascikli Važno. Zakačite fasciklu da bi ostala na vrhu."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilnija bočna tabla"
+  "whatsNewSaveFormTitle": {
+    "message": "Izaberite fasciklu dok čuvate"
   },
-  "whatsNewScrollBody": {
-    "message": "U bočnoj tabli pretraga i dugmad za dodavanje ostaju na vrhu, a podnožje na dnu: pomeraju se samo fascikle i promptovi."
+  "whatsNewSaveFormBody": {
+    "message": "Unesite naslov, zatim izaberite postojeću fasciklu iz predloga ili ostavite polje prazno da biste sačuvali u Opšte. Dugme za fascikle pored dugmeta za dodavanje pravi fascikle i podfascikle."
   },
-  "whatsNewHoverTitle": {
-    "message": "Lakši izgled"
+  "whatsNewPromptSyncTitle": {
+    "message": "Vaše fascikle i naslovi, svuda"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikone pored fascikli, razgovora i promptova sada se pojavljuju kada se pokazivač zadrži na njima i nestaju kada se udalji."
+  "whatsNewPromptSyncBody": {
+    "message": "Fascikle i naslovi promptova se sada uvek sinhronizuju. Tekst promptova se sinhronizuje samo u pregledačima u kojima to uključite, u podnožju."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: ponovo koristi poslednju karticu"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Otvori u bočnoj tabli"
+  },
+  "promptFolderImportant": {
+    "message": "Važno"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Ova fascikla sadrži promptove. Da li ste sigurni da želite da je obrišete?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Ova fascikla, njenih {count} podfascikli i svi njihovi promptovi biće obrisani. Da li ste sigurni?"
+  },
+  "errorFolderNotFound": {
+    "message": "Ne postoji fascikla sa tim nazivom. Izaberite je sa liste ili je napravite dugmetom za fascikle."
+  },
+  "promptBodyElsewhere": {
+    "message": "Tekst ovog prompta sačuvan je u drugom pregledaču. Kucajte ovde da biste mu dali tekst i u ovom pregledaču."
+  },
+  "syncConflictTitle": {
+    "message": "Neki promptovi se razlikuju u oblaku i u ovom pregledaču"
+  },
+  "syncConflictBody": {
+    "message": "Broj promptova sa različitim tekstom u oblaku i u ovom pregledaču: {n}. Koju verziju želite da zadržite?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Verzija iz oblaka (izmenjeno {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Verzija iz ovog pregledača (izmenjeno {date})"
+  },
+  "syncConflictNever": {
+    "message": "nepoznat datum"
+  },
+  "untitledPrompt": {
+    "message": "Prompt bez naslova"
   }
 }

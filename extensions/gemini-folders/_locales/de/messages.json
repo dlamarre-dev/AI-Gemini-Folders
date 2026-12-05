@@ -15,7 +15,7 @@
     "message": "Prompt suchen..."
   },
   "folderPlaceholder": {
-    "message": "Ordnername (z.B. Code-Projekte)"
+    "message": "Ordner wählen…"
   },
   "chatPlaceholder": {
     "message": "Titel der Unterhaltung"
@@ -243,7 +243,7 @@
     "message": "Prompt hier eingeben..."
   },
   "syncPromptsTooltip": {
-    "message": "Prompts synchronisieren"
+    "message": "Auch den Text der Prompts synchronisieren. Ordner und Titel werden immer synchronisiert."
   },
   "promptRenamePrompt": {
     "message": "Neuer Prompt-Name:"
@@ -294,7 +294,7 @@
     "message": "Speichere sie in einem Ordner"
   },
   "welcomeSaveBody": {
-    "message": "Klicke auf das Symbol der Erweiterung, gib einen Ordnernamen ein und drücke {b}."
+    "message": "Klicke auf das Symbol der Erweiterung, wähle einen Ordner und drücke {b}."
   },
   "welcomeCta": {
     "message": "Verstanden"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Was ist neu"
   },
-  "whatsNewNestTitle": {
-    "message": "Unterordner über mehrere Ebenen"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Ordner für Ihre Prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Ordner lassen sich jetzt bis zu 4 Ebenen tief verschachteln. Ziehen Sie einen Ordner auf einen anderen, oder klicken Sie vor dem Speichern auf einen Ordner, um direkt darin zu speichern."
+  "whatsNewPromptFoldersBody": {
+    "message": "Ihre Prompts liegen jetzt in Ordnern und Unterordnern, genau wie Ihre Unterhaltungen. Sie finden sie in Allgemein, die angehefteten in Wichtig. Heften Sie einen Ordner an, damit er oben bleibt."
   },
-  "whatsNewScrollTitle": {
-    "message": "Ein ruhigerer Seitenbereich"
+  "whatsNewSaveFormTitle": {
+    "message": "Ordner direkt beim Speichern wählen"
   },
-  "whatsNewScrollBody": {
-    "message": "Im Seitenbereich bleiben die Suche und die Schaltflächen zum Hinzufügen oben und die Fußzeile unten: Nur Ihre Ordner und Prompts scrollen."
+  "whatsNewSaveFormBody": {
+    "message": "Geben Sie einen Titel ein und wählen Sie dann einen vorhandenen Ordner aus den Vorschlägen, oder lassen Sie das Feld leer, um in Allgemein zu speichern. Die Ordner-Schaltfläche neben der Hinzufügen-Schaltfläche legt Ordner und Unterordner an."
   },
-  "whatsNewHoverTitle": {
-    "message": "Eine aufgeräumtere Oberfläche"
+  "whatsNewPromptSyncTitle": {
+    "message": "Ihre Ordner und Titel, überall"
   },
-  "whatsNewHoverBody": {
-    "message": "Die Symbole neben Ordnern, Unterhaltungen und Prompts erscheinen jetzt, wenn Ihr Mauszeiger darauf verweilt, und blenden sich aus, sobald er sich entfernt."
+  "whatsNewPromptSyncBody": {
+    "message": "Ordner und Prompt-Titel werden jetzt immer synchronisiert. Der Text Ihrer Prompts wird nur in den Browsern synchronisiert, in denen Sie dies in der Fußzeile einschalten."
   },
   "chatLinkReuseHint": {
     "message": "{k} + Klick: letzten Tab wiederverwenden"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Im Seitenbereich öffnen"
+  },
+  "promptFolderImportant": {
+    "message": "Wichtig"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Dieser Ordner enthält Prompts. Möchtest du ihn wirklich löschen?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Dieser Ordner, seine {count} Unterordner und alle darin enthaltenen Prompts werden gelöscht. Sind Sie sicher?"
+  },
+  "errorFolderNotFound": {
+    "message": "Es gibt keinen Ordner mit diesem Namen. Wählen Sie einen aus der Liste oder legen Sie ihn mit der Ordner-Schaltfläche an."
+  },
+  "promptBodyElsewhere": {
+    "message": "Der Text dieses Prompts ist in einem anderen Browser gespeichert. Tippen Sie hier, um ihm in diesem Browser einen Text zu geben."
+  },
+  "syncConflictTitle": {
+    "message": "Einige Prompts unterscheiden sich zwischen der Cloud und diesem Browser"
+  },
+  "syncConflictBody": {
+    "message": "{n} Prompt(s) haben in der Cloud und in diesem Browser unterschiedlichen Text. Welche Version soll behalten werden?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Cloud-Version (geändert am {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Version dieses Browsers (geändert am {date})"
+  },
+  "syncConflictNever": {
+    "message": "unbekanntes Datum"
+  },
+  "untitledPrompt": {
+    "message": "Prompt ohne Titel"
   }
 }

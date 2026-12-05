@@ -15,7 +15,7 @@
     "message": "Hae promptia..."
   },
   "folderPlaceholder": {
-    "message": "Kansion nimi (esim. Koodiprojektit)"
+    "message": "Valitse kansio…"
   },
   "chatPlaceholder": {
     "message": "Keskustelun otsikko"
@@ -237,7 +237,7 @@
     "message": "Kirjoita promptisi tähän..."
   },
   "syncPromptsTooltip": {
-    "message": "Synkronoi promptit"
+    "message": "Synkronoi myös promptiesi teksti. Kansiot ja otsikot synkronoidaan aina."
   },
   "promptRenamePrompt": {
     "message": "Uusi promptin nimi:"
@@ -342,7 +342,7 @@
     "message": "Tallenna se kansioon"
   },
   "welcomeSaveBody": {
-    "message": "Napsauta laajennuksen kuvaketta, kirjoita kansion nimi ja paina {b}."
+    "message": "Napsauta laajennuksen kuvaketta, valitse kansio ja paina {b}."
   },
   "welcomeCta": {
     "message": "Selvä"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Mitä uutta"
   },
-  "whatsNewNestTitle": {
-    "message": "Alikansioita useammalla tasolla"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Kansiot prompteillesi"
   },
-  "whatsNewNestBody": {
-    "message": "Kansioita voi nyt sijoittaa sisäkkäin enintään 4 tasoon. Vedä kansio toisen päälle tai napsauta kansiota ennen tallennusta tallentaaksesi suoraan siihen."
+  "whatsNewPromptFoldersBody": {
+    "message": "Promptisi ovat nyt kansioissa ja alikansioissa, aivan kuten keskustelusi. Löydät ne kansiosta Yleinen, ja kiinnittämäsi promptit kansiosta Tärkeät. Kiinnitä kansio pitääksesi sen ylimpänä."
   },
-  "whatsNewScrollTitle": {
-    "message": "Vakaampi sivupaneeli"
+  "whatsNewSaveFormTitle": {
+    "message": "Valitse kansio tallentaessasi"
   },
-  "whatsNewScrollBody": {
-    "message": "Sivupaneelissa haku ja lisäyspainikkeet pysyvät ylhäällä ja alatunniste alhaalla: vain kansiot ja promptit vierivät."
+  "whatsNewSaveFormBody": {
+    "message": "Anna otsikko ja valitse sitten olemassa oleva kansio ehdotuksista, tai jätä kenttä tyhjäksi tallentaaksesi kansioon Yleinen. Lisäyspainikkeen vieressä oleva kansiopainike luo kansioita ja alikansioita."
   },
-  "whatsNewHoverTitle": {
-    "message": "Kevyempi ulkoasu"
+  "whatsNewPromptSyncTitle": {
+    "message": "Kansiosi ja otsikkosi kaikkialla"
   },
-  "whatsNewHoverBody": {
-    "message": "Kansioiden, keskustelujen ja promptien vieressä olevat kuvakkeet tulevat nyt näkyviin, kun osoitin viipyy niiden päällä, ja häipyvät, kun se siirtyy pois."
+  "whatsNewPromptSyncBody": {
+    "message": "Kansiot ja promptien otsikot synkronoidaan nyt aina. Promptiesi teksti synkronoidaan vain niissä selaimissa, joissa otat sen käyttöön alatunnisteesta."
   },
   "chatLinkReuseHint": {
     "message": "{k} + napsautus: käytä viimeistä välilehteä uudelleen"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Avaa sivupaneelissa"
+  },
+  "promptFolderImportant": {
+    "message": "Tärkeät"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Tässä kansiossa on prompteja. Haluatko varmasti poistaa sen?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Tämä kansio, sen {count} alikansiota ja kaikki niiden promptit poistetaan. Oletko varma?"
+  },
+  "errorFolderNotFound": {
+    "message": "Tämännimistä kansiota ei ole. Valitse kansio luettelosta tai luo se kansiopainikkeella."
+  },
+  "promptBodyElsewhere": {
+    "message": "Tämän promptin teksti on tallennettu toiseen selaimeen. Kirjoita tähän antaaksesi sille tekstin tässä selaimessa."
+  },
+  "syncConflictTitle": {
+    "message": "Jotkin promptit eroavat pilvessä ja tässä selaimessa"
+  },
+  "syncConflictBody": {
+    "message": "Promptteja, joiden teksti eroaa pilvessä ja tässä selaimessa: {n}. Kumpi versio säilytetään?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Pilviversio (muokattu {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Tämän selaimen versio (muokattu {date})"
+  },
+  "syncConflictNever": {
+    "message": "tuntematon päivämäärä"
+  },
+  "untitledPrompt": {
+    "message": "Nimetön prompt"
   }
 }

@@ -36,8 +36,8 @@ Käytätkö paikallista AI-mallia (Ollama, LM Studio, Jan tai muu)? Määritä A
 ▶ Injektio yhdellä napsautuksella: Napsauta tallennetun promptin toistopainiketta (▶) injektoidaksesi sen suoraan aktiivisen AI:n syöttökenttään.
 ✏️ Inline-muokkaus: Napsauta laajentaaksesi promptin ja muokkaa tekstiä suoraan. Muutokset tallentuvat automaattisesti lyhyen tauon jälkeen.
 🔀 Uuden keskustelun painikkeet: Aloita uusi keskustelu missä tahansa tuetussa verkkopalvelussa suoraan Kehotetyökalusta — yhdellä napautuksella.
-☁️ Promptien synkronointi: Ota pilvisynkronointi käyttöön promptikirjastolle riippumatta kansioista.
-📌 Kiinnitetyt promptit: Kiinnitä tärkeät promptit kirjaston yläosaan, erotettuna visuaalisella erottimella.
+☁️ Promptien synkronointi: Promptiesi kansiot ja otsikot synkronoidaan aina; valitse jokaisessa selaimessa, synkronoidaanko myös promptiesi teksti.
+📂 Promptikansiot: Järjestä promptisi kansioihin ja alikansioihin, aivan kuten keskustelusi. Kiinnitä tärkeimmät kansiot pysymään ylimpänä, erotettuna muista visuaalisella erottimella.
 ⌨️ Kehoteliipaisin live-ehdotuksilla: Kirjoita # minkä tahansa tekoälyn chat-kenttään nähdäksesi välittömästi kaikki tallennetut kehotteesi — suodatetaan reaaliajassa kirjoittaessasi. Käytä ↓/↑ selailuun, paina välilyöntiä ainutlaatuisessa osumassa automaattitäydennystä varten tai tarkassa osumassa suoraa lisäämistä varten.
 
 🛠️ MITEN SE TOIMII?
@@ -53,9 +53,9 @@ Uudelleen avaaminen: napsauta keskustelua siirtyäksesi välilehdelle, jolla se 
 
 Prompttila:
 Napsauta 📝 lisäosan oikeassa yläkulmassa olevaa kytkintä.
-Napsauta ➕ Lisää prompt, syötä otsikko ja teksti ja tallenna.
+Napsauta ➕ Lisää prompt, syötä otsikko, valitse kansio, kirjoita teksti ja tallenna.
 Promptin käyttäminen: laajenna se ja napsauta ▶ – se injektoidaan suoraan aktiiviseen AI:hin, valmiina lähetettäväksi.
-Promptin kiinnittäminen: napsauta 📍 – se siirtyy listan yläosaan ja pysyy helposti saatavilla.
+Kansion kiinnittäminen: napsauta 📍 – se siirtyy listan yläosaan ja pysyy helposti saatavilla.
 Kehoteliipaisin: Kirjoita # nähdäksesi välittömästi kaikki tallennetut kehotteesi, tai jatka kirjoittamista suodattaaksesi reaaliajassa. Paina välilyöntiä ainutlaatuisessa osumassa automaattitäydennystä varten tai tarkassa osumassa lisäämistä varten.
 
 🔒 YKSITYISYYS JA TURVALLISUUS

@@ -27,8 +27,8 @@ Ang Mga Folder ng Gemini ay nagiging iyong tunay na Gemini cockpit: ayusin ang m
 📝 Personal na Prompt Library: Lumipat sa Prompt Mode sa isang click sa toggle sa header. I-save ang iyong mga pinakamahusay na prompt na may pamagat at buong teksto, pagkatapos ay hanapin ang mga ito agad gamit ang paghahanap at pag-sort (pinakabago, pinakamatanda, A-Z).
 ▶ One-Click Injection: Wala nang copy-paste. I-click ang play button (▶) sa anumang naka-save na prompt para i-inject ito nang direkta sa input field ng Gemini. Nde-detect ng extension kung nasa Gemini page ka at inaabisuhan ka kung wala.
 ✏️ Inline na Pag-edit: I-click ang isang prompt para palawakin ito at i-edit ang teksto nang direkta. Awtomatikong nase-save ang mga pagbabago pagkatapos ng maikling pause at ina-update ang sort order.
-☁️ Prompt Sync: I-enable ang cloud sync para sa iyong prompt library nang hiwalay sa iyong mga folder.
-📌 Mga Naka-pin na Prompt: I-pin ang iyong mga mahahalagang prompt sa isang click para manatili ang mga ito sa tuktok ng iyong library, hiwalay sa iba sa pamamagitan ng visual na divider.
+☁️ Prompt Sync: Laging naka-sync ang iyong mga prompt folder at pamagat; piliin sa bawat browser kung isi-sync din ang teksto ng iyong mga prompt.
+📂 Mga Prompt Folder: Ayusin ang iyong mga prompt sa mga folder at subfolder, gaya ng iyong mga pag-uusap. I-pin ang iyong mahahalagang folder para manatili sa itaas, hiwalay sa iba sa pamamagitan ng visual na divider.
 ⌨️ Prompt Trigger na may Live Suggestions: I-type ang # sa chat field ng Gemini para agad makita ang lahat ng iyong naka-save na prompt — na-filter sa real time habang nagta-type. Gamitin ang ↓/↑ para mag-navigate, pindutin ang Space sa natatanging tugma para mag-autocomplete, o sa eksaktong tugma para mag-inject nang direkta.
 
 🛠️ PAANO ITO GUMAGANA?
@@ -44,9 +44,9 @@ Muling pagbukas: i-click ang isang usapan para lumipat sa tab na nagpapakita na 
 
 Prompt Mode:
 I-click ang 📝 sa toggle button sa kanang itaas ng extension.
-I-click ang ➕ Magdagdag ng Prompt, maglagay ng pamagat at teksto, at i-save.
+I-click ang ➕ Magdagdag ng Prompt, maglagay ng pamagat, pumili ng folder, i-type ang teksto, at i-save.
 Para gamitin ang isang prompt: palawakin ito at i-click ang ▶ — direktang ini-inject sa Gemini, handa nang ipadala.
-Para i-pin ang isang prompt: i-click ang 📍 — lilipat ito sa tuktok ng listahan at mananatiling madaling ma-access.
+Para i-pin ang isang folder: i-click ang 📍 — lilipat ito sa tuktok ng listahan at mananatiling madaling ma-access.
 Prompt Trigger: I-type ang # para agad makita ang lahat ng iyong naka-save na prompt, o magpatuloy na mag-type para mag-filter sa real time. Pindutin ang Space sa natatanging tugma para mag-autocomplete, o sa eksaktong tugma para mag-inject.
 
 🔒 PRIVACY AT SEGURIDAD

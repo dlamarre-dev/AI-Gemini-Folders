@@ -64,8 +64,8 @@ function applyCommonI18n() {
   document.getElementById('newFolderBtn').title = chrome.i18n.getMessage("btnNewFolder");
   const promptFolderInput = document.getElementById('promptFolder');
   if (promptFolderInput) {
-    promptFolderInput.placeholder = chrome.i18n.getMessage("promptFolderPlaceholder")
-      || "Folder (empty: General)";
+    promptFolderInput.placeholder = chrome.i18n.getMessage("folderPlaceholder")
+      || "Choose a folder…";
   }
   const newPromptFolderBtn = document.getElementById('newPromptFolderBtn');
   if (newPromptFolderBtn) newPromptFolderBtn.title = chrome.i18n.getMessage("btnNewFolder");

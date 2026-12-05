@@ -15,7 +15,7 @@
     "message": "Buscar un prompt..."
   },
   "folderPlaceholder": {
-    "message": "Nombre de la carpeta (ej: Proyectos)"
+    "message": "Elige una carpeta…"
   },
   "chatPlaceholder": {
     "message": "Título de la conversación"
@@ -243,7 +243,7 @@
     "message": "Escribe tu prompt aquí..."
   },
   "syncPromptsTooltip": {
-    "message": "Sincronizar prompts"
+    "message": "Sincronizar también el texto de tus prompts. Las carpetas y los títulos se sincronizan siempre."
   },
   "promptRenamePrompt": {
     "message": "Nuevo nombre del prompt:"
@@ -294,7 +294,7 @@
     "message": "Guárdala en una carpeta"
   },
   "welcomeSaveBody": {
-    "message": "Haz clic en el icono de la extensión, escribe un nombre de carpeta y pulsa {b}."
+    "message": "Haz clic en el icono de la extensión, elige una carpeta y pulsa {b}."
   },
   "welcomeCta": {
     "message": "Entendido"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Novedades"
   },
-  "whatsNewNestTitle": {
-    "message": "Subcarpetas de varios niveles"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Carpetas para tus prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Las carpetas ahora se anidan hasta 4 niveles. Arrastra una carpeta sobre otra, o haz clic en una carpeta antes de guardar para guardar directamente en ella."
+  "whatsNewPromptFoldersBody": {
+    "message": "Tus prompts ahora están en carpetas y subcarpetas, igual que tus conversaciones. Los encontrarás en General, y los que tenías fijados, en Importantes. Fija una carpeta para mantenerla arriba."
   },
-  "whatsNewScrollTitle": {
-    "message": "Un panel lateral más estable"
+  "whatsNewSaveFormTitle": {
+    "message": "Elige una carpeta al guardar"
   },
-  "whatsNewScrollBody": {
-    "message": "En el panel lateral, la búsqueda y los botones para añadir se quedan arriba y el pie abajo: solo se desplazan tus carpetas y tus prompts."
+  "whatsNewSaveFormBody": {
+    "message": "Escribe un título y elige una carpeta existente entre las sugerencias, o deja el campo vacío para guardar en General. El botón de carpeta, junto al botón de añadir, crea carpetas y subcarpetas."
   },
-  "whatsNewHoverTitle": {
-    "message": "Una interfaz más ligera"
+  "whatsNewPromptSyncTitle": {
+    "message": "Tus carpetas y títulos, en todas partes"
   },
-  "whatsNewHoverBody": {
-    "message": "Los iconos junto a las carpetas, conversaciones y prompts ahora aparecen cuando el puntero se detiene sobre ellos y se desvanecen cuando se aleja."
+  "whatsNewPromptSyncBody": {
+    "message": "Las carpetas y los títulos de los prompts ahora se sincronizan siempre. El texto de tus prompts solo se sincroniza en los navegadores donde lo actives, desde el pie del panel."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilizar la última pestaña"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Abrir en el panel lateral"
+  },
+  "promptFolderImportant": {
+    "message": "Importantes"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Esta carpeta contiene prompts. ¿Seguro que quieres eliminarla?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Se eliminarán esta carpeta, sus {count} subcarpetas y todos sus prompts. ¿Seguro?"
+  },
+  "errorFolderNotFound": {
+    "message": "No hay ninguna carpeta con ese nombre. Elige una de la lista o créala con el botón de carpeta."
+  },
+  "promptBodyElsewhere": {
+    "message": "El texto de este prompt está guardado en otro navegador. Escribe aquí para darle un texto en este navegador."
+  },
+  "syncConflictTitle": {
+    "message": "Algunos prompts son distintos en la nube y en este navegador"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(s) tienen un texto distinto en la nube y en este navegador. ¿Qué versión quieres conservar?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Versión de la nube (modificada el {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Versión de este navegador (modificada el {date})"
+  },
+  "syncConflictNever": {
+    "message": "fecha desconocida"
+  },
+  "untitledPrompt": {
+    "message": "Prompt sin título"
   }
 }

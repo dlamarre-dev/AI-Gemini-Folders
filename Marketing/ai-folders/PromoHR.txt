@@ -36,8 +36,8 @@ Koristiš lokalni AI model (Ollama, LM Studio, Jan ili drugi)? Konfiguriraj UI m
 ▶ Ubacivanje jednim klikom: Klikni gumb za reprodukciju (▶) na spremljenome upitu kako bi ga ubacio izravno u polje za unos aktivnog AI-ja.
 ✏️ Uređivanje na licu mjesta: Klikni za proširenje upita i uredi tekst izravno. Promjene se automatski spremaju nakon kratke pauze.
 🔀 Gumbi za novi razgovor: Pokreni novi razgovor na bilo kojoj od podržanih web usluga izravno iz načina upita — jednim dodirom.
-☁️ Sinkronizacija upita: Aktiviraj sinkronizaciju u oblaku za knjižnicu upita neovisno o mapama.
-📌 Prikvačeni upiti: Prikvači važne upite na vrh knjižnice.
+☁️ Sinkronizacija upita: Mape i naslovi upita uvijek se sinkroniziraju; u svakom pregledniku odaberi sinkronizira li se i tekst upita.
+📂 Mape upita: Organiziraj upite u mape i podmape, baš kao razgovore. Prikvači važne mape da ostanu na vrhu, odvojene od ostalih vizualnim razdjelnikom.
 ⌨️ Okidač upita s prijedlozima uživo: Upiši # u polje za chat bilo koje AI da odmah vidiš sve svoje spremljene upite — filtrirane u stvarnom vremenu dok tipkaš. Koristi ↓/↑ za navigaciju, pritisni razmak na jedinstvenoj podudarnosti za automatsko dovršavanje ili na točnoj podudarnosti za izravno ubacivanje.
 
 🛠️ KAKO TO FUNKCIONIRA?
@@ -52,9 +52,9 @@ Ponovno otvaranje: kliknite razgovor da prijeđete na karticu koja ga već prika
 
 Način upita:
 Klikni 📝 na prekidaču gore desno u dodatku.
-Klikni ➕ Dodaj upit, unesi naslov i tekst i spremi.
+Klikni ➕ Dodaj upit, unesi naslov, odaberi mapu, upiši tekst i spremi.
 Za korištenje upita: proširi ga i klikni ▶ – ubacuje se izravno u aktivni AI.
-Za prikvačivanje upita: klikni 📍 – premješta se na vrh popisa.
+Za prikvačivanje mape: klikni 📍 – premješta se na vrh popisa.
 Okidač upita: Upiši # da odmah vidiš sve svoje spremljene upite, ili nastavi tipkati za filtriranje u stvarnom vremenu. Pritisni razmak na jedinstvenoj podudarnosti za automatsko dovršavanje ili na točnoj podudarnosti za ubacivanje.
 
 🔒 PRIVATNOST I SIGURNOST

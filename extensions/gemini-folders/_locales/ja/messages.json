@@ -15,7 +15,7 @@
     "message": "プロンプトを検索..."
   },
   "folderPlaceholder": {
-    "message": "フォルダ名 (例: プロジェクト)"
+    "message": "フォルダを選択…"
   },
   "chatPlaceholder": {
     "message": "会話のタイトル"
@@ -243,7 +243,7 @@
     "message": "プロンプトをここに入力..."
   },
   "syncPromptsTooltip": {
-    "message": "プロンプトを同期"
+    "message": "プロンプトの本文も同期します。フォルダとタイトルは常に同期されます。"
   },
   "promptRenamePrompt": {
     "message": "プロンプトの新しい名前："
@@ -294,7 +294,7 @@
     "message": "フォルダーに保存する"
   },
   "welcomeSaveBody": {
-    "message": "拡張機能のアイコンをクリックし、フォルダー名を入力して「{b}」を押します。"
+    "message": "拡張機能のアイコンをクリックし、フォルダーを選んで「{b}」を押します。"
   },
   "welcomeCta": {
     "message": "了解しました"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "新着情報"
   },
-  "whatsNewNestTitle": {
-    "message": "サブフォルダを複数の階層に"
+  "whatsNewPromptFoldersTitle": {
+    "message": "プロンプト用のフォルダ"
   },
-  "whatsNewNestBody": {
-    "message": "フォルダを 4 階層まで入れ子にできるようになりました。フォルダを別のフォルダにドラッグするか、保存前にフォルダをクリックすると、そこへ直接保存できます。"
+  "whatsNewPromptFoldersBody": {
+    "message": "プロンプトが会話と同じように、フォルダとサブフォルダに整理されるようになりました。これまでのプロンプトは「一般」に、ピン留めしていたものは「重要」にあります。フォルダをピン留めすると先頭に固定できます。"
   },
-  "whatsNewScrollTitle": {
-    "message": "サイドパネルがより安定"
+  "whatsNewSaveFormTitle": {
+    "message": "保存時にフォルダを選択"
   },
-  "whatsNewScrollBody": {
-    "message": "サイドパネルでは、検索と追加ボタンが上部に、フッターが下部に固定され、スクロールするのはフォルダとプロンプトだけになりました。"
+  "whatsNewSaveFormBody": {
+    "message": "タイトルを入力し、候補から既存のフォルダを選ぶか、空欄のままにして「一般」に保存します。追加ボタンの横にあるフォルダボタンで、フォルダやサブフォルダを作成できます。"
   },
-  "whatsNewHoverTitle": {
-    "message": "すっきりした表示"
+  "whatsNewPromptSyncTitle": {
+    "message": "フォルダとタイトルをどこでも"
   },
-  "whatsNewHoverBody": {
-    "message": "フォルダ、会話、プロンプトの横のアイコンは、ポインターを重ねて少し待つと表示され、離れると消えるようになりました。"
+  "whatsNewPromptSyncBody": {
+    "message": "フォルダとプロンプトのタイトルは常に同期されるようになりました。プロンプトの本文は、フッターで同期をオンにしたブラウザーでのみ同期されます。"
   },
   "chatLinkReuseHint": {
     "message": "{k} + クリック: 最後のタブを再利用"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "サイドパネルで開く"
+  },
+  "promptFolderImportant": {
+    "message": "重要"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "このフォルダにはプロンプトが含まれています。本当に削除しますか？"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "このフォルダ、{count} 個のサブフォルダ、およびそれらのすべてのプロンプトが削除されます。よろしいですか？"
+  },
+  "errorFolderNotFound": {
+    "message": "その名前のフォルダはありません。リストから選ぶか、フォルダボタンで作成してください。"
+  },
+  "promptBodyElsewhere": {
+    "message": "このプロンプトの本文は別のブラウザーに保存されています。このブラウザーでも本文を付けるには、ここに入力してください。"
+  },
+  "syncConflictTitle": {
+    "message": "クラウドとこのブラウザーで内容が異なるプロンプトがあります"
+  },
+  "syncConflictBody": {
+    "message": "{n} 件のプロンプトで、クラウドとこのブラウザーの本文が異なります。どちらのバージョンを残しますか？"
+  },
+  "syncConflictUseCloud": {
+    "message": "クラウドのバージョン（更新: {date}）"
+  },
+  "syncConflictUseLocal": {
+    "message": "このブラウザーのバージョン（更新: {date}）"
+  },
+  "syncConflictNever": {
+    "message": "日付不明"
+  },
+  "untitledPrompt": {
+    "message": "無題のプロンプト"
   }
 }

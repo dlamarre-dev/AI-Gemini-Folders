@@ -15,7 +15,7 @@
     "message": "Tìm kiếm prompt..."
   },
   "folderPlaceholder": {
-    "message": "Tên thư mục (vd: Dự án code)"
+    "message": "Chọn thư mục…"
   },
   "chatPlaceholder": {
     "message": "Tiêu đề cuộc trò chuyện"
@@ -237,7 +237,7 @@
     "message": "Viết prompt của bạn ở đây..."
   },
   "syncPromptsTooltip": {
-    "message": "Đồng bộ prompt"
+    "message": "Đồng bộ cả nội dung prompt. Thư mục và tiêu đề luôn được đồng bộ."
   },
   "promptRenamePrompt": {
     "message": "Tên prompt mới:"
@@ -342,7 +342,7 @@
     "message": "Lưu vào một thư mục"
   },
   "welcomeSaveBody": {
-    "message": "Nhấp vào biểu tượng tiện ích, nhập tên thư mục và nhấn {b}."
+    "message": "Nhấp vào biểu tượng tiện ích, chọn thư mục và nhấn {b}."
   },
   "welcomeCta": {
     "message": "Đã hiểu"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Có gì mới"
   },
-  "whatsNewNestTitle": {
-    "message": "Thư mục con nhiều cấp"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Thư mục cho prompt của bạn"
   },
-  "whatsNewNestBody": {
-    "message": "Giờ đây thư mục có thể lồng nhau tối đa 4 cấp. Kéo một thư mục thả vào thư mục khác, hoặc nhấp vào một thư mục trước khi lưu để lưu thẳng vào đó."
+  "whatsNewPromptFoldersBody": {
+    "message": "Giờ đây prompt của bạn nằm trong thư mục và thư mục con, giống như các cuộc trò chuyện. Bạn sẽ tìm thấy chúng trong Chung, còn những prompt đã ghim nằm trong Quan trọng. Ghim một thư mục để giữ nó ở đầu."
   },
-  "whatsNewScrollTitle": {
-    "message": "Bảng điều khiển bên ổn định hơn"
+  "whatsNewSaveFormTitle": {
+    "message": "Chọn thư mục khi lưu"
   },
-  "whatsNewScrollBody": {
-    "message": "Trong bảng điều khiển bên, ô tìm kiếm và các nút thêm luôn ở trên cùng, chân trang ở dưới cùng: chỉ thư mục và prompt của bạn cuộn."
+  "whatsNewSaveFormBody": {
+    "message": "Nhập tiêu đề, rồi chọn một thư mục có sẵn trong các gợi ý, hoặc để trống ô để lưu vào Chung. Nút thư mục cạnh nút thêm dùng để tạo thư mục và thư mục con."
   },
-  "whatsNewHoverTitle": {
-    "message": "Giao diện nhẹ nhàng hơn"
+  "whatsNewPromptSyncTitle": {
+    "message": "Thư mục và tiêu đề của bạn, ở mọi nơi"
   },
-  "whatsNewHoverBody": {
-    "message": "Các biểu tượng bên cạnh thư mục, cuộc trò chuyện và prompt giờ chỉ hiện khi con trỏ dừng lại trên đó và mờ dần khi con trỏ rời đi."
+  "whatsNewPromptSyncBody": {
+    "message": "Thư mục và tiêu đề prompt giờ luôn được đồng bộ. Nội dung prompt chỉ được đồng bộ trên những trình duyệt mà bạn bật tính năng này, ở chân trang."
   },
   "chatLinkReuseHint": {
     "message": "{k} + nhấp: dùng lại thẻ cuối cùng"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Mở trong bảng điều khiển bên"
+  },
+  "promptFolderImportant": {
+    "message": "Quan trọng"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Thư mục này có prompt. Bạn có chắc muốn xóa không?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Thư mục này, {count} thư mục con và tất cả prompt trong đó sẽ bị xóa. Bạn chắc chứ?"
+  },
+  "errorFolderNotFound": {
+    "message": "Không có thư mục nào có tên này. Hãy chọn một thư mục trong danh sách hoặc tạo nó bằng nút thư mục."
+  },
+  "promptBodyElsewhere": {
+    "message": "Nội dung của prompt này được lưu trong một trình duyệt khác. Nhập vào đây để thêm nội dung cho nó trong trình duyệt này."
+  },
+  "syncConflictTitle": {
+    "message": "Một số prompt khác nhau giữa đám mây và trình duyệt này"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt có nội dung khác nhau trên đám mây và trong trình duyệt này. Bạn muốn giữ phiên bản nào?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Phiên bản trên đám mây (sửa đổi {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Phiên bản của trình duyệt này (sửa đổi {date})"
+  },
+  "syncConflictNever": {
+    "message": "không rõ ngày"
+  },
+  "untitledPrompt": {
+    "message": "Prompt không có tiêu đề"
   }
 }

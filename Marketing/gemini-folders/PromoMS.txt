@@ -27,8 +27,8 @@ Folder Gemini menjadi cockpit Gemini sebenar anda: susun perbualan dalam folder,
 📝 Perpustakaan prompt peribadi: Tukar ke Mod Prompt dengan satu klik pada suis di pengepala. Simpan prompt terbaik anda dengan tajuk dan teks, carinya serta-merta dengan carian dan pengisihan (terbaharu, terlama, A–Z).
 ▶ Penyisipan satu klik: Klik butang main (▶) pada mana-mana prompt tersimpan untuk menyisipkannya terus ke medan input Gemini.
 ✏️ Penyuntingan terus: Klik untuk mengembangkan prompt dan sunting teks terus. Perubahan disimpan secara automatik selepas jeda singkat.
-☁️ Penyegerakan prompt: Dayakan penyegerakan awan untuk perpustakaan prompt secara bebas daripada folder.
-📌 Prompt tersemat: Semat prompt penting di bahagian atas perpustakaan.
+☁️ Penyegerakan prompt: Folder dan tajuk prompt anda sentiasa disegerakkan; pilih pada setiap pelayar sama ada teks prompt anda turut disegerakkan.
+📂 Folder prompt: Susun prompt anda ke dalam folder dan subfolder, sama seperti perbualan anda. Semat folder penting anda untuk mengekalkannya di bahagian atas, dipisahkan daripada yang lain oleh pembahagi visual.
 ⌨️ Pencetus Prompt dengan Cadangan Langsung: Taip # dalam medan sembang Gemini untuk segera melihat semua prompt tersimpan anda — ditapis secara masa nyata semasa anda menaip. Gunakan ↓/↑ untuk navigasi, tekan Ruang pada padanan unik untuk melengkapkan secara automatik, atau pada padanan tepat untuk menyuntik terus.
 
 🛠️ BAGAIMANA IA BERFUNGSI?
@@ -43,9 +43,9 @@ Membuka semula: klik perbualan untuk beralih ke tab yang sudah memaparkannya; Ct
 
 Mod Prompt:
 Klik 📝 pada suis di bahagian kanan atas sambungan.
-Klik ➕ Tambah prompt, masukkan tajuk dan teks, dan simpan.
+Klik ➕ Tambah prompt, masukkan tajuk, pilih folder, taip teks anda, dan simpan.
 Untuk menggunakan prompt: kembangkan dan klik ▶ – ia disisipkan terus ke Gemini.
-Untuk menyemat prompt: klik 📍 – ia berpindah ke bahagian atas senarai.
+Untuk menyemat folder: klik 📍 – ia berpindah ke bahagian atas senarai.
 Pencetus Prompt: Taip # untuk segera melihat semua prompt tersimpan anda, atau terus menaip untuk menapis secara masa nyata. Tekan Ruang pada padanan unik untuk melengkapkan secara automatik, atau pada padanan tepat untuk menyuntik.
 
 🔒 PRIVASI & KESELAMATAN

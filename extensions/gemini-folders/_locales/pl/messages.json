@@ -15,7 +15,7 @@
     "message": "Szukaj promptu..."
   },
   "folderPlaceholder": {
-    "message": "Nazwa folderu (np. Projekty Kod)"
+    "message": "Wybierz folder…"
   },
   "chatPlaceholder": {
     "message": "Tytuł konwersacji"
@@ -243,7 +243,7 @@
     "message": "Wpisz swój prompt tutaj..."
   },
   "syncPromptsTooltip": {
-    "message": "Synchronizuj prompty"
+    "message": "Synchronizuj także tekst promptów. Foldery i tytuły są zawsze synchronizowane."
   },
   "promptRenamePrompt": {
     "message": "Nowa nazwa promptu:"
@@ -294,7 +294,7 @@
     "message": "Zapisz ją w folderze"
   },
   "welcomeSaveBody": {
-    "message": "Kliknij ikonę rozszerzenia, wpisz nazwę folderu i naciśnij {b}."
+    "message": "Kliknij ikonę rozszerzenia, wybierz folder i naciśnij {b}."
   },
   "welcomeCta": {
     "message": "Rozumiem"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Co nowego"
   },
-  "whatsNewNestTitle": {
-    "message": "Podfoldery na kilku poziomach"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Foldery na prompty"
   },
-  "whatsNewNestBody": {
-    "message": "Foldery można teraz zagnieżdżać do 4 poziomów. Przeciągnij folder na inny albo kliknij folder przed zapisaniem, aby zapisać bezpośrednio w nim."
+  "whatsNewPromptFoldersBody": {
+    "message": "Twoje prompty są teraz w folderach i podfolderach, tak jak rozmowy. Znajdziesz je w folderze Ogólne, a te przypięte w folderze Ważne. Przypnij folder, aby był zawsze na górze."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilniejszy panel boczny"
+  "whatsNewSaveFormTitle": {
+    "message": "Wybierz folder podczas zapisywania"
   },
-  "whatsNewScrollBody": {
-    "message": "W panelu bocznym wyszukiwarka i przyciski dodawania zostają na górze, a stopka na dole: przewijają się tylko foldery i prompty."
+  "whatsNewSaveFormBody": {
+    "message": "Podaj tytuł, a następnie wybierz istniejący folder z podpowiedzi albo zostaw pole puste, aby zapisać w folderze Ogólne. Przycisk folderu obok przycisku dodawania tworzy foldery i podfoldery."
   },
-  "whatsNewHoverTitle": {
-    "message": "Lżejszy wygląd"
+  "whatsNewPromptSyncTitle": {
+    "message": "Twoje foldery i tytuły wszędzie"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikony obok folderów, konwersacji i promptów pojawiają się teraz, gdy wskaźnik zatrzyma się nad nimi, i znikają, gdy się oddali."
+  "whatsNewPromptSyncBody": {
+    "message": "Foldery i tytuły promptów są teraz zawsze synchronizowane. Tekst promptów synchronizuje się tylko w przeglądarkach, w których włączysz to w stopce."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknięcie: użyj ponownie ostatniej karty"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Otwórz w panelu bocznym"
+  },
+  "promptFolderImportant": {
+    "message": "Ważne"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Ten folder zawiera prompty. Czy na pewno chcesz go usunąć?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Ten folder, jego {count} podfolderów i wszystkie ich prompty zostaną usunięte. Na pewno?"
+  },
+  "errorFolderNotFound": {
+    "message": "Nie ma folderu o tej nazwie. Wybierz folder z listy albo utwórz go przyciskiem folderu."
+  },
+  "promptBodyElsewhere": {
+    "message": "Tekst tego promptu jest zapisany w innej przeglądarce. Pisz tutaj, aby nadać mu tekst w tej przeglądarce."
+  },
+  "syncConflictTitle": {
+    "message": "Niektóre prompty różnią się w chmurze i w tej przeglądarce"
+  },
+  "syncConflictBody": {
+    "message": "Liczba promptów z innym tekstem w chmurze i w tej przeglądarce: {n}. Którą wersję zachować?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Wersja z chmury (zmieniona {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Wersja z tej przeglądarki (zmieniona {date})"
+  },
+  "syncConflictNever": {
+    "message": "nieznana data"
+  },
+  "untitledPrompt": {
+    "message": "Prompt bez tytułu"
   }
 }
