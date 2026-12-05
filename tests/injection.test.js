@@ -287,3 +287,87 @@ describe('editor targeting: heuristic fallback when selectors are stale', () => 
     expect(warnSpy).not.toHaveBeenCalled(); // no fallback used → no warning
   });
 });
+
+// Gemini's composer is Quill. The suggestion block is refreshed on every
+// keystroke of "#name", so it must not rewrite the line being typed: a full
+// select-all + insertText re-rendered every line and parked the caret after the
+// suggestions until a deferred setSelection brought it back (visible jumping,
+// and a fast key landed in the wrong place).
+describe('insertSuggestionsInEditor (Quill / Gemini)', () => {
+  let editor, quill;
+
+  // A minimal Quill: a text model ending in '\n', mirrored into one <p> per line.
+  function makeQuill(initial, { api = true } = {}) {
+    document.body.innerHTML =
+      '<div id="root"><div id="container"><div class="ql-editor" contenteditable="true"></div></div></div>';
+    editor = document.querySelector('.ql-editor');
+    Object.defineProperty(editor, 'isContentEditable', { value: true });
+    Object.defineProperty(editor, 'innerText', {
+      get: () => Array.from(editor.querySelectorAll('p')).map(p => p.textContent).join('\n'),
+    });
+    let text = initial + '\n';
+    const render = () => {
+      editor.innerHTML = '';
+      for (const line of text.slice(0, -1).split('\n')) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        editor.appendChild(p);
+      }
+    };
+    render();
+    quill = {
+      getText: () => text,
+      deleteText: jest.fn((i, n) => { text = text.slice(0, i) + text.slice(i + n); render(); }),
+      insertText: jest.fn((i, s) => { text = text.slice(0, i) + s + text.slice(i); render(); }),
+      setSelection: jest.fn(),
+    };
+    if (api) document.getElementById('root').__quill = quill;
+    document.execCommand = jest.fn(() => true);
+    editor.focus();
+  }
+
+  test('adds the block below the typed line without touching that line', () => {
+    makeQuill('#rev');
+    expect(insertSuggestionsInEditor(['review', 'revert'], ['.ql-editor'], 'AI Folders')).toBe(true);
+    expect(quill.getText()).toBe('#rev\n== AI Folders ==\n#review  #revert\n');
+    expect(quill.deleteText).not.toHaveBeenCalled();
+    expect(quill.insertText).toHaveBeenCalledWith(4, '\n== AI Folders ==\n#review  #revert', 'user');
+    expect(quill.setSelection).toHaveBeenCalledWith(4, 0, 'api');
+    expect(document.execCommand).not.toHaveBeenCalled();
+  });
+
+  test('replaces only the lines below when the matches change', () => {
+    makeQuill('#revi\n== AI Folders ==\n#review  #revert');
+    insertSuggestionsInEditor(['review'], ['.ql-editor'], 'AI Folders');
+    expect(quill.getText()).toBe('#revi\n== AI Folders ==\n#review\n');
+    expect(quill.deleteText.mock.calls[0][0]).toBe(5); // from the end of "#revi"
+    expect(quill.setSelection).toHaveBeenCalledWith(5, 0, 'api');
+  });
+
+  test('does nothing at all when the suggestions shown are already right', () => {
+    makeQuill('#revi\n== AI Folders ==\n#review');
+    expect(insertSuggestionsInEditor(['review'], ['.ql-editor'], 'AI Folders')).toBe(true);
+    expect(quill.deleteText).not.toHaveBeenCalled();
+    expect(quill.insertText).not.toHaveBeenCalled();
+    expect(quill.setSelection).not.toHaveBeenCalled();
+  });
+
+  test('clears the block when nothing matches any more', () => {
+    makeQuill('#revx\n== AI Folders ==\n#review');
+    insertSuggestionsInEditor([], ['.ql-editor'], 'AI Folders');
+    expect(quill.getText()).toBe('#revx\n');
+  });
+
+  test('arrow cycling still rewrites the first line', () => {
+    makeQuill('#re\n== AI Folders ==\n#review  #revert');
+    insertSuggestionsInEditor(['review', 'revert'], ['.ql-editor'], 'AI Folders', '#revert');
+    expect(quill.getText()).toBe('#revert\n== AI Folders ==\n#review  #revert\n');
+    expect(quill.setSelection).toHaveBeenCalledWith(7, 0, 'api');
+  });
+
+  test('without Quill\'s API, an unchanged block is still left alone', () => {
+    makeQuill('#revi\n== AI Folders ==\n#review', { api: false });
+    expect(insertSuggestionsInEditor(['review'], ['.ql-editor'], 'AI Folders')).toBe(true);
+    expect(document.execCommand).not.toHaveBeenCalled();
+  });
+});

@@ -14,6 +14,11 @@
       --muted-text: #5f6368;
       --shadow-sm: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
       --shadow-hover: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+      /* Prompts: a blue-grey card, so a prompt never reads as a folder. */
+      --prompt-bg: #f3f6fa;
+      --prompt-header: #e3eaf3;
+      --prompt-header-hover: #d8e1ed;
+      --prompt-border: #c3cfdd;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -33,6 +38,10 @@
         --muted-text: rgba(255,255,255,0.62); /* ≥4.5:1 on the dark bg (WCAG AA) */
         --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
         --shadow-hover: 0 4px 16px rgba(0,0,0,0.5);
+        --prompt-bg: rgba(52,66,92,0.45);
+        --prompt-header: rgba(128,156,198,0.16);
+        --prompt-header-hover: rgba(128,156,198,0.24);
+        --prompt-border: rgba(150,178,218,0.26);
       }
 
       /* ── Background ──────────────────────────────────────────────────────── */
@@ -62,13 +71,13 @@
 
       /* ── Glass panels : prompts ──────────────────────────────────────────── */
       .prompt-item {
-        background: rgba(20,25,45,0.45);
-        border: 1px solid rgba(255,255,255,0.10);
-        border-top-color: rgba(255,255,255,0.18);
+        background: var(--prompt-bg);
+        border: 1px solid var(--prompt-border);
+        border-top-color: rgba(170,196,232,0.36);
         box-shadow: 0 4px 24px rgba(0,0,0,0.35);
       }
-      .prompt-header { background: rgba(255,255,255,0.04); }
-      .prompt-header:hover { background: rgba(255,255,255,0.08); filter: none; }
+      .prompt-header { background: var(--prompt-header); }
+      .prompt-header:hover { background: var(--prompt-header-hover); filter: none; }
       .prompt-text-edit {
         background: rgba(255,255,255,0.03);
         border-top-color: rgba(255,255,255,0.08);
@@ -1045,10 +1054,10 @@
     /* --- Prompts --- */
     .prompt-item {
       margin-bottom: 8px;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--prompt-border);
       border-radius: 10px;
       overflow: hidden;
-      background: var(--folder-bg);
+      background: var(--prompt-bg);
       box-shadow: 0 1px 2px rgba(0,0,0,0.05);
       transition: box-shadow 0.2s ease;
     }
@@ -1061,10 +1070,10 @@
       align-items: center;
       padding: 6px 6px 6px 12px;
       cursor: pointer;
-      background: var(--folder-hover);
+      background: var(--prompt-header);
       transition: background 0.2s ease;
     }
-    .prompt-header:hover { background: var(--folder-hover); filter: brightness(0.97); }
+    .prompt-header:hover { background: var(--prompt-header-hover); }
     .prompt-title {
       font-weight: 600;
       font-size: 13px;
@@ -1089,7 +1098,7 @@
       background: var(--input-bg);
       padding: 8px 10px;
       border: none;
-      border-top: 1px solid var(--border-color);
+      border-top: 1px solid var(--prompt-border);
       outline: none;
       resize: none;
       overflow-y: auto;
