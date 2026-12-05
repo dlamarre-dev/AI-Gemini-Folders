@@ -401,13 +401,16 @@ function resolveFolderPath(folders, folderParents, typed) {
 // A folder must also surface when only something BELOW it matches: the parent is
 // filtered first, so without that clause a matching sub-folder would be
 // unreachable — at any depth.
-function folderSearchState(folders, folderParents, name, term) {
+function folderSearchState(folders, folderParents, name, term, entryMatches) {
   const needle = (term || '').toLowerCase();
   if (!needle) return { show: true, showAllChats: true };
 
+  // entryMatches(entry, needle): how one row is searched. Conversations match
+  // on their title; prompts also on their body.
+  const matches = entryMatches || ((c, n) => (c.title || '').toLowerCase().includes(n));
   const nameMatches = (n) => n.toLowerCase().includes(needle);
   const chatMatches = (n) => Array.isArray(folders[n])
-    && folders[n].some(c => (c.title || '').toLowerCase().includes(needle));
+    && folders[n].some(c => matches(c, needle));
 
   const viaAncestor = getFolderAncestors(folders, folderParents, name).some(nameMatches);
   const self = nameMatches(name);
