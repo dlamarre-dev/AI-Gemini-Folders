@@ -55,8 +55,8 @@
     </div>
 
     <div id="addConversationPanel" style="display: none; background: var(--folder-bg); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); margin-bottom: 10px;">
-      <input type="text" id="folderName" style="margin-bottom: 8px;">
       <input type="text" id="chatTitle" style="margin-bottom: 8px;">
+      <input type="text" id="folderName" style="margin-bottom: 8px;">
       <button id="saveBtn" class="main-btn" style="margin: 0; padding: 6px; font-size: 13px;"></button>
     </div>
 
@@ -94,16 +94,16 @@
     <!-- Per-site new conversation buttons (one per SITES entry, generated in popup.js) -->
     <div id="siteNewConvRow" class="site-new-conv-row"></div>
 
-    <div style="display: flex; margin-bottom: 10px;">
+    <div style="display: flex; gap: 8px; margin-bottom: 10px;">
       <button id="toggleAddPromptPanelBtn" class="main-btn" style="margin: 0; padding: 0 10px; height: 32px; font-size: 13px; flex-grow: 1;"></button>
+      <button id="newPromptFolderBtn" class="secondary-btn" style="margin: 0; padding: 0 8px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; white-space: nowrap;" data-ic="folderAdd" data-ic-size="18"></button>
     </div>
 
     <div id="addPromptPanel" style="display: none; background: var(--folder-bg); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); margin-bottom: 10px;">
-      <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-        <input type="text" id="promptTitle" placeholder="" style="flex-grow: 1; margin-bottom: 0; height: 32px;">
-        <button id="savePromptBtn" class="main-btn" style="margin: 0; padding: 0 10px; height: 32px; font-size: 13px;"></button>
-      </div>
-      <textarea id="promptText" placeholder="" style="width: 100%; height: 80px; margin-bottom: 0; resize: vertical; padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-family: inherit; box-sizing: border-box;"></textarea>
+      <input type="text" id="promptTitle" placeholder="" style="margin-bottom: 8px;">
+      <input type="text" id="promptFolder" placeholder="" style="margin-bottom: 8px;">
+      <textarea id="promptText" placeholder="" style="width: 100%; height: 80px; margin-bottom: 8px; resize: vertical; padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-color); font-family: inherit; box-sizing: border-box;"></textarea>
+      <button id="savePromptBtn" class="main-btn" style="margin: 0; padding: 6px; font-size: 13px;"></button>
     </div>
 
     <div id="promptStatus"></div>

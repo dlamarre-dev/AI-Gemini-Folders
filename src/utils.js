@@ -401,6 +401,19 @@ function resolveFolderPath(folders, folderParents, typed) {
 // A folder must also surface when only something BELOW it matches: the parent is
 // filtered first, so without that clause a matching sub-folder would be
 // unreachable — at any depth.
+// A typed destination → an existing folder. Empty means "the default folder";
+// anything else must name a folder that exists, by name or by path — a save no
+// longer creates folders (that is what "+ Folder" is for).
+// Returns { name } | { empty: true } | { notFound: true }.
+function resolveExistingFolder(folders, parents, typed) {
+  const value = (typed || '').trim().replace(/\/+$/, '').trim();
+  if (!value) return { empty: true };
+  if (hasEntry(folders, value)) return { name: value };
+  const resolved = resolveFolderPath(folders, parents, value);
+  if (!resolved.error && resolved.name && resolved.created.length === 0) return { name: resolved.name };
+  return { notFound: true };
+}
+
 function folderSearchState(folders, folderParents, name, term, entryMatches) {
   const needle = (term || '').toLowerCase();
   if (!needle) return { show: true, showAllChats: true };
@@ -2061,6 +2074,7 @@ if (typeof module !== 'undefined') {
     folderDisplayPath,
     folderOpenPath,
     resolveFolderPath,
+    resolveExistingFolder,
     folderSearchState,
     buildContextMenuModel,
     loadData,

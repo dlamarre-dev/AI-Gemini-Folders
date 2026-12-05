@@ -67,7 +67,6 @@
         border-top-color: rgba(255,255,255,0.18);
         box-shadow: 0 4px 24px rgba(0,0,0,0.35);
       }
-      .prompt-item--pinned { border-left-color: rgba(138,180,248,0.55); }
       .prompt-header { background: rgba(255,255,255,0.04); }
       .prompt-header:hover { background: rgba(255,255,255,0.08); filter: none; }
       .prompt-text-edit {
@@ -610,8 +609,7 @@
       body:not(.bulk-active) .folder-header:focus-within .action-btn,
       body:not(.bulk-active) .prompt-header:hover .action-btn,
       body:not(.bulk-active) .prompt-header:focus-within .action-btn,
-      body:not(.bulk-active) .folder-header .pin-btn.is-pinned,
-      body:not(.bulk-active) .prompt-header .pin-btn.is-pinned {
+      body:not(.bulk-active) .folder-header .pin-btn.is-pinned {
         opacity: 1;
       }
     }
@@ -1054,9 +1052,6 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.05);
       transition: box-shadow 0.2s ease;
     }
-    .prompt-item--pinned {
-      border-left: 3px solid var(--accent-color);
-    }
     .prompt-item:hover {
       box-shadow: var(--shadow-sm);
     }
@@ -1105,6 +1100,67 @@
       border-top-color: var(--accent-color);
     }
 
+    /* Prompts now sit inside folder cards, like conversations. */
+    .folder-content > .prompt-item {
+      margin: 6px 8px;
+    }
+    .folder-content > .prompt-item:last-of-type { margin-bottom: 8px; }
+    .prompt-item.dragging { opacity: 0.4; }
+    /* Title synced, text kept by another browser (body sync off here). */
+    .prompt-item--elsewhere .prompt-title { color: var(--muted-text); font-style: italic; }
+    .prompt-item--elsewhere .prompt-text-edit::placeholder { font-style: italic; }
+    .prompt-actions .action-btn:disabled { opacity: 0.3; cursor: default; }
+    .prompt-empty {
+      text-align: center;
+      color: var(--muted-text);
+      font-size: 13px;
+    }
+
+    /* Folder picker (save forms): suggestions under the destination field. */
+    .folder-picker {
+      position: relative;
+    }
+    .folder-picker > input { width: 100%; box-sizing: border-box; }
+    .folder-suggestions {
+      position: absolute;
+      top: calc(100% - 6px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      margin: 0;
+      padding: 4px 0;
+      list-style: none;
+      max-height: 180px;
+      overflow-y: auto;
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .folder-suggestion {
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .folder-suggestion:hover,
+    .folder-suggestion[aria-selected="true"] {
+      background: var(--hover-bg);
+      color: var(--accent-color);
+    }
+
+    /* Multiple-choice modal (body-sync conflict): one choice per line. */
+    .modal-actions:has(.modal-choice) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .modal-choice {
+      text-align: start;
+      font-weight: 600;
+    }
+
     /* ── RTL overrides (Arabic, Hebrew, Urdu, Farsi) ──────────────────────── */
     /* Fix: importFile uses position:absolute; left:-9999px which creates a
        10391px scrollWidth in RTL, pushing all content off-screen.
@@ -1145,10 +1201,6 @@
     }
     body[dir="rtl"] .chat-checkbox {
       margin: 0 0 0 8px;
-    }
-    body[dir="rtl"] .prompt-item--pinned {
-      border-left: none;
-      border-right: 3px solid var(--accent-color);
     }
     body[dir="rtl"] .prompt-header {
       padding: 6px 12px 6px 6px;
@@ -1200,7 +1252,8 @@
        retarget the events mid-card: the header's contents and the chat rows.
        Headers and cards themselves stay live, which is what carries the drop. */
     body.is-dragging-folder .folder-header *,
-    body.is-dragging-folder .chat-item {
+    body.is-dragging-folder .chat-item,
+    body.is-dragging-folder .prompt-item {
       pointer-events: none;
     }
 

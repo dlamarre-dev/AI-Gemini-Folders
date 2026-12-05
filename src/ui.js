@@ -59,7 +59,10 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
   }
 });
 
-function showCustomModal({ title, message = '', type = 'confirm', defaultValue = '', placeholder = '', icon: iconName }) {
+// type 'choice' shows one button per entry of `choices` ({ label, value }) plus
+// Cancel, and resolves with the chosen value (null on Cancel / Escape). Enter
+// picks nothing there: every choice is consequential, so it must be clicked.
+function showCustomModal({ title, message = '', type = 'confirm', defaultValue = '', placeholder = '', icon: iconName, choices = [] }) {
   return new Promise((resolve) => {
     const modal = document.getElementById('customModal');
     const titleEl = document.getElementById('modalTitle');
@@ -92,9 +95,23 @@ function showCustomModal({ title, message = '', type = 'confirm', defaultValue =
       inputEl.style.display = 'none';
     }
 
+    const choiceButtons = [];
+    btnConfirm.style.display = '';
     if (type === 'alert') {
       btnCancel.style.display = 'none';
       btnConfirm.textContent = 'OK';
+    } else if (type === 'choice') {
+      btnCancel.style.display = 'inline-block';
+      btnCancel.textContent = chrome.i18n.getMessage("modalBtnCancel") || "Cancel";
+      btnConfirm.style.display = 'none';
+      for (const choice of choices) {
+        const b = document.createElement('button');
+        b.className = 'secondary-btn modal-choice';
+        b.textContent = choice.label;
+        b.addEventListener('click', () => { cleanup(); resolve(choice.value); });
+        btnCancel.parentElement.insertBefore(b, btnCancel);
+        choiceButtons.push(b);
+      }
     } else {
       btnCancel.style.display = 'inline-block';
       btnCancel.textContent = chrome.i18n.getMessage("modalBtnCancel") || "Cancel";
@@ -119,7 +136,9 @@ function showCustomModal({ title, message = '', type = 'confirm', defaultValue =
     // Focus something inside the dialog. Without this, confirm/alert left focus
     // on the background control, so Tab walked the page behind the overlay and
     // Enter only worked because the key handler is global.
-    if (type !== 'prompt') {
+    if (type === 'choice') {
+      setTimeout(() => (choiceButtons[0] || btnCancel).focus(), 0);
+    } else if (type !== 'prompt') {
       setTimeout(() => btnConfirm.focus(), 0);
     }
 
@@ -155,13 +174,14 @@ function showCustomModal({ title, message = '', type = 'confirm', defaultValue =
 
     const cancel = () => {
       cleanup();
-      resolve(type === 'prompt' ? null : false);
+      resolve(type === 'prompt' || type === 'choice' ? null : false);
     };
 
     // Enter confirms (also from inside the prompt input), Escape cancels.
     // Capture phase so we act before any field-level key handling.
     const onKeydown = (e) => {
       if (e.key === 'Enter') {
+        if (type === 'choice') return;   // the focused button handles its own Enter
         e.preventDefault();
         confirm();
       } else if (e.key === 'Escape') {
@@ -177,6 +197,8 @@ function showCustomModal({ title, message = '', type = 'confirm', defaultValue =
 
     const cleanup = () => {
       modal.style.display = 'none';
+      choiceButtons.forEach(b => b.remove());
+      btnConfirm.style.display = '';
       btnConfirm.onclick = null;
       btnCancel.onclick = null;
       document.removeEventListener('keydown', onKeydown, true);
@@ -338,7 +360,128 @@ function afterFirstRender(fn) {
   });
 }
 
+
+// ---------------------------------------------------------------------------
+// Folder picker — the destination field of both save forms (4.9.0 / 1.10.0).
+//
+// A save no longer creates folders, so the field only has to find an existing
+// one: typing filters the folder paths (folderDisplayPath, "Parent/Child") by
+// substring, and the list under the field offers them. ARIA combobox pattern —
+// the input keeps focus, aria-activedescendant names the highlighted option —
+// with Arrow keys, Enter to pick and Escape to close. getPaths() returns (a
+// promise of) every path, read fresh on each opening so a folder created a
+// moment ago is offered.
+// ---------------------------------------------------------------------------
+let folderPickerCount = 0;
+function attachFolderPicker(input, getPaths, { max = 8 } = {}) {
+  if (!input || input.dataset.folderPicker) return null;
+  input.dataset.folderPicker = '1';
+  const id = `folderPickerList${++folderPickerCount}`;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'folder-picker';
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+
+  const list = document.createElement('ul');
+  list.className = 'folder-suggestions';
+  list.id = id;
+  list.setAttribute('role', 'listbox');
+  list.hidden = true;
+  wrap.appendChild(list);
+
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-controls', id);
+  input.setAttribute('aria-expanded', 'false');
+  input.setAttribute('autocomplete', 'off');
+
+  let options = [];
+  let active = -1;
+  let allPaths = [];
+
+  const close = () => {
+    list.hidden = true;
+    active = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  };
+
+  const highlight = (index) => {
+    active = index;
+    options.forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+    if (active >= 0 && options[active]) {
+      input.setAttribute('aria-activedescendant', options[active].id);
+      options[active].scrollIntoView?.({ block: 'nearest' });
+    } else {
+      input.removeAttribute('aria-activedescendant');
+    }
+  };
+
+  const pick = (path) => {
+    input.value = path;
+    close();
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  const renderList = () => {
+    const needle = input.value.trim().toLowerCase();
+    const matches = allPaths
+      .filter(p => !needle || p.toLowerCase().includes(needle))
+      .slice(0, max);
+    list.replaceChildren();
+    options = matches.map((path, i) => {
+      const li = document.createElement('li');
+      li.id = `${id}-opt${i}`;
+      li.className = 'folder-suggestion';
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      li.textContent = path;
+      // mousedown, not click: the input must not lose focus (and close the list)
+      // before the choice registers.
+      li.addEventListener('mousedown', (e) => { e.preventDefault(); pick(path); });
+      list.appendChild(li);
+      return li;
+    });
+    // Nothing to offer, or the field already holds exactly the only match.
+    const exact = matches.length === 1 && matches[0].toLowerCase() === needle;
+    if (matches.length === 0 || exact) { close(); return; }
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    highlight(-1);
+  };
+
+  const open = async () => {
+    try { allPaths = (await getPaths()) || []; } catch { allPaths = []; }
+    if (document.activeElement === input) renderList();
+  };
+
+  input.addEventListener('focus', open);
+  input.addEventListener('input', () => { if (allPaths.length) renderList(); else open(); });
+  input.addEventListener('blur', () => setTimeout(close, 0));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (list.hidden) { open(); e.preventDefault(); return; }
+      e.preventDefault();
+      const n = options.length;
+      if (!n) return;
+      highlight(e.key === 'ArrowDown' ? (active + 1) % n : (active <= 0 ? n - 1 : active - 1));
+    } else if (e.key === 'Enter' && !list.hidden && active >= 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      pick(options[active].textContent);
+    } else if (e.key === 'Escape' && !list.hidden) {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    }
+  });
+
+  return { close, refresh: open };
+}
+
 window.showCustomModal = showCustomModal;
+window.attachFolderPicker = attachFolderPicker;
 window.updateStorageBar = updateStorageBar;
 window.afterFirstRender = afterFirstRender;
 window.markPopupRendered = () => markPopupRendered();

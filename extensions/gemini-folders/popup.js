@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // GF-specific labels not covered by the shared wiring.
   document.getElementById('newGeminiConvBtn').title = chrome.i18n.getMessage("newConversationBtn") || "New Conversation";
-  document.getElementById('syncPromptsLabel').title = chrome.i18n.getMessage("syncPromptsTooltip") || "Sync prompts";
 
   const chatTitleInput = document.getElementById('chatTitle');
 

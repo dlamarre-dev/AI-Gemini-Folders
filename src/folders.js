@@ -69,7 +69,7 @@ const storageFullAlert = () => window.showCustomModal({
 
 const currentSearchTerm = (store) => {
   const searchInput = document.getElementById(store.searchInputId);
-  return searchInput ? searchInput.value.toLowerCase() : "";
+  return ((searchInput && searchInput.value) || "").toLowerCase();
 };
 
 const CONVERSATIONS = {
@@ -189,6 +189,7 @@ function renderFolderTree(store, openFoldersArg = [], searchTerm = "", onRendere
     });
 
     if (noResultsDiv) noResultsDiv.style.display = (searchTerm && !hasResults) ? 'block' : 'none';
+    else if (searchTerm && !hasResults && store.searchMiss) folderList.appendChild(store.searchMiss());
 
     // First-run empty state: no folders at all (distinct from a search miss).
     if (!searchTerm && Object.keys(folders).length === 0) {
@@ -1189,6 +1190,9 @@ window.renderFolderTree = renderFolderTree;
 window.createFolderFromPrompt = createFolderFromPrompt;
 window.collectOpenFolders = collectOpenFolders;
 window.CONVERSATIONS = CONVERSATIONS;
+// The prompt rows (prompts.js) start drags of their own and must set the same
+// module-level state the drop targets read.
+window.setFolderDragState = (state) => { dragState = state; };
 
 if (typeof module !== 'undefined') {
   // In Node/Jest the sort helpers are globals in the browser (from utils.js),
