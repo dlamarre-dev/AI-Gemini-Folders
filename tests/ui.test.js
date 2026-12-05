@@ -368,3 +368,94 @@ describe('opens counter', () => {
     }
   });
 });
+
+// ---------------------------------------------------------------------------
+// The multiple-choice modal (body-sync conflict) and the folder picker
+// ---------------------------------------------------------------------------
+
+describe('showCustomModal — choice', () => {
+  const ask = () => window.showCustomModal({
+    type: 'choice', title: 'Which?', choices: [{ label: 'Cloud', value: 'cloud' }, { label: 'Local', value: 'local' }],
+  });
+  const choiceButtons = () => [...document.querySelectorAll('.modal-choice')];
+
+  test('offers one button per choice and resolves with the one clicked', async () => {
+    const p = ask();
+    expect(choiceButtons().map((b) => b.textContent)).toEqual(['Cloud', 'Local']);
+    expect($('modalBtnConfirm').style.display).toBe('none');
+    choiceButtons()[1].click();
+    await expect(p).resolves.toBe('local');
+    // The buttons do not pile up on the next modal.
+    expect(choiceButtons()).toHaveLength(0);
+    expect($('modalBtnConfirm').style.display).toBe('');
+  });
+
+  test('Cancel and Escape resolve null; Enter picks nothing by itself', async () => {
+    const p = ask();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect($('customModal').style.display).toBe('flex');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await expect(p).resolves.toBeNull();
+  });
+});
+
+describe('attachFolderPicker', () => {
+  const PATHS = ['Clients', 'Clients/Acme', 'Personal', 'Work'];
+  let input;
+  const flushAll = async () => { for (let i = 0; i < 3; i++) await new Promise((r) => setTimeout(r, 0)); };
+  const options = () => [...document.querySelectorAll('.folder-suggestion')].map((li) => li.textContent);
+  const key = (k) => input.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+
+  beforeEach(async () => {
+    document.body.innerHTML = '<div id="form"><input id="dest" /></div>';
+    input = $('dest');
+    window.attachFolderPicker(input, () => Promise.resolve(PATHS));
+    input.focus();
+    await flushAll();
+  });
+
+  test('is a combobox controlling a listbox', () => {
+    expect(input.getAttribute('role')).toBe('combobox');
+    const list = document.getElementById(input.getAttribute('aria-controls'));
+    expect(list.getAttribute('role')).toBe('listbox');
+    expect(input.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  test('typing filters the paths by substring', () => {
+    input.value = 'cli';
+    input.dispatchEvent(new Event('input'));
+    expect(options()).toEqual(['Clients', 'Clients/Acme']);
+  });
+
+  test('arrows move the highlight and Enter picks it', () => {
+    input.value = 'cli';
+    input.dispatchEvent(new Event('input'));
+    key('ArrowDown');
+    key('ArrowDown');
+    expect(input.getAttribute('aria-activedescendant')).toMatch(/opt1$/);
+    key('Enter');
+    expect(input.value).toBe('Clients/Acme');
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('Escape closes the list without changing the field', () => {
+    input.value = 'w';
+    input.dispatchEvent(new Event('input'));
+    key('Escape');
+    expect(input.value).toBe('w');
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  test('a mouse pick fills the field', () => {
+    const li = [...document.querySelectorAll('.folder-suggestion')].find((el) => el.textContent === 'Work');
+    li.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    expect(input.value).toBe('Work');
+  });
+
+  test('no match closes the list', () => {
+    input.value = 'zzz';
+    input.dispatchEvent(new Event('input'));
+    expect(options()).toEqual([]);
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+  });
+});
