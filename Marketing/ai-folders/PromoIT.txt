@@ -36,8 +36,8 @@ Stai usando un modello AI locale (Ollama, LM Studio, Jan o altro)? Configura Car
 ▶ Iniezione con un clic: Niente più copia e incolla. Clicca il pulsante di riproduzione (▶) su qualsiasi prompt salvato per iniettarlo direttamente nel campo di input dell'IA attiva.
 ✏️ Modifica in linea: Clicca un prompt per espanderlo e modifica il testo direttamente. Le modifiche si salvano automaticamente dopo una breve pausa e l'ordinamento si aggiorna di conseguenza.
 🔀 Pulsanti Nuova Conversazione: Avvia una nuova conversazione su uno qualsiasi dei servizi web supportati direttamente dalla Modalità Prompt — con un solo tocco.
-☁️ Sincronizzazione prompt: Attiva la sincronizzazione cloud per la tua libreria di prompt, indipendentemente dalle cartelle.
-📌 Prompt fissati: Fissa i tuoi prompt essenziali con un clic per tenerli in cima alla libreria, separati dagli altri da un divisore visivo.
+☁️ Sincronizzazione prompt: Cartelle e titoli dei prompt si sincronizzano sempre; scegli su ogni browser se sincronizzare anche il testo dei prompt.
+📂 Cartelle di prompt: Organizza i tuoi prompt in cartelle e sottocartelle, proprio come le conversazioni. Fissa le cartelle essenziali per tenerle in cima, separate dalle altre da un divisore visivo.
 ⌨️ Attivatore di prompt con suggerimenti in tempo reale: Digita # nel campo chat di qualsiasi IA per vedere istantaneamente tutti i tuoi prompt salvati — filtrati in tempo reale mentre scrivi. Usa ↓/↑ per navigare tra i suggerimenti, premi Spazio su una corrispondenza unica per il completamento automatico, o su una corrispondenza esatta per iniettare direttamente.
 
 🛠️ COME FUNZIONA?
@@ -53,9 +53,9 @@ Riapertura: fai clic su una conversazione per passare alla scheda che la mostra 
 
 Modalità Prompt:
 Clicca 📝 sull'interruttore in alto a destra nell'estensione.
-Clicca ➕ Aggiungi Prompt, inserisci un titolo e il tuo testo, salva.
+Clicca ➕ Aggiungi Prompt, inserisci un titolo, scegli una cartella, scrivi il testo, salva.
 Per usare un prompt: espandilo e clicca ▶ — viene iniettato direttamente nell'IA attiva, pronto per l'invio.
-Per fissare un prompt: clicca su 📍 — si sposta in cima alla lista e resta sempre a portata di mano.
+Per fissare una cartella: clicca su 📍 — si sposta in cima alla lista.
 Attivatore di prompt: Digita # per vedere istantaneamente tutti i tuoi prompt salvati, o continua a digitare per filtrare in tempo reale. Premi Spazio su una corrispondenza unica per il completamento automatico, o su una corrispondenza esatta per iniettare.
 
 🔒 PRIVACY E SICUREZZA

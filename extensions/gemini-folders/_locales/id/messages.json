@@ -15,7 +15,7 @@
     "message": "Cari prompt..."
   },
   "folderPlaceholder": {
-    "message": "Nama folder (mis. Proyek Kode)"
+    "message": "Pilih folder…"
   },
   "chatPlaceholder": {
     "message": "Judul percakapan"
@@ -243,7 +243,7 @@
     "message": "Tulis prompt Anda di sini..."
   },
   "syncPromptsTooltip": {
-    "message": "Sinkronkan prompt"
+    "message": "Sinkronkan juga teks prompt Anda. Folder dan judul selalu disinkronkan."
   },
   "promptRenamePrompt": {
     "message": "Nama prompt baru:"
@@ -294,7 +294,7 @@
     "message": "Simpan ke dalam folder"
   },
   "welcomeSaveBody": {
-    "message": "Klik ikon ekstensi, tulis nama folder, lalu tekan {b}."
+    "message": "Klik ikon ekstensi, pilih folder, lalu tekan {b}."
   },
   "welcomeCta": {
     "message": "Mengerti"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Apa yang baru"
   },
-  "whatsNewNestTitle": {
-    "message": "Subfolder bertingkat"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Folder untuk prompt Anda"
   },
-  "whatsNewNestBody": {
-    "message": "Folder kini dapat bertingkat hingga 4 level. Seret folder ke folder lain, atau klik folder sebelum menyimpan untuk menyimpan langsung ke dalamnya."
+  "whatsNewPromptFoldersBody": {
+    "message": "Prompt Anda kini tersimpan dalam folder dan subfolder, sama seperti percakapan Anda. Anda akan menemukannya di Umum, dan yang dulu Anda sematkan di Penting. Sematkan folder agar tetap di atas."
   },
-  "whatsNewScrollTitle": {
-    "message": "Panel samping yang lebih stabil"
+  "whatsNewSaveFormTitle": {
+    "message": "Pilih folder saat menyimpan"
   },
-  "whatsNewScrollBody": {
-    "message": "Di panel samping, pencarian dan tombol tambah tetap di atas dan footer di bawah: hanya folder dan prompt Anda yang bergulir."
+  "whatsNewSaveFormBody": {
+    "message": "Beri judul, lalu pilih folder yang ada dari saran, atau biarkan kolom kosong untuk menyimpan ke Umum. Tombol folder di samping tombol tambah membuat folder dan subfolder."
   },
-  "whatsNewHoverTitle": {
-    "message": "Tampilan yang lebih ringan"
+  "whatsNewPromptSyncTitle": {
+    "message": "Folder dan judul Anda, di mana saja"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikon di samping folder, percakapan, dan prompt kini muncul saat penunjuk berhenti di atasnya, dan memudar saat penunjuk menjauh."
+  "whatsNewPromptSyncBody": {
+    "message": "Folder dan judul prompt kini selalu disinkronkan. Teks prompt Anda hanya disinkronkan di peramban tempat Anda mengaktifkannya, dari footer."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: gunakan kembali tab terakhir"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Buka di panel samping"
+  },
+  "promptFolderImportant": {
+    "message": "Penting"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Folder ini berisi prompt. Apakah Anda yakin ingin menghapusnya?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Folder ini, {count} subfoldernya, dan semua prompt di dalamnya akan dihapus. Anda yakin?"
+  },
+  "errorFolderNotFound": {
+    "message": "Tidak ada folder dengan nama itu. Pilih salah satu dari daftar, atau buat dengan tombol folder."
+  },
+  "promptBodyElsewhere": {
+    "message": "Teks prompt ini tersimpan di peramban lain. Ketik di sini untuk memberinya teks di peramban ini."
+  },
+  "syncConflictTitle": {
+    "message": "Beberapa prompt berbeda antara cloud dan peramban ini"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt memiliki teks yang berbeda di cloud dan di peramban ini. Versi mana yang ingin disimpan?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Versi cloud (diubah: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Versi peramban ini (diubah: {date})"
+  },
+  "syncConflictNever": {
+    "message": "tanggal tidak diketahui"
+  },
+  "untitledPrompt": {
+    "message": "Prompt tanpa judul"
   }
 }

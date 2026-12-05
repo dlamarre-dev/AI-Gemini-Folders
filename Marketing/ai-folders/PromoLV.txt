@@ -36,8 +36,8 @@ Vai izmantojat vietējo AI modeli (Ollama, LM Studio, Jan vai citu)? Konfigurēj
 ▶ Ievietošana ar vienu klikšķi: Noklikšķini uz atskaņošanas pogas (▶) uz saglabātas uzvednes, lai to ievietotu tieši aktīvā AI ievades laukā.
 ✏️ Tiešā rediģēšana: Noklikšķini, lai izvērstu uzvedni, un rediģē tekstu tieši. Izmaiņas tiek saglabātas automātiski pēc īsas pauzes.
 🔀 Jaunas sarunas pogas: Sāciet jaunu sarunu jebkurā no atbalstītajiem tīmekļa pakalpojumiem tieši no uzvedņu režīma — ar vienu pieskārienu.
-☁️ Uzvedņu sinhronizācija: Iespējo mākoņa sinhronizāciju uzvedņu bibliotēkai neatkarīgi no mapēm.
-📌 Piespraustas uzvednes: Piespreudz svarīgas uzvednes bibliotēkas augšdaļā.
+☁️ Uzvedņu sinhronizācija: Uzvedņu mapes un nosaukumi tiek sinhronizēti vienmēr; katrā pārlūkā izvēlies, vai sinhronizēt arī uzvedņu tekstu.
+📂 Uzvedņu mapes: Kārto uzvednes mapēs un apakšmapēs, tāpat kā sarunas. Piesprauž svarīgās mapes, lai tās paliktu augšā, atdalītas no pārējām ar vizuālu atdalītāju.
 ⌨️ Uzvednes aktivizētājs ar tiešraides ieteikumiem: Ievadiet # jebkura MI tērzēšanas laukā, lai uzreiz redzētu visas saglabātās uzvednes — filtrētas reāllaikā, rakstot. Izmantojiet ↓/↑ navigācijai, nospiediet atstarpi unikālas atbilstības gadījumā automātiskai pabeigšanai vai precīzas atbilstības gadījumā tiešai ievietošanai.
 
 🛠️ KĀ TAS DARBOJAS?
@@ -52,9 +52,9 @@ Atkārtota atvēršana: noklikšķiniet uz sarunas, lai pārietu uz cilni, kurā
 
 Uzvedņu režīms:
 Noklikšķini uz 📝 uz slēdža paplašinājuma augšējā labajā stūrī.
-Noklikšķini ➕ Pievienot uzvedni, ievadi virsrakstu un tekstu un saglabā.
+Noklikšķini ➕ Pievienot uzvedni, ievadi virsrakstu, izvēlies mapi, ieraksti tekstu un saglabā.
 Uzvednes izmantošanai: izvērst to un noklikšķini ▶ – tā tiek ievietota tieši aktīvajā AI.
-Uzvednes piespraudīšanai: noklikšķini 📍 – tā tiek pārvietota saraksta augšgalā.
+Mapes piespraušanai: noklikšķini 📍 – tā tiek pārvietota saraksta augšgalā.
 Uzvednes aktivizētājs: Ievadiet #, lai uzreiz redzētu visas saglabātās uzvednes, vai turpiniet rakstīt filtrēšanai reāllaikā. Nospiediet atstarpi unikālas atbilstības gadījumā automātiskai pabeigšanai vai precīzas atbilstības gadījumā ievietošanai.
 
 🔒 PRIVĀTUMS UN DROŠĪBA

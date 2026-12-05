@@ -15,7 +15,7 @@
     "message": "Pesquisar um prompt..."
   },
   "folderPlaceholder": {
-    "message": "Nome da pasta (ex: Projetos)"
+    "message": "Escolha uma pasta…"
   },
   "chatPlaceholder": {
     "message": "Título da conversa"
@@ -237,7 +237,7 @@
     "message": "Escreva seu prompt aqui..."
   },
   "syncPromptsTooltip": {
-    "message": "Sincronizar prompts"
+    "message": "Sincronizar também o texto dos seus prompts. Pastas e títulos são sempre sincronizados."
   },
   "promptRenamePrompt": {
     "message": "Novo nome do prompt:"
@@ -342,7 +342,7 @@
     "message": "Salve em uma pasta"
   },
   "welcomeSaveBody": {
-    "message": "Clique no ícone da extensão, digite um nome de pasta e aperte {b}."
+    "message": "Clique no ícone da extensão, escolha uma pasta e aperte {b}."
   },
   "welcomeCta": {
     "message": "Entendi"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Novidades"
   },
-  "whatsNewNestTitle": {
-    "message": "Subpastas em vários níveis"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Pastas para seus prompts"
   },
-  "whatsNewNestBody": {
-    "message": "Agora as pastas se aninham em até 4 níveis. Arraste uma pasta sobre outra, ou clique em uma pasta antes de salvar para salvar diretamente nela."
+  "whatsNewPromptFoldersBody": {
+    "message": "Seus prompts agora ficam em pastas e subpastas, assim como suas conversas. Você vai encontrá-los em Geral, e os que estavam fixados em Importante. Fixe uma pasta para mantê-la no topo."
   },
-  "whatsNewScrollTitle": {
-    "message": "Um painel lateral mais estável"
+  "whatsNewSaveFormTitle": {
+    "message": "Escolha uma pasta ao salvar"
   },
-  "whatsNewScrollBody": {
-    "message": "No painel lateral, a pesquisa e os botões de adicionar ficam no topo e o rodapé embaixo: só as suas pastas e os seus prompts rolam."
+  "whatsNewSaveFormBody": {
+    "message": "Dê um título e escolha uma pasta existente entre as sugestões, ou deixe o campo vazio para salvar em Geral. O botão de pasta ao lado do botão de adicionar cria pastas e subpastas."
   },
-  "whatsNewHoverTitle": {
-    "message": "Uma interface mais leve"
+  "whatsNewPromptSyncTitle": {
+    "message": "Suas pastas e títulos, em todo lugar"
   },
-  "whatsNewHoverBody": {
-    "message": "Os ícones ao lado de pastas, conversas e prompts agora aparecem quando o ponteiro para sobre eles e somem quando ele se afasta."
+  "whatsNewPromptSyncBody": {
+    "message": "Pastas e títulos de prompts agora são sempre sincronizados. O texto dos seus prompts só é sincronizado nos navegadores em que você ativar essa opção, no rodapé."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clique: reutilizar a última aba"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Abrir no painel lateral"
+  },
+  "promptFolderImportant": {
+    "message": "Importante"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Esta pasta contém prompts. Tem certeza de que deseja excluí-la?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Esta pasta, suas {count} subpastas e todos os prompts delas serão excluídos. Tem certeza?"
+  },
+  "errorFolderNotFound": {
+    "message": "Nenhuma pasta com esse nome. Escolha uma na lista ou crie-a com o botão de pasta."
+  },
+  "promptBodyElsewhere": {
+    "message": "O texto deste prompt está salvo em outro navegador. Digite aqui para dar a ele um texto neste navegador."
+  },
+  "syncConflictTitle": {
+    "message": "Alguns prompts estão diferentes na nuvem e neste navegador"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt(s) têm textos diferentes na nuvem e neste navegador. Qual versão deve ser mantida?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Versão da nuvem (modificada em {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Versão deste navegador (modificada em {date})"
+  },
+  "syncConflictNever": {
+    "message": "data desconhecida"
+  },
+  "untitledPrompt": {
+    "message": "Prompt sem título"
   }
 }

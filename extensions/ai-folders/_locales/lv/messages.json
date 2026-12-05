@@ -15,7 +15,7 @@
     "message": "Meklēt uzvedni..."
   },
   "folderPlaceholder": {
-    "message": "Mapes nosaukums (piem. Koda projekti)"
+    "message": "Izvēlieties mapi…"
   },
   "chatPlaceholder": {
     "message": "Sarunas nosaukums"
@@ -237,7 +237,7 @@
     "message": "Raksti savu uzvedni šeit..."
   },
   "syncPromptsTooltip": {
-    "message": "Sinhronizēt uzvednes"
+    "message": "Sinhronizēt arī uzvedņu tekstu. Mapes un nosaukumi tiek sinhronizēti vienmēr."
   },
   "promptRenamePrompt": {
     "message": "Jaunais uzvednes nosaukums:"
@@ -342,7 +342,7 @@
     "message": "Saglabājiet to mapē"
   },
   "welcomeSaveBody": {
-    "message": "Noklikšķiniet uz paplašinājuma ikonas, ierakstiet mapes nosaukumu un nospiediet “{b}”."
+    "message": "Noklikšķiniet uz paplašinājuma ikonas, izvēlieties mapi un nospiediet “{b}”."
   },
   "welcomeCta": {
     "message": "Sapratu"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Kas jauns"
   },
-  "whatsNewNestTitle": {
-    "message": "Apakšmapes vairākos līmeņos"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mapes jūsu uzvednēm"
   },
-  "whatsNewNestBody": {
-    "message": "Mapes tagad var ligzdot līdz 4 līmeņiem. Velciet mapi uz citu vai pirms saglabāšanas noklikšķiniet uz mapes, lai saglabātu tieši tajā."
+  "whatsNewPromptFoldersBody": {
+    "message": "Jūsu uzvednes tagad atrodas mapēs un apakšmapēs, tāpat kā sarunas. Tās atradīsiet mapē Vispārīgi, bet piespraustās — mapē Svarīgi. Piespraudiet mapi, lai tā paliktu augšā."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilāks sānu panelis"
+  "whatsNewSaveFormTitle": {
+    "message": "Izvēlieties mapi saglabājot"
   },
-  "whatsNewScrollBody": {
-    "message": "Sānu panelī meklēšana un pievienošanas pogas paliek augšā, bet kājene apakšā: ritinās tikai mapes un uzvednes."
+  "whatsNewSaveFormBody": {
+    "message": "Ierakstiet nosaukumu, tad ieteikumos izvēlieties esošu mapi vai atstājiet lauku tukšu, lai saglabātu mapē Vispārīgi. Mapes poga blakus pievienošanas pogai izveido mapes un apakšmapes."
   },
-  "whatsNewHoverTitle": {
-    "message": "Vieglāks izskats"
+  "whatsNewPromptSyncTitle": {
+    "message": "Jūsu mapes un nosaukumi visur"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikonas blakus mapēm, sarunām un uzvednēm tagad parādās, kad rādītājs uz tām aizkavējas, un izgaist, kad tas attālinās."
+  "whatsNewPromptSyncBody": {
+    "message": "Mapes un uzvedņu nosaukumi tagad tiek sinhronizēti vienmēr. Uzvedņu teksts tiek sinhronizēts tikai tajos pārlūkos, kuros to ieslēdzat kājenē."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klikšķis: izmantot pēdējo cilni"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Atvērt sānu panelī"
+  },
+  "promptFolderImportant": {
+    "message": "Svarīgi"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Šajā mapē ir uzvednes. Vai tiešām vēlaties to dzēst?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Šī mape, tās {count} apakšmapes un visas to uzvednes tiks dzēstas. Vai tiešām?"
+  },
+  "errorFolderNotFound": {
+    "message": "Mapes ar šādu nosaukumu nav. Izvēlieties to no saraksta vai izveidojiet ar mapes pogu."
+  },
+  "promptBodyElsewhere": {
+    "message": "Šīs uzvednes teksts ir saglabāts citā pārlūkā. Rakstiet šeit, lai piešķirtu tai tekstu šajā pārlūkā."
+  },
+  "syncConflictTitle": {
+    "message": "Dažas uzvednes mākonī un šajā pārlūkā atšķiras"
+  },
+  "syncConflictBody": {
+    "message": "Uzvednes, kuru teksts mākonī un šajā pārlūkā atšķiras: {n}. Kuru versiju paturēt?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Mākoņa versija (mainīta: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Šī pārlūka versija (mainīta: {date})"
+  },
+  "syncConflictNever": {
+    "message": "nezināms datums"
+  },
+  "untitledPrompt": {
+    "message": "Uzvedne bez nosaukuma"
   }
 }

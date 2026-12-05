@@ -62,6 +62,19 @@ function applyCommonI18n() {
   document.getElementById('promptTitle').placeholder = chrome.i18n.getMessage("promptTitlePlaceholder") || "Prompt Title";
   document.getElementById('promptText').placeholder = chrome.i18n.getMessage("promptTextPlaceholder") || "Write your prompt here...";
   document.getElementById('newFolderBtn').title = chrome.i18n.getMessage("btnNewFolder");
+  const promptFolderInput = document.getElementById('promptFolder');
+  if (promptFolderInput) {
+    promptFolderInput.placeholder = chrome.i18n.getMessage("folderPlaceholder")
+      || "Choose a folder…";
+  }
+  const newPromptFolderBtn = document.getElementById('newPromptFolderBtn');
+  if (newPromptFolderBtn) newPromptFolderBtn.title = chrome.i18n.getMessage("btnNewFolder");
+  // Was set by Gemini Folders' popup.js only, so AI Folders showed no tooltip.
+  const syncPromptsLabel = document.getElementById('syncPromptsLabel');
+  if (syncPromptsLabel) {
+    syncPromptsLabel.title = chrome.i18n.getMessage("syncPromptsTooltip")
+      || "Also sync the text of your prompts. Folders and titles are always synced.";
+  }
   const sortTip = chrome.i18n.getMessage("sortTooltip") || "Sort";
   document.getElementById('sortToggleBtn').title = sortTip;
   document.getElementById('promptSortToggleBtn').title = sortTip;
@@ -113,6 +126,16 @@ function initSaveConversation(opts) {
   const toggleAddPanelBtn = document.getElementById('toggleAddPanelBtn');
   const addConversationPanel = document.getElementById('addConversationPanel');
 
+  if (window.attachFolderPicker) {
+    window.attachFolderPicker(folderNameInput, () => new Promise((resolve) => {
+      loadData({ folders: {}, folderParents: {} }, (data) => {
+        const parents = data.folderParents || {};
+        resolve(Object.keys(data.folders).map(n => folderDisplayPath(data.folders, parents, n))
+          .sort((a, b) => a.localeCompare(b)));
+      });
+    }));
+  }
+
   let isSaving = false;
   saveBtn.addEventListener('click', async () => {
     if (isSaving) return;
@@ -155,42 +178,23 @@ function initSaveConversation(opts) {
       setTimeout(() => { statusDiv.style.display = "none"; statusDiv.style.color = ''; setIconLabel(statusDiv, 'checkCircle', chrome.i18n.getMessage("statusSaved")); }, ms);
     };
 
-    // folders["__proto__"] is Object.prototype — truthy, so the guard below would
-    // skip creating the array, and the .some() after it would throw and leave
-    // isSaving stuck at true, killing the Save button for the rest of the session.
-    if (isUnsafeKey(typedFolder)) {
-      flashStatus("reservedNameError", 'That name is reserved — please choose another.');
-      isSaving = false;
-      return;
-    }
-
     loadData({ folders: {}, folderParents: {} }, (data) => {
       let folders = data.folders;
-      let folderParents = data.folderParents || {};
+      const folderParents = data.folderParents || {};
 
-      // "A/B/C" in the box saves into that sub-folder, creating every level that
-      // is missing. An exact existing folder name always wins over the path
-      // reading, so a folder literally named "a/b" keeps working.
-      const resolved = resolveFolderPath(folders, folderParents, typedFolder);
-      if (resolved.error) {
-        if (resolved.error === 'nestTooDeep') {
-          flashStatus("errorNestTooDeep", 'Sub-folders can go up to {n} levels deep.', undefined,
-            (text) => text.replace('{n}', MAX_FOLDER_DEPTH));
-        } else {
-          flashStatus("errorFolderExists", 'A folder with this name already exists.');
-        }
+      // The box names an EXISTING folder — by name, or by path ("Clients/Acme")
+      // as the picker offers it. A save no longer creates folders: typing a new
+      // name there and getting a folder by accident was the error-prone part.
+      // Empty means the default folder, which is created if it is missing, so a
+      // first save never stops at "pick a folder" on a fresh install.
+      const target = resolveExistingFolder(folders, folderParents, typedFolder);
+      if (target.notFound) {
+        flashStatus("errorFolderNotFound", 'No folder by that name. Pick one from the list, or create it with the folder button.');
         isSaving = false;
         return;
       }
-
-      const folderName = resolved.name || chrome.i18n.getMessage("defaultFolder");
-      // Every level of the path, top first: create what is missing and link
-      // each one to the level above it.
-      const chain = [...(resolved.chain || []), folderName];
-      chain.forEach((name, i) => {
-        if (!hasEntry(folders, name)) folders[name] = [];
-        if (i > 0) folderParents = withFolderParent(folderParents, name, chain[i - 1]);
-      });
+      const folderName = target.empty ? chrome.i18n.getMessage("defaultFolder") : target.name;
+      if (!hasEntry(folders, folderName)) folders[folderName] = [];
 
       const cleanTargetUrl = normalizeUrl(chatUrl);
       const isDuplicate = folders[folderName].some(chat => normalizeUrl(chat.url) === cleanTargetUrl);
@@ -208,14 +212,7 @@ function initSaveConversation(opts) {
       if (opts.tagSite) chatEntry.site = siteKey;
       folders[folderName].push(chatEntry);
 
-      // The nesting only rides along when this save actually created a level; a
-      // plain save must not rewrite folderParents.
-      const payload = { folders };
-      if (chain.length > 1 && resolved.created.length > 0) {
-        payload.folderParents = pruneFolderParents(folders, folderParents);
-      }
-
-      saveData(payload, (err) => {
+      saveData({ folders }, (err) => {
         isSaving = false;
         if (err) {
           flashStatus("storageFullError", 'Storage full — not saved.');
@@ -302,12 +299,14 @@ const inPanel = () => !!(window.isPanelMode && window.isPanelMode());
 // change is then kept and applied at the next click or focus change.
 const LIBRARY_KEYS = new Set([
   'folders', 'foldersDataCompressed', 'folderParents', 'pinnedFolders', 'sortPref',
-  'prompts', 'promptsDataCompressed', 'promptSortPref', 'syncPromptsEnabled',
+  'promptSortPref', 'syncPromptBodies', 'promptBodiesCompressed',
 ]);
-// openFolders / openPrompts are deliberately absent: the panel writes them
-// itself on every chevron click, and re-rendering on them would be a loop.
+// openFolders / openPrompts / openPromptFolders are deliberately absent: the
+// panel writes them itself on every chevron click, and re-rendering on them
+// would be a loop. Chunk keys: fdc (folders), ptc (prompt tree), pbc (prompt
+// bodies), and the legacy pdc a browser still on the old version may write.
 function touchesLibrary(changes) {
-  return Object.keys(changes || {}).some(k => LIBRARY_KEYS.has(k) || /^[fp]dc(\d+|N)$/.test(k));
+  return Object.keys(changes || {}).some(k => LIBRARY_KEYS.has(k) || /^(fdc|pdc|ptc|pbc)(\d+|N)$/.test(k));
 }
 
 function panelIsBusy() {
@@ -512,42 +511,11 @@ function initPopupCommon(config) {
   });
 
   // --- New folder ---
+  // Accepts a path ("Clients/New"): since a save no longer creates folders,
+  // this is how a sub-folder is made (createFolderFromPrompt, folders.js).
   const newFolderBtn = document.getElementById('newFolderBtn');
-  newFolderBtn.addEventListener('click', async () => {
-    const name = await window.showCustomModal({
-      title: chrome.i18n.getMessage("promptNewFolder") || "New folder:",
-      type: 'prompt',
-      placeholder: chrome.i18n.getMessage("emojiTipPlaceholder") || "Tip: Start with an emoji! (Win+. or Cmd+Ctrl+Space)"
-    });
-    if (name && name.trim()) {
-      // Without this, "__proto__" looks like an existing folder (Object.prototype
-      // is truthy) so nothing is created and the modal closes as if it worked.
-      if (isUnsafeKey(name.trim())) {
-        window.showCustomModal({
-          title: chrome.i18n.getMessage("reservedNameError") || 'That name is reserved — please choose another.',
-          type: 'alert',
-        });
-        return;
-      }
-      loadData({ folders: {} }, (data) => {
-        // Say so, instead of closing the modal as if it had worked. Same refusal
-        // and same message as renaming onto an existing name (folders.js).
-        // Folder names are one flat namespace, so this also catches a name taken
-        // by a sub-folder — which the user may not see at the top level.
-        if (hasEntry(data.folders, name.trim())) {
-          window.showCustomModal({
-            title: chrome.i18n.getMessage("errorFolderExists") || "A folder with this name already exists.",
-            type: 'alert',
-          });
-          return;
-        }
-        data.folders[name.trim()] = [];
-        saveData({ folders: data.folders }, (err) => {
-          if (err) { window.showCustomModal({ title: chrome.i18n.getMessage("storageFullError") || 'Storage full — not saved.', type: 'alert', icon: 'warning' }); return; }
-          if (window.displayFolders) window.displayFolders();
-        });
-      });
-    }
+  newFolderBtn.addEventListener('click', () => {
+    if (window.createFolderFromPrompt) window.createFolderFromPrompt(window.CONVERSATIONS);
   });
 
   // --- Mobile sync (bookmarks) ---
@@ -628,14 +596,11 @@ function initPopupCommon(config) {
       sortItems.forEach(i => i.classList.remove('active'));
       item.classList.add('active');
       sortToggleBtn.classList.toggle('has-custom-sort', selectedSort !== 'dateDesc');
+      // collectOpenFolders reads `:scope > .folder-content` within the folder
+      // list: a plain '.folder-content' lookup returned a sub-folder's state for
+      // its parent, and the prompt tree is in the same document.
+      const openFolders = window.collectOpenFolders ? window.collectOpenFolders() : [];
       saveData({ sortPref: selectedSort }, () => {
-        let openFolders = [];
-        document.querySelectorAll('.folder').forEach(folder => {
-          const content = folder.querySelector('.folder-content');
-          if (content && content.style.display === 'block') {
-            openFolders.push(folder.dataset.folderName);
-          }
-        });
         if (window.displayFolders) window.displayFolders(openFolders, searchInput.value.toLowerCase());
       });
     });
@@ -674,16 +639,16 @@ function initPopupCommon(config) {
     // device state such as localLlmUrl, usageStats, installedAt and reuseTabId.
     // A backup carries the user's content and its two sort preferences only —
     // exactly what mergeImportData and the sort menus read back.
-    loadData({ folders: {}, pinnedFolders: [], prompts: {}, folderParents: {} }, async (stored) => {
-      const data = {
+    loadData({ folders: {}, pinnedFolders: [], folderParents: {} }, async (stored) => {
+      const data = Object.assign({
         folders: stored.folders,
         pinnedFolders: stored.pinnedFolders,
-        prompts: stored.prompts,
         folderParents: stored.folderParents,
-      };
+      }, exportPromptLibrary(stored.promptTree, stored.promptBodies));
       if (stored.sortPref !== undefined) data.sortPref = stored.sortPref;
       if (stored.promptSortPref !== undefined) data.promptSortPref = stored.promptSortPref;
-      if (Object.keys(data.folders).length === 0 && Object.keys(data.prompts).length === 0) {
+      if (Object.keys(data.folders).length === 0 && Object.keys(data.prompts).length === 0
+          && data.promptFolders.length === 0) {
         await window.showCustomModal({
           title: chrome.i18n.getMessage("alertEmptyExport") || "Your folders and prompts are empty, nothing to export!",
           type: 'alert'

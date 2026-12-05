@@ -15,7 +15,7 @@
     "message": "Hledat prompt..."
   },
   "folderPlaceholder": {
-    "message": "Název složky (např. Projekty Kód)"
+    "message": "Vyberte složku…"
   },
   "chatPlaceholder": {
     "message": "Název konverzace"
@@ -243,7 +243,7 @@
     "message": "Napište svůj prompt zde..."
   },
   "syncPromptsTooltip": {
-    "message": "Synchronizovat prompty"
+    "message": "Synchronizovat i text promptů. Složky a názvy se synchronizují vždy."
   },
   "promptRenamePrompt": {
     "message": "Nový název promptu:"
@@ -294,7 +294,7 @@
     "message": "Uložte ji do složky"
   },
   "welcomeSaveBody": {
-    "message": "Klikněte na ikonu rozšíření, napište název složky a stiskněte {b}."
+    "message": "Klikněte na ikonu rozšíření, vyberte složku a stiskněte {b}."
   },
   "welcomeCta": {
     "message": "Rozumím"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Co je nového"
   },
-  "whatsNewNestTitle": {
-    "message": "Podsložky na více úrovních"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Složky pro vaše prompty"
   },
-  "whatsNewNestBody": {
-    "message": "Složky lze nyní vnořovat až do 4 úrovní. Přetáhněte složku na jinou, nebo před uložením klikněte na složku a uložte přímo do ní."
+  "whatsNewPromptFoldersBody": {
+    "message": "Vaše prompty jsou nyní ve složkách a podsložkách, stejně jako konverzace. Najdete je ve složce Obecné a ty, které jste měli připnuté, ve složce Důležité. Připněte složku, aby zůstala nahoře."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilnější boční panel"
+  "whatsNewSaveFormTitle": {
+    "message": "Vyberte složku už při ukládání"
   },
-  "whatsNewScrollBody": {
-    "message": "V bočním panelu zůstává vyhledávání a tlačítka pro přidání nahoře a zápatí dole: posouvají se jen složky a prompty."
+  "whatsNewSaveFormBody": {
+    "message": "Zadejte název a pak vyberte existující složku z návrhů, nebo nechte pole prázdné a uložte do složky Obecné. Tlačítko složky vedle tlačítka pro přidání vytváří složky a podsložky."
   },
-  "whatsNewHoverTitle": {
-    "message": "Odlehčený vzhled"
+  "whatsNewPromptSyncTitle": {
+    "message": "Vaše složky a názvy všude"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikony vedle složek, konverzací a promptů se nyní zobrazí, když se nad nimi ukazatel zastaví, a zmizí, když z nich odjede."
+  "whatsNewPromptSyncBody": {
+    "message": "Složky a názvy promptů se nyní synchronizují vždy. Text promptů se synchronizuje jen v prohlížečích, kde to zapnete v zápatí."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknutí: použít poslední kartu"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Otevřít v bočním panelu"
+  },
+  "promptFolderImportant": {
+    "message": "Důležité"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Tato složka obsahuje prompty. Opravdu ji chcete smazat?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Tato složka, jejích {count} podsložek a všechny jejich prompty budou smazány. Opravdu?"
+  },
+  "errorFolderNotFound": {
+    "message": "Složka s tímto názvem neexistuje. Vyberte některou ze seznamu, nebo ji vytvořte tlačítkem složky."
+  },
+  "promptBodyElsewhere": {
+    "message": "Text tohoto promptu je uložen v jiném prohlížeči. Pište sem, chcete-li mu dát text v tomto prohlížeči."
+  },
+  "syncConflictTitle": {
+    "message": "Některé prompty se v cloudu a v tomto prohlížeči liší"
+  },
+  "syncConflictBody": {
+    "message": "Počet promptů s odlišným textem v cloudu a v tomto prohlížeči: {n}. Kterou verzi ponechat?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Verze z cloudu (upraveno {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Verze z tohoto prohlížeče (upraveno {date})"
+  },
+  "syncConflictNever": {
+    "message": "neznámé datum"
+  },
+  "untitledPrompt": {
+    "message": "Prompt bez názvu"
   }
 }

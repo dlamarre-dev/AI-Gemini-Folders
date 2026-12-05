@@ -125,7 +125,7 @@ function structuredData(S, lang, kind, url, title, description) {
     license: 'https://opensource.org/licenses/MIT',
     author,
     featureList: ['customFolders', 'promptLibrary', 'promptTrigger', 'oneClickInject', 'cloudSync',
-      'mobileSync', 'tabGroups', 'multiSelect', 'dragDrop', 'quickSave', 'pinnedPrompts']
+      'mobileSync', 'tabGroups', 'multiSelect', 'dragDrop', 'quickSave', 'promptFolders']
       .map((k) => S.dpath(lang, `feat.${k}.t`)).filter(Boolean),
     inLanguage: S.LANG_ORDER.map(S.hreflang),
   };

@@ -35,8 +35,8 @@ Running a local AI model (Ollama, LM Studio, Jan, or any other)? Configure AI Fo
 ▶ One-Click Injection: No more copy-pasting. Click the play button (▶) on any saved prompt to inject it directly into any supported AI's input field.
 ✏️ Inline Editing: Click a prompt to expand it and edit the text directly. Changes auto-save after a short pause.
 🔀 New Conversation Buttons: Launch a fresh conversation on any of the supported web services directly from Prompt Mode with one tap.
-📌 Pinned Prompts: Pin your essential prompts to keep them at the top of your library, separated from the rest by a visual divider.
-☁️ Prompt Sync: Enable cloud sync for your prompt library independently from your folders.
+📂 Prompt Folders: Organize your prompts into folders and sub-folders, just like your conversations. Pin your essential folders to keep them at the top, separated from the rest by a visual divider.
+☁️ Prompt Sync: Your prompt folders and titles always sync; choose on each browser whether the text of your prompts syncs too.
 ⌨️ Prompt Trigger with Live Suggestions: Type # in any AI's chat field to instantly see all your saved prompts — filtered in real time as you type. Use ↓/↑ to cycle through suggestions, press Space on a unique match to autocomplete, or on an exact match to inject directly. Works seamlessly across web platforms and local LLMs (limited support on Perplexity).
 
 🛠️ HOW DOES IT WORK?
@@ -52,10 +52,10 @@ Reopening: click a conversation to switch to the tab already showing it; Ctrl+cl
 
 Prompt Mode:
 Click 📝 on the toggle button in the top right of the extension.
-Click ➕ Add Prompt, enter a title and your text, and save.
+Click ➕ Add Prompt, enter a title, choose a folder, type your text, and save.
 To use a prompt: expand it and click ▶ — it injects directly into the active AI, ready to send.
 Use the service buttons to open a new conversation on any service.
-To pin a prompt: click 📍 — it moves to the top of the list.
+To pin a folder: click 📍 — it moves to the top of the list.
 Prompt Trigger: Type # to instantly see all your saved prompts, or keep typing to filter in real time. Use ↓/↑ to cycle through suggestions. Press Space on a unique match to autocomplete, or on an exact match to inject.
 
 🔒 PRIVACY & SECURITY

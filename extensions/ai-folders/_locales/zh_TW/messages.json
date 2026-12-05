@@ -15,7 +15,7 @@
     "message": "搜尋提示詞..."
   },
   "folderPlaceholder": {
-    "message": "資料夾名稱（例如：程式碼專案）"
+    "message": "選擇資料夾…"
   },
   "chatPlaceholder": {
     "message": "對話標題"
@@ -237,7 +237,7 @@
     "message": "在這裡輸入您的提示詞..."
   },
   "syncPromptsTooltip": {
-    "message": "同步提示詞"
+    "message": "同時同步提示詞的文字。資料夾和標題一律同步。"
   },
   "promptRenamePrompt": {
     "message": "新提示詞名稱："
@@ -342,7 +342,7 @@
     "message": "儲存到資料夾"
   },
   "welcomeSaveBody": {
-    "message": "點擊擴充功能圖示，輸入資料夾名稱，然後按「{b}」。"
+    "message": "點擊擴充功能圖示，選擇資料夾，然後按「{b}」。"
   },
   "welcomeCta": {
     "message": "我瞭解了"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "新功能"
   },
-  "whatsNewNestTitle": {
-    "message": "多層子資料夾"
+  "whatsNewPromptFoldersTitle": {
+    "message": "為提示詞建立資料夾"
   },
-  "whatsNewNestBody": {
-    "message": "資料夾現在最多可巢狀 4 層。將一個資料夾拖曳到另一個資料夾上，或在儲存前點選某個資料夾即可直接儲存到其中。"
+  "whatsNewPromptFoldersBody": {
+    "message": "您的提示詞現在像對話一樣存放在資料夾和子資料夾中。您可以在「一般」中找到它們，先前釘選的提示詞則在「重要」中。釘選資料夾即可讓它保持在頂部。"
   },
-  "whatsNewScrollTitle": {
-    "message": "更穩定的側邊面板"
+  "whatsNewSaveFormTitle": {
+    "message": "儲存時選擇資料夾"
   },
-  "whatsNewScrollBody": {
-    "message": "在側邊面板中，搜尋欄和新增按鈕固定在頂端，頁尾固定在底部：只有資料夾和提示詞會捲動。"
+  "whatsNewSaveFormBody": {
+    "message": "輸入標題，然後從建議中選擇現有的資料夾，或將欄位留空以儲存到「一般」。新增按鈕旁的資料夾按鈕可建立資料夾和子資料夾。"
   },
-  "whatsNewHoverTitle": {
-    "message": "更清爽的介面"
+  "whatsNewPromptSyncTitle": {
+    "message": "資料夾和標題，隨處可用"
   },
-  "whatsNewHoverBody": {
-    "message": "資料夾、對話和提示詞旁的圖示現在會在指標停留時顯示，移開後逐漸隱去。"
+  "whatsNewPromptSyncBody": {
+    "message": "資料夾和提示詞標題現在一律同步。提示詞的文字只會在您從頁尾開啟此功能的瀏覽器上同步。"
   },
   "chatLinkReuseHint": {
     "message": "{k} + 點擊：重複使用上一個分頁"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "在側邊面板中開啟"
+  },
+  "promptFolderImportant": {
+    "message": "重要"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "此資料夾包含提示詞。您確定要刪除它嗎？"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "此資料夾、其 {count} 個子資料夾及其中所有提示詞都將被刪除。確定嗎？"
+  },
+  "errorFolderNotFound": {
+    "message": "沒有這個名稱的資料夾。請從清單中選擇，或使用資料夾按鈕建立。"
+  },
+  "promptBodyElsewhere": {
+    "message": "此提示詞的文字儲存在另一個瀏覽器中。在此輸入即可在這個瀏覽器中為它加上文字。"
+  },
+  "syncConflictTitle": {
+    "message": "部分提示詞在雲端與此瀏覽器中不一致"
+  },
+  "syncConflictBody": {
+    "message": "{n} 個提示詞在雲端與此瀏覽器中的文字不同。要保留哪個版本？"
+  },
+  "syncConflictUseCloud": {
+    "message": "雲端版本（修改於 {date}）"
+  },
+  "syncConflictUseLocal": {
+    "message": "此瀏覽器的版本（修改於 {date}）"
+  },
+  "syncConflictNever": {
+    "message": "未知日期"
+  },
+  "untitledPrompt": {
+    "message": "未命名提示詞"
   }
 }

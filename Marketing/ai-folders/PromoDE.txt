@@ -36,8 +36,8 @@ Verwenden Sie ein lokales KI-Modell (Ollama, LM Studio, Jan oder ein anderes)? K
 ▶ Injection mit einem Klick: Kein Kopieren und Einfügen mehr. Klicken Sie auf die Wiedergabetaste (▶) eines Prompts, um ihn direkt in das Eingabefeld der aktiven KI zu injizieren.
 ✏️ Direktbearbeitung: Klicken Sie auf einen Prompt, um ihn aufzuklappen und den Text direkt zu bearbeiten. Änderungen werden automatisch gespeichert und die Sortierung aktualisiert sich entsprechend.
 🔀 Neue-Konversation-Schaltflächen: Starten Sie direkt aus dem Prompt-Modus eine neue Unterhaltung auf einem der unterstützten Web-Dienste — mit einem einzigen Tippen.
-☁️ Prompt-Synchronisierung: Aktivieren Sie die Cloud-Sync für Ihre Prompt-Bibliothek, unabhängig von Ihren Ordnern.
-📌 Angeheftete Prompts: Heften Sie Ihre wichtigsten Prompts mit einem Klick oben an Ihre Bibliothek — durch einen visuellen Trenner von den übrigen getrennt.
+☁️ Prompt-Synchronisierung: Ihre Prompt-Ordner und -Titel werden immer synchronisiert; wählen Sie in jedem Browser, ob auch der Text Ihrer Prompts synchronisiert wird.
+📂 Prompt-Ordner: Organisieren Sie Ihre Prompts in Ordnern und Unterordnern, genau wie Ihre Gespräche. Heften Sie Ihre wichtigsten Ordner oben an — durch einen visuellen Trenner von den übrigen getrennt.
 ⌨️ Prompt-Trigger mit Live-Vorschlägen: Geben Sie # in das Chat-Feld einer beliebigen KI ein, um sofort alle Ihre gespeicherten Prompts zu sehen — in Echtzeit gefiltert während der Eingabe. Verwenden Sie ↓/↑ zum Navigieren, drücken Sie Leertaste bei einem eindeutigen Treffer zur Autovervollständigung oder bei einer exakten Übereinstimmung zur direkten Injektion.
 
 🛠️ WIE FUNKTIONIERT ES?
@@ -53,9 +53,9 @@ Wiederöffnen: Ein Klick auf eine Unterhaltung wechselt zum Tab, der sie bereits
 
 Prompt-Modus:
 Auf 📝 im Umschalter oben rechts in der Erweiterung klicken.
-➕ Prompt hinzufügen anklicken, Titel und Text eingeben, speichern.
+➕ Prompt hinzufügen anklicken, Titel eingeben, Ordner wählen, Text eingeben, speichern.
 Prompt verwenden: aufklappen und ▶ klicken — er wird direkt in die aktive KI injiziert, bereit zum Senden.
-Prompt anheften: auf 📍 klicken — er rückt an die erste Stelle und bleibt immer griffbereit.
+Ordner anheften: auf 📍 klicken — er rückt an die erste Stelle und bleibt immer griffbereit.
 Prompt-Trigger: Geben Sie # ein, um sofort alle Ihre gespeicherten Prompts zu sehen, oder tippen Sie weiter, um in Echtzeit zu filtern. Drücken Sie Leertaste bei einem eindeutigen Treffer zur Autovervollständigung oder bei einer exakten Übereinstimmung zur Injektion.
 
 🔒 DATENSCHUTZ & SICHERHEIT

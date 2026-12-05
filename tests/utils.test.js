@@ -4,6 +4,7 @@ const {
   loadData,
   saveData,
   mergeImportData,
+  flattenPromptLibrary,
 } = require('../src/utils');
 
 // extractGeminiTitleLogic now lives in the GF extension overlay
@@ -200,27 +201,57 @@ describe('loadData', () => {
     });
   });
 
-  test('loads prompts from local storage when sync is disabled', (done) => {
-    const prompts = { 'My Prompt': { text: 'Hello', timestamp: 1000 } };
+  test('reads the prompt tree from sync and the bodies from local when body sync is off', (done) => {
+    const tree = { folders: { General: [{ id: 'a', title: 'My Prompt', timestamp: 1000 }] }, parents: {}, pinned: [] };
+    const bodies = { a: { text: 'Hello', updatedAt: 1500 } };
     mockStorage({
-      sync:  { syncPromptsEnabled: false },
-      local: { promptsDataCompressed: `C:${JSON.stringify(prompts)}` },
+      sync:  { ptcN: 1, ptc0: `C:${JSON.stringify(tree)}` },
+      local: { promptBodiesCompressed: `C:${JSON.stringify(bodies)}` },
     });
 
     loadData({ prompts: {} }, (data) => {
-      expect(data.prompts).toEqual(prompts);
+      expect(data.promptTree).toEqual(tree);
+      expect(data.promptBodies).toEqual(bodies);
+      expect(data.promptLibraryOk).toBe(true);
+      expect(data.syncPromptBodies).toBe(false);
+      expect(data.prompts).toEqual({
+        'My Prompt': { id: 'a', folder: 'General', timestamp: 1000, text: 'Hello', updatedAt: 1500 },
+      });
       done();
     });
   });
 
-  test('loads prompts from sync storage when sync is enabled (legacy single key)', (done) => {
-    const prompts = { 'Synced Prompt': { text: 'Synced', timestamp: 2000 } };
+  test('reads the bodies from the pbc chunks when THIS browser syncs them', (done) => {
+    const tree = { folders: { General: [{ id: 'a', title: 'Synced', timestamp: 1 }] }, parents: {}, pinned: [] };
     mockStorage({
-      sync: { syncPromptsEnabled: true, promptsDataCompressed: `C:${JSON.stringify(prompts)}` },
+      sync: { ptcN: 1, ptc0: `C:${JSON.stringify(tree)}`, pbcN: 1, pbc0: `C:${JSON.stringify({ a: { text: 'cloud', updatedAt: 2 } })}` },
+      local: { syncPromptBodies: true, promptBodiesCompressed: `C:${JSON.stringify({ a: { text: 'stale local', updatedAt: 1 } })}` },
     });
 
     loadData({ prompts: {} }, (data) => {
-      expect(data.prompts).toEqual(prompts);
+      expect(data.prompts.Synced.text).toBe('cloud');
+      done();
+    });
+  });
+
+  test('a title whose body lives on another browser reads with text null', (done) => {
+    const tree = { folders: { General: [{ id: 'a', title: 'Elsewhere', timestamp: 1 }] }, parents: {}, pinned: [] };
+    mockStorage({ sync: { ptcN: 1, ptc0: `C:${JSON.stringify(tree)}` } });
+
+    loadData({ prompts: {} }, (data) => {
+      expect(data.prompts.Elsewhere.text).toBeNull();
+      done();
+    });
+  });
+
+  test('the legacy prompt keys are no longer read by loadData (the migration owns them)', (done) => {
+    mockStorage({
+      sync: { syncPromptsEnabled: true, promptsDataCompressed: `C:${JSON.stringify({ Old: { text: 'x' } })}` },
+      local: { promptsDataCompressed: `C:${JSON.stringify({ Older: { text: 'y' } })}` },
+    });
+    loadData({ prompts: {} }, (data) => {
+      expect(data.prompts).toEqual({});
+      expect(data.promptLibraryOk).toBe(true);
       done();
     });
   });
@@ -241,19 +272,18 @@ describe('loadData', () => {
     });
   });
 
-  test('assembles prompt data from chunked sync keys', (done) => {
-    const prompts = { 'Synced Prompt': { text: 'Synced', timestamp: 2000 } };
-    const compressed = `C:${JSON.stringify(prompts)}`;
-    const mid = Math.floor(compressed.length / 2);
-    mockStorage({
-      sync: { syncPromptsEnabled: true, pdcN: 2, pdc0: compressed.slice(0, mid), pdc1: compressed.slice(mid) },
-    });
+  test('an unreadable prompt tree is reported, not passed off as an empty library', (done) => {
+    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    mockStorage({ sync: { ptcN: 1, ptc0: 'corrupt' } });
 
     loadData({ prompts: {} }, (data) => {
-      expect(data.prompts).toEqual(prompts);
+      expect(data.promptLibraryOk).toBe(false);
+      expect(data.promptTree).toEqual({ folders: {}, parents: {}, pinned: [] });
+      spy.mockRestore();
       done();
     });
   });
+
 });
 
 // ---------------------------------------------------------------------------
@@ -295,39 +325,51 @@ describe('saveData', () => {
     });
   });
 
-  test('stores prompts locally when sync is disabled', (done) => {
-    const prompts = { 'P1': { text: 'text', timestamp: 1 } };
-    chrome.storage.sync.get.mockImplementation((keys, cb) => {
-      if (Array.isArray(keys) && keys.includes('syncPromptsEnabled')) {
-        cb({ syncPromptsEnabled: false });
-      } else {
-        cb({ syncBookmarksEnabled: false });
-      }
-    });
+  test('the prompt tree always goes to sync, the bodies to local when body sync is off', (done) => {
+    const promptTree = { folders: { General: [{ id: 'a', title: 'P1', timestamp: 1 }] }, parents: {}, pinned: [] };
+    const promptBodies = { a: { text: 'text', updatedAt: 1 } };
 
-    saveData({ prompts }, () => {
-      const localCalls = chrome.storage.local.set.mock.calls;
-      const localSaved = localCalls.find((c) => c[0].promptsDataCompressed)?.[0];
-      expect(localSaved).toBeDefined();
-      const decompressed = JSON.parse(LZString.decompressFromUTF16(localSaved.promptsDataCompressed));
-      expect(decompressed).toEqual(prompts);
+    saveData({ promptTree, promptBodies }, () => {
+      const syncArg = getSyncSetArg();
+      expect(JSON.parse(LZString.decompressFromUTF16(syncArg.ptc0))).toEqual(promptTree);
+      expect(syncArg.pbcN).toBeUndefined();
+      const localSaved = chrome.storage.local.set.mock.calls.find((c) => c[0].promptBodiesCompressed)?.[0];
+      expect(JSON.parse(LZString.decompressFromUTF16(localSaved.promptBodiesCompressed))).toEqual(promptBodies);
       done();
     });
   });
 
-  test('stores prompts in sync chunks when sync is enabled', (done) => {
-    const prompts = { 'P1': { text: 'text', timestamp: 1 } };
-    chrome.storage.sync.get.mockImplementation((keys, cb) => {
-      cb({ syncPromptsEnabled: true, syncBookmarksEnabled: false });
+  test('the bodies go to the pbc chunks when this browser syncs them', (done) => {
+    const promptBodies = { a: { text: 'text', updatedAt: 1 } };
+    chrome.storage.local.get.mockImplementation((_, cb) => cb({ syncPromptBodies: true, usageStats: { saves: 0, opens: 0 } }));
+
+    saveData({ promptBodies }, () => {
+      const syncArg = getSyncSetArg();
+      expect(JSON.parse(LZString.decompressFromUTF16(syncArg.pbc0))).toEqual(promptBodies);
+      expect(chrome.storage.local.set.mock.calls.some((c) => c[0].promptBodiesCompressed)).toBe(false);
+      expect(chrome.storage.local.remove).toHaveBeenCalledWith(['promptBodiesCompressed']);
+      done();
+    });
+  });
+
+  test('switching body sync on records the setting only after the cloud write lands', (done) => {
+    chrome.storage.sync.set.mockImplementationOnce((_, cb) => {
+      chrome.runtime.lastError = { message: 'QUOTA_BYTES quota exceeded' };
+      cb();
+      chrome.runtime.lastError = null;
     });
 
-    saveData({ prompts }, () => {
-      const syncArg = getSyncSetArg();
-      expect(syncArg.pdcN).toBeDefined();
-      expect(syncArg.pdc0).toBeDefined();
-      const decompressed = JSON.parse(LZString.decompressFromUTF16(syncArg.pdc0));
-      expect(decompressed).toEqual(prompts);
-      done();
+    saveData({ promptBodies: { a: { text: 't', updatedAt: 1 } }, syncPromptBodies: true }, (err) => {
+      expect(err).toBeTruthy();
+      expect(chrome.storage.local.set.mock.calls.some((c) => 'syncPromptBodies' in c[0])).toBe(false);
+      expect(chrome.storage.local.remove).not.toHaveBeenCalled();
+      // The mock calls back before it resets lastError: retry on a later tick.
+      setTimeout(() => saveData({ promptBodies: { a: { text: 't', updatedAt: 1 } }, syncPromptBodies: true }, (err2) => {
+        expect(err2).toBeNull();
+        expect(chrome.storage.local.set).toHaveBeenCalledWith({ syncPromptBodies: true }, expect.any(Function));
+        expect(chrome.storage.sync.set.mock.calls.some((c) => 'syncPromptBodies' in c[0])).toBe(false);
+        done();
+      }), 0);
     });
   });
 
@@ -419,18 +461,17 @@ describe('saveData', () => {
     });
   });
 
-  test("keeps the local prompts backup when the sync write fails", (done) => {
-    // Prompts moving to sync: the local copy is the only remaining backup until
+  test("keeps the local prompt bodies when the sync write fails", (done) => {
+    // Bodies moving to sync: the local copy is the only remaining backup until
     // sync confirms, so a failed sync must not take it with it.
-    chrome.storage.sync.get.mockImplementation((keys, cb) =>
-      cb({ syncBookmarksEnabled: false, syncPromptsEnabled: true }));
+    chrome.storage.local.get.mockImplementation((_, cb) => cb({ syncPromptBodies: true, usageStats: { saves: 0, opens: 0 } }));
     chrome.storage.sync.set.mockImplementationOnce((_, cb) => {
       chrome.runtime.lastError = { message: "QUOTA_BYTES quota exceeded" };
       cb();
       chrome.runtime.lastError = null;
     });
 
-    saveData({ prompts: { P1: { text: "t", timestamp: 1 } } }, (err) => {
+    saveData({ promptBodies: { a: { text: "t", updatedAt: 1 } } }, (err) => {
       expect(err).toBeTruthy();
       expect(chrome.storage.local.remove).not.toHaveBeenCalled();
       done();
@@ -523,11 +564,23 @@ describe('mergeImportData', () => {
     return arg ? arg.pinnedFolders : null;
   }
 
+  // The imported prompts as loadData's flat view: the tree from the sync set
+  // (ptc chunks), the bodies from the local set (body sync off).
   function savedPrompts() {
-    const calls = chrome.storage.local.set.mock.calls;
-    const arg = calls.find((c) => c[0].promptsDataCompressed)?.[0];
-    if (!arg) return null;
-    return JSON.parse(LZString.decompressFromUTF16(arg.promptsDataCompressed));
+    const syncArg = chrome.storage.sync.set.mock.calls.map((c) => c[0]).find((a) => a.ptcN !== undefined);
+    const localArg = chrome.storage.local.set.mock.calls.map((c) => c[0]).find((a) => a.promptBodiesCompressed);
+    if (!syncArg || !localArg) return null;
+    let raw = '';
+    for (let i = 0; i < syncArg.ptcN; i++) raw += syncArg['ptc' + i];
+    const tree = JSON.parse(LZString.decompressFromUTF16(raw));
+    const bodies = JSON.parse(LZString.decompressFromUTF16(localArg.promptBodiesCompressed));
+    return flattenPromptLibrary(tree, bodies);
+  }
+  function savedPromptTree() {
+    const syncArg = chrome.storage.sync.set.mock.calls.map((c) => c[0]).find((a) => a.ptcN !== undefined);
+    let raw = '';
+    for (let i = 0; i < syncArg.ptcN; i++) raw += syncArg['ptc' + i];
+    return JSON.parse(LZString.decompressFromUTF16(raw));
   }
 
   test('rejects null input', async () => {
@@ -782,10 +835,12 @@ describe('mergeImportData', () => {
   });
 
   test('suffixes conflicting prompt title instead of silently overwriting', async () => {
-    const existingPrompts = { 'My Prompt': { text: 'Original', timestamp: 1 } };
+    const tree = { folders: { General: [{ id: 'a', title: 'My Prompt', timestamp: 1 }] }, parents: {}, pinned: [] };
+    chrome.storage.sync.get
+      .mockImplementationOnce((_, cb) => cb({ ptcN: 1, ptc0: `C:${JSON.stringify(tree)}` }));
     chrome.storage.local.get
       .mockImplementationOnce((_, cb) =>
-        cb({ promptsDataCompressed: `C:${JSON.stringify(existingPrompts)}` })
+        cb({ promptBodiesCompressed: `C:${JSON.stringify({ a: { text: 'Original', updatedAt: 1 } })}` })
       )
       .mockImplementation((_, cb) => cb({ usageStats: { saves: 0, opens: 0 } }));
 
@@ -798,6 +853,41 @@ describe('mergeImportData', () => {
     const prompts = savedPrompts();
     expect(prompts['My Prompt'].text).toBe('Original');
     expect(prompts['My Prompt (Imported)'].text).toBe('Different text');
+  });
+
+  test('an old backup files pinned prompts under Important (pinned) and the rest under General', async () => {
+    await mergeImportData({
+      folders: {},
+      prompts: { Pinned: { text: 'p', timestamp: 1, pinned: true }, Plain: { text: 'q', timestamp: 2 } },
+    });
+    const prompts = savedPrompts();
+    expect(prompts.Pinned.folder).toBe('promptFolderImportant');
+    expect(prompts.Plain.folder).toBe('defaultFolder');
+    expect(savedPromptTree().pinned).toEqual(['promptFolderImportant']);
+  });
+
+  test('a new backup restores prompt folders, their nesting, pins and empty folders', async () => {
+    await mergeImportData({
+      folders: {},
+      prompts: { Deep: { text: 'd', timestamp: 1, folder: 'Child' } },
+      promptFolders: ['Parent', 'Child', 'Empty'],
+      promptFolderParents: { Child: 'Parent' },
+      pinnedPromptFolders: ['Parent'],
+    });
+    const tree = savedPromptTree();
+    expect(Object.keys(tree.folders).sort()).toEqual(['Child', 'Empty', 'Parent']);
+    expect(tree.parents).toEqual({ Child: 'Parent' });
+    expect(tree.pinned).toEqual(['Parent']);
+    expect(savedPrompts().Deep.folder).toBe('Child');
+  });
+
+  test('refuses to import prompts over a prompt library it could not read', async () => {
+    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    chrome.storage.sync.get.mockImplementationOnce((_, cb) => cb({ ptcN: 1, ptc0: 'corrupt' }));
+    await expect(mergeImportData({ folders: {}, prompts: { A: { text: 'a' } } }))
+      .rejects.toThrow('Prompt library unreadable');
+    expect(chrome.storage.sync.set).not.toHaveBeenCalled();
+    spy.mockRestore();
   });
 });
 

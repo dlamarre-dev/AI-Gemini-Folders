@@ -137,7 +137,7 @@ describe('initSaveConversation', () => {
     global.saveData = jest.fn((data, cb) => { savedFolders = data.folders; savedParents = data.folderParents; cb && cb(); });
     // Nesting helpers are globals from utils.js in the browser.
     const utils = require('../src/utils');
-    for (const name of ['resolveFolderPath', 'withFolderParent', 'pruneFolderParents', 'folderOpenPath', 'getFolderParent', 'getFolderAncestors', 'MAX_FOLDER_DEPTH']) {
+    for (const name of ['resolveFolderPath', 'resolveExistingFolder', 'folderDisplayPath', 'withFolderParent', 'pruneFolderParents', 'folderOpenPath', 'getFolderParent', 'getFolderAncestors', 'MAX_FOLDER_DEPTH']) {
       global[name] = utils[name];
     }
   });
@@ -179,7 +179,9 @@ describe('initSaveConversation', () => {
     expect(window.displayFolders).toHaveBeenCalledWith(['Work', 'Clients']);
   });
 
-  test('creates the sub-folder (and its parent) when they do not exist yet', async () => {
+  // A save no longer creates folders: a path that does not exist is refused,
+  // and the user is pointed at the folder button.
+  test('refuses a path that does not exist instead of creating it', async () => {
     chrome.tabs.query = jest.fn().mockResolvedValue([{ url: 'https://claude.ai/chat/1' }]);
     global.loadData = jest.fn((defaults, cb) => cb({ folders: {}, folderParents: {} }));
     wire(() => 'claude');
@@ -188,9 +190,34 @@ describe('initSaveConversation', () => {
     document.getElementById('saveBtn').click();
     await flush();
 
-    expect(savedFolders.Studies).toEqual([]);
-    expect(savedFolders.Math).toHaveLength(1);
-    expect(savedParents).toEqual({ Math: 'Studies' });
+    expect(global.saveData).not.toHaveBeenCalled();
+    expect(document.getElementById('status').textContent).toBe('errorFolderNotFound');
+  });
+
+  test('a new top-level name is refused too', async () => {
+    chrome.tabs.query = jest.fn().mockResolvedValue([{ url: 'https://claude.ai/chat/1' }]);
+    global.loadData = jest.fn((defaults, cb) => cb({ folders: { Work: [] }, folderParents: {} }));
+    wire(() => 'claude');
+
+    document.getElementById('folderName').value = 'Wrok';
+    document.getElementById('saveBtn').click();
+    await flush();
+
+    expect(global.saveData).not.toHaveBeenCalled();
+  });
+
+  test('a nested folder can be named alone, without its path', async () => {
+    chrome.tabs.query = jest.fn().mockResolvedValue([{ url: 'https://claude.ai/chat/1' }]);
+    global.loadData = jest.fn((defaults, cb) =>
+      cb({ folders: { Work: [], Clients: [] }, folderParents: { Clients: 'Work' } }));
+    wire(() => 'claude');
+
+    document.getElementById('folderName').value = 'Clients';
+    document.getElementById('saveBtn').click();
+    await flush();
+
+    expect(savedFolders.Clients).toHaveLength(1);
+    expect(savedParents).toBeUndefined();
   });
 
   test('a folder literally named a/b still wins over the path reading', async () => {
@@ -206,41 +233,6 @@ describe('initSaveConversation', () => {
     expect(savedFolders['a/b']).toHaveLength(1);
     expect(savedFolders.b).toHaveLength(0);
     expect(savedParents).toBeUndefined();   // a plain save must not rewrite the nesting
-  });
-
-  test('creates every missing level of a deeper path', async () => {
-    chrome.tabs.query = jest.fn().mockResolvedValue([{ url: 'https://claude.ai/chat/1' }]);
-    global.loadData = jest.fn((defaults, cb) =>
-      cb({ folders: { Work: [], Clients: [] }, folderParents: { Clients: 'Work' } }));
-    wire(() => 'claude');
-
-    document.getElementById('folderName').value = 'Clients/Acme/2026';
-    document.getElementById('saveBtn').click();
-    await flush();
-
-    const saved = global.saveData.mock.calls[0][0];
-    expect(saved.folderParents).toEqual({ Clients: 'Work', Acme: 'Clients', '2026': 'Acme' });
-    expect(saved.folders['2026']).toHaveLength(1);
-    expect(window.displayFolders).toHaveBeenCalledWith(['Work', 'Clients', 'Acme', '2026']);
-  });
-
-  test('refuses a fifth level, naming the limit', async () => {
-    chrome.tabs.query = jest.fn().mockResolvedValue([{ url: 'https://claude.ai/chat/1' }]);
-    global.loadData = jest.fn((defaults, cb) =>
-      cb({ folders: { Work: [], Clients: [] }, folderParents: { Clients: 'Work' } }));
-    const realGetMessage = chrome.i18n.getMessage;
-    chrome.i18n.getMessage = jest.fn((key) => key === 'errorNestTooDeep' ? 'Max {n}' : key);
-    try {
-      wire(() => 'claude');
-      document.getElementById('folderName').value = 'Clients/X/Y/Z';
-      document.getElementById('saveBtn').click();
-      await flush();
-
-      expect(global.saveData).not.toHaveBeenCalled();
-      expect(document.getElementById('status').textContent).toBe('Max 4');
-    } finally {
-      chrome.i18n.getMessage = realGetMessage;
-    }
   });
 
   test('alerts and does not save on an unsupported site', async () => {
@@ -300,7 +292,7 @@ describe('initSaveConversation', () => {
       // threw. Blacklisting three names could never cover this; the guard is an
       // ownership test now, which also makes these usable folder titles.
       chrome.tabs.query = jest.fn().mockResolvedValue([{ url: 'https://claude.ai/chat/1' }]);
-      global.loadData = jest.fn((defaults, cb) => cb({ folders: {} }));
+      global.loadData = jest.fn((defaults, cb) => cb({ folders: { [name]: [] } }));
       wire(() => 'claude');
 
       document.getElementById('folderName').value = name;
@@ -312,12 +304,9 @@ describe('initSaveConversation', () => {
       expect(savedFolders[name][0].url).toBe('https://claude.ai/chat/1');
     });
 
-  test('refuses a reserved folder name instead of wedging the Save button', async () => {
-    // folders["__proto__"] is Object.prototype: truthy, so the "create it if
-    // missing" guard was skipped and the .some() after it threw inside the
-    // loadData callback, leaving isSaving true forever.
+  test('a reserved folder name is refused without wedging the Save button', async () => {
     chrome.tabs.query = jest.fn().mockResolvedValue([{ url: 'https://claude.ai/chat/1' }]);
-    global.loadData = jest.fn((defaults, cb) => cb({ folders: {} }));
+    global.loadData = jest.fn((defaults, cb) => cb({ folders: { Work: [] } }));
     wire(() => 'claude');
 
     document.getElementById('folderName').value = '__proto__';
@@ -325,7 +314,6 @@ describe('initSaveConversation', () => {
     await flush();
 
     expect(global.saveData).not.toHaveBeenCalled();
-    expect(document.getElementById('status').textContent).toBe('reservedNameError');
 
     // And the button still works afterwards.
     document.getElementById('folderName').value = 'Work';
@@ -349,16 +337,28 @@ describe('new folder button', () => {
     'modePromptBtn', 'folderModeContainer', 'promptModeContainer', 'promptSearchInput',
     'toggleAddPanelBtn', 'addConversationPanel', 'exportBtn', 'importBtn', 'importFile',
     'syncBookmarksToggle', 'syncBookmarksLabel', 'syncPromptsLabel', 'githubLink', 'kofiBtn',
+    'folderList', 'noResults',
   ];
 
   let modals;
+  let typed = '';
 
-  function wire(folders) {
+  beforeAll(() => {
+    // The button hands over to folders.js, which owns folder creation for both
+    // trees (createFolderFromPrompt).
+    const utils = require('../src/utils');
+    for (const name of ['loadData', 'saveData']) delete global[name];
+    Object.assign(global, { resolveFolderPath: utils.resolveFolderPath, folderDisplayPath: utils.folderDisplayPath });
+    require('../src/folders');
+  });
+
+  function wire(folders, parents = {}) {
     modals = [];
+    window.lastClickedFolder = {};
     document.body.innerHTML = IDS.map((id) => `<div id="${id}"></div>`).join('');
-    global.loadData = jest.fn((defaults, cb) => cb({ folders: JSON.parse(JSON.stringify(folders)) }));
+    const store = { folders: JSON.parse(JSON.stringify(folders)), folderParents: { ...parents } };
+    global.loadData = jest.fn((defaults, cb) => cb({ ...defaults, ...JSON.parse(JSON.stringify(store)) }));
     global.saveData = jest.fn((data, cb) => cb && cb());
-    global.window.displayFolders = jest.fn();
     global.window.displayPrompts = jest.fn();
     // The prompt returns whatever the test typed; alerts are recorded.
     global.window.showCustomModal = jest.fn((opts) => {
@@ -370,28 +370,49 @@ describe('new folder button', () => {
     window.initPopupCommon({});
   }
 
-  let typed = '';
   const alerts = () => modals.filter((m) => m.type === 'alert').map((m) => m.title);
+  const settle = async () => { for (let i = 0; i < 5; i++) await flush(); };
 
-  async function typeName(name, folders) {
+  async function typeName(name, folders, parents) {
     typed = name;
-    wire(folders);
-    // initPopupCommon renders once while wiring; clear so every assertion below
-    // is about what the click did.
+    wire(folders, parents);
     global.saveData.mockClear();
-    window.displayFolders.mockClear();
     modals = [];
     document.getElementById('newFolderBtn').click();
-    await flush();
+    await settle();
   }
 
-  test('a free name creates the folder and re-renders', async () => {
+  test('a free name creates the folder', async () => {
     await typeName('Ideas', { Dev: [] });
 
     expect(global.saveData).toHaveBeenCalled();
     expect(Object.keys(global.saveData.mock.calls[0][0].folders)).toEqual(['Dev', 'Ideas']);
-    expect(window.displayFolders).toHaveBeenCalled();
     expect(alerts()).toEqual([]);
+  });
+
+  // The one way left to make a sub-folder, since a save no longer creates any.
+  test('a path creates the sub-folder inside an existing folder', async () => {
+    await typeName('Dev/Bugs', { Dev: [] });
+
+    const saved = global.saveData.mock.calls[0][0];
+    expect(saved.folders.Bugs).toEqual([]);
+    expect(saved.folderParents).toEqual({ Bugs: 'Dev' });
+    expect(saved.openFolders).toContain('Dev');
+  });
+
+  test('a path deeper than the cap is refused, naming the limit', async () => {
+    await typeName('A/B/C/D/E', {});
+    expect(global.saveData).not.toHaveBeenCalled();
+    expect(alerts()).toEqual(['errorNestTooDeep']);
+  });
+
+  test('the field starts with the last clicked folder, ready for a sub-folder', async () => {
+    typed = null;
+    wire({ Work: [], Clients: [] }, { Clients: 'Work' });
+    window.lastClickedFolder = { conversations: 'Clients' };
+    document.getElementById('newFolderBtn').click();
+    await settle();
+    expect(modals[0].defaultValue).toBe('Work/Clients/');
   });
 
   test('a name already taken is refused, and nothing is written', async () => {
@@ -400,13 +421,12 @@ describe('new folder button', () => {
     expect(alerts()).toEqual(['errorFolderExists']);
     // The bug was silence, so the absence of a write is the thing to assert.
     expect(global.saveData).not.toHaveBeenCalled();
-    expect(window.displayFolders).not.toHaveBeenCalled();
   });
 
   test('a name taken by a SUB-folder is refused the same way', async () => {
     // Folder names are one flat namespace, so the collision is real even though
     // the other folder is nested out of sight under its parent.
-    await typeName('Bugs', { Dev: [], Bugs: [] });
+    await typeName('Bugs', { Dev: [], Bugs: [] }, { Bugs: 'Dev' });
 
     expect(alerts()).toEqual(['errorFolderExists']);
     expect(global.saveData).not.toHaveBeenCalled();
@@ -453,15 +473,18 @@ describe('export button', () => {
   ];
 
   test('writes the user content and sort preferences only', async () => {
+    global.exportPromptLibrary = require('../src/utils').exportPromptLibrary;
+    global.flattenPromptLibrary = require('../src/utils').flattenPromptLibrary;
     document.body.innerHTML = IDS.map((id) => `<div id="${id}"></div>`).join('');
     const stored = {
       folders: { Dev: [{ title: 't', url: 'https://a/1', timestamp: 1 }] },
       pinnedFolders: ['Dev'],
-      prompts: { P: { text: 'x' } },
+      promptTree: { folders: { General: [{ id: 'p', title: 'P', timestamp: 1 }] }, parents: {}, pinned: [] },
+      promptBodies: { p: { text: 'x', updatedAt: 1 } },
       folderParents: {},
       sortPref: 'alphaAsc',
       promptSortPref: 'dateDesc',
-      fdcN: 1, fdc0: 'C:{...}', pdcN: 1, pdc0: 'C:{...}',
+      fdcN: 1, fdc0: 'C:{...}', ptcN: 1, ptc0: 'C:{...}', pbcN: 1, pbc0: 'C:{...}',
       localLlmUrl: 'http://localhost:3000',
       usageStats: { saves: 3, opens: 9 },
       installedAt: '2026-01-01',
@@ -492,8 +515,12 @@ describe('export button', () => {
       clickSpy.mockRestore();
     }
 
-    expect(Object.keys(JSON.parse(written)).sort()).toEqual(
-      ['folderParents', 'folders', 'pinnedFolders', 'promptSortPref', 'prompts', 'sortPref']);
+    const backup = JSON.parse(written);
+    expect(Object.keys(backup).sort()).toEqual(
+      ['folderParents', 'folders', 'pinnedFolders', 'pinnedPromptFolders', 'promptFolderParents',
+        'promptFolders', 'promptSortPref', 'prompts', 'sortPref']);
+    // Readable and id-free: each prompt names its folder.
+    expect(backup.prompts).toEqual({ P: { text: 'x', timestamp: 1, folder: 'General' } });
   });
 });
 

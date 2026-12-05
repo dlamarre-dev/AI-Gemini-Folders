@@ -69,10 +69,10 @@
     quickSave:"⚡", tabGroups:"📑", mobileSync:"📱", multiSelect:"☑️", dragDrop:"🖱️",
     customEmojis:"😃", smartDetection:"🤖", cloudSync:"☁️", compression:"🗜️",
     storageTracker:"📊", customSorting:"⇅", customFolders:"📁",
-    promptLibrary:"📝", oneClickInject:"▶", inlineEdit:"✏️", pinnedPrompts:"📌", promptTrigger:"⌨️"
+    promptLibrary:"📝", oneClickInject:"▶", inlineEdit:"✏️", promptFolders:"📂", promptTrigger:"⌨️"
   };
   const FEATURE_CARDS = ["quickSave","tabGroups","mobileSync","multiSelect","dragDrop","customEmojis","smartDetection","cloudSync","compression"];
-  const PROMPT_FEATURES = ["promptLibrary","oneClickInject","inlineEdit","pinnedPrompts"];
+  const PROMPT_FEATURES = ["promptLibrary","oneClickInject","inlineEdit","promptFolders"];
 
   const FOLDER_SVG = `<svg viewBox="-12 -10 152 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>

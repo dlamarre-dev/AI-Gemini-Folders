@@ -15,7 +15,7 @@
     "message": "Otsi prompti..."
   },
   "folderPlaceholder": {
-    "message": "Kausta nimi (nt Koodiprojektid)"
+    "message": "Vali kaust…"
   },
   "chatPlaceholder": {
     "message": "Vestluse pealkiri"
@@ -237,7 +237,7 @@
     "message": "Kirjuta siia oma prompt..."
   },
   "syncPromptsTooltip": {
-    "message": "Sünkrooni promptid"
+    "message": "Sünkrooni ka promptide tekst. Kaustad ja pealkirjad sünkroonitakse alati."
   },
   "promptRenamePrompt": {
     "message": "Prompti uus nimi:"
@@ -342,7 +342,7 @@
     "message": "Salvestage see kausta"
   },
   "welcomeSaveBody": {
-    "message": "Klõpsake laienduse ikoonil, sisestage kausta nimi ja vajutage nuppu „{b}“."
+    "message": "Klõpsake laienduse ikoonil, valige kaust ja vajutage nuppu „{b}“."
   },
   "welcomeCta": {
     "message": "Sain aru"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Mis on uut"
   },
-  "whatsNewNestTitle": {
-    "message": "Alamkaustad mitmel tasemel"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Kaustad teie promptidele"
   },
-  "whatsNewNestBody": {
-    "message": "Kaustu saab nüüd pesastada kuni 4 tasemeni. Lohistage kaust teise peale või klõpsake enne salvestamist kaustal, et salvestada otse sinna."
+  "whatsNewPromptFoldersBody": {
+    "message": "Teie promptid on nüüd kaustades ja alamkaustades, täpselt nagu vestlused. Leiate need kaustast Üldine ja kinnitatud promptid kaustast Olulised. Kinnitage kaust, et see jääks üles."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabiilsem külgpaneel"
+  "whatsNewSaveFormTitle": {
+    "message": "Valige kaust salvestamisel"
   },
-  "whatsNewScrollBody": {
-    "message": "Külgpaneelil jäävad otsing ja lisamisnupud üles ning jalus alla: kerivad ainult kaustad ja promptid."
+  "whatsNewSaveFormBody": {
+    "message": "Sisestage pealkiri ja valige soovitustest olemasolev kaust või jätke väli tühjaks, et salvestada kausta Üldine. Lisamisnupu kõrval olev kaustanupp loob kaustu ja alamkaustu."
   },
-  "whatsNewHoverTitle": {
-    "message": "Kergem välimus"
+  "whatsNewPromptSyncTitle": {
+    "message": "Teie kaustad ja pealkirjad igal pool"
   },
-  "whatsNewHoverBody": {
-    "message": "Kaustade, vestluste ja promptide kõrval olevad ikoonid ilmuvad nüüd, kui kursor nende kohal peatub, ja hääbuvad, kui see eemaldub."
+  "whatsNewPromptSyncBody": {
+    "message": "Kaustad ja promptide pealkirjad sünkroonitakse nüüd alati. Promptide tekst sünkroonitakse ainult nendes brauserites, kus selle jaluses sisse lülitate."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klõps: kasuta viimast vahekaarti"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Ava külgpaneelil"
+  },
+  "promptFolderImportant": {
+    "message": "Olulised"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "See kaust sisaldab prompte. Kas oled kindel, et soovid selle kustutada?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "See kaust, selle {count} alamkausta ja kõik nende promptid kustutatakse. Kas oled kindel?"
+  },
+  "errorFolderNotFound": {
+    "message": "Sellise nimega kausta pole. Valige see loendist või looge see kaustanupuga."
+  },
+  "promptBodyElsewhere": {
+    "message": "Selle prompti tekst on salvestatud teises brauseris. Kirjutage siia, et anda sellele selles brauseris tekst."
+  },
+  "syncConflictTitle": {
+    "message": "Mõned promptid erinevad pilves ja selles brauseris"
+  },
+  "syncConflictBody": {
+    "message": "Prompte, mille tekst on pilves ja selles brauseris erinev: {n}. Milline versioon alles jätta?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Pilve versioon (muudetud {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Selle brauseri versioon (muudetud {date})"
+  },
+  "syncConflictNever": {
+    "message": "teadmata kuupäev"
+  },
+  "untitledPrompt": {
+    "message": "Pealkirjata prompt"
   }
 }

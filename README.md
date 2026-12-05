@@ -86,8 +86,8 @@ A family of lightweight, multilingual browser extensions to **organize your AI c
 * ▶ **One-Click Injection:** Hit the play button on any saved prompt to inject it directly into the active AI tab’s input field — works across all supported platforms in AI Folders.
 * ⌨️ **Prompt Trigger with Live Suggestions:** Type `#` in any AI chat field to instantly see all your saved prompts, filtered in real time as you type. The extension name appears as a label above the suggestions. Use **↓ / ↑** to cycle through suggestions, press **Space** on a unique match to autocomplete, or on an exact match to inject. Matching is case-insensitive and strips leading emojis. *(AI Folders: all supported sites including local LLMs; Gemini Folders: Gemini only.)*
 * ✏️ **Inline Editing:** Click a prompt to expand and edit it directly. Changes auto-save after a short pause.
-* 📌 **Pin Important Prompts:** Pinned prompts stay at the top above a visual divider, independent of sort order.
-* ☁️ **Prompt Sync:** Enable cloud sync for your prompt library independently from folders.
+* 📂 **Prompt Folders:** Organize prompts into folders and sub-folders (up to 4 levels), exactly like conversations. Pin a folder to keep it above a visual divider.
+* ☁️ **Prompt Sync:** Prompt folders and titles always sync; whether the text of your prompts syncs too is set on each browser.
 
 ---
 
@@ -137,16 +137,16 @@ This project uses a Python build pipeline to generate browser-specific versions 
 3. **Via the extension:** Click the toolbar icon or press `Ctrl+Shift+1` (`Cmd+Shift+1` on Mac) to open the panel — or keep it docked in the side panel, where the title follows the active tab. The title is auto-detected. Expand the add panel (➕), select or create a folder, and hit **Save**.
 4. **Mobile sync:** Click `📱` in the footer to mirror your folders in browser bookmarks.
 5. **Reopen a conversation:** Click it to switch to the tab already showing it. `Ctrl+click` (`Cmd+click` on Mac) reuses the last tab instead of opening a new one; middle-click still opens a background tab.
-6. **Sub-folders:** Drag a folder onto another to nest it (up to 4 levels). To save straight into a sub-folder, click it first (the folder box fills with its path, e.g. `Work/Clients/Acme`), type a path yourself — missing levels are created — or pick it from the right-click menu. Press ⤴ to move a sub-folder up one level, or drag it anywhere outside a folder to bring it back to the top level.
+6. **Sub-folders:** Drag a folder onto another to nest it (up to 4 levels). To save straight into a sub-folder, click it first (the folder box fills with its path, e.g. `Work/Clients/Acme`), pick it from the suggestions, or from the right-click menu. Saving never creates a folder: use the folder button, which accepts a path (`Work/Clients`) to create a sub-folder. Press ⤴ to move a sub-folder up one level, or drag it anywhere outside a folder to bring it back to the top level.
 7. Drag & drop items, use checkboxes for bulk actions, open folders as Tab Groups, or pin favorites with 📌.
 
 ### Prompt Mode
 1. Click the **📝** side of the pill toggle to switch to Prompt Mode.
-2. **Save a prompt:** Click **➕ Add Prompt**, enter a title and text, hit **Save**.
+2. **Save a prompt:** Click **➕ Add Prompt**, enter a title, choose a folder (empty = General), type the text, hit **Save**.
 3. **Quick inject via trigger:** Type `#` to instantly see all your saved prompts, or keep typing to filter in real time. Use **↓ / ↑** to cycle through suggestions. Press **Space** on a unique match to autocomplete (suggestion panel stays stable), or on an exact match to inject. *(Perplexity, Meta AI, Baidu: suggestions disabled, type the exact prompt name and press Space.)*
 4. **Use a prompt via panel:** Click any saved prompt to expand it, then hit **▶** to inject it into the active AI tab.
 5. **New conversation:** *(AI Folders)* Use the per-service shortcut buttons in Prompt Mode (right-click the local-LLM button to set its URL). *(Gemini Folders)* Click 💬 to open a new Gemini conversation.
-6. Pin prompts with 📍, search and sort freely — all changes sync automatically.
+6. Create prompt folders with the folder button next to **➕ Add Prompt**, drag prompts between them, pin folders with 📍, search and sort freely.
 
 ---
 

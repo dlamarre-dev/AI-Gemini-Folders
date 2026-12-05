@@ -15,7 +15,7 @@
     "message": "بحث في المطالبات..."
   },
   "folderPlaceholder": {
-    "message": "اسم المجلد (مثال: مشاريع الكود)"
+    "message": "اختر مجلدًا…"
   },
   "chatPlaceholder": {
     "message": "عنوان المحادثة"
@@ -243,7 +243,7 @@
     "message": "اكتب مطالبتك هنا..."
   },
   "syncPromptsTooltip": {
-    "message": "مزامنة المطالبات"
+    "message": "مزامنة نص مطالباتك أيضًا. تتم مزامنة المجلدات والعناوين دائمًا."
   },
   "promptRenamePrompt": {
     "message": "اسم المطالبة الجديد:"
@@ -294,7 +294,7 @@
     "message": "احفظها في مجلد"
   },
   "welcomeSaveBody": {
-    "message": "انقر على أيقونة الإضافة، واكتب اسم مجلد، ثم اضغط على «{b}»."
+    "message": "انقر على أيقونة الإضافة، واختر مجلدًا، ثم اضغط على «{b}»."
   },
   "welcomeCta": {
     "message": "فهمت"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "ما الجديد"
   },
-  "whatsNewNestTitle": {
-    "message": "مجلدات فرعية على عدة مستويات"
+  "whatsNewPromptFoldersTitle": {
+    "message": "مجلدات لمطالباتك"
   },
-  "whatsNewNestBody": {
-    "message": "يمكن الآن تداخل المجلدات حتى 4 مستويات. اسحب مجلدًا إلى مجلد آخر، أو انقر على مجلد قبل الحفظ للحفظ فيه مباشرة."
+  "whatsNewPromptFoldersBody": {
+    "message": "أصبحت مطالباتك الآن في مجلدات ومجلدات فرعية، تمامًا مثل محادثاتك. ستجدها في «عام»، والمطالبات التي كنت قد ثبّتها في «مهم». ثبّت مجلدًا لإبقائه في الأعلى."
   },
-  "whatsNewScrollTitle": {
-    "message": "لوحة جانبية أكثر ثباتًا"
+  "whatsNewSaveFormTitle": {
+    "message": "اختر مجلدًا أثناء الحفظ"
   },
-  "whatsNewScrollBody": {
-    "message": "في اللوحة الجانبية، يبقى البحث وأزرار الإضافة في الأعلى والتذييل في الأسفل: لا يتم تمرير سوى المجلدات والمطالبات."
+  "whatsNewSaveFormBody": {
+    "message": "أدخل عنوانًا، ثم اختر مجلدًا موجودًا من الاقتراحات، أو اترك الحقل فارغًا للحفظ في «عام». ينشئ زر المجلد بجوار زر الإضافة مجلدات ومجلدات فرعية."
   },
-  "whatsNewHoverTitle": {
-    "message": "واجهة أخف"
+  "whatsNewPromptSyncTitle": {
+    "message": "مجلداتك وعناوينك في كل مكان"
   },
-  "whatsNewHoverBody": {
-    "message": "تظهر الآن الأيقونات بجانب المجلدات والمحادثات والمطالبات عندما يتوقف المؤشر عليها، وتتلاشى عندما يبتعد."
+  "whatsNewPromptSyncBody": {
+    "message": "تتم الآن مزامنة المجلدات وعناوين المطالبات دائمًا. أما نص مطالباتك فلا تتم مزامنته إلا في المتصفحات التي تفعّل فيها ذلك من التذييل."
   },
   "chatLinkReuseHint": {
     "message": "نقر مع {k}: إعادة استخدام آخر علامة تبويب"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "فتح في اللوحة الجانبية"
+  },
+  "promptFolderImportant": {
+    "message": "مهم"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "يحتوي هذا المجلد على مطالبات. هل أنت متأكد من حذفه؟"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "سيُحذف هذا المجلد و{count} من مجلداته الفرعية وجميع مطالباتها. هل أنت متأكد؟"
+  },
+  "errorFolderNotFound": {
+    "message": "لا يوجد مجلد بهذا الاسم. اختر واحدًا من القائمة، أو أنشئه باستخدام زر المجلد."
+  },
+  "promptBodyElsewhere": {
+    "message": "نص هذه المطالبة محفوظ في متصفح آخر. اكتب هنا لإضافة نص لها في هذا المتصفح."
+  },
+  "syncConflictTitle": {
+    "message": "بعض المطالبات تختلف بين السحابة وهذا المتصفح"
+  },
+  "syncConflictBody": {
+    "message": "عدد المطالبات التي يختلف نصها بين السحابة وهذا المتصفح: {n}. أي نسخة تريد الاحتفاظ بها؟"
+  },
+  "syncConflictUseCloud": {
+    "message": "نسخة السحابة (عُدّلت في {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "نسخة هذا المتصفح (عُدّلت في {date})"
+  },
+  "syncConflictNever": {
+    "message": "تاريخ غير معروف"
+  },
+  "untitledPrompt": {
+    "message": "مطالبة بلا عنوان"
   }
 }

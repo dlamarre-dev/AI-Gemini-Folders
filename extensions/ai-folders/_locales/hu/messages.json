@@ -15,7 +15,7 @@
     "message": "Prompt keresése..."
   },
   "folderPlaceholder": {
-    "message": "Mappa neve (pl. Kódprojektek)"
+    "message": "Válasszon mappát…"
   },
   "chatPlaceholder": {
     "message": "Beszélgetés címe"
@@ -237,7 +237,7 @@
     "message": "Írja ide a promptot..."
   },
   "syncPromptsTooltip": {
-    "message": "Promptok szinkronizálása"
+    "message": "A promptok szövegének szinkronizálása is. A mappák és a nevek mindig szinkronizálódnak."
   },
   "promptRenamePrompt": {
     "message": "Új promptnév:"
@@ -342,7 +342,7 @@
     "message": "Mentsd el egy mappába"
   },
   "welcomeSaveBody": {
-    "message": "Kattints a kiegészítő ikonjára, írj be egy mappanevet, és nyomd meg a {b} gombot."
+    "message": "Kattints a kiegészítő ikonjára, válassz egy mappát, és nyomd meg a {b} gombot."
   },
   "welcomeCta": {
     "message": "Értem"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Újdonságok"
   },
-  "whatsNewNestTitle": {
-    "message": "Almappák több szinten"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mappák a promptjaihoz"
   },
-  "whatsNewNestBody": {
-    "message": "A mappák mostantól legfeljebb 4 szintig ágyazhatók egymásba. Húzzon egy mappát egy másikra, vagy mentés előtt kattintson egy mappára, hogy közvetlenül abba mentsen."
+  "whatsNewPromptFoldersBody": {
+    "message": "Promptjai mostantól mappákban és almappákban vannak, akárcsak a beszélgetései. Az Általános mappában találja őket, a rögzítetteket pedig a Fontos mappában. Rögzítsen egy mappát, hogy a lista tetején maradjon."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilabb oldalpanel"
+  "whatsNewSaveFormTitle": {
+    "message": "Válasszon mappát mentéskor"
   },
-  "whatsNewScrollBody": {
-    "message": "Az oldalpanelen a keresés és a hozzáadás gombjai felül, a lábléc pedig alul marad: csak a mappák és a promptok görgethetők."
+  "whatsNewSaveFormBody": {
+    "message": "Adjon meg egy nevet, majd válasszon egy meglévő mappát a javaslatok közül, vagy hagyja üresen a mezőt, hogy az Általános mappába mentsen. A hozzáadás gomb melletti mappa gomb mappákat és almappákat hoz létre."
   },
-  "whatsNewHoverTitle": {
-    "message": "Letisztultabb megjelenés"
+  "whatsNewPromptSyncTitle": {
+    "message": "Mappái és promptnevei mindenhol"
   },
-  "whatsNewHoverBody": {
-    "message": "A mappák, beszélgetések és promptok melletti ikonok mostantól akkor jelennek meg, amikor a mutató elidőzik rajtuk, és elhalványulnak, amikor eltávolodik."
+  "whatsNewPromptSyncBody": {
+    "message": "A mappák és a promptok nevei mostantól mindig szinkronizálódnak. A promptok szövege csak azokban a böngészőkben szinkronizálódik, ahol ezt a láblécben bekapcsolja."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kattintás: az utolsó lap újrahasználata"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Megnyitás az oldalpanelen"
+  },
+  "promptFolderImportant": {
+    "message": "Fontos"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Ez a mappa promptokat tartalmaz. Biztosan törölni szeretné?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Ez a mappa, a(z) {count} almappája és azok összes promptja törlődik. Biztos benne?"
+  },
+  "errorFolderNotFound": {
+    "message": "Nincs ilyen nevű mappa. Válasszon egyet a listából, vagy hozza létre a mappa gombbal."
+  },
+  "promptBodyElsewhere": {
+    "message": "Ennek a promptnak a szövege egy másik böngészőben van mentve. Írjon ide, hogy ebben a böngészőben is legyen szövege."
+  },
+  "syncConflictTitle": {
+    "message": "Néhány prompt eltér a felhőben és ebben a böngészőben"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt szövege eltér a felhőben és ebben a böngészőben. Melyik változat maradjon meg?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Felhőbeli változat (módosítva: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "E böngésző változata (módosítva: {date})"
+  },
+  "syncConflictNever": {
+    "message": "ismeretlen dátum"
+  },
+  "untitledPrompt": {
+    "message": "Névtelen prompt"
   }
 }

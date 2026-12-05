@@ -36,8 +36,8 @@ Kører du en lokal AI-model (Ollama, LM Studio, Jan eller en anden)? Konfigurer 
 ▶ Indsætning med ét klik: Klik på afspilningsknappen (▶) på en gemt prompt for at indsætte den direkte i inputfeltet på den aktive AI.
 ✏️ Inline-redigering: Klik for at udvide en prompt og rediger teksten direkte. Ændringer gemmes automatisk efter en kort pause.
 🔀 Knapper til ny samtale: Start en ny samtale på en af de understøttede webtjenester direkte fra Prompt-tilstand — med ét tryk.
-☁️ Promptsynkronisering: Aktivér skysynkronisering for promptbiblioteket uafhængigt af mapper.
-📌 Fastgjorte prompts: Fastgør vigtige prompts øverst i biblioteket, adskilt fra resten med en visuel separator.
+☁️ Promptsynkronisering: Dine promptmapper og titler synkroniseres altid; vælg i hver browser, om teksten i dine prompts også skal synkroniseres.
+📂 Promptmapper: Organiser dine prompts i mapper og undermapper, ligesom dine samtaler. Fastgør dine vigtigste mapper, så de bliver øverst, adskilt fra resten med en visuel separator.
 ⌨️ Prompt-udløser med live-forslag: Skriv # i en vilkårlig AI-chats felt for straks at se alle dine gemte prompter — filtreret i realtid mens du skriver. Brug ↓/↑ til at navigere, tryk mellemrum på et unikt match for at autofuldføre, eller på et eksakt match for at injicere direkte.
 
 🛠️ HVORDAN VIRKER DET?
@@ -53,9 +53,9 @@ Genåbning: klik på en samtale for at skifte til den fane, der allerede viser d
 
 Promptvisning:
 Klik på 📝 på justeringsknappen øverst til højre i udvidelsen.
-Klik ➕ Tilføj prompt, indtast titel og tekst og gem.
+Klik ➕ Tilføj prompt, indtast en titel, vælg en mappe, skriv din tekst og gem.
 Brug af en prompt: udvid den og klik ▶ – den indsættes direkte i den aktive AI, klar til at sende.
-Fastgørelse af en prompt: klik 📍 – den flyttes øverst på listen og er altid let at finde.
+Fastgørelse af en mappe: klik 📍 – den flyttes øverst på listen og er altid let at finde.
 Prompt-udløser: Skriv # for straks at se alle dine gemte prompter, eller fortsæt med at skrive for at filtrere i realtid. Tryk mellemrum på et unikt match for at autofuldføre, eller på et eksakt match for at injicere.
 
 🔒 PRIVATLIV OG SIKKERHED

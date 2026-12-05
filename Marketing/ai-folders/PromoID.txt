@@ -36,8 +36,8 @@ Menjalankan model AI lokal (Ollama, LM Studio, Jan, atau lainnya)? Konfigurasika
 ▶ Injeksi Satu Klik: Tidak perlu lagi salin-tempel. Klik tombol putar (▶) pada prompt mana pun untuk menyuntikkannya langsung ke kolom input AI aktif.
 ✏️ Pengeditan di Tempat: Klik prompt untuk meluaskannya dan edit teks langsung. Perubahan otomatis tersimpan setelah jeda singkat dan urutan pengurutan diperbarui sesuai.
 🔀 Tombol Percakapan Baru: Mulai percakapan baru di salah satu layanan web yang didukung langsung dari Mode Prompt — dengan satu ketukan.
-☁️ Sinkronisasi Prompt: Aktifkan sinkronisasi cloud untuk perpustakaan prompt Anda secara independen dari folder Anda.
-📌 Prompt yang Disematkan: Sematkan prompt penting Anda dengan satu klik agar tetap di bagian atas perpustakaan, dipisahkan dari yang lain oleh pemisah visual.
+☁️ Sinkronisasi Prompt: Folder dan judul prompt Anda selalu disinkronkan; pilih di setiap browser apakah teks prompt Anda juga ikut disinkronkan.
+📂 Folder Prompt: Atur prompt Anda ke dalam folder dan subfolder, sama seperti percakapan Anda. Sematkan folder penting Anda agar tetap di bagian atas, dipisahkan dari yang lain oleh pemisah visual.
 ⌨️ Pemicu Prompt dengan Saran Langsung: Ketik # di kolom chat AI mana pun untuk langsung melihat semua prompt tersimpan Anda — difilter secara real time saat Anda mengetik. Gunakan ↓/↑ untuk navigasi, tekan Spasi pada kecocokan unik untuk pelengkapan otomatis, atau pada kecocokan tepat untuk menyisipkan langsung.
 
 🛠️ CARA KERJANYA?
@@ -53,9 +53,9 @@ Membuka kembali: klik percakapan untuk beralih ke tab yang sudah menampilkannya;
 
 Mode Prompt:
 Klik 📝 pada tombol sakelar di kanan atas ekstensi.
-Klik ➕ Tambah Prompt, masukkan judul dan teks Anda, lalu simpan.
+Klik ➕ Tambah Prompt, masukkan judul, pilih folder, ketik teks Anda, lalu simpan.
 Untuk menggunakan prompt: luaskan dan klik ▶ — langsung disuntikkan ke AI aktif, siap dikirim.
-Untuk menyematkan prompt: klik 📍 — naik ke bagian atas daftar dan tetap mudah dijangkau.
+Untuk menyematkan folder: klik 📍 — naik ke bagian atas daftar.
 Pemicu Prompt: Ketik # untuk langsung melihat semua prompt tersimpan Anda, atau lanjutkan mengetik untuk memfilter secara real time. Tekan Spasi pada kecocokan unik untuk pelengkapan otomatis, atau pada kecocokan tepat untuk menyisipkan.
 
 🔒 PRIVASI & KEAMANAN

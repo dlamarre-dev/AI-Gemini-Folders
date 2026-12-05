@@ -72,12 +72,16 @@ describe('live refresh of the library', () => {
     expect(window.touchesLibrary({ fdc0: {} })).toBe(true);
     expect(window.touchesLibrary({ fdcN: {} })).toBe(true);
     expect(window.touchesLibrary({ pdc3: {} })).toBe(true);
+    expect(window.touchesLibrary({ ptc0: {} })).toBe(true);
+    expect(window.touchesLibrary({ pbcN: {} })).toBe(true);
     expect(window.touchesLibrary({ folderParents: {} })).toBe(true);
-    expect(window.touchesLibrary({ promptsDataCompressed: {} })).toBe(true);
+    expect(window.touchesLibrary({ promptBodiesCompressed: {} })).toBe(true);
+    expect(window.touchesLibrary({ syncPromptBodies: {} })).toBe(true);
     // Written by the panel itself on every chevron click: re-rendering on these
     // would loop.
     expect(window.touchesLibrary({ openFolders: {} })).toBe(false);
     expect(window.touchesLibrary({ openPrompts: {} })).toBe(false);
+    expect(window.touchesLibrary({ openPromptFolders: {} })).toBe(false);
     expect(window.touchesLibrary({ usageStats: {} })).toBe(false);
   });
 

@@ -15,7 +15,7 @@
     "message": "搜索提示词..."
   },
   "folderPlaceholder": {
-    "message": "文件夹名称 (例如: 代码项目)"
+    "message": "选择文件夹…"
   },
   "chatPlaceholder": {
     "message": "对话标题"
@@ -237,7 +237,7 @@
     "message": "在此输入提示词..."
   },
   "syncPromptsTooltip": {
-    "message": "同步提示词"
+    "message": "同时同步提示词的文本。文件夹和标题始终同步。"
   },
   "promptRenamePrompt": {
     "message": "新提示词名称:"
@@ -342,7 +342,7 @@
     "message": "保存到文件夹"
   },
   "welcomeSaveBody": {
-    "message": "点击扩展图标，输入文件夹名称，然后按「{b}」。"
+    "message": "点击扩展图标，选择文件夹，然后按「{b}」。"
   },
   "welcomeCta": {
     "message": "明白了"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "新功能"
   },
-  "whatsNewNestTitle": {
-    "message": "多层子文件夹"
+  "whatsNewPromptFoldersTitle": {
+    "message": "为提示词分文件夹"
   },
-  "whatsNewNestBody": {
-    "message": "文件夹现在最多可嵌套 4 层。将一个文件夹拖到另一个文件夹上，或在保存前点击某个文件夹即可直接保存到其中。"
+  "whatsNewPromptFoldersBody": {
+    "message": "您的提示词现在像对话一样存放在文件夹和子文件夹中。您可以在“常规”中找到它们，之前置顶的提示词则在“重要”中。置顶文件夹即可让它保持在顶部。"
   },
-  "whatsNewScrollTitle": {
-    "message": "更稳定的侧边栏"
+  "whatsNewSaveFormTitle": {
+    "message": "保存时选择文件夹"
   },
-  "whatsNewScrollBody": {
-    "message": "在侧边栏中，搜索框和添加按钮固定在顶部，页脚固定在底部：只有文件夹和提示词会滚动。"
+  "whatsNewSaveFormBody": {
+    "message": "输入标题，然后从建议中选择一个现有文件夹，或将该字段留空以保存到“常规”。添加按钮旁边的文件夹按钮可创建文件夹和子文件夹。"
   },
-  "whatsNewHoverTitle": {
-    "message": "更清爽的界面"
+  "whatsNewPromptSyncTitle": {
+    "message": "文件夹和标题，随处可用"
   },
-  "whatsNewHoverBody": {
-    "message": "文件夹、对话和提示词旁的图标现在会在指针停留时显示，移开后渐渐隐去。"
+  "whatsNewPromptSyncBody": {
+    "message": "文件夹和提示词标题现在始终同步。提示词的文本仅在您从页脚开启此功能的浏览器上同步。"
   },
   "chatLinkReuseHint": {
     "message": "{k} + 点击：复用上一个标签页"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "在侧边栏中打开"
+  },
+  "promptFolderImportant": {
+    "message": "重要"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "此文件夹包含提示词。您确定要删除它吗？"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "此文件夹、其 {count} 个子文件夹及其中的所有提示词都将被删除。确定吗？"
+  },
+  "errorFolderNotFound": {
+    "message": "没有该名称的文件夹。请从列表中选择，或使用文件夹按钮创建。"
+  },
+  "promptBodyElsewhere": {
+    "message": "此提示词的文本保存在另一个浏览器中。在此输入即可在本浏览器中为其添加文本。"
+  },
+  "syncConflictTitle": {
+    "message": "部分提示词在云端与此浏览器中不一致"
+  },
+  "syncConflictBody": {
+    "message": "{n} 个提示词在云端与此浏览器中的文本不同。要保留哪个版本？"
+  },
+  "syncConflictUseCloud": {
+    "message": "云端版本（修改于 {date}）"
+  },
+  "syncConflictUseLocal": {
+    "message": "此浏览器的版本（修改于 {date}）"
+  },
+  "syncConflictNever": {
+    "message": "未知日期"
+  },
+  "untitledPrompt": {
+    "message": "无标题提示词"
   }
 }

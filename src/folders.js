@@ -4,7 +4,7 @@
 // dragover by spec, so the payload cannot be inspected while deciding whether a
 // drop target should light up — this is read instead. The popup is a single
 // document, so one module-level value is enough.
-let dragState = { kind: null, folder: null };
+let dragState = { kind: null, folder: null, store: null };
 let globalDragWired = false;
 
 // The way out of a folder is the whole popup: anywhere that is not a specific
@@ -36,10 +36,102 @@ function wireGlobalDragHandlers() {
   });
 
   document.addEventListener('dragend', () => {
-    dragState = { kind: null, folder: null };
+    dragState = { kind: null, folder: null, store: null };
     document.body.classList.remove('drop-to-root');
   });
 }
+
+// ---------------------------------------------------------------------------
+// Folder stores
+//
+// The folder tree — nesting, pins, the dotted divider, rename, delete, drag &
+// drop, lazy filling — is the same for conversations and for prompts (4.9.0 /
+// 1.10.0). What differs is where the tree is stored and what a row is, and
+// that is all a store describes:
+//   listId / noResultsId / searchInputId / folderInputId   the DOM it renders into
+//   load(cb)            → cb(state): { folders, parents, pinned, sortPref, open, … }
+//   save(state, changes, cb)  changes: { folders?, parents?, pinned?, open? }
+//   render(open, term)  re-render the whole list
+//   buildRows(folderName, entries, rowCtx) → DocumentFragment
+//   entryMatches(entry, needle)  search
+//   dropEntry(payload, targetFolder)  a row dropped on a folder
+//   rowKind             the `kind` of a row's drag payload
+//   tabGroups           offer "open as tab group"
+//   deleteConfirm()     the "folder is not empty" question
+//   deleteConfirmSub(n) the same, when n sub-folders go with it
+//   emptyState()        element shown when there is no folder at all
+// Every action below takes its store last and defaults to conversations, which
+// is what they were before the prompt tree existed.
+// ---------------------------------------------------------------------------
+
+const storageFullAlert = () => window.showCustomModal({
+  title: chrome.i18n.getMessage("storageFullError") || 'Storage full — not saved.', type: 'alert', icon: 'warning',
+});
+
+const currentSearchTerm = (store) => {
+  const searchInput = document.getElementById(store.searchInputId);
+  return ((searchInput && searchInput.value) || "").toLowerCase();
+};
+
+const CONVERSATIONS = {
+  kind: 'conversations',
+  listId: 'folderList',
+  noResultsId: 'noResults',
+  searchInputId: 'searchInput',
+  folderInputId: 'folderName',
+  rowKind: 'chat',
+  tabGroups: true,
+  load(cb) {
+    loadData({ folders: {}, pinnedFolders: [], sortPref: 'dateDesc', openFolders: [], folderParents: {} }, (data) => {
+      cb({
+        folders: data.folders,
+        parents: data.folderParents || {},
+        pinned: data.pinnedFolders || [],
+        sortPref: data.sortPref,
+        open: data.openFolders || [],
+      });
+    });
+  },
+  // Only the keys that changed are written: a pin must not rewrite every
+  // conversation (and rebuild the bookmark mirror) just to move one name.
+  save(state, changes, cb) {
+    const out = {};
+    if (changes.folders) out.folders = changes.folders;
+    if (changes.parents) out.folderParents = changes.parents;
+    if (changes.pinned) out.pinnedFolders = changes.pinned;
+    if (changes.open) out.openFolders = changes.open;
+    saveData(out, cb);
+  },
+  render(open, term) { displayFolders(open, term); },
+  buildRows(folderName, chats, rowCtx) { return buildChatRows(folderName, chats, rowCtx); },
+  entryMatches(chat, needle) { return (chat.title || '').toLowerCase().includes(needle); },
+  dropEntry(payload, targetFolder) {
+    const { sourceFolder, chatUrl } = payload;
+    if (sourceFolder === targetFolder) return;
+    moveChat(sourceFolder, targetFolder, chatUrl);
+  },
+  deleteConfirm() {
+    return chrome.i18n.getMessage("confirmDeleteFolder")
+      || "This folder contains conversations. Are you sure you want to delete it?";
+  },
+  deleteConfirmSub(count) {
+    return (chrome.i18n.getMessage("confirmDeleteFolderSub")
+      || "This folder, its {count} sub-folder(s) and all their conversations will be deleted. Are you sure?")
+      .replace("{count}", count);
+  },
+  emptyState() {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    const emptyIcon = document.createElement('div');
+    emptyIcon.className = 'empty-state-icon';
+    emptyIcon.appendChild(icon('folderEmpty', 32));
+    const msg = document.createElement('div');
+    msg.textContent = chrome.i18n.getMessage('emptyFoldersHint')
+      || 'No folders yet — open a conversation on a supported AI site and save it with + or the right-click menu.';
+    empty.append(emptyIcon, msg);
+    return empty;
+  },
+};
 
 // onRendered (optional) runs once the list is in the DOM — the popup uses it to
 // hold back work its first frame does not need (see afterFirstRender, ui.js).
@@ -48,30 +140,31 @@ function displayFolders(openFoldersArg = [], searchTerm = "", onRendered) {
   // mode: any render counts, including one made while Prompt mode was showing
   // (an import, a save), or that visit would build it a second time.
   window.foldersRendered = true;
-  const folderList = document.getElementById('folderList');
-  const noResultsDiv = document.getElementById('noResults');
-  const folderNameInput = document.getElementById('folderName');
-  const searchInput = document.getElementById('searchInput');
+  renderFolderTree(CONVERSATIONS, openFoldersArg, searchTerm, onRendered);
+}
+
+function renderFolderTree(store, openFoldersArg = [], searchTerm = "", onRendered) {
+  const folderList = document.getElementById(store.listId);
+  const noResultsDiv = document.getElementById(store.noResultsId);
+  const searchInput = document.getElementById(store.searchInputId);
 
   let openFolders = [];
   if (typeof openFoldersArg === 'string') openFolders = [openFoldersArg];
   else if (Array.isArray(openFoldersArg)) openFolders = openFoldersArg;
-  
-  loadData({ folders: {}, pinnedFolders: [], sortPref: 'dateDesc', openFolders: [], folderParents: {} }, (data) => {
+
+  store.load((state) => {
     folderList.textContent = "";
-    const folders = data.folders;
-    const folderParents = data.folderParents || {};
-    const pinnedFolders = data.pinnedFolders;
-    const sortPref = data.sortPref;
+    const { folders, parents: folderParents, pinned: pinnedFolders, sortPref } = state;
     let hasResults = false;
 
     // Everything one folder card needs, so buildFolderElement can recurse into
     // sub-folders without re-reading storage or re-deriving the tree.
     const ctx = {
+      store, state,
       folders, folderParents, pinnedFolders, sortPref, searchTerm,
       openFolders,
-      savedOpenFolders: data.openFolders, // Memorized state of open folders
-      folderNameInput, searchInput,
+      savedOpenFolders: state.open || [], // Memorized state of open folders
+      searchInput,
     };
 
     // Only root folders are laid out here; a sub-folder is rendered by its
@@ -101,20 +194,13 @@ function displayFolders(openFoldersArg = [], searchTerm = "", onRendered) {
       folderList.appendChild(folderDiv);
     });
 
-    noResultsDiv.style.display = (searchTerm && !hasResults) ? 'block' : 'none';
+    if (noResultsDiv) noResultsDiv.style.display = (searchTerm && !hasResults) ? 'block' : 'none';
+    else if (searchTerm && !hasResults && store.searchMiss) folderList.appendChild(store.searchMiss());
 
     // First-run empty state: no folders at all (distinct from a search miss).
     if (!searchTerm && Object.keys(folders).length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-state';
-      const emptyIcon = document.createElement('div');
-      emptyIcon.className = 'empty-state-icon';
-      emptyIcon.appendChild(icon('folderEmpty', 32));
-      const msg = document.createElement('div');
-      msg.textContent = chrome.i18n.getMessage('emptyFoldersHint')
-        || 'No folders yet — open a conversation on a supported AI site and save it with + or the right-click menu.';
-      empty.append(emptyIcon, msg);
-      folderList.appendChild(empty);
+      const empty = store.emptyState();
+      if (empty) folderList.appendChild(empty);
     }
     if (onRendered) onRendered();
   });
@@ -128,12 +214,13 @@ function displayFolders(openFoldersArg = [], searchTerm = "", onRendered) {
 // places a folder deeper than that anyway, so nothing can be lost by the cut.
 function buildFolderElement(folderName, ctx, depth = 1) {
   const isChild = depth > 1;
-  const { folders, folderParents, pinnedFolders, sortPref, searchTerm,
-    savedOpenFolders, openFolders, folderNameInput, searchInput } = ctx;
+  const { store, folders, folderParents, pinnedFolders, sortPref, searchTerm,
+    savedOpenFolders, openFolders } = ctx;
 
   if (!Array.isArray(folders[folderName])) return null;
 
-  const searchState = folderSearchState(folders, folderParents, folderName, searchTerm);
+  const searchState = folderSearchState(folders, folderParents, folderName, searchTerm,
+    (entry, needle) => store.entryMatches(entry, needle));
   if (!searchState.show) return null;
   // The folder itself matched (or its parent did): show all of its conversations,
   // not just the matching ones.
@@ -167,6 +254,9 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     if (folderDiv.classList.contains('is-source-folder')) return;
     // getData() is empty during dragover by spec, so the hover feedback reads
     // the module-level drag state instead of the payload.
+    // A drag from the other tree (a prompt folder over a conversation folder)
+    // has nothing to land here.
+    if (dragState.store && dragState.store !== store) return;
     if (dragState.kind === 'folder') {
       const verdict = canNestFolder(folders, folderParents, dragState.folder, folderName);
       folderDiv.classList.toggle('drag-over', verdict.ok);
@@ -190,14 +280,15 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     if (!dragData) return;
     // A payload with no `kind` is a conversation: that is what the previous
     // version sent, and a drag can outlive a re-render.
-    const payload = JSON.parse(dragData);
+    let payload;
+    try { payload = JSON.parse(dragData); } catch { return; }
+    if (dragState.store && dragState.store !== store) return;
     if (payload.kind === 'folder') {
-      nestFolder(payload.sourceFolder, folderName);
+      nestFolder(payload.sourceFolder, folderName, store);
       return;
     }
-    const { sourceFolder, chatUrl } = payload;
-    if (sourceFolder === folderName) return;
-    moveChat(sourceFolder, folderName, chatUrl);
+    if ((payload.kind || 'chat') !== store.rowKind) return;
+    store.dropEntry(payload, folderName);
   });
 
   const folderHeader = document.createElement('div');
@@ -245,7 +336,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     unnestBtn.title = chrome.i18n.getMessage("btnUnnestFolder") || "Move out of its folder";
     unnestBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      liftFolder(folderName);
+      liftFolder(folderName, store);
     });
     actionsDiv.appendChild(unnestBtn);
   } else {
@@ -255,12 +346,12 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     pinBtn.title = chrome.i18n.getMessage(isPinned ? "btnUnpin" : "btnPin");
     pinBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      togglePin(folderName);
+      togglePin(folderName, store);
     });
     actionsDiv.appendChild(pinBtn);
   }
 
-  if (!isEmpty) {
+  if (!isEmpty && store.tabGroups) {
     const openGroupBtn = document.createElement('button');
     openGroupBtn.className = 'action-btn open-group-btn';
     setIcon(openGroupBtn, 'tabs');
@@ -280,7 +371,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
   editFolderBtn.title = chrome.i18n.getMessage("btnRenameFolder");
   editFolderBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    renameFolder(folderName);
+    renameFolder(folderName, store);
   });
   actionsDiv.appendChild(editFolderBtn);
 
@@ -295,31 +386,25 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     // the user cannot see from the header.
     if (descendantCount > 0) {
       const isSure = await window.showCustomModal({
-        title: (chrome.i18n.getMessage("confirmDeleteFolderSub")
-          || "This folder, its {count} sub-folder(s) and all their conversations will be deleted. Are you sure?")
-          .replace("{count}", descendantCount),
+        title: store.deleteConfirmSub(descendantCount),
         type: 'confirm'
       });
       if (!isSure) return;
     } else if (chats.length > 0) {
-      const isSure = await window.showCustomModal({
-        title: chrome.i18n.getMessage("confirmDeleteFolder") || "This folder contains conversations. Are you sure you want to delete it?",
-        type: 'confirm'
-      });
+      const isSure = await window.showCustomModal({ title: store.deleteConfirm(), type: 'confirm' });
       if (!isSure) return;
     }
-    loadData({ folders: {}, pinnedFolders: [], folderParents: {} }, (data) => {
-      const parents = data.folderParents || {};
-      const doomed = folderSubtreeNames(data.folders, parents, folderName);
-      doomed.forEach(name => { delete data.folders[name]; });
-      const updatedPinned = data.pinnedFolders.filter(name => !doomed.includes(name));
-      saveData({
-        folders: data.folders,
-        pinnedFolders: updatedPinned,
-        folderParents: pruneFolderParents(data.folders, parents),
+    store.load((state) => {
+      const nextFolders = Object.assign({}, state.folders);
+      const doomed = folderSubtreeNames(nextFolders, state.parents, folderName);
+      doomed.forEach(name => { delete nextFolders[name]; });
+      store.save(state, {
+        folders: nextFolders,
+        pinned: state.pinned.filter(name => !doomed.includes(name)),
+        parents: pruneFolderParents(nextFolders, state.parents),
       }, (err) => {
-        if (err) { window.showCustomModal({ title: chrome.i18n.getMessage("storageFullError") || 'Storage full — not saved.', type: 'alert', icon: 'warning' }); displayFolders(); return; }
-        displayFolders(null, searchInput ? searchInput.value.toLowerCase() : "");
+        if (err) { storageFullAlert(); store.render(); return; }
+        store.render(null, currentSearchTerm(store));
       });
     });
   });
@@ -357,7 +442,11 @@ function buildFolderElement(folderName, ctx, depth = 1) {
   let fillContent = null;
 
   const toggleFolder = () => {
-    folderNameInput.value = folderDisplayPath(folders, folderParents, folderName);
+    // Clicking a folder names it as the destination of the next save.
+    const folderNameInput = document.getElementById(store.folderInputId);
+    if (folderNameInput) folderNameInput.value = folderDisplayPath(folders, folderParents, folderName);
+    window.lastClickedFolder = window.lastClickedFolder || {};
+    window.lastClickedFolder[store.kind] = folderName;
     const isCurrentlyOpen = folderContent.style.display === 'block';
     if (!isCurrentlyOpen && fillContent) { fillContent(); fillContent = null; }
     folderContent.style.display = isCurrentlyOpen ? 'none' : 'block';
@@ -368,8 +457,8 @@ function buildFolderElement(folderName, ctx, depth = 1) {
 
     // Save new state in Chrome Sync only if not searching
     if (!searchTerm) {
-      loadData({ openFolders: [] }, (storageData) => {
-        let currentOpen = storageData.openFolders;
+      store.load((state) => {
+        let currentOpen = state.open.slice();
         if (isCurrentlyOpen) {
           // Close it: remove from the list
           currentOpen = currentOpen.filter(name => name !== folderName);
@@ -377,7 +466,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
           // Open it: add to the list
           if (!currentOpen.includes(folderName)) currentOpen.push(folderName);
         }
-        saveData({ openFolders: currentOpen });
+        store.save(state, { open: currentOpen });
       });
     }
   };
@@ -400,7 +489,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
       return;
     }
     e.stopPropagation();
-    dragState = { kind: 'folder', folder: folderName };
+    dragState = { kind: 'folder', folder: folderName, store };
     folderDiv.classList.add('dragging-folder', 'is-source-folder');
     // NOT `is-dragging`: that class neutralizes pointer events on every
     // descendant of a .folder, and the header being dragged is one of them —
@@ -414,7 +503,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     e.dataTransfer.effectAllowed = 'move';
   });
   folderHeader.addEventListener('dragend', () => {
-    dragState = { kind: null, folder: null };
+    dragState = { kind: null, folder: null, store: null };
     folderDiv.classList.remove('dragging-folder', 'is-source-folder');
     document.body.classList.remove('is-dragging-folder', 'is-dragging-subfolder');
   });
@@ -426,11 +515,50 @@ function buildFolderElement(folderName, ctx, depth = 1) {
   // Rows go to a fragment that is put in FRONT of the sub-folders, so a late
   // fill lands where an immediate one would have.
   const buildChats = () => {
-    const rows = document.createDocumentFragment();
-    chats.forEach((chat, index) => {
-      if (searchTerm && !chat.title.toLowerCase().includes(searchTerm) && !folderMatches) return;
+    const visible = (searchTerm && !folderMatches)
+      ? chats.filter(entry => store.entryMatches(entry, searchTerm)) : chats;
+    appendedChatsCount = visible.length;
+    folderContent.prepend(store.buildRows(folderName, visible, { folderDiv, ctx }));
+  };
 
-      appendedChatsCount++;
+  // Sub-folders come after the conversations, indented inside the parent.
+  childNames.forEach((childName) => {
+    const childDiv = buildFolderElement(childName, ctx, depth + 1);
+    if (!childDiv) return;   // filtered out by the search term
+    appendedChildCount++;
+    folderContent.appendChild(childDiv);
+  });
+
+  if (isFolderOpen) {
+    buildChats();
+  } else {
+    // Closed means no search term (a search opens every folder it shows), so
+    // no conversation is filtered and the count is known without building.
+    fillContent = buildChats;
+    appendedChatsCount = chats.length;
+  }
+
+  // Chevron and content area are decided from the SAME counts, so a folder
+  // can never advertise something to expand that was filtered away.
+  hasExpandable = appendedChatsCount > 0 || appendedChildCount > 0;
+  if (hasExpandable) {
+    const chevron = document.createElement('span');
+    chevron.className = 'folder-chevron';
+    chevron.appendChild(icon('chevron'));
+    leftPart.prepend(chevron);
+    folderDiv.classList.toggle('is-open', isFolderOpen);
+    folderHeader.setAttribute('aria-expanded', String(isFolderOpen));
+  }
+
+  folderDiv.appendChild(folderHeader);
+  if (hasExpandable) folderDiv.appendChild(folderContent);
+  return folderDiv;
+}
+
+// The conversation rows of one folder (already filtered and sorted).
+function buildChatRows(folderName, chats, { folderDiv }) {
+  const rows = document.createDocumentFragment();
+  chats.forEach((chat) => {
       const chatItem = document.createElement('div');
       chatItem.className = 'chat-item';
 
@@ -465,7 +593,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
         chatItem.classList.add('dragging');
         document.body.classList.add('is-dragging');
         folderDiv.classList.add('is-source-folder');
-        dragState = { kind: 'chat', folder: folderName };
+        dragState = { kind: 'chat', folder: folderName, store: CONVERSATIONS };
         const dataToTransfer = JSON.stringify({ kind: 'chat', sourceFolder: folderName, chatUrl: chat.url });
         e.dataTransfer.setData('text/plain', dataToTransfer);
         e.dataTransfer.effectAllowed = 'move';
@@ -475,7 +603,7 @@ function buildFolderElement(folderName, ctx, depth = 1) {
         chatItem.classList.remove('dragging');
         document.body.classList.remove('is-dragging');
         folderDiv.classList.remove('is-source-folder');
-        dragState = { kind: null, folder: null };
+        dragState = { kind: null, folder: null, store: null };
       });
 
       // Allow extensions to decorate chat items with site-specific colors and logos.
@@ -554,42 +682,9 @@ function buildFolderElement(folderName, ctx, depth = 1) {
       chatItem.appendChild(link);
       chatItem.appendChild(chatActionsDiv);
       rows.appendChild(chatItem);
-    });
-    folderContent.prepend(rows);
-  };
-
-  // Sub-folders come after the conversations, indented inside the parent.
-  childNames.forEach((childName) => {
-    const childDiv = buildFolderElement(childName, ctx, depth + 1);
-    if (!childDiv) return;   // filtered out by the search term
-    appendedChildCount++;
-    folderContent.appendChild(childDiv);
   });
+  return rows;
 
-  if (isFolderOpen) {
-    buildChats();
-  } else {
-    // Closed means no search term (a search opens every folder it shows), so
-    // no conversation is filtered and the count is known without building.
-    fillContent = buildChats;
-    appendedChatsCount = chats.length;
-  }
-
-  // Chevron and content area are decided from the SAME counts, so a folder
-  // can never advertise something to expand that was filtered away.
-  hasExpandable = appendedChatsCount > 0 || appendedChildCount > 0;
-  if (hasExpandable) {
-    const chevron = document.createElement('span');
-    chevron.className = 'folder-chevron';
-    chevron.appendChild(icon('chevron'));
-    leftPart.prepend(chevron);
-    folderDiv.classList.toggle('is-open', isFolderOpen);
-    folderHeader.setAttribute('aria-expanded', String(isFolderOpen));
-  }
-
-  folderDiv.appendChild(folderHeader);
-  if (hasExpandable) folderDiv.appendChild(folderContent);
-  return folderDiv;
 }
 
 // Re-render with the current search term, keeping whatever is open.
@@ -689,8 +784,9 @@ function dropFolderAtRoot(e) {
   e.preventDefault();
   const dragData = e.dataTransfer.getData('text/plain');
   if (!dragData) return;
-  const payload = JSON.parse(dragData);
-  if (payload.kind === 'folder') unnestFolder(payload.sourceFolder);
+  let payload;
+  try { payload = JSON.parse(dragData); } catch { return; }
+  if (payload.kind === 'folder') unnestFolder(payload.sourceFolder, dragState.store || CONVERSATIONS);
 }
 
 // Which folders are expanded right now, read back from the DOM.
@@ -698,9 +794,11 @@ function dropFolderAtRoot(e) {
 // `:scope >` matters: .folder now nests, so a plain '.folder-content' lookup
 // would happily return a SUB-folder's content area and report the parent's state
 // from it.
-function collectOpenFolders() {
+function collectOpenFolders(store = CONVERSATIONS) {
   const open = [];
-  document.querySelectorAll('.folder').forEach(folder => {
+  // Scoped to this store's list: both trees are in the popup document at once.
+  const list = document.getElementById(store.listId) || document;
+  list.querySelectorAll('.folder').forEach(folder => {
     const content = folder.querySelector(':scope > .folder-content');
     if (content && content.style.display === 'block') {
       open.push(folder.dataset.folderName);
@@ -711,10 +809,9 @@ function collectOpenFolders() {
 
 // Drop a folder into another one. The whole validity question lives in
 // canNestFolder (utils.js); this only persists the answer.
-function nestFolder(childName, parentName) {
-  loadData({ folders: {}, folderParents: {}, openFolders: [] }, (data) => {
-    const folders = data.folders;
-    const parents = data.folderParents || {};
+function nestFolder(childName, parentName, store = CONVERSATIONS) {
+  store.load((state) => {
+    const { folders, parents } = state;
     const verdict = canNestFolder(folders, parents, childName, parentName);
     if (!verdict.ok) {
       // 'self' and 'already' are no-ops the user did not really ask for; only a
@@ -731,20 +828,19 @@ function nestFolder(childName, parentName) {
       return;
     }
 
-    const openFolders = collectOpenFolders();
+    const openFolders = collectOpenFolders(store);
     // The new parent and everything above it must be open, or the folder the
     // user just dragged disappears.
     for (const name of folderOpenPath(folders, parents, parentName)) {
       if (!openFolders.includes(name)) openFolders.push(name);
     }
 
-    saveData({
-      folderParents: pruneFolderParents(folders, withFolderParent(parents, childName, parentName)),
-      openFolders,
+    store.save(state, {
+      parents: pruneFolderParents(folders, withFolderParent(parents, childName, parentName)),
+      open: openFolders,
     }, (err) => {
-      if (err) { window.showCustomModal({ title: chrome.i18n.getMessage("storageFullError") || 'Storage full — not saved.', type: 'alert', icon: 'warning' }); return; }
-      const searchInput = document.getElementById('searchInput');
-      displayFolders(openFolders, searchInput ? searchInput.value.toLowerCase() : "");
+      if (err) { storageFullAlert(); return; }
+      store.render(openFolders, currentSearchTerm(store));
     });
   });
 }
@@ -758,67 +854,106 @@ function nestTooDeepMessage() {
 
 // Back to the top level (a drop outside every folder). A pin that was set before
 // the folder was nested becomes live again here, because nothing ever removed it.
-function unnestFolder(childName) {
-  moveFolderUnder(childName, () => null);
+function unnestFolder(childName, store = CONVERSATIONS) {
+  moveFolderUnder(childName, () => null, store);
 }
 
 // One level up: under the grandparent, or the top level when there is none.
 // That is the level-up button. Always valid — a subtree that fitted lower fits higher.
-function liftFolder(childName) {
-  moveFolderUnder(childName, (folders, parents, parent) => getFolderParent(folders, parents, parent));
+function liftFolder(childName, store = CONVERSATIONS) {
+  moveFolderUnder(childName, (folders, parents, parent) => getFolderParent(folders, parents, parent), store);
 }
 
-function moveFolderUnder(childName, pickTarget) {
-  loadData({ folders: {}, folderParents: {} }, (data) => {
-    const folders = data.folders;
-    const parents = data.folderParents || {};
+function moveFolderUnder(childName, pickTarget, store = CONVERSATIONS) {
+  store.load((state) => {
+    const { folders, parents } = state;
     const parent = getFolderParent(folders, parents, childName);
     if (parent === null) return;
     const target = pickTarget(folders, parents, parent);
 
-    const openFolders = collectOpenFolders();
+    const openFolders = collectOpenFolders(store);
     const nextParents = pruneFolderParents(folders, withFolderParent(parents, childName, target));
     if (target !== null) {
       for (const name of folderOpenPath(folders, nextParents, target)) {
         if (!openFolders.includes(name)) openFolders.push(name);
       }
     }
-    saveData({
-      folderParents: nextParents,
-      openFolders,
-    }, (err) => {
-      if (err) { window.showCustomModal({ title: chrome.i18n.getMessage("storageFullError") || 'Storage full — not saved.', type: 'alert', icon: 'warning' }); return; }
-      const searchInput = document.getElementById('searchInput');
-      displayFolders(openFolders, searchInput ? searchInput.value.toLowerCase() : "");
+    store.save(state, { parents: nextParents, open: openFolders }, (err) => {
+      if (err) { storageFullAlert(); return; }
+      store.render(openFolders, currentSearchTerm(store));
     });
   });
 }
 
-function togglePin(folderName) {
-  loadData({ pinnedFolders: [], folders: {}, folderParents: {} }, (data) => {
-    let pinned = data.pinnedFolders;
+function togglePin(folderName, store = CONVERSATIONS) {
+  store.load((state) => {
+    let pinned = state.pinned.slice();
 
     // A sub-folder shows no pin button; refuse anyway, so a stale DOM cannot pin
     // a folder whose pin would then sit invisible until it returns to the top.
-    if (getFolderParent(data.folders, data.folderParents || {}, folderName) !== null) return;
+    if (getFolderParent(state.folders, state.parents, folderName) !== null) return;
 
     if (pinned.includes(folderName)) {
-      // If already pinned, remove from list
       pinned = pinned.filter(name => name !== folderName);
     } else {
-      // Otherwise, add it
       pinned.push(folderName);
     }
 
-    saveData({ pinnedFolders: pinned }, () => {
+    store.save(state, { pinned }, () => {
       // Refresh display while keeping search active
-      const searchInput = document.getElementById('searchInput');
-      displayFolders(null, searchInput ? searchInput.value.toLowerCase() : "");
+      store.render(null, currentSearchTerm(store));
     });
   });
 }
 
-async function renameFolder(oldName) {
+// Create a folder from the "+ Folder" button. Accepts a path ("Clients/New"),
+// resolved like a save used to be (resolveFolderPath): since a save no longer
+// creates folders, this is the one place a sub-folder can be created. Returns a
+// promise of the created name, or null when nothing was created.
+async function createFolderFromPrompt(store = CONVERSATIONS) {
+  const last = window.lastClickedFolder && window.lastClickedFolder[store.kind];
+  const state = await new Promise(r => store.load(r));
+  const prefill = last && hasEntry(state.folders, last)
+    ? folderDisplayPath(state.folders, state.parents, last) + '/' : '';
+  const typed = await window.showCustomModal({
+    title: chrome.i18n.getMessage("promptNewFolder") || "New folder:",
+    type: 'prompt',
+    defaultValue: prefill,
+    placeholder: chrome.i18n.getMessage("emojiTipPlaceholder") || "Tip: Start with an emoji! (Win+. or Cmd+Ctrl+Space)",
+  });
+  if (!typed || !typed.trim() || typed.trim() === prefill.trim()) return null;
+  const value = typed.trim().replace(/\/+$/, '');
+
+  const fresh = await new Promise(r => store.load(r));
+  const resolved = resolveFolderPath(fresh.folders, fresh.parents, value);
+  const alert = (key, fallback) => window.showCustomModal({ title: chrome.i18n.getMessage(key) || fallback, type: 'alert' });
+  if (resolved.error === 'nestTooDeep') { await window.showCustomModal({ title: nestTooDeepMessage(), type: 'alert' }); return null; }
+  if (resolved.error === 'exists' || resolved.created.length === 0) {
+    await alert("errorFolderExists", "A folder with this name already exists.");
+    return null;
+  }
+  if (isUnsafeKey(resolved.name)) { await alert("reservedNameError", 'That name is reserved — please choose another.'); return null; }
+
+  const folders = Object.assign({}, fresh.folders);
+  let parents = Object.assign({}, fresh.parents);
+  const path = [...resolved.chain, resolved.name];
+  for (let i = 0; i < path.length; i++) {
+    if (!hasEntry(folders, path[i])) {
+      folders[path[i]] = [];
+      if (i > 0) parents = withFolderParent(parents, path[i], path[i - 1]);
+    }
+  }
+  const open = collectOpenFolders(store);
+  for (const name of resolved.chain) if (!open.includes(name)) open.push(name);
+  const changes = { folders, open };
+  if (path.length > 1) changes.parents = pruneFolderParents(folders, parents);
+  const err = await new Promise(r => store.save(fresh, changes, r));
+  if (err) { storageFullAlert(); return null; }
+  store.render(open, currentSearchTerm(store));
+  return resolved.name;
+}
+
+async function renameFolder(oldName, store = CONVERSATIONS) {
   const newName = await window.showCustomModal({
     title: chrome.i18n.getMessage("promptRenameFolder") || "New name:",
     type: 'prompt',
@@ -843,10 +978,10 @@ async function renameFolder(oldName) {
     return;
   }
 
-  loadData({ folders: {}, pinnedFolders: [], folderParents: {} }, async (data) => {
-    let folders = data.folders;
-    let pinned = data.pinnedFolders;
-    const parents = data.folderParents || {};
+  store.load(async (state) => {
+    const folders = Object.assign({}, state.folders);
+    const pinned = state.pinned.slice();
+    const parents = Object.assign({}, state.parents);
 
     // Check we are not overwriting another folder
     if (hasEntry(folders, trimmedNewName)) {
@@ -856,8 +991,9 @@ async function renameFolder(oldName) {
       });
       return;
     }
+    if (!hasEntry(folders, oldName)) { store.render(null, currentSearchTerm(store)); return; }
 
-    // 1. Transfer all conversations to the new name
+    // 1. Transfer all entries to the new name
     folders[trimmedNewName] = folders[oldName];
     // 2. Delete the old folder
     delete folders[oldName];
@@ -879,10 +1015,9 @@ async function renameFolder(oldName) {
       if (parents[child] === oldName) parents[child] = trimmedNewName;
     }
 
-    saveData({ folders: folders, pinnedFolders: pinned, folderParents: pruneFolderParents(folders, parents) }, (err) => {
-      if (err) { window.showCustomModal({ title: chrome.i18n.getMessage("storageFullError") || 'Storage full — not saved.', type: 'alert', icon: 'warning' }); displayFolders(); return; }
-      const searchInput = document.getElementById('searchInput');
-      displayFolders(trimmedNewName, searchInput ? searchInput.value.toLowerCase() : "");
+    store.save(state, { folders, pinned, parents: pruneFolderParents(folders, parents) }, (err) => {
+      if (err) { storageFullAlert(); store.render(); return; }
+      store.render(trimmedNewName, currentSearchTerm(store));
     });
   });
 }
@@ -1055,6 +1190,13 @@ async function rememberReusableTab(tabId) {
 
 window.displayFolders = displayFolders;
 window.openConversation = openConversation;
+window.renderFolderTree = renderFolderTree;
+window.createFolderFromPrompt = createFolderFromPrompt;
+window.collectOpenFolders = collectOpenFolders;
+window.CONVERSATIONS = CONVERSATIONS;
+// The prompt rows (prompts.js) start drags of their own and must set the same
+// module-level state the drop targets read.
+window.setFolderDragState = (state) => { dragState = state; };
 
 if (typeof module !== 'undefined') {
   // In Node/Jest the sort helpers are globals in the browser (from utils.js),
@@ -1069,7 +1211,7 @@ if (typeof module !== 'undefined') {
     'getChildFolders', 'getRootFolderNames',
     'folderSubtreeNames', 'sortedChildFolders', 'sortedRootFolders', 'flattenFolderChats',
     'canNestFolder', 'withFolderParent', 'pruneFolderParents', 'folderDisplayPath',
-    'folderOpenPath', 'folderSearchState',
+    'folderOpenPath', 'folderSearchState', 'resolveFolderPath', 'hasEntry', 'isUnsafeKey',
     'modifierKeyLabel', 'currentModifierKeyLabel']) {
     if (typeof global[name] === 'undefined') global[name] = _u[name];
   }
@@ -1085,6 +1227,9 @@ if (typeof module !== 'undefined') {
     collectOpenFolders,
     togglePin,
     renameFolder,
+    renderFolderTree,
+    createFolderFromPrompt,
+    CONVERSATIONS,
     openFolderInTabGroup,
     // Re-exported from utils.js, where it now lives (whats-new.js needs it too).
     modifierKeyLabel: _u.modifierKeyLabel,

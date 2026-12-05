@@ -36,8 +36,8 @@ Yerel bir AI modeli (Ollama, LM Studio, Jan veya başka) mı kullanıyorsunuz? Y
 ▶ Tek Tıkla Enjeksiyon: Artık kopyala-yapıştır yok. Kayıtlı herhangi bir istemin oynat düğmesine (▶) tıklayın, doğrudan aktif AI'nin giriş alanına enjekte edin.
 ✏️ Yerinde Düzenleme: İstemi genişletmek için tıklayın ve metni doğrudan düzenleyin. Değişiklikler kısa bir duraklamadan sonra otomatik kaydedilir ve sıralama buna göre güncellenir.
 🔀 Yeni Konuşma Düğmeleri: Prompt Modundan doğrudan desteklenen web hizmetlerinden herhangi birinde tek dokunuşla yeni bir konuşma başlatın.
-☁️ İstem Senkronizasyonu: Klasörlerinizden bağımsız olarak istem kütüphaneniz için bulut senkronunu etkinleştirin.
-📌 Sabitlenmiş İstemler: Tek tıkla temel istemlerinizi sabitleyin, kütüphanenizin en üstünde tutun; görsel bir ayırıcıyla diğerlerinden ayrılsın.
+☁️ İstem Senkronizasyonu: İstem klasörleriniz ve başlıklarınız her zaman senkronize edilir; istemlerinizin metninin de senkronize edilip edilmeyeceğini her tarayıcıda siz seçin.
+📂 İstem Klasörleri: İstemlerinizi tıpkı konuşmalarınız gibi klasörler ve alt klasörler halinde düzenleyin. Temel klasörlerinizi sabitleyin, en üstte kalsınlar; görsel bir ayırıcıyla diğerlerinden ayrılsınlar.
 ⌨️ Canlı Önerili İstem Tetikleyici: herhangi bir yapay zekânın sohbet alanına # yazın ve tüm kayıtlı istemlerinizi anında görün — siz yazarken gerçek zamanlı olarak filtrelenir. ↓/↑ ile öneriler arasında gezinin; benzersiz eşleşmede otomatik tamamlamak veya tam eşleşmede enjekte etmek için boşluk tuşuna basın.
 
 🛠️ NASIL ÇALIŞIR?
@@ -53,9 +53,9 @@ Yeniden açma: bir sohbete tıklayarak onu zaten gösteren sekmeye geçin; Ctrl+
 
 İstem Modu:
 Uzantının sağ üstündeki geçiş düğmesinde 📝'a tıklayın.
-➕ İstem Ekle'ye tıklayın, bir başlık ve metin girin, kaydedin.
+➕ İstem Ekle'ye tıklayın, bir başlık girin, bir klasör seçin, metninizi yazın ve kaydedin.
 Bir istemi kullanmak için: genişletin ve ▶'ye tıklayın — doğrudan aktif AI'ye enjekte edilir, göndermeye hazır.
-Bir istemi sabitlemek için: 📍'ya tıklayın — listenin en üstüne çıkar ve kolayca erişilebilir kalır.
+Bir klasörü sabitlemek için: 📍'ya tıklayın — listenin en üstüne çıkar.
 İstem Tetikleyici: # yazın ve tüm kayıtlı istemlerinizi anında görün veya gerçek zamanlı filtrelemek için yazmaya devam edin. Benzersiz eşleşmede otomatik tamamlamak için, tam eşleşmede enjekte etmek için boşluk tuşuna basın.
 
 🔒 GİZLİLİK & GÜVENLİK

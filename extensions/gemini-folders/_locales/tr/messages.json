@@ -15,7 +15,7 @@
     "message": "İstem ara..."
   },
   "folderPlaceholder": {
-    "message": "Klasör adı (ör. Kod Projeleri)"
+    "message": "Bir klasör seçin…"
   },
   "chatPlaceholder": {
     "message": "Konuşma başlığı"
@@ -243,7 +243,7 @@
     "message": "İsteminizi buraya yazın..."
   },
   "syncPromptsTooltip": {
-    "message": "İstemleri senkronize et"
+    "message": "İstemlerin metnini de senkronize et. Klasörler ve başlıklar her zaman senkronize edilir."
   },
   "promptRenamePrompt": {
     "message": "Yeni istem adı:"
@@ -294,7 +294,7 @@
     "message": "Bir klasöre kaydedin"
   },
   "welcomeSaveBody": {
-    "message": "Uzantı simgesine tıklayın, bir klasör adı yazın ve {b} düğmesine basın."
+    "message": "Uzantı simgesine tıklayın, bir klasör seçin ve {b} düğmesine basın."
   },
   "welcomeCta": {
     "message": "Anladım"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Yenilikler"
   },
-  "whatsNewNestTitle": {
-    "message": "Birden çok düzeyde alt klasörler"
+  "whatsNewPromptFoldersTitle": {
+    "message": "İstemleriniz için klasörler"
   },
-  "whatsNewNestBody": {
-    "message": "Klasörler artık 4 düzeye kadar iç içe yerleştirilebilir. Bir klasörü başka birinin üzerine sürükleyin veya doğrudan içine kaydetmek için kaydetmeden önce bir klasöre tıklayın."
+  "whatsNewPromptFoldersBody": {
+    "message": "İstemleriniz artık tıpkı konuşmalarınız gibi klasörlerde ve alt klasörlerde. Onları Genel klasöründe, sabitlediklerinizi ise Önemli klasöründe bulacaksınız. Bir klasörü en üstte tutmak için sabitleyin."
   },
-  "whatsNewScrollTitle": {
-    "message": "Daha sabit bir yan panel"
+  "whatsNewSaveFormTitle": {
+    "message": "Kaydederken bir klasör seçin"
   },
-  "whatsNewScrollBody": {
-    "message": "Yan panelde arama ve ekleme düğmeleri üstte, alt bilgi ise altta kalır: yalnızca klasörleriniz ve istemleriniz kayar."
+  "whatsNewSaveFormBody": {
+    "message": "Bir başlık girin, ardından önerilerden mevcut bir klasör seçin ya da Genel klasörüne kaydetmek için alanı boş bırakın. Ekle düğmesinin yanındaki klasör düğmesi klasör ve alt klasör oluşturur."
   },
-  "whatsNewHoverTitle": {
-    "message": "Daha sade bir görünüm"
+  "whatsNewPromptSyncTitle": {
+    "message": "Klasörleriniz ve başlıklarınız her yerde"
   },
-  "whatsNewHoverBody": {
-    "message": "Klasörlerin, konuşmaların ve istemlerin yanındaki simgeler artık işaretçi üzerlerinde durduğunda belirir ve uzaklaştığında kaybolur."
+  "whatsNewPromptSyncBody": {
+    "message": "Klasörler ve istem başlıkları artık her zaman senkronize edilir. İstemlerinizin metni yalnızca alt bilgiden açtığınız tarayıcılarda senkronize edilir."
   },
   "chatLinkReuseHint": {
     "message": "{k} + tıklama: son sekmeyi yeniden kullan"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Yan panelde aç"
+  },
+  "promptFolderImportant": {
+    "message": "Önemli"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Bu klasör istemler içeriyor. Silmek istediğinizden emin misiniz?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Bu klasör, {count} alt klasörü ve içindeki tüm istemler silinecek. Emin misiniz?"
+  },
+  "errorFolderNotFound": {
+    "message": "Bu adda bir klasör yok. Listeden birini seçin veya klasör düğmesiyle oluşturun."
+  },
+  "promptBodyElsewhere": {
+    "message": "Bu istemin metni başka bir tarayıcıda kayıtlı. Bu tarayıcıda da bir metin vermek için buraya yazın."
+  },
+  "syncConflictTitle": {
+    "message": "Bazı istemler bulutta ve bu tarayıcıda farklı"
+  },
+  "syncConflictBody": {
+    "message": "{n} istemin metni bulutta ve bu tarayıcıda farklı. Hangi sürüm korunsun?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Buluttaki sürüm (değiştirilme: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Bu tarayıcıdaki sürüm (değiştirilme: {date})"
+  },
+  "syncConflictNever": {
+    "message": "bilinmeyen tarih"
+  },
+  "untitledPrompt": {
+    "message": "Başlıksız istem"
   }
 }

@@ -231,7 +231,7 @@ function openWelcomeTab(reason) {
 // The seen-marker is not redundant with the version check: reloading an unpacked
 // extension also fires onInstalled with reason 'update', which would reopen the tab
 // on every dev cycle, and a reinstall over the same version would too.
-const WHATS_NEW_VERSION = '1.9.0';
+const WHATS_NEW_VERSION = '1.10.0';
 
 async function openWhatsNewTab(reason) {
   if (reason !== 'update') return;
@@ -244,9 +244,26 @@ async function openWhatsNewTab(reason) {
   } catch (_) { /* best-effort: a failed tab must not break the update */ }
 }
 
+// Move a pre-4.9.0 prompt library into the folder model (utils.js). Before
+// the what's-new tab, whose first card talks about the folders it creates.
+function migratePrompts() {
+  return new Promise((resolve) => {
+    try {
+      migrateLegacyPrompts((err) => {
+        if (err) console.warn('[Folders extension] prompt migration:', err);
+        resolve();
+      });
+    } catch (e) {
+      console.warn('[Folders extension] prompt migration:', e);
+      resolve();
+    }
+  });
+}
+
 chrome.runtime.onInstalled.addListener(async (details) => {
   updateContextMenu();
   updateLocalLlmContentScript();
+  await migratePrompts();
   await recordInstallDate(details && details.reason);
   refreshUninstallUrl();
   openWelcomeTab(details && details.reason);
@@ -258,6 +275,7 @@ chrome.runtime.onStartup.addListener(() => {
   updateContextMenu();
   updateLocalLlmContentScript();
   refreshUninstallUrl();
+  migratePrompts();
 });
 
 // The popup closes when Chrome shows its permission dialog, so the permissions.request()

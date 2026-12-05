@@ -36,8 +36,8 @@ Estàs executant un model d'IA local (Ollama, LM Studio, Jan o un altre)? Config
 ▶ Injecció amb un sol clic: Fes clic al botó de reproducció (▶) en qualsevol prompt desat per inserir-lo directament al camp d'entrada de la IA activa.
 ✏️ Edició en línia: Fes clic per expandir un prompt i edita el text directament. Els canvis es desen automàticament després d'una breu pausa.
 🔀 Botons de Nova Conversa: Inicia una nova conversa a qualsevol dels serveis web compatibles directament des del Mode Prompt — amb un sol toc.
-☁️ Sincronització de prompts: Activa la sincronització al núvol per a la biblioteca de prompts independentment de les carpetes.
-📌 Prompts fixats: Fixa els prompts importants a la part superior de la biblioteca.
+☁️ Sincronització de prompts: Les carpetes i els títols dels prompts sempre se sincronitzen; tria a cada navegador si també se sincronitza el text dels prompts.
+📂 Carpetes de prompts: Organitza els teus prompts en carpetes i subcarpetes, igual que les converses. Fixa les carpetes essencials perquè es quedin a dalt de tot, separades de la resta per un divisor visual.
 ⌨️ Disparador de prompts amb suggeriments en viu: Escriu # al camp de xat de qualsevol IA per veure a l'instant tots els teus prompts desats — filtrats en temps real mentre escrius. Usa ↓/↑ per navegar, prem Espai en una coincidència única per autocompletar, o en una coincidència exacta per injectar directament.
 
 🛠️ COM FUNCIONA?
@@ -51,9 +51,9 @@ Reobertura: fes clic en una conversa per canviar a la pestanya que ja la mostra;
 
 Mode prompts:
 Fes clic a 📝 al commutador a la part superior dreta de l'extensió.
-Fes clic a ➕ Afegeix un prompt, introdueix un títol i el teu text, i desa.
+Fes clic a ➕ Afegeix un prompt, introdueix un títol, tria una carpeta, escriu el teu text i desa.
 Per utilitzar un prompt: expandeix-lo i fes clic a ▶ – s'injecta directament a la IA activa.
-Per fixar un prompt: fes clic a 📍 – es mou a la part superior de la llista.
+Per fixar una carpeta: fes clic a 📍 – es mou a la part superior de la llista.
 Disparador de prompts: Escriu # per veure a l'instant tots els teus prompts desats, o continua escrivint per filtrar en temps real. Prem Espai en una coincidència única per autocompletar, o en una coincidència exacta per injectar.
 
 🔒 PRIVACITAT I SEGURETAT

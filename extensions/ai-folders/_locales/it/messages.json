@@ -15,7 +15,7 @@
     "message": "Cerca un prompt..."
   },
   "folderPlaceholder": {
-    "message": "Nome cartella (es: Progetti Codice)"
+    "message": "Scegli una cartella…"
   },
   "chatPlaceholder": {
     "message": "Titolo della conversazione"
@@ -237,7 +237,7 @@
     "message": "Scrivi il tuo prompt qui..."
   },
   "syncPromptsTooltip": {
-    "message": "Sincronizza prompt"
+    "message": "Sincronizza anche il testo dei prompt. Cartelle e titoli sono sempre sincronizzati."
   },
   "promptRenamePrompt": {
     "message": "Nuovo nome del prompt:"
@@ -342,7 +342,7 @@
     "message": "Salvala in una cartella"
   },
   "welcomeSaveBody": {
-    "message": "Clicca sull'icona dell'estensione, scrivi il nome di una cartella e premi {b}."
+    "message": "Clicca sull'icona dell'estensione, scegli una cartella e premi {b}."
   },
   "welcomeCta": {
     "message": "Ho capito"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Novità"
   },
-  "whatsNewNestTitle": {
-    "message": "Sottocartelle su più livelli"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Cartelle per i tuoi prompt"
   },
-  "whatsNewNestBody": {
-    "message": "Ora le cartelle si annidano fino a 4 livelli. Trascina una cartella su un'altra, oppure fai clic su una cartella prima di salvare per salvarci direttamente."
+  "whatsNewPromptFoldersBody": {
+    "message": "Ora i tuoi prompt sono in cartelle e sottocartelle, proprio come le conversazioni. Li trovi in Generale, e quelli che avevi fissato in Importanti. Fissa una cartella per tenerla in cima."
   },
-  "whatsNewScrollTitle": {
-    "message": "Un pannello laterale più stabile"
+  "whatsNewSaveFormTitle": {
+    "message": "Scegli una cartella mentre salvi"
   },
-  "whatsNewScrollBody": {
-    "message": "Nel pannello laterale, la ricerca e i pulsanti per aggiungere restano in alto e il piè di pagina in basso: scorrono solo le tue cartelle e i tuoi prompt."
+  "whatsNewSaveFormBody": {
+    "message": "Inserisci un titolo, poi scegli una cartella esistente tra i suggerimenti, oppure lascia il campo vuoto per salvare in Generale. Il pulsante delle cartelle accanto al pulsante di aggiunta crea cartelle e sottocartelle."
   },
-  "whatsNewHoverTitle": {
-    "message": "Un'interfaccia più leggera"
+  "whatsNewPromptSyncTitle": {
+    "message": "Le tue cartelle e i tuoi titoli, ovunque"
   },
-  "whatsNewHoverBody": {
-    "message": "Le icone accanto a cartelle, conversazioni e prompt ora compaiono quando il puntatore si sofferma su di esse e svaniscono quando si allontana."
+  "whatsNewPromptSyncBody": {
+    "message": "Ora cartelle e titoli dei prompt si sincronizzano sempre. Il testo dei prompt si sincronizza solo nei browser in cui lo attivi, dal piè di pagina."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: riutilizza l'ultima scheda"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Apri nel pannello laterale"
+  },
+  "promptFolderImportant": {
+    "message": "Importanti"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Questa cartella contiene prompt. Vuoi davvero eliminarla?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Questa cartella, le sue {count} sottocartelle e tutti i loro prompt verranno eliminati. Vuoi continuare?"
+  },
+  "errorFolderNotFound": {
+    "message": "Nessuna cartella con questo nome. Scegline una dall'elenco oppure creala con il pulsante delle cartelle."
+  },
+  "promptBodyElsewhere": {
+    "message": "Il testo di questo prompt è salvato in un altro browser. Scrivi qui per dargliene uno in questo browser."
+  },
+  "syncConflictTitle": {
+    "message": "Alcuni prompt sono diversi nel cloud e in questo browser"
+  },
+  "syncConflictBody": {
+    "message": "{n} prompt hanno un testo diverso nel cloud e in questo browser. Quale versione vuoi mantenere?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Versione nel cloud (modificata: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Versione di questo browser (modificata: {date})"
+  },
+  "syncConflictNever": {
+    "message": "data sconosciuta"
+  },
+  "untitledPrompt": {
+    "message": "Prompt senza titolo"
   }
 }

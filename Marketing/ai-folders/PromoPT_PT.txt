@@ -36,8 +36,8 @@ Está a usar um modelo de IA local (Ollama, LM Studio, Jan ou outro)? Configure 
 ▶ Injeção com um clique: Acabou o copiar e colar. Clique no botão de reprodução (▶) em qualquer prompt guardado para o injetar diretamente no campo de texto da IA ativa.
 ✏️ Edição inline: Clique num prompt para o expandir e editar o texto diretamente. As alterações são guardadas automaticamente após uma breve pausa e a ordenação atualiza-se em conformidade.
 🔀 Botões de Nova Conversa: Inicie uma nova conversa em qualquer um dos serviços web suportados diretamente do Modo Prompt — com um único toque.
-☁️ Sincronização de prompts: Ative a sincronização na nuvem para a sua biblioteca de prompts, de forma independente das suas pastas.
-📌 Prompts fixos: Fixe os seus prompts essenciais com um clique para os manter no topo da biblioteca, separados dos restantes por um divisor visual.
+☁️ Sincronização de prompts: As pastas e os títulos dos seus prompts são sempre sincronizados; escolha em cada navegador se o texto dos prompts também é sincronizado.
+📂 Pastas de prompts: Organize os seus prompts em pastas e subpastas, tal como as suas conversas. Fixe as suas pastas essenciais para as manter no topo, separadas das restantes por um divisor visual.
 ⌨️ Ativador de Prompt com Sugestões em Direto: Escreva # no campo de chat de qualquer IA para ver instantaneamente todos os seus prompts guardados — filtrados em tempo real enquanto escreve. Use ↓/↑ para navegar entre sugestões, prima Espaço numa correspondência única para preenchimento automático, ou numa correspondência exata para injetar diretamente.
 
 🛠️ COMO FUNCIONA?
@@ -53,9 +53,9 @@ Reabertura: clique numa conversa para mudar para o separador que já a mostra; C
 
 Modo Prompts:
 Clique em 📝 no botão de alternância no canto superior direito da extensão.
-Clique em ➕ Adicionar Prompt, insira um título e o seu texto, e guarde.
+Clique em ➕ Adicionar Prompt, insira um título, escolha uma pasta, escreva o seu texto e guarde.
 Para usar um prompt: expanda-o e clique em ▶ — é injetado diretamente na IA ativa, pronto para enviar.
-Para fixar um prompt: clique em 📍 — sobe para o topo da lista e fica sempre acessível.
+Para fixar uma pasta: clique em 📍 — sobe para o topo da lista.
 Ativador de Prompt: Escreva # para ver instantaneamente todos os seus prompts guardados, ou continue a escrever para filtrar em tempo real. Prima Espaço numa correspondência única para preenchimento automático, ou numa correspondência exata para injetar.
 
 🔒 PRIVACIDADE E SEGURANÇA

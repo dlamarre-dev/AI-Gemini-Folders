@@ -27,8 +27,8 @@ Gemini Mapper blir din sanne Gemini-cockpit: organiser samtaler i mapper, bygg e
 📝 Personlig promptbibliotek: Bytt til Promptmodus med ett klikk på bryteren i overskriften. Lagre dine beste prompts med tittel og tekst, finn dem umiddelbart med søk og sortering (nyeste, eldste, A–Å).
 ▶ Enklikksinnsetting: Klikk på avspillingsknappen (▶) på en lagret prompt for å sette den direkte inn i Geminis inndatafelt. Tillegget varsler deg hvis du ikke er på en Gemini-side.
 ✏️ Redigering på stedet: Klikk for å utvide en prompt og rediger teksten direkte. Endringer lagres automatisk etter en kort pause.
-☁️ Promptsynkronisering: Aktiver skysynkronisering for promptbiblioteket uavhengig av mappene.
-📌 Festede prompts: Fest viktige prompts øverst i biblioteket, atskilt fra resten med en visuell skillelinje.
+☁️ Promptsynkronisering: Promptmappene og titlene dine synkroniseres alltid; velg i hver nettleser om teksten i promptene også skal synkroniseres.
+📂 Promptmapper: Organiser promptene dine i mapper og undermapper, akkurat som samtalene dine. Fest de viktigste mappene for å holde dem øverst, atskilt fra resten med en visuell skillelinje.
 ⌨️ Promptutløser med direkteforslag: Skriv # i Geminis chatfelt for å umiddelbart se alle dine lagrede prompter — filtrert i sanntid mens du skriver. Bruk ↓/↑ for å navigere, trykk mellomrom på et unikt treff for autofullføring, eller på et eksakt treff for å injisere direkte.
 
 🛠️ HVORDAN FUNGERER DET?
@@ -44,9 +44,9 @@ Gjenåpning: klikk på en samtale for å bytte til fanen som allerede viser den;
 
 Promptmodus:
 Klikk på 📝 på bryteren øverst til høyre i tillegget.
-Klikk ➕ Legg til prompt, skriv inn tittel og tekst, og lagre.
+Klikk ➕ Legg til prompt, skriv inn en tittel, velg en mappe, skriv teksten, og lagre.
 For å bruke en prompt: utvid den og klikk ▶ – den settes direkte inn i Gemini, klar til å sende.
-For å feste en prompt: klikk 📍 – den flyttes øverst på listen og forblir lett tilgjengelig.
+For å feste en mappe: klikk 📍 – den flyttes øverst på listen og forblir lett tilgjengelig.
 Promptutløser: Skriv # for å umiddelbart se alle dine lagrede prompter, eller fortsett å skrive for å filtrere i sanntid. Trykk mellomrom på et unikt treff for autofullføring, eller på et eksakt treff for å injisere.
 
 🔒 PERSONVERN OG SIKKERHET

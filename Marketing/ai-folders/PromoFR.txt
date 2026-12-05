@@ -36,8 +36,8 @@ Vous utilisez un modèle IA local (Ollama, LM Studio, Jan ou autre) ? Configurez
 ▶ Injection en un clic : Plus besoin de copier-coller. Cliquez sur le bouton lecture (▶) de n'importe quel prompt pour l'injecter directement dans le champ de saisie de l'IA active.
 ✏️ Édition en place : Cliquez sur un prompt pour le déplier et modifiez son texte directement. Les changements se sauvegardent automatiquement et le tri se met à jour en conséquence.
 🔀 Boutons Nouvelle Conversation : Lancez une nouvelle discussion sur l'un des services web pris en charge directement depuis le Mode Prompts, en un seul clic.
-📌 Prompts épinglés : Épinglez vos prompts essentiels d'un clic pour les garder en tête de liste, séparés des autres par un délimiteur visuel. Le tri s'applique indépendamment dans chaque groupe.
-☁️ Synchronisation des prompts : Activez la synchro cloud pour votre bibliothèque de prompts, indépendamment de vos dossiers.
+📂 Dossiers de prompts : Classez vos prompts dans des dossiers et des sous-dossiers, comme vos conversations. Épinglez vos dossiers essentiels pour les garder en tête de liste, séparés des autres par un délimiteur visuel.
+☁️ Synchronisation des prompts : Vos dossiers et titres de prompts sont toujours synchronisés ; choisissez dans chaque navigateur si le texte de vos prompts l'est aussi.
 ⌨️ Déclenchement de prompt avec suggestions en direct : Tapez # dans le champ de saisie de n'importe quelle IA pour voir instantanément tous vos prompts sauvegardés — filtrés en temps réel au fil de la frappe. Utilisez ↓/↑ pour naviguer entre les suggestions, appuyez sur Espace sur une correspondance unique pour l'autocomplétion, ou sur une correspondance exacte pour l'injecter directement.
 
 🛠️ COMMENT ÇA MARCHE ?
@@ -53,9 +53,9 @@ Réouverture : cliquez sur une conversation pour basculer vers l’onglet qui l�
 
 Mode Prompts :
 Cliquez sur 📝 dans le bouton de bascule en haut à droite de l'extension.
-Cliquez sur ➕ Ajouter un prompt, entrez un titre et votre texte, sauvegardez.
+Cliquez sur ➕ Ajouter un prompt, entrez un titre, choisissez un dossier, tapez votre texte, sauvegardez.
 Pour utiliser un prompt : dépliez-le et cliquez ▶ — il s'injecte directement dans l'IA active, prêt à envoyer.
-Pour épingler un prompt : cliquez sur 📍 — il remonte en tête de liste et reste accessible d'un regard.
+Pour épingler un dossier : cliquez sur 📍 — il remonte en tête de liste.
 Déclenchement de prompt : tapez # pour voir instantanément tous vos prompts sauvegardés, ou continuez à taper pour filtrer en temps réel. Appuyez sur Espace sur une correspondance unique pour l'autocomplétion, ou sur une correspondance exacte pour l'injecter.
 
 🔒 CONFIDENTIALITÉ & SÉCURITÉ

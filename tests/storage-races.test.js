@@ -12,6 +12,11 @@ const {
   mergeImportData,
   bumpUsageStat,
   makeChunks,
+  migrateLegacyPrompts,
+  adoptLegacyPrompts,
+  withoutOrphanBodies,
+  diffPromptBodies,
+  mergePromptBodies,
 } = require('../src/utils');
 
 function makeArea(initial = {}) {
@@ -68,81 +73,201 @@ function bigFolders(tag, n = 60) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Prompt sync switched on by another device
+// 1. Migrating the pre-4.9.0 prompt library into folders
 // ---------------------------------------------------------------------------
 
-describe('prompt sync switched on elsewhere', () => {
-  // syncPromptsEnabled is a sync key, so it arrives here while this device's
-  // library still sits in storage.local. Reading only sync hid that library,
-  // and the next prompt save deleted the local copy for good.
-  test("this device's local prompts are still visible", async () => {
+const migrate = () => new Promise((r) => migrateLegacyPrompts((err, migrated) => r({ err, migrated })));
+
+describe('prompt library migration', () => {
+  test('a local library lands in General, pinned prompts in a pinned Important', async () => {
     useStorage({
-      syncData: { syncPromptsEnabled: true, ...makeChunks(compressed({ Shared: { text: 'from A' } }), 'pdc') },
-      localData: { promptsDataCompressed: compressed({ Mine: { text: 'only on B' } }) },
+      syncData: { syncPromptsEnabled: false },
+      localData: { promptsDataCompressed: compressed({
+        Email: { text: 'mail', timestamp: 5 },
+        Daily: { text: 'standup', timestamp: 7, pinned: true },
+      }) },
     });
 
-    const { prompts } = await load();
-
-    expect(prompts).toEqual({ Shared: { text: 'from A' }, Mine: { text: 'only on B' } });
-  });
-
-  test('a clash keeps the synced prompt and suffixes the local one', async () => {
-    useStorage({
-      syncData: { syncPromptsEnabled: true, ...makeChunks(compressed({ Email: { text: 'A version' } }), 'pdc') },
-      localData: { promptsDataCompressed: compressed({ Email: { text: 'B version' } }) },
-    });
-
-    const { prompts } = await load();
-
-    expect(prompts.Email.text).toBe('A version');
-    expect(prompts['Email (Imported)'].text).toBe('B version');
-  });
-
-  test('the next prompt save carries them into sync before the local copy goes', async () => {
-    useStorage({
-      syncData: { syncPromptsEnabled: true, ...makeChunks(compressed({ Shared: { text: 'from A' } }), 'pdc') },
-      localData: { promptsDataCompressed: compressed({ Mine: { text: 'only on B' } }) },
-    });
-
-    // What any prompt edit does: load, change one thing, save the whole set.
-    const data = await load();
-    data.prompts.Shared.text = 'edited on B';
-    expect(await save({ prompts: data.prompts })).toBeNull();
+    expect(await migrate()).toEqual({ err: null, migrated: true });
     await settle();
 
+    const { prompts, promptTree, syncPromptBodies } = await load();
+    expect(prompts.Email).toMatchObject({ folder: 'defaultFolder', text: 'mail', timestamp: 5 });
+    expect(prompts.Daily).toMatchObject({ folder: 'promptFolderImportant', text: 'standup' });
+    expect(promptTree.pinned).toEqual(['promptFolderImportant']);
+    expect(syncPromptBodies).toBe(false);
+    // The legacy copy is gone once the new one has landed.
     expect(local.data.promptsDataCompressed).toBeUndefined();
-    const { prompts } = await load();
-    expect(prompts).toEqual({ Shared: { text: 'edited on B' }, Mine: { text: 'only on B' } });
+    // The structure is in sync even though bodies stay local.
+    expect(sync.data.ptcN).toBeDefined();
+    expect(sync.data.pbcN).toBeUndefined();
   });
 
-  // Very old installs keep prompts under a plain local 'prompts' key. It is
-  // merged like the compressed copy, so it has to go with the same save, or a
-  // deleted prompt would come back from it on every load.
-  test('the legacy local prompts key is removed by the save too', async () => {
+  test('a synced library moves to the pbc chunks and the old switch becomes this browser\'s', async () => {
     useStorage({
-      syncData: { syncPromptsEnabled: true, ...makeChunks(compressed({ Shared: { text: 'from A' } }), 'pdc') },
-      localData: { prompts: { Old: { text: 'legacy' } } },
+      syncData: { syncPromptsEnabled: true, ...makeChunks(compressed({ Shared: { text: 's', timestamp: 1 } }), 'pdc') },
     });
 
-    const data = await load();
-    expect(data.prompts.Old.text).toBe('legacy');
-    delete data.prompts.Old;
-    await save({ prompts: data.prompts });
+    await migrate();
     await settle();
 
-    expect(local.data.prompts).toBeUndefined();
-    expect((await load()).prompts).toEqual({ Shared: { text: 'from A' } });
+    expect(local.data.syncPromptBodies).toBe(true);
+    expect(sync.data.pdcN).toBeUndefined();
+    expect(sync.data.pdc0).toBeUndefined();
+    expect(sync.data.pbcN).toBeDefined();
+    const { prompts } = await load();
+    expect(prompts.Shared.text).toBe('s');
   });
 
-  test('re-merging on every load until then adds nothing twice', async () => {
+  test('a second browser joins the first one\'s tree instead of duplicating it', async () => {
+    // Browser A migrated already; its tree is in sync, its bodies stayed local.
     useStorage({
-      syncData: { syncPromptsEnabled: true, ...makeChunks(compressed({ Email: { text: 'A' }, 'Email (Imported)': { text: 'B' } }), 'pdc') },
-      localData: { promptsDataCompressed: compressed({ Email: { text: 'B' } }) },
+      syncData: { syncPromptsEnabled: false },
+      localData: { promptsDataCompressed: compressed({ Email: { text: 'from A' }, OnlyA: { text: 'a' } }) },
     });
+    await migrate();
+    await settle();
+    const treeChunks = Object.fromEntries(Object.entries(sync.data).filter(([k]) => k.startsWith('ptc')));
+
+    // Browser B: same account (same sync), its own local library.
+    useStorage({
+      syncData: { syncPromptsEnabled: false, ...treeChunks },
+      localData: { promptsDataCompressed: compressed({ Email: { text: 'from A' }, OnlyA: { text: 'b version' }, OnlyB: { text: 'b' } }) },
+    });
+    await migrate();
+    await settle();
 
     const { prompts } = await load();
+    // Same title, no body here yet → B's body joins A's entry.
+    expect(prompts.Email.text).toBe('from A');
+    expect(prompts.OnlyA.text).toBe('b version');
+    expect(prompts.OnlyB.text).toBe('b');
+    expect(Object.keys(prompts).sort()).toEqual(['Email', 'OnlyA', 'OnlyB']);
+  });
 
-    expect(Object.keys(prompts).sort()).toEqual(['Email', 'Email (Imported)']);
+  test('two runs in one page are queued: the second finds nothing left to do', async () => {
+    useStorage({
+      localData: { promptsDataCompressed: compressed({ One: { text: '1' }, Two: { text: '2' } }) },
+    });
+    const [first, second] = await Promise.all([migrate(), migrate()]);
+    await settle();
+
+    expect(first.migrated).toBe(true);
+    expect(second.migrated).toBe(false);
+    const { prompts } = await load();
+    expect(prompts.One.text).toBe('1');
+    expect(prompts.Two.text).toBe('2');
+  });
+
+  test('two contexts adopting the same library derive the same ids', () => {
+    // The worker and a popup have separate queues; if both adopt at once, one
+    // may write the tree and the other the bodies. Derived ids keep them paired.
+    const legacy = { One: { text: '1' }, 'Two': { text: '2', pinned: true } };
+    const names = { general: 'G', important: 'I' };
+    const a = { tree: { folders: {}, parents: {}, pinned: [] }, bodies: {} };
+    const b = { tree: { folders: {}, parents: {}, pinned: [] }, bodies: {} };
+    adoptLegacyPrompts(a.tree, a.bodies, legacy, names, 1);
+    adoptLegacyPrompts(b.tree, b.bodies, legacy, names, 2);
+    expect(Object.keys(a.bodies).sort()).toEqual(Object.keys(b.bodies).sort());
+    expect(withoutOrphanBodies(a.tree, b.bodies)).toEqual(b.bodies);
+  });
+
+  test('an adopted handoff is stale: removed, not brought back', async () => {
+    useStorage({
+      syncData: { syncPromptsEnabled: false, promptsHandoffAt: 100, ...makeChunks(compressed({ Deleted: { text: 'x' } }), 'pdc') },
+      localData: { promptsHandoffAdopted: 100, promptsDataCompressed: compressed({ Kept: { text: 'k' } }) },
+    });
+
+    await migrate();
+    await settle();
+
+    const { prompts } = await load();
+    expect(Object.keys(prompts)).toEqual(['Kept']);
+    expect(sync.data.pdcN).toBeUndefined();
+    expect(sync.data.promptsHandoffAt).toBeUndefined();
+    expect(local.data.promptsHandoffAdopted).toBeUndefined();
+  });
+
+  test('a tree it cannot read is never written over, and the legacy copy stays', async () => {
+    const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    useStorage({
+      syncData: { ptcN: 1, ptc0: 'corrupt' },
+      localData: { promptsDataCompressed: compressed({ Email: { text: 'mail' } }) },
+    });
+
+    const { err } = await migrate();
+    await settle();
+
+    expect(err).toBeTruthy();
+    expect(sync.data.ptc0).toBe('corrupt');
+    expect(local.data.promptsDataCompressed).toBeDefined();
+    spy.mockRestore();
+  });
+
+  test('with nothing to migrate it only records the body-sync setting', async () => {
+    useStorage({ syncData: { syncPromptsEnabled: true } });
+    expect(await migrate()).toEqual({ err: null, migrated: false });
+    expect(local.data.syncPromptBodies).toBe(true);
+    expect(sync.data.ptcN).toBeUndefined();
+  });
+
+  test('a library written later by a browser still on the old version is adopted too', async () => {
+    useStorage({ localData: { syncPromptBodies: false } });
+    await migrate();
+    Object.assign(sync.data, { syncPromptsEnabled: true, ...makeChunks(compressed({ Late: { text: 'l' } }), 'pdc') });
+
+    await migrate();
+    await settle();
+
+    const { prompts } = await load();
+    expect(prompts.Late.text).toBe('l');
+    expect(sync.data.pdcN).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 2. Bodies keyed by id: two browsers, one synced tree
+// ---------------------------------------------------------------------------
+
+describe('prompt bodies across browsers', () => {
+  const tree = (title) => ({ folders: { General: [{ id: 'p1', title, timestamp: 1 }] }, parents: {}, pinned: [] });
+
+  test('a rename on one browser keeps the body another browser holds locally', async () => {
+    useStorage({
+      syncData: { ...makeChunks(compressed(tree('Old name')), 'ptc') },
+      localData: { promptBodiesCompressed: compressed({ p1: { text: 'kept here', updatedAt: 1 } }) },
+    });
+    // The other browser renames: only the tree changes, the id stays.
+    await save({ promptTree: tree('New name') });
+    await settle();
+
+    const { prompts } = await load();
+    expect(prompts['New name'].text).toBe('kept here');
+  });
+
+  test('orphan bodies are pruned only against a tree that holds prompts', () => {
+    const bodies = { p1: { text: 'a' }, gone: { text: 'b' } };
+    expect(withoutOrphanBodies(tree('X'), bodies)).toEqual({ p1: { text: 'a' } });
+    // An empty tree is far more likely one that did not arrive: keep everything.
+    expect(withoutOrphanBodies({ folders: {}, parents: {}, pinned: [] }, bodies)).toEqual(bodies);
+  });
+
+  test('switching body sync on: conflicts are found and either side can win', () => {
+    const cloud = { a: { text: 'cloud', updatedAt: 50 }, c: { text: 'only cloud', updatedAt: 10 } };
+    const here = { a: { text: 'local', updatedAt: 80 }, b: { text: 'only here', updatedAt: 20 } };
+    expect(diffPromptBodies(cloud, here)).toEqual({ conflicts: ['a'], cloudLatest: 50, localLatest: 80 });
+    expect(mergePromptBodies(cloud, here, 'cloud')).toEqual({
+      a: { text: 'cloud', updatedAt: 50 }, b: { text: 'only here', updatedAt: 20 }, c: { text: 'only cloud', updatedAt: 10 },
+    });
+    expect(mergePromptBodies(cloud, here, 'local').a.text).toBe('local');
+  });
+
+  test('a browser that does not sync bodies leaves the cloud copy for those that do', async () => {
+    useStorage({ syncData: { ...makeChunks(compressed({ p1: { text: 'cloud' } }), 'pbc') } });
+    await save({ promptBodies: { p1: { text: 'local edit', updatedAt: 2 } } });
+    await settle();
+    expect(sync.data.pbcN).toBe(1);
+    expect(JSON.parse(sync.data.pbc0.slice(2))).toEqual({ p1: { text: 'cloud' } });
   });
 });
 
@@ -185,26 +310,23 @@ describe('chunk cleanup with a concurrent writer', () => {
     for (let i = 1; i < largeChunks.fdcN; i++) expect(sync.data['fdc' + i]).toBeUndefined();
   });
 
-  test('clearing leftover pdc chunks spares a set another device re-created', async () => {
-    // Prompt sync is off and no handoff is live, so the chunks are stale and a
-    // local prompt save clears them — unless another device has meanwhile
-    // written a new set, which now owns those keys.
-    const leftover = makeChunks(compressed({ P: { text: 'x'.repeat(6000) } }), 'pdc');
-    useStorage({ syncData: { syncPromptsEnabled: false, ...leftover } });
+  test('a shrinking prompt-tree save spares a larger tree another browser just wrote', async () => {
+    const bigTree = { folders: { General: Array.from({ length: 200 }, (_, i) => ({ id: 'id' + i, title: 'Prompt number ' + i, timestamp: i })) }, parents: {}, pinned: [] };
+    const largeChunks = makeChunks(compressed(bigTree), 'ptc');
+    expect(largeChunks.ptcN).toBeGreaterThan(2);
+    useStorage({ syncData: { ...largeChunks } });
 
-    const realLocalSet = local.set.getMockImplementation();
-    local.set.mockImplementation((obj, cb) => realLocalSet(obj, () => {
-      if (obj.promptsDataCompressed) {
-        Object.assign(sync.data, makeChunks(compressed({ Q: { text: 'y'.repeat(9000) } }), 'pdc'));
-      }
+    const realSet = sync.set.getMockImplementation();
+    sync.set.mockImplementation((obj, cb) => realSet(obj, () => {
+      if (obj.ptcN === 1) Object.assign(sync.data, JSON.parse(JSON.stringify(largeChunks)));
       if (cb) cb();
     }));
 
-    await save({ prompts: { P: { text: 'x' } } });
+    expect(await save({ promptTree: { folders: { Small: [] }, parents: {}, pinned: [] } })).toBeNull();
     await settle();
 
-    expect(sync.data.pdcN).toBeGreaterThan(leftover.pdcN);
-    for (let i = 0; i < sync.data.pdcN; i++) expect(sync.data['pdc' + i]).toBeDefined();
+    const { promptTree } = await load();
+    expect(promptTree).toEqual(bigTree);
   });
 
 });
@@ -219,7 +341,7 @@ describe('usageStats.saves', () => {
   test('a folders write that is not a conversation save does not count', async () => {
     useStorage();
     await save({ folders: { Dev: [] } }); // a rename, a delete, a move…
-    await save({ prompts: { P: { text: 'autosaved' } } });
+    await save({ promptBodies: { p: { text: 'autosaved', updatedAt: 1 } } });
     await settle();
     expect(stats().saves).toBe(0);
   });
@@ -247,15 +369,21 @@ describe('usageStats.saves', () => {
 describe('importing a clashing prompt twice', () => {
   const importPrompt = (text) => mergeImportData({ folders: {}, prompts: { Email: { text } } });
 
+  const mine = () => ({
+    syncData: { ...makeChunks(compressed({ folders: { General: [{ id: 'm', title: 'Email', timestamp: 1 }] }, parents: {}, pinned: [] }), 'ptc') },
+    localData: { promptBodiesCompressed: compressed({ m: { text: 'mine', updatedAt: 1 } }) },
+  });
+
   test('a second clash gets its own name instead of overwriting the first', async () => {
-    useStorage({ localData: { promptsDataCompressed: compressed({ Email: { text: 'mine' } }) } });
+    useStorage(mine());
 
     await importPrompt('backup one');
     await settle();
     // The user edits the first imported copy…
     const data = await load();
-    data.prompts['Email (Imported)'].text = 'backup one, edited';
-    await save({ prompts: data.prompts });
+    const id = data.prompts['Email (Imported)'].id;
+    data.promptBodies[id] = { text: 'backup one, edited', updatedAt: 2 };
+    await save({ promptBodies: data.promptBodies });
     await settle();
     // …then imports another backup that clashes on the same title.
     await importPrompt('backup two');
@@ -268,7 +396,7 @@ describe('importing a clashing prompt twice', () => {
   });
 
   test('importing the same backup again adds nothing', async () => {
-    useStorage({ localData: { promptsDataCompressed: compressed({ Email: { text: 'mine' } }) } });
+    useStorage(mine());
 
     await importPrompt('backup one');
     await settle();
@@ -277,184 +405,5 @@ describe('importing a clashing prompt twice', () => {
 
     const { prompts } = await load();
     expect(Object.keys(prompts).sort()).toEqual(['Email', 'Email (Imported)']);
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Prompt sync switched OFF by another device (the prompts handoff)
-// ---------------------------------------------------------------------------
-
-describe('prompt sync switched off elsewhere', () => {
-  const DAY = 24 * 60 * 60 * 1000;
-  const synced = { Shared: { text: 'synced' }, Other: { text: 'also synced' } };
-
-  // Both devices have had sync on: the library lives in pdc, and neither holds a
-  // local copy any more (their last synced save removed it).
-  function bothDevicesSynced() {
-    useStorage({ syncData: { syncPromptsEnabled: true, ...makeChunks(compressed(synced), 'pdc') } });
-  }
-
-  // Device A switches it off, exactly as the toggle in prompts.js does.
-  async function deviceASwitchesOff() {
-    const data = await load();
-    expect(await save({ prompts: data.prompts, syncPromptsEnabled: false })).toBeNull();
-    await settle();
-  }
-
-  // Device B shares sync with A but has its own storage.local.
-  function becomeDeviceB(localData = {}) {
-    local = makeArea(localData);
-    chrome.storage.local.get = local.get;
-    chrome.storage.local.set = local.set;
-    chrome.storage.local.remove = local.remove;
-  }
-
-  test('the switch-off leaves the synced library behind as a handoff', async () => {
-    bothDevicesSynced();
-    await deviceASwitchesOff();
-
-    expect(sync.data.syncPromptsEnabled).toBe(false);
-    expect(sync.data.promptsHandoffAt).toEqual(expect.any(Number));
-    expect(sync.data.pdcN).toBeDefined();
-    // A has its own local copy now, and counts as having taken the handoff in.
-    expect(local.data.promptsDataCompressed).toBeDefined();
-    expect(local.data.promptsHandoffAdopted).toBe(sync.data.promptsHandoffAt);
-  });
-
-  test('another device still sees the library instead of an empty list', async () => {
-    bothDevicesSynced();
-    await deviceASwitchesOff();
-    becomeDeviceB();
-
-    const { prompts } = await load();
-
-    expect(prompts).toEqual(synced);
-  });
-
-  test('a stale local copy on that device is merged, the handoff winning a clash', async () => {
-    bothDevicesSynced();
-    await deviceASwitchesOff();
-    becomeDeviceB({ promptsDataCompressed: compressed({ Shared: { text: 'old local' }, Mine: { text: 'b' } }) });
-
-    const { prompts } = await load();
-
-    expect(prompts.Shared.text).toBe('synced');
-    expect(prompts['Shared (Imported)'].text).toBe('old local');
-    expect(prompts.Mine.text).toBe('b');
-  });
-
-  test('once taken in, a prompt that device deletes stays deleted', async () => {
-    bothDevicesSynced();
-    await deviceASwitchesOff();
-    becomeDeviceB();
-
-    const data = await load();
-    delete data.prompts.Other;
-    await save({ prompts: data.prompts });
-    await settle();
-
-    expect(local.data.promptsHandoffAdopted).toBe(sync.data.promptsHandoffAt);
-    const { prompts } = await load();
-    expect(prompts).toEqual({ Shared: { text: 'synced' } });
-    // ...and the handoff is still there for a third device.
-    expect(sync.data.pdcN).toBeDefined();
-  });
-
-  test('a handoff that arrived after the load is not marked adopted by the save', async () => {
-    useStorage({ syncData: { syncPromptsEnabled: false } });
-    const data = await load(); // nothing to merge yet
-    sync.data.promptsHandoffAt = Date.now() + 1; // a handoff this page never merged
-    Object.assign(sync.data, makeChunks(compressed(synced), 'pdc'));
-
-    await save({ prompts: { ...data.prompts, New: { text: 'n' } } });
-    await settle();
-
-    expect(local.data.promptsHandoffAdopted).toBeUndefined();
-    const { prompts } = await load();
-    expect(prompts).toEqual({ ...synced, New: { text: 'n' } });
-  });
-
-  test('an expired handoff is ignored and cleared by the next save', async () => {
-    useStorage({
-      syncData: { syncPromptsEnabled: false, promptsHandoffAt: Date.now() - 31 * DAY, ...makeChunks(compressed(synced), 'pdc') },
-      localData: { promptsDataCompressed: compressed({ Mine: { text: 'b' } }) },
-    });
-
-    expect((await load()).prompts).toEqual({ Mine: { text: 'b' } });
-    await save({ prompts: { Mine: { text: 'b2' } } });
-    await settle();
-
-    expect(sync.data.promptsHandoffAt).toBeUndefined();
-    expect(sync.data.pdcN).toBeUndefined();
-    expect(sync.data.pdc0).toBeUndefined();
-  });
-
-  test('switching sync back on ends the handoff', async () => {
-    bothDevicesSynced();
-    await deviceASwitchesOff();
-
-    const data = await load();
-    await save({ prompts: data.prompts, syncPromptsEnabled: true });
-    await settle();
-
-    expect(sync.data.promptsHandoffAt).toBeUndefined();
-    expect((await load()).prompts).toEqual(synced);
-  });
-
-  // A full sync storage may be why sync was switched off in the first place.
-  test('the handoff is dropped rather than let a save fail on quota', async () => {
-    useStorage({
-      syncData: { syncPromptsEnabled: false, promptsHandoffAt: Date.now(), ...makeChunks(compressed(synced), 'pdc') },
-      localData: { promptsHandoffAdopted: 1 },
-    });
-    const realSet = sync.set.getMockImplementation();
-    sync.set.mockImplementation((obj, cb) => {
-      if (sync.data.pdcN !== undefined) {
-        chrome.runtime.lastError = { message: 'QUOTA_BYTES quota exceeded' };
-        cb();
-        chrome.runtime.lastError = null;
-        return;
-      }
-      realSet(obj, cb);
-    });
-
-    expect(await save({ folders: { Dev: [] } })).toBeNull();
-    await settle();
-
-    expect(sync.data.pdcN).toBeUndefined();
-    expect(sync.data.promptsHandoffAt).toBeUndefined();
-    expect(sync.data.fdcN).toBe(1);
-  });
-
-  // Chrome reports its write-RATE limits as quotas too. That limit is gone a
-  // minute later; dropping the handoff for it would cost the devices that have
-  // not picked it up yet their whole library.
-  test('a write-rate error does not drop the handoff', async () => {
-    useStorage({
-      syncData: { syncPromptsEnabled: false, promptsHandoffAt: Date.now(), ...makeChunks(compressed(synced), 'pdc') },
-      localData: { promptsHandoffAdopted: 1 },
-    });
-    sync.set.mockImplementation((obj, cb) => {
-      chrome.runtime.lastError = { message: 'This request exceeds the MAX_WRITE_OPERATIONS_PER_MINUTE quota.' };
-      cb();
-      chrome.runtime.lastError = null;
-    });
-
-    expect(await save({ folders: { Dev: [] } })).toMatch(/MAX_WRITE_OPERATIONS_PER_MINUTE/);
-    await settle();
-
-    expect(sync.data.pdcN).toBeDefined();
-    expect(sync.data.promptsHandoffAt).toBeDefined();
-  });
-
-  test('a quota failure with no handoff to drop is still reported', async () => {
-    useStorage();
-    sync.set.mockImplementation((obj, cb) => {
-      chrome.runtime.lastError = { message: 'QUOTA_BYTES quota exceeded' };
-      cb();
-      chrome.runtime.lastError = null;
-    });
-
-    expect(await save({ folders: { Dev: [] } })).toBe('QUOTA_BYTES quota exceeded');
   });
 });

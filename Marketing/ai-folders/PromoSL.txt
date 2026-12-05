@@ -36,8 +36,8 @@ Uporabljate lokalni model AI (Ollama, LM Studio, Jan ali drugega)? Konfigurirajt
 ▶ Vstavljanje z enim klikom: Klikni gumb za predvajanje (▶) na katerem koli shranjenem pozivu, da ga vstaviš neposredno v vnosno polje aktivnega AI.
 ✏️ Urejanje na mestu: Klikni za razširitev poziva in uredi besedilo neposredno. Spremembe se samodejno shranijo po kratkem premoru.
 🔀 Gumbi za novo pogovor: Začnite nov pogovor na kateri koli od podprtih spletnih storitev neposredno iz načina pozivov — z enim dotikom.
-☁️ Sinhronizacija pozivov: Omogoči sinhronizacijo v oblaku za knjižnico pozivov neodvisno od map.
-📌 Pripeti pozivi: Pripni pomembne pozive na vrh knjižnice.
+☁️ Sinhronizacija pozivov: Mape in naslovi pozivov se vedno sinhronizirajo; v vsakem brskalniku izberi, ali naj se sinhronizira tudi besedilo pozivov.
+📂 Mape pozivov: Razvrsti pozive v mape in podmape, tako kot pogovore. Pripni pomembne mape, da ostanejo na vrhu, ločene od ostalih z vizualnim ločilom.
 ⌨️ Sprožilec pozivov z živimi predlogi: Vnesite # v polje za klepet katere koli UI, da takoj vidite vse shranjene pozive — filtrirane v realnem času med tipkanjem. Uporabite ↓/↑ za krmarjenje, pritisnite preslednico na edinstvenem ujemanju za samodejno dopolnitev ali na natančnem ujemanju za neposredno vstavljanje.
 
 🛠️ KAKO DELUJE?
@@ -52,9 +52,9 @@ Ponovno odpiranje: kliknite pogovor, da preklopite na zavihek, ki ga že prikazu
 
 Način pozivov:
 Klikni 📝 na stikalu zgoraj desno v razširitvi.
-Klikni ➕ Dodaj poziv, vnesi naslov in besedilo ter shrani.
+Klikni ➕ Dodaj poziv, vnesi naslov, izberi mapo, vpiši besedilo ter shrani.
 Za uporabo poziva: razširi ga in klikni ▶ – vstavi se neposredno v aktivni AI.
-Za pripenjanje poziva: klikni 📍 – premakne se na vrh seznama.
+Za pripenjanje mape: klikni 📍 – premakne se na vrh seznama.
 Sprožilec pozivov: Vnesite #, da takoj vidite vse shranjene pozive, ali nadaljujte tipkanje za filtriranje v realnem času. Pritisnite preslednico na edinstvenem ujemanju za samodejno dopolnitev ali na natančnem ujemanju za vstavljanje.
 
 🔒 ZASEBNOST IN VARNOST

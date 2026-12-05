@@ -12,7 +12,7 @@ the codebase. Keep it accurate: update it when procedures or constraints change.
 Two Manifest V3 browser extensions (Chrome, Edge **and** Firefox) that organize AI
 conversations into folders and provide a reusable prompt library:
 
-- **Gemini Folders (GF)** — Google Gemini only. Current version **4.8.1**.
+- **Gemini Folders (GF)** — Google Gemini only. Current version **4.9.0**.
 - **AI Folders (AF)** — 17 web platforms (Gemini, Claude, ChatGPT, Copilot,
   DeepSeek, Grok, Perplexity, Baidu, Z.ai, Kimi, Qwen, Meta AI, Mistral, Poe,
   Duck.ai, Pi, Character.AI) **+ a user-configured local LLM**. You.com was
@@ -38,7 +38,7 @@ conversations into folders and provide a reusable prompt library:
   declared **before** the redirect lands, which is the whole lesson of #82 and of
   the Baidu move (§8): a manifest match pattern cannot follow a 302, so a host
   added only once users complain is a host that was broken for a month.
-  Current version **1.9.1**. The popup's per-site "new conversation" buttons
+  Current version **1.10.0**. The popup's per-site "new conversation" buttons
   are generated from the `SITES` registry (site-config.js) into wrapping
   grid rows — adding a site does not touch popup.html.
   **Site logos**: the extension ships pre-rasterized PNGs
@@ -336,7 +336,11 @@ git checkout main && git pull --ff-only
     `innerWidth`/`innerHeight`, `documentElement` scroll vs client sizes) —
     the diagnosis without numbers had blamed the scale factor.
 - **Data is keyed by folder name and conversation URL** (no stable IDs). Renames,
-  pins and migrations are awkward by design (see TODO §8). Because those keys are
+  pins and migrations are awkward by design (see TODO §8). **Prompts are the one
+  exception since 4.9.0 / 1.10.0**: each carries a stable `id`, because its title
+  syncs everywhere while its text may live in one browser only, and keying the
+  text by a title would orphan it on every rename made elsewhere (§7). Prompt
+  *folders* are still keyed by name, like conversation folders. Because those keys are
   user-typed names on ordinary objects, **every existence check must go through
   `hasEntry(container, name)`** (`src/utils.js`), never plain truthiness — including
   the import merge, where a truthy inherited name silently created orphan pins and
@@ -381,8 +385,50 @@ git checkout main && git pull --ff-only
   `saveDataAsync`/`saveOrReportError` so a failed quick-save shows
   `storageFullError` instead of "✅ Saved!" (a service worker has no `window`, so
   the modal fallback never fires there).
-  **`syncPromptsEnabled` is itself a sync key**, so turning it on elsewhere
-  flips it here while this device's library is still in `storage.local`:
+  **Prompt library (since 4.9.0 / 1.10.0): structure always synced, text per
+  browser.** Two blobs, chunked exactly like `fdc`:
+  - `promptTree` (`ptc` chunks, **always** `storage.sync`) —
+    `{ folders: { name: [{ id, title, timestamp }] }, parents: { child: parent },
+    pinned: [names] }`, the same shapes as `folders` / `folderParents` /
+    `pinnedFolders`, so every folder helper in `utils.js` works on it unchanged
+    and `folders.js` renders both trees from one `renderFolderTree(store, …)`
+    (the `CONVERSATIONS` and `PROMPTS` stores).
+  - `promptBodies` — `{ id: { text, updatedAt } }`, in `pbc` chunks when this
+    browser's **`syncPromptBodies`** (`storage.local`, a per-browser setting —
+    deliberately not synced) is on, else in `storage.local`
+    `promptBodiesCompressed`. The setting is written only **after** the sync
+    commit, so a failed switch leaves it off. A title whose text is on another
+    browser renders with `promptBodyElsewhere`; the `#` trigger skips it
+    (`findPromptsByPrefix` ignores entries without text).
+  Titles stay unique across the whole library (the `#` trigger looks them up).
+  `loadData` returns `promptTree`, `promptBodies`, a flat `prompts` view
+  (`flattenPromptLibrary`, what both `background.js` read) and
+  **`promptLibraryOk`**: when the tree or the bodies could not be decoded,
+  **nothing may write prompts** — orphan-body pruning (`withoutOrphanBodies`)
+  against a tree that fell back to `{}` would wipe the library. Pruning also
+  runs only against a non-empty tree.
+  **Switching text sync on** diffs cloud and local bodies (`diffPromptBodies`);
+  on a conflict a `type: 'choice'` modal asks Cloud / This browser / Cancel,
+  showing each side's latest `updatedAt`, and one answer covers every
+  conflicting prompt (`mergePromptBodies`). Switching off copies the cloud text
+  locally and leaves `pbc` in place for the browsers still syncing it.
+  **Migration** from the flat `prompts` table (`pdc*` / `promptsDataCompressed`)
+  is `migrateLegacyPrompts`, run from both `background.js` (`onInstalled`,
+  `onStartup`) and never from `loadData` (a read must not write). Root prompts
+  go to `defaultFolder` (General), pinned ones to `promptFolderImportant`
+  (pinned folder). **Ids are derived from the title** (`legacyPromptId`, cyrb53)
+  so two browsers migrating the same library concurrently agree instead of
+  duplicating it; the legacy keys are removed only after the new ones commit, and
+  the old handoff (below) is honoured one last time. **Accepted limit:** a device
+  still on 4.8.x / 1.9.x reads no prompts at all until it auto-updates.
+  Since a save can no longer create a folder, **"+ Folder" accepts a path**
+  (`createFolderFromPrompt(store)`, `Parent/New`), prefilled with the last
+  clicked folder: it is the only way left to make a sub-folder. An empty folder
+  field saves into General, created if missing (`resolveExistingFolder`).
+
+  *Before 4.9.0 / 1.10.0 (kept for reading old data and old backups):*
+  **`syncPromptsEnabled` was itself a sync key**, so turning it on elsewhere
+  flipped it here while this device's library was still in `storage.local`:
   `loadData` merges that local copy into the synced set (`mergePromptEntry`:
   synced entry wins, a clash arrives as `(Imported)`, `(Imported 2)`…) until a
   prompt save has carried it into sync and removed it. **Switching it off** is
@@ -836,7 +882,8 @@ The P1–P5 improvement plan is essentially complete. What's left:
     it is not "corrected" by the next person to read the redirect chain.
     Both domains were manually verified for save and for the `#` trigger.
 - **(P5 — discuss with David first)** Stable IDs for folders/conversations instead
-  of name/URL keys. Would simplify renames/pins and enable the differential sync
+  of name/URL keys. (Prompts got theirs in 4.9.0 / 1.10.0 — §7 — without a
+  general mechanism: the migration there is a one-off, not a framework.) Would simplify renames/pins and enable the differential sync
   above, but requires a data migration — outside the "same features" scope; don't
   start without an explicit decision.
 
@@ -1007,8 +1054,8 @@ and `welcomeCta` rather than adding keys, and shows the installed version from
   minor release with nothing to explain simply leaves the constant alone —
   4.6.3 / 1.7.3, 4.6.4 / 1.7.4, 4.6.5 / 1.7.5, 1.7.6 and 4.8.1 / 1.9.1
   (the icon glyphs) were exactly that. 4.7.0 / 1.8.0
-  (the side panel) and 4.8.0 / 1.9.0 (sub-folders four levels deep) moved both
-  constants to the release itself.
+  (the side panel), 4.8.0 / 1.9.0 (sub-folders four levels deep) and
+  4.9.0 / 1.10.0 (prompt folders) moved both constants to the release itself.
   The test asserts the constant is **not ahead of** the manifest version, which is
   the direction that breaks: a constant ahead fires on the release *after* this
   one, carrying notes for a version already installed. It used to demand equality,
@@ -1021,12 +1068,13 @@ and `welcomeCta` rather than adding keys, and shows the installed version from
   would reopen the tab on every dev cycle, and so would reinstalling over the same
   version. This is the one deliberate difference from the welcome page, which needs
   no flag because a fresh install happens once.
-- **One release's cards at a time, and the old cards go.** 4.8.0 / 1.9.0 show
-  three: sub-folders several levels deep (`whatsNewNest*`), the side panel's
-  fixed controls (`whatsNewScroll*`, #119) and the hover-revealed row actions
-  (`whatsNewHover*`), all product-neutral and byte-identical in AF and GF. They
-  replaced 4.7.0 / 1.8.0's side-panel card, whose two keys left all 86 locale
-  files, as the 1.7.0 cards
+- **One release's cards at a time, and the old cards go.** 4.9.0 / 1.10.0 show
+  three: prompt folders (`whatsNewPromptFolders*`), the folder picker in the
+  save forms (`whatsNewSaveForm*`) and what syncs now (`whatsNewPromptSync*`),
+  all product-neutral and byte-identical in AF and GF. They replaced 4.8.0 /
+  1.9.0's three (`whatsNewNest*`, `whatsNewScroll*`, `whatsNewHover*`), which
+  replaced 4.7.0 / 1.8.0's side-panel card; every retired key left all 86
+  locale files, as the 1.7.0 cards
   (sub-folders, tab reuse, Baidu) and their six keys had before; a test asserts
   they all stay gone. Their markup and the data-driven Baidu
   card are in git history if a per-product card is ever needed again.

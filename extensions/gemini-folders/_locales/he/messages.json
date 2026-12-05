@@ -15,7 +15,7 @@
     "message": "חיפוש פרומפט..."
   },
   "folderPlaceholder": {
-    "message": "שם תיקייה (למשל, פרויקטי קוד)"
+    "message": "בחרו תיקייה…"
   },
   "chatPlaceholder": {
     "message": "כותרת שיחה"
@@ -243,7 +243,7 @@
     "message": "כתוב את הפרומפט שלך כאן..."
   },
   "syncPromptsTooltip": {
-    "message": "סנכרן פרומפטים"
+    "message": "לסנכרן גם את הטקסט של הפרומפטים. התיקיות והכותרות מסונכרנות תמיד."
   },
   "promptRenamePrompt": {
     "message": "שם פרומפט חדש:"
@@ -294,7 +294,7 @@
     "message": "שמרו אותה בתיקייה"
   },
   "welcomeSaveBody": {
-    "message": "לחצו על סמל ההרחבה, הקלידו שם תיקייה ולחצו על «{b}»."
+    "message": "לחצו על סמל ההרחבה, בחרו תיקייה ולחצו על «{b}»."
   },
   "welcomeCta": {
     "message": "הבנתי"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "מה חדש"
   },
-  "whatsNewNestTitle": {
-    "message": "תיקיות משנה בכמה רמות"
+  "whatsNewPromptFoldersTitle": {
+    "message": "תיקיות לפרומפטים שלכם"
   },
-  "whatsNewNestBody": {
-    "message": "עכשיו אפשר לקנן תיקיות עד 4 רמות. גררו תיקייה אל תיקייה אחרת, או לחצו על תיקייה לפני השמירה כדי לשמור ישירות בתוכה."
+  "whatsNewPromptFoldersBody": {
+    "message": "הפרומפטים שלכם נמצאים עכשיו בתיקיות ובתיקיות משנה, בדיוק כמו השיחות. תמצאו אותם בתיקייה כללי, ואת אלה שנעצתם בתיקייה חשוב. נעצו תיקייה כדי להשאיר אותה למעלה."
   },
-  "whatsNewScrollTitle": {
-    "message": "חלונית צד יציבה יותר"
+  "whatsNewSaveFormTitle": {
+    "message": "בחרו תיקייה בזמן השמירה"
   },
-  "whatsNewScrollBody": {
-    "message": "בחלונית הצד, החיפוש ולחצני ההוספה נשארים למעלה והכותרת התחתונה למטה: רק התיקיות והפרומפטים נגללים."
+  "whatsNewSaveFormBody": {
+    "message": "תנו כותרת, ואז בחרו תיקייה קיימת מההצעות, או השאירו את השדה ריק כדי לשמור בתיקייה כללי. לחצן התיקייה שליד לחצן ההוספה יוצר תיקיות ותיקיות משנה."
   },
-  "whatsNewHoverTitle": {
-    "message": "מראה קליל יותר"
+  "whatsNewPromptSyncTitle": {
+    "message": "התיקיות והכותרות שלכם, בכל מקום"
   },
-  "whatsNewHoverBody": {
-    "message": "הסמלים שליד תיקיות, שיחות ופרומפטים מופיעים עכשיו כשהסמן משתהה עליהם, ונעלמים בהדרגה כשהוא מתרחק."
+  "whatsNewPromptSyncBody": {
+    "message": "התיקיות וכותרות הפרומפטים מסונכרנות עכשיו תמיד. הטקסט של הפרומפטים מסתנכרן רק בדפדפנים שבהם הפעלתם זאת, בכותרת התחתונה."
   },
   "chatLinkReuseHint": {
     "message": "{k} + לחיצה: שימוש חוזר בלשונית האחרונה"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "פתיחה בחלונית הצד"
+  },
+  "promptFolderImportant": {
+    "message": "חשוב"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "תיקייה זו מכילה פרומפטים. האם למחוק אותה?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "תיקייה זו, {count} תיקיות המשנה שלה וכל הפרומפטים שבהן יימחקו. להמשיך?"
+  },
+  "errorFolderNotFound": {
+    "message": "אין תיקייה בשם הזה. בחרו תיקייה מהרשימה, או צרו אותה בעזרת לחצן התיקייה."
+  },
+  "promptBodyElsewhere": {
+    "message": "הטקסט של פרומפט זה שמור בדפדפן אחר. הקלידו כאן כדי לתת לו טקסט בדפדפן הזה."
+  },
+  "syncConflictTitle": {
+    "message": "חלק מהפרומפטים שונים בין הענן לדפדפן הזה"
+  },
+  "syncConflictBody": {
+    "message": "ל-{n} פרומפטים יש טקסט שונה בענן ובדפדפן הזה. איזו גרסה לשמור?"
+  },
+  "syncConflictUseCloud": {
+    "message": "גרסת הענן (שינוי אחרון: {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "גרסת הדפדפן הזה (שינוי אחרון: {date})"
+  },
+  "syncConflictNever": {
+    "message": "תאריך לא ידוע"
+  },
+  "untitledPrompt": {
+    "message": "פרומפט ללא כותרת"
   }
 }

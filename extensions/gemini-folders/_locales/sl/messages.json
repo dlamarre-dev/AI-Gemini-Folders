@@ -15,7 +15,7 @@
     "message": "Išči poziv..."
   },
   "folderPlaceholder": {
-    "message": "Ime mape (npr. Kodni projekti)"
+    "message": "Izberite mapo…"
   },
   "chatPlaceholder": {
     "message": "Naslov pogovora"
@@ -243,7 +243,7 @@
     "message": "Sem napiši svoj poziv..."
   },
   "syncPromptsTooltip": {
-    "message": "Sinhroniziraj pozive"
+    "message": "Sinhroniziraj tudi besedilo pozivov. Mape in naslovi se vedno sinhronizirajo."
   },
   "promptRenamePrompt": {
     "message": "Novo ime poziva:"
@@ -294,7 +294,7 @@
     "message": "Shranite ga v mapo"
   },
   "welcomeSaveBody": {
-    "message": "Kliknite ikono razširitve, vpišite ime mape in pritisnite {b}."
+    "message": "Kliknite ikono razširitve, izberite mapo in pritisnite {b}."
   },
   "welcomeCta": {
     "message": "Razumem"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Kaj je novega"
   },
-  "whatsNewNestTitle": {
-    "message": "Podmape na več ravneh"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Mape za vaše pozive"
   },
-  "whatsNewNestBody": {
-    "message": "Mape je zdaj mogoče gnezditi do 4 ravni. Povlecite mapo na drugo ali pred shranjevanjem kliknite mapo, da shranite neposredno vanjo."
+  "whatsNewPromptFoldersBody": {
+    "message": "Vaši pozivi so zdaj v mapah in podmapah, tako kot pogovori. Najdete jih v mapi Splošno, tiste, ki ste jih imeli pripete, pa v mapi Pomembno. Pripnite mapo, da ostane na vrhu."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilnejša stranska plošča"
+  "whatsNewSaveFormTitle": {
+    "message": "Izberite mapo ob shranjevanju"
   },
-  "whatsNewScrollBody": {
-    "message": "V stranski plošči iskanje in gumbi za dodajanje ostanejo zgoraj, noga pa spodaj: pomikajo se le mape in pozivi."
+  "whatsNewSaveFormBody": {
+    "message": "Vpišite naslov, nato izberite obstoječo mapo med predlogi ali pustite polje prazno, da shranite v mapo Splošno. Gumb za mapo ob gumbu za dodajanje ustvari mape in podmape."
   },
-  "whatsNewHoverTitle": {
-    "message": "Lažji videz"
+  "whatsNewPromptSyncTitle": {
+    "message": "Vaše mape in naslovi, povsod"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikone ob mapah, pogovorih in pozivih se zdaj prikažejo, ko se kazalec ustavi na njih, in zbledijo, ko se odmakne."
+  "whatsNewPromptSyncBody": {
+    "message": "Mape in naslovi pozivov se zdaj vedno sinhronizirajo. Besedilo pozivov se sinhronizira le v brskalnikih, v katerih to vklopite v nogi okna."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: znova uporabi zadnji zavihek"
@@ -331,5 +331,38 @@
   },
   "openSidePanel": {
     "message": "Odpri v stranski plošči"
+  },
+  "promptFolderImportant": {
+    "message": "Pomembno"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Ta mapa vsebuje pozive. Ali jo res želite izbrisati?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Ta mapa, njenih {count} podmap in vsi njihovi pozivi bodo izbrisani. Ali ste prepričani?"
+  },
+  "errorFolderNotFound": {
+    "message": "Mape s tem imenom ni. Izberite jo s seznama ali jo ustvarite z gumbom za mapo."
+  },
+  "promptBodyElsewhere": {
+    "message": "Besedilo tega poziva je shranjeno v drugem brskalniku. Tukaj vpišite besedilo zanj v tem brskalniku."
+  },
+  "syncConflictTitle": {
+    "message": "Nekateri pozivi se v oblaku in v tem brskalniku razlikujejo"
+  },
+  "syncConflictBody": {
+    "message": "Število pozivov z različnim besedilom v oblaku in v tem brskalniku: {n}. Katero različico želite obdržati?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Različica v oblaku (spremenjeno {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Različica v tem brskalniku (spremenjeno {date})"
+  },
+  "syncConflictNever": {
+    "message": "neznano kdaj"
+  },
+  "untitledPrompt": {
+    "message": "Poziv brez naslova"
   }
 }

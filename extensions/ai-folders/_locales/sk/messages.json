@@ -15,7 +15,7 @@
     "message": "Hľadať prompt..."
   },
   "folderPlaceholder": {
-    "message": "Názov priečinka (napr. Projekty Kód)"
+    "message": "Vyberte priečinok…"
   },
   "chatPlaceholder": {
     "message": "Názov konverzácie"
@@ -237,7 +237,7 @@
     "message": "Napíšte váš prompt tu..."
   },
   "syncPromptsTooltip": {
-    "message": "Synchronizovať prompty"
+    "message": "Synchronizovať aj text promptov. Priečinky a názvy sa synchronizujú vždy."
   },
   "promptRenamePrompt": {
     "message": "Nový názov promptu:"
@@ -342,7 +342,7 @@
     "message": "Uložte ju do priečinka"
   },
   "welcomeSaveBody": {
-    "message": "Kliknite na ikonu rozšírenia, napíšte názov priečinka a stlačte {b}."
+    "message": "Kliknite na ikonu rozšírenia, vyberte priečinok a stlačte {b}."
   },
   "welcomeCta": {
     "message": "Rozumiem"
@@ -350,23 +350,23 @@
   "whatsNewHeading": {
     "message": "Čo je nové"
   },
-  "whatsNewNestTitle": {
-    "message": "Podpriečinky na viacerých úrovniach"
+  "whatsNewPromptFoldersTitle": {
+    "message": "Priečinky pre vaše prompty"
   },
-  "whatsNewNestBody": {
-    "message": "Priečinky je teraz možné vnárať až do 4 úrovní. Presuňte priečinok na iný alebo pred uložením kliknite na priečinok a uložte priamo doň."
+  "whatsNewPromptFoldersBody": {
+    "message": "Vaše prompty sú teraz v priečinkoch a podpriečinkoch, rovnako ako konverzácie. Nájdete ich v priečinku Všeobecné a tie, ktoré ste mali pripnuté, v priečinku Dôležité. Pripnite priečinok, aby zostal navrchu."
   },
-  "whatsNewScrollTitle": {
-    "message": "Stabilnejší bočný panel"
+  "whatsNewSaveFormTitle": {
+    "message": "Pri ukladaní vyberte priečinok"
   },
-  "whatsNewScrollBody": {
-    "message": "V bočnom paneli zostáva vyhľadávanie a tlačidlá na pridanie hore a päta dole: posúvajú sa len priečinky a prompty."
+  "whatsNewSaveFormBody": {
+    "message": "Zadajte názov a potom vyberte existujúci priečinok z návrhov, alebo nechajte pole prázdne a uložte do priečinka Všeobecné. Tlačidlo priečinka vedľa tlačidla pridania vytvára priečinky a podpriečinky."
   },
-  "whatsNewHoverTitle": {
-    "message": "Odľahčený vzhľad"
+  "whatsNewPromptSyncTitle": {
+    "message": "Vaše priečinky a názvy všade"
   },
-  "whatsNewHoverBody": {
-    "message": "Ikony vedľa priečinkov, konverzácií a promptov sa teraz zobrazia, keď sa nad nimi ukazovateľ zastaví, a zmiznú, keď z nich odíde."
+  "whatsNewPromptSyncBody": {
+    "message": "Priečinky a názvy promptov sa teraz synchronizujú vždy. Text promptov sa synchronizuje len v prehliadačoch, v ktorých to zapnete v pätičke."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknutie: použiť poslednú kartu"
@@ -379,5 +379,38 @@
   },
   "openSidePanel": {
     "message": "Otvoriť v bočnom paneli"
+  },
+  "promptFolderImportant": {
+    "message": "Dôležité"
+  },
+  "confirmDeletePromptFolder": {
+    "message": "Tento priečinok obsahuje prompty. Naozaj ho chcete vymazať?"
+  },
+  "confirmDeletePromptFolderSub": {
+    "message": "Tento priečinok, jeho {count} podpriečinkov a všetky ich prompty budú odstránené. Naozaj?"
+  },
+  "errorFolderNotFound": {
+    "message": "Priečinok s týmto názvom neexistuje. Vyberte ho zo zoznamu alebo ho vytvorte tlačidlom priečinka."
+  },
+  "promptBodyElsewhere": {
+    "message": "Text tohto promptu je uložený v inom prehliadači. Píšte sem a dajte mu text aj v tomto prehliadači."
+  },
+  "syncConflictTitle": {
+    "message": "Niektoré prompty sa v cloude a v tomto prehliadači líšia"
+  },
+  "syncConflictBody": {
+    "message": "Počet promptov s odlišným textom v cloude a v tomto prehliadači: {n}. Ktorú verziu chcete ponechať?"
+  },
+  "syncConflictUseCloud": {
+    "message": "Verzia z cloudu (zmenená {date})"
+  },
+  "syncConflictUseLocal": {
+    "message": "Verzia z tohto prehliadača (zmenená {date})"
+  },
+  "syncConflictNever": {
+    "message": "nevedno kedy"
+  },
+  "untitledPrompt": {
+    "message": "Prompt bez názvu"
   }
 }

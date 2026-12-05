@@ -11,26 +11,28 @@
 const TEXT = {
   nTitle: 'appTitle',            // reused: no new key for the product name
   nHeading: 'whatsNewHeading',
-  nNestTitle: 'whatsNewNestTitle',
-  nNestBody: 'whatsNewNestBody',
-  nScrollTitle: 'whatsNewScrollTitle',
-  nScrollBody: 'whatsNewScrollBody',
-  nHoverTitle: 'whatsNewHoverTitle',
-  nHoverBody: 'whatsNewHoverBody',
+  nFoldersTitle: 'whatsNewPromptFoldersTitle',
+  nFoldersBody: 'whatsNewPromptFoldersBody',
+  nSaveTitle: 'whatsNewSaveFormTitle',
+  nSaveBody: 'whatsNewSaveFormBody',
+  nSyncTitle: 'whatsNewPromptSyncTitle',
+  nSyncBody: 'whatsNewPromptSyncBody',
   nCta: 'welcomeCta',            // reused: the same "Got it" button
 };
 
 const FALLBACK = {
   whatsNewHeading: "What's new",
-  whatsNewNestTitle: 'Sub-folders, several levels deep',
-  whatsNewNestBody: 'Folders now nest up to 4 levels deep. Drag a folder onto another, '
-    + 'or click a folder before saving to save straight into it.',
-  whatsNewScrollTitle: 'A steadier side panel',
-  whatsNewScrollBody: 'In the side panel, search and the add buttons stay at the top and the '
-    + 'footer at the bottom: only your folders and prompts scroll.',
-  whatsNewHoverTitle: 'A lighter look',
-  whatsNewHoverBody: 'The icons beside folders, conversations and prompts now appear when your '
-    + 'pointer rests on them, and fade away when it leaves.',
+  whatsNewPromptFoldersTitle: 'Folders for your prompts',
+  whatsNewPromptFoldersBody: 'Your prompts now live in folders and sub-folders, just like your '
+    + 'conversations. You will find them in General, and the ones you had pinned in Important. '
+    + 'Pin a folder to keep it on top.',
+  whatsNewSaveFormTitle: 'Choose a folder as you save',
+  whatsNewSaveFormBody: 'Give a title, then pick an existing folder from the suggestions, or leave '
+    + 'the field empty to save to General. The folder button next to the add button creates '
+    + 'folders and sub-folders.',
+  whatsNewPromptSyncTitle: 'Your folders and titles, everywhere',
+  whatsNewPromptSyncBody: 'Folders and prompt titles now always sync. The text of your prompts '
+    + 'syncs only on the browsers where you turn it on, from the footer.',
   welcomeCta: 'Got it',
 };
 

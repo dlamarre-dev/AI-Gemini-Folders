@@ -36,8 +36,8 @@ Používate lokálny model AI (Ollama, LM Studio, Jan alebo iný)? Nakonfigurujt
 ▶ Vloženie jedným kliknutím: Koniec kopírovaním a vkladaním. Kliknite na tlačidlo prehrávania (▶) pri uloženej výzve a vloží sa priamo do vstupného poľa aktívnej AI.
 ✏️ Úprava na mieste: Kliknite na výzvu, rozbaľte ju a priamo upravte text. Zmeny sa automaticky uložia po krátkom okamihu a poradie triedenia sa zodpovedajúco aktualizuje.
 🔀 Tlačidlá novej konverzácie: Spustite novú konverzáciu na ktorejkoľvek z podporovaných webových služieb priamo z režimu promptov — jedným klepnutím.
-☁️ Synchronizácia výziev: Aktivujte cloudovú synchronizáciu pre knižnicu výziev nezávisle od priečinkov.
-📌 Pripnuté výzvy: Pripnite svoje najdôležitejšie výzvy jedným kliknutím, aby zostali v hornej časti knižnice — oddelené od ostatných vizuálnym oddeľovačom.
+☁️ Synchronizácia výziev: Priečinky a názvy výziev sa synchronizujú vždy; v každom prehliadači si zvoľte, či sa má synchronizovať aj text výziev.
+📂 Priečinky výziev: Usporiadajte svoje výzvy do priečinkov a podpriečinkov, rovnako ako konverzácie. Pripnite najdôležitejšie priečinky, aby zostali navrchu — oddelené od ostatných vizuálnym oddeľovačom.
 ⌨️ Spúšťač promptov so živými návrhmi: Napíšte # do chatovacieho poľa ľubovoľnej AI a okamžite uvidíte všetky svoje uložené prompty — filtrované v reálnom čase pri písaní. Pomocou ↓/↑ prechádzajte návrhy, stlačte medzerník pri jedinečnej zhode pre automatické doplnenie alebo pri presnej zhode pre priame vloženie.
 
 🛠️ AKO TO FUNGUJE?
@@ -53,9 +53,9 @@ Opätovné otvorenie: kliknutím na konverzáciu prejdete na kartu, ktorá ju u�
 
 Režim výziev:
 Kliknite na 📝 na prepínači v pravom hornom rohu rozšírenia.
-Kliknite na ➕ Pridať výzvu, zadajte názov a text, uložte.
+Kliknite na ➕ Pridať výzvu, zadajte názov, vyberte priečinok, napíšte text, uložte.
 Ak chcete použiť výzvu: rozbaľte ju a kliknite na ▶ — vloží sa priamo do aktívnej AI, pripravená na odoslanie.
-Pripnúť výzvu: kliknite na 📍 — presunie sa na začiatok zoznamu a je vždy po ruke.
+Pripnúť priečinok: kliknite na 📍 — presunie sa na začiatok zoznamu.
 Spúšťač promptov: Napíšte # a okamžite uvidíte všetky svoje uložené prompty, alebo pokračujte v písaní pre filtrovanie v reálnom čase. Stlačte medzerník pri jedinečnej zhode pre automatické doplnenie alebo pri presnej zhode pre vloženie.
 
 🔒 SÚKROMIE A BEZPEČNOSŤ
