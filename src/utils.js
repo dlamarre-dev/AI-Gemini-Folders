@@ -16,19 +16,21 @@ const BOOKMARK_PROPAGATION_DELAY = 50;
 // Storage keys that hold the actual user content (folders/prompts). They are
 // handled specially (compressed + chunked) and must NOT be passed through as
 // plain key/value pairs alongside settings like sortPref/openFolders.
-const DATA_KEYS = ['folders', 'foldersDataCompressed', 'prompts', 'promptsDataCompressed'];
+const DATA_KEYS = ['folders', 'foldersDataCompressed', 'prompts', 'promptsDataCompressed',
+  'promptTree', 'promptBodies', 'promptBodiesCompressed'];
 
 // UI-state keys kept in storage.local instead of sync: they change on every
 // folder/prompt expand/collapse, which would otherwise burn the sync write
 // quota (chrome.storage.sync allows only ~1800 writes/hour, 120/min). They are
 // device-local by design — open/closed state no longer follows across devices.
-const LOCAL_UI_KEYS = ['openFolders', 'openPrompts'];
+const LOCAL_UI_KEYS = ['openFolders', 'openPrompts', 'openPromptFolders'];
 
-// How long the synced prompt library outlives the switch-off of prompt sync
-// (the "prompts handoff", see loadData / saveData). Long enough for a device
-// used weekly or monthly to pick it up; short enough that the copy does not sit
-// in the shared 100 KB sync quota for good.
-const PROMPTS_HANDOFF_TTL = 30 * 24 * 60 * 60 * 1000;
+// Settings that belong to one browser, not to the account. syncPromptBodies
+// decides where THIS browser keeps the prompt bodies (see promptTree below);
+// it used to be the synced syncPromptsEnabled, so switching it on one browser
+// switched it everywhere and the content conflict surfaced on a browser where
+// nobody had touched anything.
+const LOCAL_SETTING_KEYS = ['syncPromptBodies'];
 
 // ---------------------------------------------------------------------------
 // Storage chunk helpers
@@ -469,148 +471,499 @@ function decompressCached(slot, raw) {
   return text;
 }
 
-// Decode a stored prompts payload (compressed string or legacy plain object).
-// Returns null when there is nothing stored, and {} when the payload is corrupt
-// (the previous behaviour: fall back to an empty library rather than throw).
-// slot names the memo entry (decompressCached): local, synced and handoff
-// copies are read in the same load, and one shared entry would thrash.
-function decodePrompts(raw, slot = 'prompts') {
-  if (!raw) return null;
-  if (typeof raw !== 'string') return raw;
+// Decode a stored JSON payload (LZString-compressed string, or a legacy plain
+// object). Returns { value, ok }: value is null when nothing is stored; ok is
+// false when something IS stored but cannot be read. The distinction matters to
+// every writer that would otherwise build on an empty result: a library that
+// failed to decode must never be saved back over the bytes it could not read.
+// slot names the memo entry (decompressCached).
+function decodeStored(raw, slot) {
+  if (raw === null || raw === undefined) return { value: null, ok: true };
+  if (typeof raw !== 'string') return { value: raw, ok: true };
   try {
     const decompressed = decompressCached(slot, raw);
     if (decompressed === null) throw new Error("LZString returned null.");
-    return JSON.parse(decompressed);
+    return { value: JSON.parse(decompressed), ok: true };
   } catch (error) {
-    console.error("🚨 Prompts decompression error:", error);
-    return {};
+    console.error(`🚨 ${slot} decompression error:`, error);
+    return { value: null, ok: false };
   }
 }
 
-// The handoff (promptsHandoffAt) that the last loadData in this page merged into
-// the prompts it returned. saveData marks a handoff adopted only when it is this
-// one: a handoff that arrived between the load and the save was never merged,
-// and marking it adopted would drop it for good.
-let mergedPromptsHandoff = null;
+// Decode a stored LEGACY prompts payload ({ title: { text, timestamp, pinned } },
+// pre-4.9.0 / 1.10.0). Returns null when there is nothing stored, and {} when
+// the payload is corrupt. Only the migration still reads that format.
+function decodePrompts(raw, slot = 'prompts') {
+  const { value, ok } = decodeStored(raw, slot);
+  if (!ok) return {};
+  return value;
+}
+
+// ---------------------------------------------------------------------------
+// Prompt library (4.9.0 / 1.10.0)
+//
+// Two halves, stored apart on purpose:
+//   promptTree   = { folders: { name: [ { id, title, timestamp } ] },
+//                    parents: { child: parent }, pinned: [ name ] }
+//                  ALWAYS in storage.sync (chunks ptc0..N, pointer ptcN), so
+//                  every browser of the account sees the same folders and titles
+//                  whatever its body-sync setting.
+//   promptBodies = { id: { text, updatedAt } }
+//                  in storage.sync (pbc chunks) when THIS browser's
+//                  syncPromptBodies (storage.local) is on, otherwise in
+//                  storage.local (promptBodiesCompressed).
+// Bodies are keyed by a stable id, never by title: with titles synced and
+// bodies local, a rename on one browser would otherwise orphan the body every
+// other browser holds under the old title. A folder entry has the same
+// { title, timestamp } shape as a saved conversation, so every folder helper
+// above (sortFolderNames, canNestFolder, folderSearchState …) works on
+// promptTree.folders / promptTree.parents unchanged.
+// ---------------------------------------------------------------------------
+
+function emptyPromptTree() {
+  return { folders: {}, parents: {}, pinned: [] };
+}
+
+const isPlainObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+function normalizePromptTree(raw) {
+  const tree = emptyPromptTree();
+  if (!isPlainObj(raw)) return tree;
+  if (isPlainObj(raw.folders)) {
+    for (const [name, entries] of Object.entries(raw.folders)) {
+      if (isUnsafeKey(name) || !Array.isArray(entries)) continue;
+      tree.folders[name] = entries.filter(e => isPlainObj(e)
+        && typeof e.id === 'string' && typeof e.title === 'string');
+    }
+  }
+  if (isPlainObj(raw.parents)) {
+    for (const [child, parent] of Object.entries(raw.parents)) {
+      if (!isUnsafeKey(child) && typeof parent === 'string') tree.parents[child] = parent;
+    }
+  }
+  if (Array.isArray(raw.pinned)) {
+    tree.pinned = raw.pinned.filter(n => typeof n === 'string' && hasEntry(tree.folders, n));
+  }
+  return tree;
+}
+
+function normalizePromptBodies(raw) {
+  const bodies = {};
+  if (!isPlainObj(raw)) return bodies;
+  for (const [id, body] of Object.entries(raw)) {
+    if (isUnsafeKey(id) || !isPlainObj(body) || typeof body.text !== 'string') continue;
+    bodies[id] = { text: body.text, updatedAt: typeof body.updatedAt === 'number' ? body.updatedAt : 0 };
+  }
+  return bodies;
+}
+
+// Title → { id, folder, timestamp, text, updatedAt } — the shape the `#`
+// trigger and the search need. text is null for a prompt whose body lives on
+// another browser (titles are synced, bodies may not be).
+function flattenPromptLibrary(tree, bodies) {
+  const flat = {};
+  for (const [folder, entries] of Object.entries(tree.folders)) {
+    for (const e of entries) {
+      if (hasEntry(flat, e.title)) continue;
+      const body = hasEntry(bodies, e.id) ? bodies[e.id] : null;
+      flat[e.title] = {
+        id: e.id,
+        folder,
+        timestamp: e.timestamp || 0,
+        text: body ? body.text : null,
+        updatedAt: body ? body.updatedAt : 0,
+      };
+    }
+  }
+  return flat;
+}
+
+function promptTreeEntryCount(tree) {
+  let n = 0;
+  for (const entries of Object.values(tree.folders)) n += entries.length;
+  return n;
+}
+
+// { folder, index, entry } for the prompt with this id / title, or null.
+function findPromptEntry(tree, id) {
+  for (const [folder, entries] of Object.entries(tree.folders)) {
+    const index = entries.findIndex(e => e.id === id);
+    if (index !== -1) return { folder, index, entry: entries[index] };
+  }
+  return null;
+}
+
+function findPromptByTitle(tree, title) {
+  for (const [folder, entries] of Object.entries(tree.folders)) {
+    const index = entries.findIndex(e => e.title === title);
+    if (index !== -1) return { folder, index, entry: entries[index] };
+  }
+  return null;
+}
+
+// Prompt titles stay unique across the whole library: the `#name` trigger looks
+// a prompt up by title alone.
+function promptTitleTaken(tree, title, exceptId) {
+  const hit = findPromptByTitle(tree, title);
+  return !!hit && hit.entry.id !== exceptId;
+}
+
+function newPromptId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+// cyrb53 — a small, well-distributed 53-bit string hash.
+function hash53(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
+
+// The id a migrated prompt gets is derived from its title, not random. Two
+// writers adopting the same legacy library (the service worker and a popup, or
+// two browsers of the account) therefore produce the SAME ids, so a tree written
+// by one and bodies written by the other still match instead of orphaning
+// every body.
+function legacyPromptId(title) {
+  return 'legacy-' + hash53(title).toString(36);
+}
+
+// Drop the bodies whose id no longer appears in the tree (a prompt deleted on
+// another browser). Only against a tree that holds at least one prompt: an
+// empty tree is far more likely to be one that failed to arrive (sync reset,
+// first sync of a new profile) than a library the user emptied, and pruning
+// against it would wipe every body this browser holds.
+function withoutOrphanBodies(tree, bodies) {
+  if (promptTreeEntryCount(tree) === 0) return bodies;
+  const live = new Set();
+  for (const entries of Object.values(tree.folders)) for (const e of entries) live.add(e.id);
+  const out = {};
+  for (const [id, body] of Object.entries(bodies)) if (live.has(id)) out[id] = body;
+  return out;
+}
+
+const latestBodyUpdate = (bodies) =>
+  Object.values(bodies).reduce((max, b) => Math.max(max, b.updatedAt || 0), 0);
+
+// Switching body sync on: which ids hold different text in the cloud and here?
+function diffPromptBodies(cloud, local) {
+  const conflicts = [];
+  for (const [id, body] of Object.entries(local)) {
+    if (hasEntry(cloud, id) && cloud[id].text !== body.text) conflicts.push(id);
+  }
+  return { conflicts, cloudLatest: latestBodyUpdate(cloud), localLatest: latestBodyUpdate(local) };
+}
+
+// Union of both sides; on a conflict, the side the user picked wins.
+function mergePromptBodies(cloud, local, prefer = 'cloud') {
+  const out = Object.assign({}, cloud);
+  for (const [id, body] of Object.entries(local)) {
+    if (!hasEntry(out, id) || (prefer === 'local' && out[id].text !== body.text)) out[id] = body;
+  }
+  return out;
+}
+
+function promptFolderDefaults() {
+  const msg = (key, fallback) => {
+    try { return (chrome.i18n && chrome.i18n.getMessage(key)) || fallback; } catch { return fallback; }
+  };
+  return {
+    general: msg('defaultFolder', 'General'),
+    important: msg('promptFolderImportant', 'Important'),
+  };
+}
+
+// Fold a legacy { title: { text, timestamp, pinned } } library into tree +
+// bodies (both mutated). A pinned prompt goes to "Important" (created pinned),
+// every other one to "General". A title the tree already has (another browser
+// migrated first) gets this browser's body if it has none here, is left alone
+// when the text is the same, and otherwise arrives as "<title> (Imported)" —
+// the same never-overwrite rule as mergePromptEntry. Returns true when anything
+// changed.
+function adoptLegacyPrompts(tree, bodies, legacy, names, now = Date.now()) {
+  let changed = false;
+  if (!isPlainObj(legacy)) return changed;
+  for (const [title, data] of Object.entries(legacy)) {
+    if (typeof title !== 'string' || isUnsafeKey(title) || !title.trim()) continue;
+    const p = normalizePromptData(data);
+    if (!p) continue;
+    const ts = typeof p.timestamp === 'number' ? p.timestamp : now;
+    const placed = placePromptNeverOverwrite(tree, bodies, title, p.text, ts,
+      () => ensureDefaultPromptFolder(tree, p.pinned ? names.important : names.general, !!p.pinned),
+      legacyPromptId);
+    if (placed) changed = true;
+  }
+  return changed;
+}
+
+// Create one of the two default prompt folders if missing. "Important" (the
+// home of formerly pinned prompts) is created pinned, since pins moved from
+// prompts to folders.
+function ensureDefaultPromptFolder(tree, name, pin) {
+  if (!hasEntry(tree.folders, name)) {
+    tree.folders[name] = [];
+    if (pin && !tree.pinned.includes(name)) tree.pinned.push(name);
+  }
+  return name;
+}
+
+// Put a prompt into tree + bodies without ever overwriting one. A free title is
+// placed in the folder folderFor() names; a title already present with no body
+// on this side receives this body; the same text means it is already here;
+// different text tries "<title> (Imported)", "(Imported 2)" … Returns true when
+// something was written. idFor(title) supplies the id of a new entry.
+function placePromptNeverOverwrite(tree, bodies, title, text, ts, folderFor, idFor) {
+  for (let n = 0; ; n++) {
+    const candidate = n === 0 ? title : `${title} (Imported${n === 1 ? '' : ' ' + n})`;
+    const hit = findPromptByTitle(tree, candidate);
+    if (!hit) {
+      const folder = folderFor();
+      const id = idFor(candidate);
+      tree.folders[folder].push({ id, title: candidate, timestamp: ts });
+      bodies[id] = { text, updatedAt: ts };
+      return true;
+    }
+    const body = hasEntry(bodies, hit.entry.id) ? bodies[hit.entry.id] : null;
+    if (!body) {
+      bodies[hit.entry.id] = { text, updatedAt: ts };
+      return true;
+    }
+    if (body.text === text) return false;
+  }
+}
+
+// Merge an imported child → parent map into `parents`, top-down by each
+// entry's depth in the backup: attached bottom-up, a level the cap must refuse
+// would be accepted first (its pieces still short) and then block a valid
+// level above it. An entry is taken only when it is safe on its own terms; a
+// folder that already has a local placement keeps it.
+function mergeImportedParents(folders, parents, imported) {
+  const importDepth = (name) => {
+    let depth = 0;
+    const seen = new Set([name]);
+    for (let n = name; hasEntry(imported, n) && depth <= MAX_FOLDER_DEPTH; depth++) {
+      n = imported[n];
+      if (typeof n !== 'string' || seen.has(n)) break;
+      seen.add(n);
+    }
+    return depth;
+  };
+  const entries = Object.entries(imported).sort(([a], [b]) => importDepth(a) - importDepth(b));
+  for (const [child, parent] of entries) {
+    if (typeof child !== 'string' || typeof parent !== 'string') continue;
+    if (hasEntry(parents, child)) continue;
+    if (!canNestFolder(folders, parents, child, parent).ok) continue;
+    parents[child] = parent;
+  }
+  return parents;
+}
+
+// The prompt half of a backup, readable and id-free:
+//   prompts: { title: { text, timestamp, folder } }, promptFolders: [names],
+//   promptFolderParents: { child: parent }, pinnedPromptFolders: [names]
+// A prompt whose body is on another browser has no text here and is left out.
+function exportPromptLibrary(tree, bodies) {
+  const prompts = {};
+  for (const [title, p] of Object.entries(flattenPromptLibrary(tree, bodies))) {
+    if (typeof p.text !== 'string') continue;
+    prompts[title] = { text: p.text, timestamp: p.timestamp, folder: p.folder };
+  }
+  return {
+    prompts,
+    promptFolders: Object.keys(tree.folders),
+    promptFolderParents: Object.assign({}, tree.parents),
+    pinnedPromptFolders: tree.pinned.slice(),
+  };
+}
+
+const LEGACY_HANDOFF_TTL = 30 * 24 * 60 * 60 * 1000;
+
+// One-time move of the pre-4.9.0 prompt library into promptTree/promptBodies.
+// Run by each background.js (onInstalled, onStartup, and on the popup's request
+// before its first render) — never by loadData, because a read must not write.
+// Idempotent: with no legacy keys left it only makes sure syncPromptBodies is
+// set. A legacy key reappearing later (written by a browser still on the old
+// version) is adopted again the same way.
+// callback(err, migrated)
+// Runs are queued per context (a popup and the worker each have their own
+// queue): the second run then finds no legacy key and does nothing. Across
+// contexts, legacyPromptId keeps two concurrent runs writing the same ids.
+let promptMigrationChain = Promise.resolve();
+function migrateLegacyPrompts(callback) {
+  promptMigrationChain = promptMigrationChain.then(() => new Promise((resolve) => {
+    runPromptMigration((err, migrated) => {
+      resolve();
+      if (callback) callback(err, migrated);
+    });
+  }));
+}
+
+function runPromptMigration(callback) {
+  const done = (err, migrated) => { if (callback) callback(err || null, !!migrated); };
+  chrome.storage.sync.get(null, (sync) => {
+    chrome.storage.local.get(null, (local) => {
+      sync = sync || {};
+      local = local || {};
+      const settingMissing = local.syncPromptBodies === undefined;
+      // The old switch was one synced flag; the new one is per browser and
+      // starts where the old one stood.
+      const syncBodies = settingMissing ? sync.syncPromptsEnabled === true : local.syncPromptBodies === true;
+
+      const legacySyncRaw = assembleChunks(sync, 'pdc') ?? sync.promptsDataCompressed ?? sync.prompts ?? null;
+      const legacyLocalRaw = local.promptsDataCompressed ?? local.prompts ?? null;
+
+      if (legacySyncRaw === null && legacyLocalRaw === null) {
+        if (settingMissing) chrome.storage.local.set({ syncPromptBodies: syncBodies }, () => done(null, false));
+        else done(null, false);
+        return;
+      }
+
+      // Never build on a tree or a body set that could not be read: saving the
+      // result would replace the unreadable bytes for good.
+      const treeRead = decodeStored(assembleChunks(sync, 'ptc'), 'promptTree');
+      const bodiesRead = decodeStored(syncBodies ? assembleChunks(sync, 'pbc')
+        : (local.promptBodiesCompressed ?? null), syncBodies ? 'syncBodies' : 'localBodies');
+      if (!treeRead.ok || !bodiesRead.ok) { done('Prompt library unreadable'); return; }
+
+      const tree = normalizePromptTree(treeRead.value);
+      const bodies = normalizePromptBodies(bodiesRead.value);
+      const names = promptFolderDefaults();
+
+      // The old pdc chunks were the live library only while the old switch was
+      // on, or as a handoff this browser had not taken in yet. An adopted or
+      // expired handoff is stale: adopting it would bring back prompts the user
+      // deleted since. It is removed all the same.
+      const handoffAt = sync.promptsHandoffAt;
+      const syncCopyLive = sync.syncPromptsEnabled === true
+        || (!!handoffAt && local.promptsHandoffAdopted !== handoffAt && Date.now() - handoffAt < LEGACY_HANDOFF_TTL);
+      const legacySync = decodeStored(legacySyncRaw, 'legacySyncPrompts');
+      const legacyLocal = decodeStored(legacyLocalRaw, 'legacyLocalPrompts');
+
+      // The copy this browser was actually reading goes first, so it wins a title.
+      const copies = syncBodies ? [syncCopyLive && legacySync, legacyLocal] : [legacyLocal, syncCopyLive && legacySync];
+      for (const copy of copies) {
+        if (copy && copy.ok) adoptLegacyPrompts(tree, bodies, copy.value, names);
+      }
+
+      const toSave = { promptTree: tree, promptBodies: bodies };
+      if (settingMissing) toSave.syncPromptBodies = syncBodies;
+      saveData(toSave, (err) => {
+        if (err) { done(err); return; }
+        // A copy that could not be decoded is left where it is rather than
+        // destroyed: nothing was adopted from it.
+        const syncRemove = ['promptsHandoffAt'];
+        if (legacySyncRaw !== null && legacySync.ok) {
+          for (let i = 0; i < (sync.pdcN || 0); i++) syncRemove.push('pdc' + i);
+          syncRemove.push('pdcN', 'promptsDataCompressed', 'prompts');
+        }
+        const localRemove = ['promptsHandoffAdopted'];
+        if (legacyLocalRaw !== null && legacyLocal.ok) localRemove.push('promptsDataCompressed', 'prompts');
+        chrome.storage.sync.remove(syncRemove, () => {
+          chrome.storage.local.remove(localRemove, () => done(null, true));
+        });
+      });
+    });
+  });
+}
+
+// Read the body set held in the CLOUD (pbc chunks), whatever this browser's
+// setting — what switching body sync on has to compare against.
+// callback({ bodies, ok })
+function readCloudPromptBodies(callback) {
+  chrome.storage.sync.get(null, (sync) => {
+    const read = decodeStored(assembleChunks(sync || {}, 'pbc'), 'syncBodies');
+    callback({ bodies: normalizePromptBodies(read.value), ok: read.ok });
+  });
+}
 
 function loadData(defaults, callback) {
   chrome.storage.sync.get(null, (syncResult) => {
     chrome.storage.local.get(null, (localResult) => {
       let finalData = Object.assign({}, defaults);
+      syncResult = syncResult || {};
+      localResult = localResult || {};
       const combinedResult = { ...localResult, ...syncResult };
 
-      if (combinedResult) {
-        for (let key in combinedResult) {
-          if (!DATA_KEYS.includes(key)) {
-            finalData[key] = syncResult[key] !== undefined ? syncResult[key] : localResult[key];
-          }
-        }
-
-        // open/closed UI state now lives in storage.local; let it win over any
-        // stale synced copy left behind by older versions.
-        for (const k of LOCAL_UI_KEYS) {
-          if (localResult[k] !== undefined) finalData[k] = localResult[k];
-        }
-
-        // 1. Folders — chunked format (fdcN + fdc0..N) or legacy single key
-        const rawFoldersData = assembleChunks(syncResult, 'fdc')
-          ?? syncResult.foldersDataCompressed
-          ?? syncResult.folders
-          ?? null;
-
-        if (rawFoldersData) {
-          if (typeof rawFoldersData === 'string') {
-            try {
-              const decompressed = decompressCached('folders', rawFoldersData);
-              if (decompressed === null) throw new Error("LZString returned null.");
-              finalData.folders = JSON.parse(decompressed);
-            } catch (error) {
-              console.error("🚨 Folders decompression error:", error);
-              finalData.folders = defaults.folders || {};
-            }
-          } else {
-            finalData.folders = rawFoldersData;
-          }
-        }
-
-        // 2. Prompts — chunked sync (pdcN + pdc0..N), legacy sync key, or local
-        const syncPromptsEnabled = syncResult.syncPromptsEnabled === true;
-        const localPrompts = decodePrompts(localResult.promptsDataCompressed ?? localResult.prompts ?? null, 'localPrompts');
-        if (syncPromptsEnabled) {
-          const syncPrompts = decodePrompts(assembleChunks(syncResult, 'pdc')
-            ?? syncResult.promptsDataCompressed ?? syncResult.prompts ?? null, 'syncPrompts');
-          if (syncPrompts) finalData.prompts = syncPrompts;
-          // syncPromptsEnabled is itself a SYNC key: switching it on on one device
-          // switches it on here too, while this device's library still sits in
-          // storage.local. Reading only sync hid that library, and the next prompt
-          // save (sync branch of saveData) then deleted the local copy for good.
-          // Fold it in instead — the synced entry wins, a clash with different text
-          // arrives suffixed. saveData removes the local copy only after a sync
-          // write carrying these merged prompts has landed, so until then every
-          // load re-merges, which mergePromptEntry makes idempotent.
-          if (localPrompts && (syncPrompts || Object.keys(localPrompts).length > 0)) {
-            const merged = Object.assign({}, syncPrompts || {});
-            for (const [title, data] of Object.entries(localPrompts)) {
-              if (typeof title !== 'string' || isUnsafeKey(title)) continue;
-              const normalized = normalizePromptData(data);
-              if (normalized) mergePromptEntry(merged, title, normalized);
-            }
-            finalData.prompts = merged;
-          }
-        } else {
-          if (localPrompts) finalData.prompts = localPrompts;
-          // Prompts handoff. Switching prompt sync OFF on one device switches it
-          // off everywhere (same sync key), and every other device then reads its
-          // own storage.local — which its last synced save deleted, so its
-          // library looked empty. The switch-off therefore leaves the synced copy
-          // in place for a while (promptsHandoffAt), and a device that has not
-          // taken it in yet (promptsHandoffAdopted, device-local) merges it here.
-          // The handoff is the most recent shared state, so it wins; whatever this
-          // device still held locally arrives suffixed on a clash. Once a prompt
-          // save has written the merged set locally, saveData marks the handoff
-          // adopted and it is never merged again, so a prompt deleted afterwards
-          // stays deleted.
-          const handoffAt = syncResult.promptsHandoffAt;
-          if (handoffAt && localResult.promptsHandoffAdopted !== handoffAt
-              && Date.now() - handoffAt < PROMPTS_HANDOFF_TTL) {
-            const handoff = decodePrompts(assembleChunks(syncResult, 'pdc'), 'syncPrompts');
-            if (handoff) {
-              const merged = Object.assign({}, handoff);
-              for (const [title, data] of Object.entries(localPrompts || {})) {
-                if (typeof title !== 'string' || isUnsafeKey(title)) continue;
-                const normalized = normalizePromptData(data);
-                if (normalized) mergePromptEntry(merged, title, normalized);
-              }
-              finalData.prompts = merged;
-              mergedPromptsHandoff = handoffAt;
-            }
-          }
+      for (let key in combinedResult) {
+        if (!DATA_KEYS.includes(key)) {
+          finalData[key] = syncResult[key] !== undefined ? syncResult[key] : localResult[key];
         }
       }
+
+      // open/closed UI state and the per-browser settings live in
+      // storage.local; let them win over any stale synced copy.
+      for (const k of LOCAL_UI_KEYS.concat(LOCAL_SETTING_KEYS)) {
+        if (localResult[k] !== undefined) finalData[k] = localResult[k];
+      }
+
+      // 1. Folders — chunked format (fdcN + fdc0..N) or legacy single key
+      const rawFoldersData = assembleChunks(syncResult, 'fdc')
+        ?? syncResult.foldersDataCompressed
+        ?? syncResult.folders
+        ?? null;
+
+      if (rawFoldersData) {
+        if (typeof rawFoldersData === 'string') {
+          try {
+            const decompressed = decompressCached('folders', rawFoldersData);
+            if (decompressed === null) throw new Error("LZString returned null.");
+            finalData.folders = JSON.parse(decompressed);
+          } catch (error) {
+            console.error("🚨 Folders decompression error:", error);
+            finalData.folders = defaults.folders || {};
+          }
+        } else {
+          finalData.folders = rawFoldersData;
+        }
+      }
+
+      // 2. Prompt library — structure always from sync, bodies from wherever
+      //    this browser keeps them (see the block comment above).
+      const syncBodies = localResult.syncPromptBodies === true;
+      const treeRead = decodeStored(assembleChunks(syncResult, 'ptc'), 'promptTree');
+      const bodiesRead = decodeStored(syncBodies ? assembleChunks(syncResult, 'pbc')
+        : (localResult.promptBodiesCompressed ?? null), syncBodies ? 'syncBodies' : 'localBodies');
+      const tree = normalizePromptTree(treeRead.value);
+      const bodies = normalizePromptBodies(bodiesRead.value);
+      finalData.promptTree = tree;
+      finalData.promptBodies = bodies;
+      finalData.syncPromptBodies = syncBodies;
+      // false when either half failed to decode: callers must not write a
+      // library they could not read (and must never prune bodies against it).
+      finalData.promptLibraryOk = treeRead.ok && bodiesRead.ok;
+      finalData.prompts = flattenPromptLibrary(tree, bodies);
+
       callback(finalData);
     });
   });
 }
 
-// opts.countSave: true only for an actual conversation save (the popup's Save
-// button, the right-click menu and the quick-save shortcut). See finishSave.
 // True for "sync storage is full" (Chrome: QUOTA_BYTES / QUOTA_BYTES_PER_ITEM;
 // Firefox words it differently but says "quota"), false for the write-RATE
 // limits, which Chrome also reports as a quota ("... MAX_WRITE_OPERATIONS_PER_
-// MINUTE quota"). A rate limit is gone a minute later; freeing space for it
-// would destroy the prompts handoff for nothing, and the retry would hit the
-// same limit anyway.
+// MINUTE quota"). A rate limit is gone a minute later.
 function isStorageFullError(message) {
   return /quota/i.test(message) && !/MAX_WRITE_OPERATIONS|MAX_SUSTAINED_WRITE/i.test(message);
 }
 
+// opts.countSave: true only for an actual conversation save (the popup's Save
+// button, the right-click menu and the quick-save shortcut). See finishSave.
 function saveData(dataToSave, callback, opts = {}) {
   // Also fetch current chunk counts so we can clean up stale chunks from previous larger saves.
-  chrome.storage.sync.get(['syncPromptsEnabled', 'fdcN', 'pdcN', 'promptsHandoffAt'], (syncState) => {
-    chrome.storage.local.get(['promptsHandoffAdopted'], (localState) => {
-    const isPromptsSyncEnabled = dataToSave.syncPromptsEnabled !== undefined
-      ? dataToSave.syncPromptsEnabled
-      : syncState.syncPromptsEnabled;
+  chrome.storage.sync.get(['fdcN', 'ptcN', 'pbcN'], (syncState) => {
+    chrome.storage.local.get(['syncPromptBodies'], (localState) => {
+    syncState = syncState || {};
+    localState = localState || {};
+    const bodiesToSync = dataToSave.syncPromptBodies !== undefined
+      ? dataToSave.syncPromptBodies === true
+      : localState.syncPromptBodies === true;
 
     const syncToSet = {};
     const syncToRemove = [];
@@ -618,25 +971,24 @@ function saveData(dataToSave, callback, opts = {}) {
     // Keys superseded by this save. NOTHING here is deleted until every write has
     // been confirmed — see runCleanup below.
     const localToRemove = [];
-    // Numbered chunks (fdc3, pdc0 ...) and the pdcN pointer are only stale
-    // relative to the pointer this save saw or wrote; runCleanup re-checks it.
-    // Anything else in syncToRemove (legacy single keys) is unconditional.
+    // Numbered chunks (fdc3, ptc0 ...) are only stale relative to the pointer
+    // this save saw or wrote; runCleanup re-checks it. Anything else in
+    // syncToRemove (legacy single keys) is unconditional.
     const chunkGuards = [];
-    // The prompts handoff this save leaves in sync, if any. It is a courtesy
-    // copy: when it is what stands between this save and the quota, it goes.
-    let handoffKeys = null;
-    const pdcKeys = (n, withPointer) => {
-      const keys = [];
-      for (let i = 0; i < (n || 0); i++) keys.push('pdc' + i);
-      if (withPointer) keys.push('pdcN');
-      return keys;
-    };
+    // Per-browser settings are written only AFTER the sync commit. Switching
+    // body sync on writes the bodies to sync in this same save: had the setting
+    // landed first and the sync set then failed (quota), the next load would
+    // read bodies from a cloud that never received them.
+    const localAfterCommit = {};
 
     // Pass through non-data keys (sortPref, pinnedFolders, etc.) to sync as-is,
-    // except the device-local UI-state keys which go to storage.local.
+    // except the device-local UI-state keys and per-browser settings, which go
+    // to storage.local.
     for (const [k, v] of Object.entries(dataToSave)) {
       if (DATA_KEYS.includes(k)) continue;
-      if (LOCAL_UI_KEYS.includes(k)) {
+      if (LOCAL_SETTING_KEYS.includes(k)) {
+        localAfterCommit[k] = v;
+      } else if (LOCAL_UI_KEYS.includes(k)) {
         localToSet[k] = v;
       } else {
         syncToSet[k] = v;
@@ -644,118 +996,65 @@ function saveData(dataToSave, callback, opts = {}) {
     }
 
     // usageStats.saves is "conversations saved": the 's' the uninstall survey
-    // reports (§9) and the review banner's threshold. It used to be inferred
-    // from the payload (any folders/prompts write), so deleting, renaming or
-    // moving a chat, every prompt autosave and the prompt-sync toggle all
-    // counted. Only the callers that save a conversation say so now.
+    // reports (§9) and the review banner's threshold. Only the callers that
+    // save a conversation say so.
     const countSave = opts.countSave === true;
 
     // The bookmark mirror only reflects folders, pins and sort order. Skip the
     // (expensive, full-tree) rebuild for pure UI-state writes like open/closed
-    // folders or open/closed prompts. NOTE: this is deliberately broader than
-    // isContentSave — pinning a folder or changing the sort order must still
-    // re-sync the bookmark order even though no conversation/prompt changed.
-    // folderParents belongs here for the same reason: nesting a folder rewrites
-    // the shape of the mirrored tree while writing no `folders` at all, so
-    // without it the bookmark tree would keep showing the old layout until the
-    // next conversation was saved.
+    // folders, and for every prompt-library write. folderParents belongs here:
+    // nesting a folder rewrites the shape of the mirrored tree while writing no
+    // `folders` at all.
     const affectsBookmarks = !!(dataToSave.folders || dataToSave.pinnedFolders
       || dataToSave.sortPref || dataToSave.folderParents);
 
+    const chunked = (value, prefix) => {
+      const compressed = LZString.compressToUTF16(JSON.stringify(value));
+      Object.assign(syncToSet, makeChunks(compressed, prefix));
+      const newN = syncToSet[prefix + 'N'];
+      const stale = [];
+      for (let i = newN; i < (syncState[prefix + 'N'] || 0); i++) stale.push(prefix + i);
+      chunkGuards.push({ pointer: prefix + 'N', expected: newN, keys: stale });
+    };
+
     // --- Folders → sync, split into chunks to stay under kQuotaBytesPerItem (8 192 B) ---
     if (dataToSave.folders) {
-      const compressed = LZString.compressToUTF16(JSON.stringify(dataToSave.folders));
-      Object.assign(syncToSet, makeChunks(compressed, 'fdc'));
-      const newN = syncToSet.fdcN;
-      const stale = [];
-      for (let i = newN; i < (syncState.fdcN || 0); i++) stale.push('fdc' + i);
-      chunkGuards.push({ pointer: 'fdcN', expected: newN, keys: stale });
+      chunked(dataToSave.folders, 'fdc');
       syncToRemove.push('foldersDataCompressed', 'folders');
     }
 
-    // --- Prompts → sync (chunked) if enabled, otherwise local (no per-item limit) ---
-    if (dataToSave.prompts) {
-      const compressed = LZString.compressToUTF16(JSON.stringify(dataToSave.prompts));
-      syncToRemove.push('prompts');
-      localToRemove.push('prompts');
+    // --- Prompt structure → always sync ---
+    if (dataToSave.promptTree) chunked(dataToSave.promptTree, 'ptc');
 
-      if (isPromptsSyncEnabled) {
-        Object.assign(syncToSet, makeChunks(compressed, 'pdc'));
-        const newN = syncToSet.pdcN;
-        const stale = [];
-        for (let i = newN; i < (syncState.pdcN || 0); i++) stale.push('pdc' + i);
-        chunkGuards.push({ pointer: 'pdcN', expected: newN, keys: stale });
-        syncToRemove.push('promptsDataCompressed'); // remove legacy sync key
+    // --- Prompt bodies → sync (chunked) if this browser syncs them, else local ---
+    if (dataToSave.promptBodies) {
+      if (bodiesToSync) {
+        chunked(dataToSave.promptBodies, 'pbc');
         // The local copy is the only remaining backup until sync confirms.
-        localToRemove.push('promptsDataCompressed');
-        // The pdc chunks are live again, so any handoff is over.
-        if (syncState.promptsHandoffAt !== undefined) syncToRemove.push('promptsHandoffAt');
+        localToRemove.push('promptBodiesCompressed');
       } else {
-        localToSet.promptsDataCompressed = compressed;
-        syncToRemove.push('promptsDataCompressed');
-
-        const switchingOff = dataToSave.syncPromptsEnabled === false
-          && syncState.syncPromptsEnabled === true && syncState.pdcN !== undefined;
-        const handoffLive = syncState.promptsHandoffAt !== undefined
-          && Date.now() - syncState.promptsHandoffAt < PROMPTS_HANDOFF_TTL;
-
-        if (switchingOff) {
-          // Leave the synced library where it is, as the handoff the other
-          // devices pick up (loadData). This device has just written it locally.
-          const handoffAt = Date.now();
-          syncToSet.promptsHandoffAt = handoffAt;
-          localToSet.promptsHandoffAdopted = handoffAt;
-          handoffKeys = pdcKeys(syncState.pdcN, true);
-        } else if (handoffLive) {
-          // Still inside the window: keep it for devices not opened yet. This
-          // save carries the handoff only if loadData merged it in this page.
-          if (localState.promptsHandoffAdopted !== syncState.promptsHandoffAt
-              && mergedPromptsHandoff === syncState.promptsHandoffAt) {
-            localToSet.promptsHandoffAdopted = syncState.promptsHandoffAt;
-          }
-          handoffKeys = pdcKeys(syncState.pdcN, true);
-        } else {
-          // No handoff, or an expired one: the chunks are simply stale now.
-          chunkGuards.push({
-            pointer: 'pdcN',
-            expected: syncState.pdcN,
-            keys: pdcKeys(syncState.pdcN, syncState.pdcN !== undefined),
-          });
-          if (syncState.promptsHandoffAt !== undefined) syncToRemove.push('promptsHandoffAt');
-        }
+        localToSet.promptBodiesCompressed = LZString.compressToUTF16(JSON.stringify(dataToSave.promptBodies));
+        // The pbc chunks are left alone: other browsers that sync bodies read them.
       }
-    }
-    // Any save can hit the quota, not only a prompt save: a conversation save on
-    // a nearly full sync storage must be able to free the handoff as well.
-    if (!handoffKeys && !isPromptsSyncEnabled && !dataToSave.prompts
-        && syncState.promptsHandoffAt !== undefined) {
-      handoffKeys = pdcKeys(syncState.pdcN, true);
     }
 
     // Delete the superseded keys only once the replacement has actually landed.
     //
-    // These removes used to fire here, before the set, on the assumption that
-    // Chrome queues operations in order. That holds — but ordering was never the
-    // problem: if the set then FAILS (quota, write-rate), the old chunks are
-    // already gone while the surviving fdcN still points at them. assembleChunks
-    // concatenates the missing keys as '', LZString fails to decompress, and
-    // loadData silently falls back to {} — every folder appears empty. The same
-    // reasoning already governed the local copy of prompts moving to sync; it
-    // simply was never applied to the sync side.
+    // These removes used to fire before the set. If the set then FAILS (quota,
+    // write-rate), the old chunks are already gone while the surviving pointer
+    // still counts them: assembleChunks concatenates the missing keys as '',
+    // LZString fails to decompress, and loadData falls back to an empty library.
     //
     // Safe to fire-and-forget once we are here: a failed cleanup only leaves a
     // stale chunk behind, and assembleChunks reads 0..N-1, so it is never seen.
     //
     // Which chunks are stale was computed from the pointer read at the START of
     // this save. Another writer (the popup and the service worker at once, or
-    // another device through sync) can commit a larger set in between; deleting
-    // "our" stale range then removes chunks the live pointer still counts, and
-    // every folder reads as {}. So re-read the pointers first and drop a range
-    // whose pointer no longer holds the value this save left: a later writer
-    // owns those keys now. The cost of skipping is only a stale chunk, which is
-    // invisible for the reason above. (Generation-prefixed chunks would close
-    // the remaining get→remove window too, but double peak usage against the
-    // shared 100 KB quota — §7 of CLAUDE.md.)
+    // another device through sync) can commit a larger set in between; so
+    // re-read the pointers first and drop a range whose pointer no longer holds
+    // the value this save left. (Generation-prefixed chunks would close the
+    // remaining window too, but double peak usage against the shared 100 KB
+    // quota — §7 of CLAUDE.md.)
     const runCleanup = () => {
       if (localToRemove.length > 0) chrome.storage.local.remove(localToRemove);
       const guarded = chunkGuards.filter(g => g.keys.length > 0);
@@ -772,40 +1071,38 @@ function saveData(dataToSave, callback, opts = {}) {
       });
     };
 
+    const committed = () => {
+      const finish = () => {
+        runCleanup();
+        finishSave(callback, null, countSave, affectsBookmarks);
+      };
+      if (Object.keys(localAfterCommit).length === 0) { finish(); return; }
+      chrome.storage.local.set(localAfterCommit, () => {
+        if (chrome.runtime.lastError) {
+          if (callback) callback("Storage Error (local): " + chrome.runtime.lastError.message);
+          return;
+        }
+        finish();
+      });
+    };
+
     const doSyncSave = () => {
       // Nothing to write to sync (e.g. a local-only UI-state save like expanding
       // a folder) — skip the sync.set so it no longer counts against the quota.
       if (Object.keys(syncToSet).length === 0) {
-        runCleanup();
-        finishSave(callback, null, countSave, affectsBookmarks);
+        committed();
         return;
       }
-      // The new chunks AND their fdcN/pdcN pointer go out in this one set, whose
-      // quota check Chrome evaluates as a unit — so this call is the commit point.
-      const commit = (mayDropHandoff) => chrome.storage.sync.set(syncToSet, () => {
+      // The new chunks AND their pointers go out in this one set, whose quota
+      // check Chrome evaluates as a unit — so this call is the commit point.
+      chrome.storage.sync.set(syncToSet, () => {
         if (chrome.runtime.lastError) {
-          const message = chrome.runtime.lastError.message || 'Storage error';
-          // A full sync storage may be exactly why prompt sync was switched off.
-          // The handoff must never be the reason a save fails: drop it, retry once.
-          if (mayDropHandoff && handoffKeys && isStorageFullError(message)) {
-            const drop = handoffKeys.concat('promptsHandoffAt');
-            delete syncToSet.promptsHandoffAt;
-            handoffKeys = null;
-            chrome.storage.sync.remove(drop, () => {
-              if (Object.keys(syncToSet).length > 0) { commit(false); return; }
-              runCleanup();
-              finishSave(callback, null, countSave, affectsBookmarks);
-            });
-            return;
-          }
           // Nothing was deleted, so the previous state is still intact and readable.
-          if (callback) callback(message);
+          if (callback) callback(chrome.runtime.lastError.message || 'Storage error');
           return;
         }
-        runCleanup();
-        finishSave(callback, null, countSave, affectsBookmarks);
+        committed();
       });
-      commit(true);
     };
 
     if (Object.keys(localToSet).length > 0) {
@@ -817,8 +1114,7 @@ function saveData(dataToSave, callback, opts = {}) {
             window.showCustomModal({ title: localErrMsg, type: 'alert' });
           } else { console.warn(localErrMsg); }
           // Report the failure: callers check `err` to decide between a success
-          // message and an error one, so calling back empty made a failed write
-          // look like a successful save.
+          // message and an error one.
           if (callback) callback(localErrMsg);
           return;
         }
@@ -1218,11 +1514,12 @@ function mergeImportData(importedData) {
       return reject(new Error("Invalid Format"));
     }
 
-    loadData({ folders: {}, pinnedFolders: [], prompts: {}, folderParents: {} }, (data) => {
+    loadData({ folders: {}, pinnedFolders: [], folderParents: {} }, (data) => {
       let currentFolders = data.folders || {};
       let currentPinned = data.pinnedFolders || [];
-      let currentPrompts = data.prompts || {};
       let currentParents = data.folderParents || {};
+      const promptTree = data.promptTree;
+      const promptBodies = data.promptBodies;
 
       const isPlainObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
@@ -1279,53 +1576,76 @@ function mergeImportData(importedData) {
         }
       });
 
-      // 3. Merge prompts
-      for (const [promptTitle, promptData] of Object.entries(promptsToImport)) {
-        if (typeof promptTitle !== 'string' || isUnsafeKey(promptTitle)) continue;
-        const normalized = normalizePromptData(promptData);
-        if (!normalized) continue; // skip malformed prompt entries
-        // hasEntry, not truthiness: currentPrompts['toString'] is inherited and
-        // truthy, so importing a prompt by that name looked like a collision and
-        // arrived renamed to "toString (Imported)" with nothing to collide with.
-        mergePromptEntry(currentPrompts, promptTitle, normalized);
+      // 3. Merge prompts into the prompt tree. A pre-4.9.0 backup carries no
+      //    folder: like the migration, a pinned prompt goes to "Important" and
+      //    the rest to "General". A newer one names each prompt's folder, plus
+      //    the folder list (so empty folders survive), their nesting and pins.
+      //    Every imported prompt gets a fresh id; titles never overwrite
+      //    (placePromptNeverOverwrite), and hasEntry keeps a prompt called
+      //    "toString" from looking like a collision.
+      const promptEntries = Object.entries(promptsToImport);
+      const importsPrompts = promptEntries.length > 0
+        || (Array.isArray(importedData.promptFolders) && importedData.promptFolders.length > 0);
+      if (importsPrompts && !data.promptLibraryOk) {
+        // Never write over a prompt library that could not be read.
+        reject(new Error('Prompt library unreadable'));
+        return;
+      }
+      if (importsPrompts) {
+        const names = promptFolderDefaults();
+        const validName = (n) => typeof n === 'string' && n.trim() !== '' && !isUnsafeKey(n);
+        if (Array.isArray(importedData.promptFolders)) {
+          for (const name of importedData.promptFolders) {
+            if (validName(name) && !hasEntry(promptTree.folders, name)) promptTree.folders[name] = [];
+          }
+        }
+        const now = Date.now();
+        for (const [promptTitle, promptData] of promptEntries) {
+          if (typeof promptTitle !== 'string' || isUnsafeKey(promptTitle) || !promptTitle.trim()) continue;
+          const normalized = normalizePromptData(promptData);
+          if (!normalized) continue; // skip malformed prompt entries
+          const ts = typeof normalized.timestamp === 'number' ? normalized.timestamp : now;
+          const folderFor = () => {
+            if (validName(normalized.folder)) {
+              if (!hasEntry(promptTree.folders, normalized.folder)) promptTree.folders[normalized.folder] = [];
+              return normalized.folder;
+            }
+            return ensureDefaultPromptFolder(promptTree,
+              normalized.pinned ? names.important : names.general, !!normalized.pinned);
+          };
+          placePromptNeverOverwrite(promptTree, promptBodies, promptTitle, normalized.text, ts, folderFor, newPromptId);
+        }
+        if (isPlainObject(importedData.promptFolderParents)) {
+          mergeImportedParents(promptTree.folders, promptTree.parents, importedData.promptFolderParents);
+        }
+        promptTree.parents = pruneFolderParents(promptTree.folders, promptTree.parents);
+        if (Array.isArray(importedData.pinnedPromptFolders)) {
+          for (const pin of importedData.pinnedPromptFolders) {
+            if (typeof pin === 'string' && hasEntry(promptTree.folders, pin) && !promptTree.pinned.includes(pin)) {
+              promptTree.pinned.push(pin);
+            }
+          }
+        }
       }
 
       // 4. Merge the nesting, AFTER the folders so both ends can be checked
-      //    against the merged result. Top-down, by each entry's depth in the
-      //    backup: attached bottom-up, a level the cap must refuse would be
-      //    accepted first (its pieces still short) and then block a valid level
-      //    above it — the wrong one would go. An entry is taken only when it is safe on
-      //    its own terms; a folder that already has a local placement keeps it,
-      //    the same "existing entry wins" policy the prompt merge uses.
-      const importDepth = (name) => {
-        let depth = 0;
-        const seen = new Set([name]);
-        for (let n = name; hasEntry(parentsToImport, n) && depth <= MAX_FOLDER_DEPTH; depth++) {
-          n = parentsToImport[n];
-          if (typeof n !== 'string' || seen.has(n)) break;
-          seen.add(n);
-        }
-        return depth;
-      };
-      const parentEntries = Object.entries(parentsToImport)
-        .sort(([a], [b]) => importDepth(a) - importDepth(b));
-      for (const [child, parent] of parentEntries) {
-        if (typeof child !== 'string' || typeof parent !== 'string') continue;
-        if (hasEntry(currentParents, child)) continue;
-        if (!canNestFolder(currentFolders, currentParents, child, parent).ok) continue;
-        currentParents[child] = parent;
-      }
+      //    against the merged result (see mergeImportedParents).
+      mergeImportedParents(currentFolders, currentParents, parentsToImport);
 
       // Final save. Reject on a storage failure instead of resolving blindly:
       // an import that hit the quota was reporting "Import successful!" while
       // nothing had been written — the worst possible moment to be wrong, since
       // the user is likely restoring a backup after losing data.
-      saveData({
+      const toSave = {
         folders: currentFolders,
         pinnedFolders: currentPinned,
-        prompts: currentPrompts,
         folderParents: pruneFolderParents(currentFolders, currentParents),
-      }, (err) => {
+      };
+      if (importsPrompts) {
+        toSave.promptTree = promptTree;
+        toSave.promptBodies = promptBodies;
+      }
+      saveData(toSave, (err) => {
         if (err) reject(new Error(err));
         else resolve();
       });
@@ -1339,10 +1659,13 @@ function mergeImportData(importedData) {
 
 // Returns all prompts whose stripped title starts with prefix (case-insensitive).
 // Each result: { name: stripped-title, text: prompt-body }
+// `prompts` is loadData's flat view. A prompt whose body lives on another
+// browser (text null) is skipped: offering it would inject nothing.
 function findPromptsByPrefix(prompts, prefix) {
   const needle = prefix.toLowerCase();
   const results = [];
   for (const [title, data] of Object.entries(prompts)) {
+    if (typeof data !== 'string' && (!data || typeof data.text !== 'string')) continue;
     const stripped = title.replace(EMOJI_PREFIX_REGEX, '').trim();
     if (stripped.toLowerCase().startsWith(needle)) {
       results.push({ name: stripped, text: typeof data === 'string' ? data : (data.text || '') });
@@ -1744,6 +2067,28 @@ if (typeof module !== 'undefined') {
     isStorageFullError,
     mergePromptEntry,
     decodePrompts,
+    decodeStored,
+    emptyPromptTree,
+    normalizePromptTree,
+    normalizePromptBodies,
+    flattenPromptLibrary,
+    promptTreeEntryCount,
+    findPromptEntry,
+    findPromptByTitle,
+    promptTitleTaken,
+    newPromptId,
+    legacyPromptId,
+    withoutOrphanBodies,
+    diffPromptBodies,
+    mergePromptBodies,
+    promptFolderDefaults,
+    adoptLegacyPrompts,
+    migrateLegacyPrompts,
+    readCloudPromptBodies,
+    ensureDefaultPromptFolder,
+    placePromptNeverOverwrite,
+    mergeImportedParents,
+    exportPromptLibrary,
     syncToBookmarksTree,
     bookmarkMirrorStamp,
     resyncBookmarksIfStale,

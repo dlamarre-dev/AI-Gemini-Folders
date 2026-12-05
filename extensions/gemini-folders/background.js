@@ -167,9 +167,26 @@ function dropRetiredGemKeys(reason) {
 }
 
 // 2. Update the menu on startup and when folders change
+// Move a pre-4.9.0 prompt library into the folder model (utils.js). Before
+// the what's-new tab, whose first card talks about the folders it creates.
+function migratePrompts() {
+  return new Promise((resolve) => {
+    try {
+      migrateLegacyPrompts((err) => {
+        if (err) console.warn('[Folders extension] prompt migration:', err);
+        resolve();
+      });
+    } catch (e) {
+      console.warn('[Folders extension] prompt migration:', e);
+      resolve();
+    }
+  });
+}
+
 chrome.runtime.onInstalled.addListener(async (details) => {
   updateContextMenu();
   dropRetiredGemKeys(details && details.reason);
+  await migratePrompts();
   await recordInstallDate(details && details.reason);
   refreshUninstallUrl();
   openWelcomeTab(details && details.reason);
@@ -177,7 +194,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   // one reads storage before it can open its tab.
   await openWhatsNewTab(details && details.reason);
 });
-chrome.runtime.onStartup.addListener(() => { updateContextMenu(); refreshUninstallUrl(); });
+chrome.runtime.onStartup.addListener(() => { updateContextMenu(); refreshUninstallUrl(); migratePrompts(); });
 chrome.storage.onChanged.addListener((changes, namespace) => {
   // folderParents belongs here: nesting a folder rewrites the submenus of
   // this menu while writing no `folders` at all, so the menu would otherwise
