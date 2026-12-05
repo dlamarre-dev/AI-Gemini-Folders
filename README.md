@@ -65,8 +65,8 @@ A family of lightweight, multilingual browser extensions to **organize your AI c
 * 🔁 **No Tab Pile-Up:** Clicking a saved conversation switches to the tab already showing it instead of opening a duplicate, and `Ctrl+click` (`Cmd+click` on Mac) reuses the last tab the extension opened rather than adding another. Middle-click and Shift-click keep their native behavior, and no extra permission is required.
 * 📑 **Tab Groups Integration:** Open an entire folder in one click — conversations open in native, color-coded browser Tab Groups (where supported).
 * 😃 **Custom Folder Emojis:** Start a folder name with an emoji (e.g., “💻 Code”) and it becomes the folder icon automatically.
-* ⇅ **Custom Sorting:** Sort folders and conversations by Newest, Oldest, or A-Z on the fly, with changes reflected instantly in mobile sync.
-* 🖱️ **Drag & Drop:** Move conversations between folders intuitively.
+* ⇅ **Custom Sorting:** Sort folders and conversations — or prompt folders and prompts — by Newest, Oldest, or A-Z on the fly, with changes reflected instantly in mobile sync.
+* 🖱️ **Drag & Drop:** Move conversations (or prompts) between folders intuitively.
 * 🗂️ **Sub-Folders:** Drag a folder onto another to nest it, up to 4 levels deep. Sub-folders collapse, sort and search like any other folder; opening a folder as a Tab Group opens its whole subtree, and deleting it takes everything below it. Press ⤴ in a sub-folder's header to move it up one level, or drag it anywhere outside a folder to bring it back to the top level. Folder names stay unique across the whole library, so two parents cannot both hold a sub-folder called “Notes”.
 * 🗜️ **Ultra-Efficient Compression:** LZString compression maximizes browser sync storage so you can save hundreds of conversations securely.
 * 📊 **Storage Tracker:** A visual progress bar shows available cloud storage in real-time with detailed tooltips.
@@ -75,19 +75,19 @@ A family of lightweight, multilingual browser extensions to **organize your AI c
 * 📌 **Pin Favorites:** Pin important folders to the top for instant access.
 * 🤖 **Smart Title Detection:** Automatically reads the AI interface to extract the exact conversation title in the background.
 * 🔍 **Instant Search:** Real-time (debounced) search bar across all saved conversations, with a one-tap clear button.
-* ☁️ **Cloud Sync:** `storage.sync` keeps everything synchronized across all devices on your browser profile. Folder/prompt open-state stays local to each device, so collapsing a folder on one machine doesn’t ripple to the others.
-* 💾 **Import / Export:** Backup and restore your folder structure (including pins) via JSON.
+* ☁️ **Cloud Sync:** `storage.sync` keeps your folders, conversations, prompt folders and prompt titles synchronized across all devices on your browser profile; the text of your prompts follows a per-browser switch (see Prompt Sync below). Folder/prompt open-state stays local to each device, so collapsing a folder on one machine doesn’t ripple to the others.
+* 💾 **Import / Export:** Backup and restore your folders, sub-folders, pins and prompts (with their prompt folders) via JSON. Backups made before prompt folders still import: their prompts land in General, the pinned ones in Important.
 * 🌍 **Multilingual & Adaptive:** Supports **43 languages** and automatically matches your system’s Dark/Light mode.
 * 🤝 **Open Source & Modular:** Clean, modular architecture (separated UI, data logic, styling) for easy community contributions.
 
 ### 📝 Prompt Manager
 
-* 📝 **Prompt Library:** Switch to Prompt Mode via the pill toggle. Save reusable prompts with a title and full text, find them instantly with search and sort.
+* 📝 **Prompt Library:** Switch to Prompt Mode via the pill toggle. Save reusable prompts with a title, a folder and the full text, find them instantly with search (titles and text) and sort.
 * ▶ **One-Click Injection:** Hit the play button on any saved prompt to inject it directly into the active AI tab’s input field — works across all supported platforms in AI Folders.
 * ⌨️ **Prompt Trigger with Live Suggestions:** Type `#` in any AI chat field to instantly see all your saved prompts, filtered in real time as you type. The extension name appears as a label above the suggestions. Use **↓ / ↑** to cycle through suggestions, press **Space** on a unique match to autocomplete, or on an exact match to inject. Matching is case-insensitive and strips leading emojis. *(AI Folders: all supported sites including local LLMs; Gemini Folders: Gemini only.)*
-* ✏️ **Inline Editing:** Click a prompt to expand and edit it directly. Changes auto-save after a short pause.
-* 📂 **Prompt Folders:** Organize prompts into folders and sub-folders (up to 4 levels), exactly like conversations. Pin a folder to keep it above a visual divider.
-* ☁️ **Prompt Sync:** Prompt folders and titles always sync; whether the text of your prompts syncs too is set on each browser.
+* ✏️ **Inline Editing:** Click a prompt to expand and edit it directly. Changes auto-save after a short pause. Prompts and prompt folders can be renamed; deleting a folder that still holds prompts or sub-folders asks first.
+* 📂 **Prompt Folders:** Organize prompts into folders and sub-folders (up to 4 levels), exactly like conversations. Pin a folder to keep it above a visual divider. *(Since Gemini Folders 4.9.0 / AI Folders 1.10.0: existing prompts were moved into **General**, and the ones that were pinned into a pinned **Important** folder — prompts themselves are no longer pinned.)*
+* ☁️ **Prompt Sync:** Prompt folders and titles always sync; whether the text of your prompts syncs too is set on each browser, with the footer switch. A prompt whose text is kept on another browser shows its title with a greyed note, and typing in it gives it a text on this one. When you turn text sync on and some prompts differ between the cloud and this browser, you choose which version to keep — each side shows when it was last modified — or cancel.
 
 ---
 
@@ -134,7 +134,7 @@ This project uses a Python build pipeline to generate browser-specific versions 
 ### Folder Mode
 1. Open a conversation on any supported AI platform.
 2. **Quick save:** `Ctrl+Shift+S` (Chrome, Edge) / `Alt+Shift+Q` (Firefox) to save to Quick Saves, or right-click → hover over the save menu.
-3. **Via the extension:** Click the toolbar icon or press `Ctrl+Shift+1` (`Cmd+Shift+1` on Mac) to open the panel — or keep it docked in the side panel, where the title follows the active tab. The title is auto-detected. Expand the add panel (➕), select or create a folder, and hit **Save**.
+3. **Via the extension:** Click the toolbar icon or press `Ctrl+Shift+1` (`Cmd+Shift+1` on Mac) to open the panel — or keep it docked in the side panel, where the title follows the active tab. The title is auto-detected. Expand the add panel (➕), pick a folder from the suggestions (empty = General), and hit **Save**.
 4. **Mobile sync:** Click `📱` in the footer to mirror your folders in browser bookmarks.
 5. **Reopen a conversation:** Click it to switch to the tab already showing it. `Ctrl+click` (`Cmd+click` on Mac) reuses the last tab instead of opening a new one; middle-click still opens a background tab.
 6. **Sub-folders:** Drag a folder onto another to nest it (up to 4 levels). To save straight into a sub-folder, click it first (the folder box fills with its path, e.g. `Work/Clients/Acme`), pick it from the suggestions, or from the right-click menu. Saving never creates a folder: use the folder button, which accepts a path (`Work/Clients`) to create a sub-folder. Press ⤴ to move a sub-folder up one level, or drag it anywhere outside a folder to bring it back to the top level.
@@ -196,7 +196,7 @@ Both extensions are built with privacy in mind.
 * **Optional host permission (local LLM):** AI Folders declares a broad `optional_host_permissions` (`http://*/*`, `https://*/*`) because the local-LLM URL is user-defined and can't be known ahead of time. **Nothing is granted by default.** When you set a local LLM URL, the extension requests access to *only that single origin* via the browser's permission prompt, and revokes the previous origin if you change it. The broad declaration is the manifest pattern required to request a dynamic origin at runtime — it is not standing access to all sites.
 * The `bookmarks` permission is used strictly to manage the mobile sync folder when you enable that feature (that tree is called *Favorites* on Microsoft Edge).
 * Tab content is read **only** when you explicitly save a conversation, solely to extract its title.
-* **What is stored, and where:** your folder structure, the titles and links of saved conversations, and your prompts are kept in your browser’s own sync (Chrome Sync on Chrome, Firefox Sync on Firefox) and synced across your signed-in devices. The extensions **never** store the *content* of a conversation — only its title and link. With mobile sync enabled, that structure is also mirrored into your browser bookmarks (the only data written outside the extension’s own storage). **No third-party servers, no analytics, no tracking.**
+* **What is stored, and where:** your folder structure, the titles and links of saved conversations, your prompt folders and prompt titles are kept in your browser’s own sync (Chrome Sync on Chrome, Firefox Sync on Firefox) and synced across your signed-in devices. The text of your prompts joins them only on the browsers where you switch prompt sync on; elsewhere it stays in that browser’s local storage. The extensions **never** store the *content* of a conversation — only its title and link. With mobile sync enabled, that structure is also mirrored into your browser bookmarks (the only data written outside the extension’s own storage). **No third-party servers, no analytics, no tracking.**
 **Verifiable guarantees:**
 * **Manifest V3 (platform-enforced):** Both extensions use MV3. The browser itself enforces that no remote code can be loaded and no dynamic script execution can occur in extension pages — regardless of any future update. You can verify this by checking `"manifest_version": 3` in the `manifest.json` of any installed extension.
 * **Mozilla AMO:** The Firefox versions are published through Mozilla's official add-on review process. Listed on [addons.mozilla.org](https://addons.mozilla.org).
@@ -212,6 +212,8 @@ Both extensions are built with privacy in mind.
 These follow from the extension reading each AI platform’s live page (no servers involved):
 
 * **Prompt trigger while editing a *previous* message:** Typing `#name` inside the box used to edit an earlier message injects in place on **DeepSeek, Grok, Perplexity and local LLMs**, but is a deliberate **no-op on ChatGPT, Gemini and Claude** (their composer selectors are specific, so an edit box isn’t recognized as the main input). It never affects the main composer. The trigger is designed for the main chat box. *(Copilot doesn’t allow editing a sent message, so it isn’t affected.)*
+* **Prompts on a device not yet updated:** prompt folders change how prompts are stored. A device still on Gemini Folders 4.8.x / AI Folders 1.9.x shows no prompts until the browser updates the extension (usually within a few hours); nothing is lost meanwhile.
+* **Unique names:** prompt titles are unique across the whole library (the `#` trigger finds a prompt by its title), and so are folder names.
 * **Platform DOM changes:** Title detection, prompt injection and the `#` trigger depend on each site’s page structure. If a platform ships a redesign they can degrade. As a safety net the extension targets the main chat box **heuristically** (the lowest sizeable text field) when its specific selectors stop matching, and logs a `console.warn` (`[Folders extension] …`) when it has to. If you notice a site misbehaving, please open an issue — the fix is usually a one-line selector update in `site-config.js`.
 
 ---
@@ -221,7 +223,7 @@ These follow from the extension reading each AI platform’s live page (no serve
 The two extensions share one codebase in `src/`, with a thin per-extension overlay in `extensions/<ai-folders|gemini-folders>/` (manifest, popup, background, `site-config.js`, `_locales/`). `python build.py` merges them into `dist/<name>/{chrome,edge,firefox}`.
 
 ```bash
-npx jest            # run the test suite (~270 tests, jsdom)
+npx jest            # run the test suite (~1,800 tests, jsdom)
 python build.py     # run tests, then build both extensions for Chrome, Edge and Firefox
 ```
 
