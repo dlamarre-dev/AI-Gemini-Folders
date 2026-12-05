@@ -1741,16 +1741,46 @@ function insertSuggestionsInEditor(suggestions, selectors, extensionLabel, newFi
       const line1 = newFirstLine !== undefined ? newFirstLine : firstLine;
       const label = extensionLabel ? '== ' + extensionLabel + ' ==' : '';
       const labelPart = (label && suggestions.length > 0) ? '\n' + label : '';
-      const newContent = line1 + (suggestions.length > 0 ? labelPart + '\n' + suggestions.map(n => '#' + n).join('  ') : '');
+      // Everything below the trigger line: '' or '\n== label ==\n#a  #b'.
+      const tail = suggestions.length > 0 ? labelPart + '\n' + suggestions.map(n => '#' + n).join('  ') : '';
+      const newContent = line1 + tail;
+
+      // This runs on every keystroke while "#name" is typed. Rewriting the whole
+      // field (select all + insertText, below) made Gemini re-render every line
+      // and left the caret at the end of the suggestions until the deferred
+      // setSelection brought it back: the text visibly jumped, and a key typed
+      // in that gap landed after the suggestions. So: touch nothing when the
+      // suggestions are already the right ones, and otherwise rewrite only the
+      // lines below the one being typed, through Quill's own API when the page
+      // exposes it (synchronous, the caret never leaves line 1).
+      const qlContainer = editor.parentElement;
+      const qlRoot = qlContainer?.parentElement;
+      const quill = qlRoot?.__quill ?? qlContainer?.__quill;
+      const tailOf = (text) => {
+        const body = text.replace(/\n+$/, '');
+        const nl = body.indexOf('\n');
+        return nl === -1 ? '' : body.slice(nl);
+      };
+      if (newFirstLine === undefined && tailOf(editor.innerText ?? editor.textContent) === tail) return true;
+      if (quill && typeof quill.getText === 'function' && typeof quill.insertText === 'function'
+          && typeof quill.deleteText === 'function' && typeof quill.setSelection === 'function') {
+        const text = quill.getText();               // Quill always ends it with '\n'
+        const end = Math.max(0, text.length - 1);
+        const nl = text.indexOf('\n');
+        const keep = newFirstLine !== undefined ? 0 : (nl === -1 ? end : nl);
+        if (end > keep) quill.deleteText(keep, end - keep, 'user');
+        const insert = newFirstLine !== undefined ? newContent : tail;
+        if (insert) quill.insertText(keep, insert, 'user');
+        quill.setSelection(newFirstLine !== undefined ? line1.length : keep, 0, 'api');
+        return true;
+      }
+
       document.execCommand('selectAll', false, null);
       document.execCommand('insertText', false, newContent);
       // Quill updates its selection asynchronously after insertText. Defer cursor
       // repositioning so Quill has settled before we set the cursor position.
       return new Promise(resolve => setTimeout(() => {
         // Prefer Quill's own setSelection API: authoritative and not overridable.
-        const qlContainer = editor.parentElement;
-        const qlRoot = qlContainer?.parentElement;
-        const quill = qlRoot?.__quill ?? qlContainer?.__quill;
         if (quill?.setSelection) {
           quill.setSelection(line1.length, 0, 'api');
         } else {
