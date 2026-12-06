@@ -6,7 +6,7 @@ Atur percakapan dari semua alat AI favorit Anda dalam folder bersama, bangun per
 
 Folder AI terintegrasi secara native dengan semua asisten obrolan AI utama, seperti Claude, ChatGPT, dan Gemini, serta LLM lokal yang Anda jalankan sendiri. Percakapan dari platform yang berbeda dapat berbagi folder yang sama persis. Setiap obrolan menampilkan warna dan logo layanannya, jadi Anda selalu tahu dari mana asalnya.
 
-🌟 MODE FOLDER
+🌟 MODE PERCAKAPAN
 
 ⌨️ Pintasan panel instan: Buka panel secara instan dari tab mana pun dengan Ctrl+Shift+1 (atau Cmd+Shift+1 di Mac).
 🪟 Kini di panel samping: Sematkan ekstensi di panel samping browser: tetap terbuka saat Anda berpindah tab, dengan folder dan prompt selalu siap digunakan. Buka dengan tombol baru di bagian atas popup.
@@ -42,7 +42,7 @@ Menjalankan model AI lokal (Ollama, LM Studio, Jan, atau lainnya)? Konfigurasika
 
 🛠️ CARA KERJANYA?
 
-Mode Folder:
+Mode Percakapan:
 Buka percakapan di salah satu platform AI yang didukung.
 Buka panel: Ctrl+Shift+1 (atau Cmd+Shift+1 di Mac).
 Simpan cepat: Ctrl+Shift+S (atau Cmd+Shift+S di Mac), atau klik kanan > "Simpan ke Folder AI".

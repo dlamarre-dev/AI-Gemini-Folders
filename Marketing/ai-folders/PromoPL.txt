@@ -6,7 +6,7 @@ Organizuj rozmowy ze wszystkich swoich ulubionych narzędzi AI w wspólnych fold
 
 Foldery AI integrują się natywnie ze wszystkimi głównymi asystentami czatu AI, takimi jak Claude, ChatGPT i Gemini, oraz z lokalnymi modelami LLM, które uruchamiasz samodzielnie. Rozmowy z różnych platform mogą znajdować się w tym samym folderze. Każdy czat wyświetla kolor i logo swojej usługi, dzięki czemu zawsze wiesz, skąd pochodzi.
 
-🌟 TRYB FOLDERÓW
+🌟 TRYB KONWERSACJI
 
 ⌨️ Natychmiastowy skrót do panelu: Otwórz panel natychmiast z dowolnej karty za pomocą Ctrl+Shift+1 (lub Cmd+Shift+1 na Macu).
 🪟 Teraz w panelu bocznym: Zadokuj rozszerzenie w panelu bocznym przeglądarki: pozostaje otwarte, gdy przełączasz karty, a foldery i prompty są zawsze pod ręką. Otwórz je nowym przyciskiem u góry okienka.
@@ -42,7 +42,7 @@ Używasz lokalnego modelu AI (Ollama, LM Studio, Jan lub innego)? Skonfiguruj Fo
 
 🛠️ JAK TO DZIAŁA?
 
-Tryb Folderów:
+Tryb konwersacji:
 Otwórz rozmowę w dowolnej z obsługiwanych platform AI.
 Otwórz panel: Ctrl+Shift+1 (lub Cmd+Shift+1 na Macu).
 Szybki zapis: Ctrl+Shift+S (lub Cmd+Shift+S na Mac), lub prawy przycisk > „Zapisz w Folderach Gemini".

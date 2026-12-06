@@ -144,10 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // getFolderParent never places anything below MAX_FOLDER_DEPTH.
         const addTree = (folder, depth) => {
           addItem(folder, depth);
-          getChildFolders(data.folders, folderParents, folder).sort()
+          getChildFolders(data.folders, folderParents, folder).sort(compareNames)
             .forEach(child => addTree(child, depth + 1));
         };
-        getRootFolderNames(data.folders, folderParents).sort().forEach(root => addTree(root, 1));
+        getRootFolderNames(data.folders, folderParents).sort(compareNames).forEach(root => addTree(root, 1));
       });
     } else {
       bulkActionBar.style.display = 'none';

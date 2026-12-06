@@ -3,7 +3,7 @@ Gemini 文件夹 (Gemini Folders) 就是您需要的扩展程序。
 
 Gemini 文件夹成为您真正的 Gemini 控制中心：将对话整理到文件夹中，构建可复用提示词库，并一键直接注入 Gemini——无需复制粘贴。
 
-🌟 文件夹模式
+🌟 对话模式
 
 ⌨️ 即时面板快捷键：在任意标签页用 Ctrl+Shift+1（Mac 上用 Cmd+Shift+1）即时打开面板。
 🪟 现已支持侧边栏：将扩展固定在浏览器的侧边栏中：切换标签页时它保持打开，文件夹和提示词随时可用。点击弹出窗口顶部的新按钮即可打开。
@@ -33,7 +33,7 @@ Gemini 文件夹成为您真正的 Gemini 控制中心：将对话整理到文�
 
 🛠️ 如何使用？
 
-文件夹模式：
+对话模式：
 在 gemini.google.com 打开一个对话。
 打开面板：Ctrl+Shift+1（Mac 上为 Cmd+Shift+1）。
 快速保存：Ctrl+Shift+S（Mac 上为 Cmd+Shift+S），或右键 > "保存到 Gemini 文件夹"。

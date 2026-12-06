@@ -3,7 +3,7 @@ Foldere Gemini (Gemini Folders) este extensia de care aveți nevoie.
 
 Foldere Gemini devine adevăratul dvs. cockpit Gemini: organizați conversațiile în foldere, construiți o bibliotecă de prompturi reutilizabile și injectați-le direct în Gemini cu un singur clic — fără copiere și lipire.
 
-🌟 MODUL FOLDERE
+🌟 MOD CONVERSAȚII
 
 ⌨️ Comandă rapidă instant pentru panou: Deschideți panoul instantaneu din orice filă cu Ctrl+Shift+1 (sau Cmd+Shift+1 pe Mac).
 🪟 Acum în panoul lateral: Fixează extensia în panoul lateral al browserului: rămâne deschisă când schimbi filele, cu dosarele și prompturile mereu la îndemână. Deschide-o cu noul buton din partea de sus a ferestrei pop-up.
@@ -33,7 +33,7 @@ Foldere Gemini devine adevăratul dvs. cockpit Gemini: organizați conversațiil
 
 🛠️ CUM FUNCȚIONEAZĂ?
 
-Modul Foldere:
+Mod conversații:
 Deschideți o conversație pe gemini.google.com.
 Deschideți panoul: Ctrl+Shift+1 (sau Cmd+Shift+1 pe Mac).
 Salvare rapidă: Ctrl+Shift+S (sau Cmd+Shift+S pe Mac), sau clic dreapta > „Salvează în Foldere Gemini".

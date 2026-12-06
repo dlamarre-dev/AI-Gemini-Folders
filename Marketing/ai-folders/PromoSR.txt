@@ -6,7 +6,7 @@ Organizujte razgovore iz svih svojih omiljenih AI alata u deljene fascikle, izgr
 
 VI fascikle se izvorno integriše sa svim glavnim AI chat asistentima, kao što su Claude, ChatGPT i Gemini, kao i sa lokalnim LLM modelima koje sami pokrećete. Razgovori sa različitih platformi mogu da dele potpuno istu fasciklu. Svaki čet prikazuje boju i logotip svoje usluge, tako da uvek znate odakle dolazi.
 
-🌟 MOD FOLDERA
+🌟 MOD RAZGOVORA
 
 ⌨️ Trenutna prečica za panel: Otvori panel odmah s bilo koje kartice pomoću Ctrl+Shift+1 (ili Cmd+Shift+1 na Mac-u).
 🪟 Sada u bočnoj tabli: Zakačite proširenje u bočnu tablu pregledača: ostaje otvoreno dok menjate kartice, a fascikle i promptovi su vam uvek pri ruci. Otvorite ga novim dugmetom na vrhu iskačućeg prozora.
@@ -42,7 +42,7 @@ Koristite lokalni AI model (Ollama, LM Studio, Jan ili drugi)? Konfigurišite VI
 
 🛠️ KAKO TO FUNKCIONIŠE?
 
-Mod foldera:
+Mod razgovora:
 Otvori razgovor na bilo kojoj od podržanih AI platformi.
 Otvori panel: Ctrl+Shift+1 (ili Cmd+Shift+1 na Mac-u).
 Brzo čuvanje: Ctrl+Shift+S (ili Cmd+Shift+S na Mac-u), ili desni klik > «Sačuvaj u Gemini Foldere».

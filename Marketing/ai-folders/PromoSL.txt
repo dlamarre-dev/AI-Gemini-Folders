@@ -6,7 +6,7 @@ Organizirajte pogovore iz vseh svojih najljubših AI-orodij v skupne mape, zgrad
 
 Mape AI se izvorno povezujejo z vsemi glavnimi klepetalnimi pomočniki UI, kot so Claude, ChatGPT in Gemini, ter z lokalnimi modeli LLM, ki jih poganjate sami. Pogovori z različnih platform si lahko delijo popolnoma isto mapo. Vsak klepet prikazuje barvo in logotip svoje storitve, tako da vedno veste, od kod prihaja.
 
-🌟 NAČIN MAP
+🌟 NAČIN POGOVOROV
 
 ⌨️ Takojšnja bližnjica za ploščo: Odprite ploščo takoj iz katerega koli zavihka z Ctrl+Shift+1 (ali Cmd+Shift+1 na Macu).
 🪟 Zdaj v stranski plošči: Zasidrajte razširitev v stransko ploščo brskalnika: ostane odprta, ko preklapljate med zavihki, mape in pozivi pa so vedno pri roki. Odprite jo z novim gumbom na vrhu pojavnega okna.
@@ -42,7 +42,7 @@ Uporabljate lokalni model AI (Ollama, LM Studio, Jan ali drugega)? Konfigurirajt
 
 🛠️ KAKO DELUJE?
 
-Način map:
+Način pogovorov:
 Odpri pogovor na kateri koli od podprtih AI platform.
 Odprite ploščo: Ctrl+Shift+1 (ali Cmd+Shift+1 na Macu).
 Hitro shranjevanje: Ctrl+Shift+S (ali Cmd+Shift+S na Macu), ali desni klik > «Shrani v Mape AI».

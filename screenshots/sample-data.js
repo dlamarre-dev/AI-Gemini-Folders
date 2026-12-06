@@ -117,10 +117,8 @@ function make(locale) {
         text: 'Create a structured outline for a blog post about the following topic: introduction, 5 main sections with key points, and a conclusion.',
         timestamp: NOW - 4 * DAY,
       },
-      [debugHelper]: {
-        text: debugHelperText,
-        timestamp: NOW - 5 * DAY,
-      },
+      // (Debug Helper removed 2026-12: prompt folders add a header per folder,
+      // and the prompt-mode capture outgrew the 598px native-scale budget)
     },
   };
 }
@@ -131,7 +129,7 @@ module.exports = {
 
   en: make({
     title:            'Organize your Gemini conversations',
-    folderLabel:      '📁 Folder Mode',
+    folderLabel:      '💬 Conversation Mode',
     promptLabel:      '📝 Prompt Mode',
     folderScreenTitle: 'Keep your conversations organized',
     promptScreenTitle: 'Your best prompts, always at hand',
@@ -164,7 +162,7 @@ module.exports = {
 
   fr: make({
     title:            'Organisez vos conversations Gemini',
-    folderLabel:      '📁 Mode Dossiers',
+    folderLabel:      '💬 Mode Conversations',
     promptLabel:      '📝 Mode Prompts',
     folderScreenTitle: 'Gardez vos conversations organisées',
     promptScreenTitle: 'Vos meilleurs prompts, toujours à portée',
@@ -209,7 +207,7 @@ module.exports = {
 
   de: make({
     title:            'Gemini-Gespräche organisieren',
-    folderLabel:      '📁 Ordner-Modus',
+    folderLabel:      '💬 Unterhaltungsmodus',
     promptLabel:      '📝 Prompt-Modus',
     folderScreenTitle: 'Gespräche einfach organisieren',
     promptScreenTitle: 'Ihre besten Prompts, stets griffbereit',
@@ -254,7 +252,7 @@ module.exports = {
 
   es: make({
     title:            'Organiza tus conversaciones de Gemini',
-    folderLabel:      '📁 Modo Carpetas',
+    folderLabel:      '💬 Modo Conversaciones',
     promptLabel:      '📝 Modo Prompts',
     folderScreenTitle: 'Ten tus conversaciones siempre ordenadas',
     promptScreenTitle: 'Tus mejores prompts, siempre a mano',
@@ -299,7 +297,7 @@ module.exports = {
 
   it: make({
     title:            'Organizza le tue conversazioni Gemini',
-    folderLabel:      '📁 Modalità Cartelle',
+    folderLabel:      '💬 Modalità Conversazioni',
     promptLabel:      '📝 Modalità Prompt',
     folderScreenTitle: 'Mantieni le tue conversazioni in ordine',
     promptScreenTitle: 'I tuoi prompt migliori, sempre a portata',
@@ -344,7 +342,7 @@ module.exports = {
 
   pt_BR: make({
     title:            'Organize suas conversas do Gemini',
-    folderLabel:      '📁 Modo Pastas',
+    folderLabel:      '💬 Modo Conversas',
     promptLabel:      '📝 Modo Prompts',
     folderScreenTitle: 'Mantenha suas conversas organizadas',
     promptScreenTitle: 'Seus melhores prompts, sempre à mão',
@@ -389,7 +387,7 @@ module.exports = {
 
   pt_PT: make({
     title:            'Organize as suas conversas do Gemini',
-    folderLabel:      '📁 Modo Pastas',
+    folderLabel:      '💬 Modo Conversas',
     promptLabel:      '📝 Modo Prompts',
     folderScreenTitle: 'Mantenha as suas conversas organizadas',
     promptScreenTitle: 'Os seus melhores prompts, sempre à mão',
@@ -434,7 +432,7 @@ module.exports = {
 
   ru: make({
     title:            'Организуйте беседы в Gemini',
-    folderLabel:      '📁 Режим папок',
+    folderLabel:      '💬 Режим бесед',
     promptLabel:      '📝 Режим подсказок',
     folderScreenTitle: 'Держите беседы в порядке',
     promptScreenTitle: 'Лучшие подсказки всегда под рукой',
@@ -479,7 +477,7 @@ module.exports = {
 
   pl: make({
     title:            'Organizuj rozmowy w Gemini',
-    folderLabel:      '📁 Tryb folderów',
+    folderLabel:      '💬 Tryb konwersacji',
     promptLabel:      '📝 Tryb podpowiedzi',
     folderScreenTitle: 'Miej swoje rozmowy w porządku',
     promptScreenTitle: 'Twoje najlepsze prompty zawsze pod ręką',
@@ -524,7 +522,7 @@ module.exports = {
 
   zh_CN: make({
     title:            '整理您的 Gemini 对话',
-    folderLabel:      '📁 文件夹模式',
+    folderLabel:      '💬 对话模式',
     promptLabel:      '📝 提示词模式',
     folderScreenTitle: '让对话井然有序',
     promptScreenTitle: '精选提示词，随手可用',
@@ -569,7 +567,7 @@ module.exports = {
 
   ja: make({
     title:            'Gemini の会話を整理しよう',
-    folderLabel:      '📁 フォルダモード',
+    folderLabel:      '💬 会話モード',
     promptLabel:      '📝 プロンプトモード',
     folderScreenTitle: '会話をすっきり整理しよう',
     promptScreenTitle: '使えるプロンプトをすぐそこに',
@@ -614,7 +612,7 @@ module.exports = {
 
   ko: make({
     title:            'Gemini 대화를 정리하세요',
-    folderLabel:      '📁 폴더 모드',
+    folderLabel:      '💬 대화 모드',
     promptLabel:      '📝 프롬프트 모드',
     folderScreenTitle: '대화를 체계적으로 정리하세요',
     promptScreenTitle: '최고의 프롬프트, 언제나 손 닿는 곳에',
@@ -659,7 +657,7 @@ module.exports = {
 
   hi: make({
     title:            'Gemini वार्तालाप व्यवस्थित करें',
-    folderLabel:      '📁 फ़ोल्डर मोड',
+    folderLabel:      '💬 बातचीत मोड',
     promptLabel:      '📝 प्रॉम्प्ट मोड',
     folderScreenTitle: 'बातचीत को व्यवस्थित रखें',
     promptScreenTitle: 'आपके बेहतरीन प्रॉम्प्ट, हमेशा तैयार',
@@ -704,7 +702,7 @@ module.exports = {
 
   ro: make({
     title:            'Organizați conversațiile Gemini',
-    folderLabel:      '📁 Mod Foldere',
+    folderLabel:      '💬 Mod Conversații',
     promptLabel:      '📝 Mod Prompturi',
     folderScreenTitle: 'Organizați-vă conversațiile ușor',
     promptScreenTitle: 'Cele mai bune prompturi, mereu la îndemână',
@@ -749,7 +747,7 @@ module.exports = {
 
   sk: make({
     title:            'Organizujte konverzácie v Gemini',
-    folderLabel:      '📁 Režim priečinkov',
+    folderLabel:      '💬 Režim konverzácií',
     promptLabel:      '📝 Režim výziev',
     folderScreenTitle: 'Udržujte konverzácie v poriadku',
     promptScreenTitle: 'Vaše najlepšie výzvy, vždy po ruke',
@@ -794,7 +792,7 @@ module.exports = {
 
   cs: make({
     title:            'Organizujte konverzace v Gemini',
-    folderLabel:      '📁 Režim složek',
+    folderLabel:      '💬 Režim konverzací',
     promptLabel:      '📝 Režim výzev',
     folderScreenTitle: 'Mějte konverzace přehledně seřazeny',
     promptScreenTitle: 'Vaše nejlepší výzvy, vždy po ruce',
@@ -839,7 +837,7 @@ module.exports = {
 
   ar: make({
     title:            'نظّم محادثات Gemini الخاصة بك',
-    folderLabel:      '📁 وضع المجلدات',
+    folderLabel:      '💬 وضع المحادثات',
     promptLabel:      '📝 وضع الأوامر',
     folderScreenTitle: 'احتفظ بمحادثاتك منظّمة',
     promptScreenTitle: 'أفضل أوامرك، جاهزة دائماً',
@@ -884,7 +882,7 @@ module.exports = {
 
   zh_TW: make({
     title:            '整理您的 Gemini 對話',
-    folderLabel:      '📁 資料夾模式',
+    folderLabel:      '💬 對話模式',
     promptLabel:      '📝 提示詞模式',
     folderScreenTitle: '讓您的對話保持井然有序',
     promptScreenTitle: '最佳提示詞，隨時就緒',
@@ -929,7 +927,7 @@ module.exports = {
 
   id: make({
     title:            'Susun percakapan Gemini Anda',
-    folderLabel:      '📁 Mode Folder',
+    folderLabel:      '💬 Mode Percakapan',
     promptLabel:      '📝 Mode Prompt',
     folderScreenTitle: 'Jaga percakapan Anda tetap teratur',
     promptScreenTitle: 'Prompt terbaik Anda, selalu siap',
@@ -974,7 +972,7 @@ module.exports = {
 
   hu: make({
     title:            'Rendszerezze Gemini-beszélgetéseit',
-    folderLabel:      '📁 Mappaüzemmód',
+    folderLabel:      '💬 Beszélgetés-üzemmód',
     promptLabel:      '📝 Promptüzemmód',
     folderScreenTitle: 'Tartsa rendben a beszélgetéseit',
     promptScreenTitle: 'Legjobb promptjai, mindig kéznél',
@@ -1019,7 +1017,7 @@ module.exports = {
 
   th: make({
     title:            'จัดระเบียบการสนทนา Gemini ของคุณ',
-    folderLabel:      '📁 โหมดโฟลเดอร์',
+    folderLabel:      '💬 โหมดการสนทนา',
     promptLabel:      '📝 โหมดพรอมต์',
     folderScreenTitle: 'เก็บการสนทนาของคุณให้เป็นระเบียบ',
     promptScreenTitle: 'พรอมต์ที่ดีที่สุดของคุณ พร้อมเสมอ',
@@ -1064,7 +1062,7 @@ module.exports = {
 
   tl: make({
     title:            'Ayusin ang iyong mga pag-uusap sa Gemini',
-    folderLabel:      '📁 Folder Mode',
+    folderLabel:      '💬 Conversation Mode',
     promptLabel:      '📝 Prompt Mode',
     folderScreenTitle: 'Panatilihing maayos ang iyong mga pag-uusap',
     promptScreenTitle: 'Pinakamahusay mong prompt, laging handa',
@@ -1109,7 +1107,7 @@ module.exports = {
 
   sw: make({
     title:            'Panga mazungumzo yako ya Gemini',
-    folderLabel:      '📁 Hali ya Folda',
+    folderLabel:      '💬 Hali ya Mazungumzo',
     promptLabel:      '📝 Hali ya Kidokezo',
     folderScreenTitle: 'Weka mazungumzo yako yaliyopangwa',
     promptScreenTitle: 'Vidokezo vyako bora, tayari daima',
@@ -1154,7 +1152,7 @@ module.exports = {
 
   nl: make({
     title:            'Organiseer uw Gemini-gesprekken',
-    folderLabel:      '📁 Mappenmodus',
+    folderLabel:      '💬 Gespreksmodus',
     promptLabel:      '📝 Promptmodus',
     folderScreenTitle: 'Houd uw gesprekken altijd geordend',
     promptScreenTitle: 'Uw beste prompts, altijd klaar',
@@ -1199,7 +1197,7 @@ module.exports = {
 
   bn: make({
     title:            'আপনার Gemini কথোপকথন সংগঠিত করুন',
-    folderLabel:      '📁 ফোল্ডার মোড',
+    folderLabel:      '💬 কথোপকথন মোড',
     promptLabel:      '📝 প্রম্পট মোড',
     folderScreenTitle: 'কথোপকথন সবসময় গুছানো রাখুন',
     promptScreenTitle: 'আপনার সেরা প্রম্পট, সবসময় প্রস্তুত',
@@ -1244,7 +1242,7 @@ module.exports = {
 
   vi: make({
     title:            'Sắp xếp các cuộc trò chuyện Gemini của bạn',
-    folderLabel:      '📁 Chế độ thư mục',
+    folderLabel:      '💬 Chế độ cuộc trò chuyện',
     promptLabel:      '📝 Chế độ prompt',
     folderScreenTitle: 'Giữ các cuộc trò chuyện luôn ngăn nắp',
     promptScreenTitle: 'Prompt tốt nhất của bạn, luôn sẵn sàng',
@@ -1289,7 +1287,7 @@ module.exports = {
 
   tr: make({
     title:            'Gemini konuşmalarınızı düzenleyin',
-    folderLabel:      '📁 Klasör Modu',
+    folderLabel:      '💬 Konuşma Modu',
     promptLabel:      '📝 İstem Modu',
     folderScreenTitle: 'Konuşmalarınızı düzenli tutun',
     promptScreenTitle: 'En iyi istemleriniz, her zaman hazır',
@@ -1334,7 +1332,7 @@ module.exports = {
 
   ms: make({
     title:            'Susun perbualan Gemini anda',
-    folderLabel:      '📁 Mod Folder',
+    folderLabel:      '💬 Mod Perbualan',
     promptLabel:      '📝 Mod Prompt',
     folderScreenTitle: 'Kekalkan perbualan anda teratur',
     promptScreenTitle: 'Prompt terbaik anda, sentiasa bersedia',
@@ -1379,7 +1377,7 @@ module.exports = {
 
   sl: make({
     title:            'Organiziraj svoje pogovore Gemini',
-    folderLabel:      '📁 Način map',
+    folderLabel:      '💬 Način pogovorov',
     promptLabel:      '📝 Način pozivov',
     folderScreenTitle: 'Ohrani pogovore urejene',
     promptScreenTitle: 'Tvoji najboljši pozivi, vedno pri roki',
@@ -1424,7 +1422,7 @@ module.exports = {
 
   bg: make({
     title:            'Организирайте разговорите си в Gemini',
-    folderLabel:      '📁 Режим папки',
+    folderLabel:      '💬 Режим разговори',
     promptLabel:      '📝 Режим промпти',
     folderScreenTitle: 'Поддържайте разговорите си наредени',
     promptScreenTitle: 'Вашите най-добри промпти, винаги под ръка',
@@ -1469,7 +1467,7 @@ module.exports = {
 
   sr: make({
     title:            'Organizuj razgovore u Gemini-ju',
-    folderLabel:      '📁 Mod foldera',
+    folderLabel:      '💬 Mod razgovora',
     promptLabel:      '📝 Mod promptova',
     folderScreenTitle: 'Drži razgovore organizovane',
     promptScreenTitle: 'Tvoji najbolji promptovi, uvek pri ruci',
@@ -1514,7 +1512,7 @@ module.exports = {
 
   hr: make({
     title:            'Organiziraj razgovore u Geminiju',
-    folderLabel:      '📁 Način mapa',
+    folderLabel:      '💬 Način razgovora',
     promptLabel:      '📝 Način upita',
     folderScreenTitle: 'Drži razgovore organiziranima',
     promptScreenTitle: 'Tvoji najbolji upiti, uvijek pri ruci',
@@ -1559,7 +1557,7 @@ module.exports = {
 
   et: make({
     title:            'Korralda oma Gemini vestlused',
-    folderLabel:      '📁 Kaustade režiim',
+    folderLabel:      '💬 Vestluste režiim',
     promptLabel:      '📝 Prompti režiim',
     folderScreenTitle: 'Hoia oma vestlused korras',
     promptScreenTitle: 'Sinu parimad promptid, alati käepärast',
@@ -1604,7 +1602,7 @@ module.exports = {
 
   lt: make({
     title:            'Tvarkyk savo Gemini pokalbius',
-    folderLabel:      '📁 Aplankų režimas',
+    folderLabel:      '💬 Pokalbių režimas',
     promptLabel:      '📝 Promptų režimas',
     folderScreenTitle: 'Laikyk pokalbius tvarkingus',
     promptScreenTitle: 'Geriausi tavo promptai, visada po ranka',
@@ -1649,7 +1647,7 @@ module.exports = {
 
   lv: make({
     title:            'Organizē savas Gemini sarunas',
-    folderLabel:      '📁 Mapju režīms',
+    folderLabel:      '💬 Sarunu režīms',
     promptLabel:      '📝 Uzvedņu režīms',
     folderScreenTitle: 'Uzturi sarunas kārtībā',
     promptScreenTitle: 'Tavas labākās uzvednes, vienmēr pa rokai',
@@ -1694,7 +1692,7 @@ module.exports = {
 
   ca: make({
     title:            'Organitza les teves converses de Gemini',
-    folderLabel:      '📁 Mode carpetes',
+    folderLabel:      '💬 Mode converses',
     promptLabel:      '📝 Mode prompts',
     folderScreenTitle: 'Mantén les converses organitzades',
     promptScreenTitle: 'Els teus millors prompts, sempre a mà',
@@ -1739,7 +1737,7 @@ module.exports = {
 
   uk: make({
     title:            'Організуйте свої розмови Gemini',
-    folderLabel:      '📁 Режим тек',
+    folderLabel:      '💬 Режим розмов',
     promptLabel:      '📝 Режим промптів',
     folderScreenTitle: 'Тримайте розмови в порядку',
     promptScreenTitle: 'Ваші найкращі промпти, завжди під рукою',
@@ -1784,7 +1782,7 @@ module.exports = {
 
   el: make({
     title:            'Οργανώστε τις συνομιλίες σας στο Gemini',
-    folderLabel:      '📁 Λειτουργία φακέλων',
+    folderLabel:      '💬 Λειτουργία συνομιλιών',
     promptLabel:      '📝 Λειτουργία prompt',
     folderScreenTitle: 'Διατηρήστε τις συνομιλίες σας οργανωμένες',
     promptScreenTitle: 'Τα καλύτερα prompt σας, πάντα πρόχειρα',
@@ -1829,7 +1827,7 @@ module.exports = {
 
   he: make({
     title:            'ארגן את שיחות Gemini שלך',
-    folderLabel:      '📁 מצב תיקיות',
+    folderLabel:      '💬 מצב שיחות',
     promptLabel:      '📝 מצב פרומפטים',
     folderScreenTitle: 'שמור על שיחותיך מאורגנות',
     promptScreenTitle: 'הפרומפטים הטובים ביותר שלך, תמיד בהישג יד',
@@ -1874,7 +1872,7 @@ module.exports = {
 
   nb: make({
     title:            'Organiser Gemini-samtalene dine',
-    folderLabel:      '📁 Mappemodus',
+    folderLabel:      '💬 Samtalemodus',
     promptLabel:      '📝 Promptmodus',
     folderScreenTitle: 'Hold samtalene dine organisert',
     promptScreenTitle: 'De beste promptene dine, alltid tilgjengelig',
@@ -1919,7 +1917,7 @@ module.exports = {
 
   sv: make({
     title:            'Organisera dina Gemini-konversationer',
-    folderLabel:      '📁 Mappläge',
+    folderLabel:      '💬 Konversationsläge',
     promptLabel:      '📝 Promptläge',
     folderScreenTitle: 'Håll dina konversationer organiserade',
     promptScreenTitle: 'Dina bästa prompter, alltid till hands',
@@ -1964,7 +1962,7 @@ module.exports = {
 
   fi: make({
     title:            'Järjestä Gemini-keskustelusi',
-    folderLabel:      '📁 Kansiotila',
+    folderLabel:      '💬 Keskustelutila',
     promptLabel:      '📝 Prompttila',
     folderScreenTitle: 'Pidä keskustelusi järjestyksessä',
     promptScreenTitle: 'Parhaat promptisi, aina käsillä',
@@ -2009,7 +2007,7 @@ module.exports = {
 
   da: make({
     title:            'Organiser dine Gemini-samtaler',
-    folderLabel:      '📁 Mappevisning',
+    folderLabel:      '💬 Samtalevisning',
     promptLabel:      '📝 Promptvisning',
     folderScreenTitle: 'Hold dine samtaler organiseret',
     promptScreenTitle: 'Dine bedste prompts, altid ved hånden',

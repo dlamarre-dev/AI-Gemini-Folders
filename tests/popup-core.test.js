@@ -137,7 +137,7 @@ describe('initSaveConversation', () => {
     global.saveData = jest.fn((data, cb) => { savedFolders = data.folders; savedParents = data.folderParents; cb && cb(); });
     // Nesting helpers are globals from utils.js in the browser.
     const utils = require('../src/utils');
-    for (const name of ['resolveFolderPath', 'resolveExistingFolder', 'folderDisplayPath', 'withFolderParent', 'pruneFolderParents', 'folderOpenPath', 'getFolderParent', 'getFolderAncestors', 'MAX_FOLDER_DEPTH']) {
+    for (const name of ['resolveFolderPath', 'resolveExistingFolder', 'folderDisplayPath', 'withFolderParent', 'pruneFolderParents', 'folderOpenPath', 'getFolderParent', 'getFolderAncestors', 'MAX_FOLDER_DEPTH', 'compareNames']) {
       global[name] = utils[name];
     }
   });
@@ -348,7 +348,7 @@ describe('new folder button', () => {
     // trees (createFolderFromPrompt).
     const utils = require('../src/utils');
     for (const name of ['loadData', 'saveData']) delete global[name];
-    Object.assign(global, { resolveFolderPath: utils.resolveFolderPath, folderDisplayPath: utils.folderDisplayPath });
+    Object.assign(global, { resolveFolderPath: utils.resolveFolderPath, folderDisplayPath: utils.folderDisplayPath, compareNames: utils.compareNames });
     require('../src/folders');
   });
 

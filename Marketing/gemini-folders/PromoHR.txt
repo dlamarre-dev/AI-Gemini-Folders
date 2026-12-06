@@ -3,7 +3,7 @@ Gemini Mape (Gemini Folders) je dodatak koji ti treba.
 
 Gemini Mape postaju tvoj pravi Gemini cockpit: organiziraj razgovore u mape, izgradi knjižnicu upita za višekratnu upotrebu i ubacuj ih izravno u Gemini jednim klikom – bez kopiranja i lijepljenja.
 
-🌟 NAČIN MAPA
+🌟 NAČIN RAZGOVORA
 
 ⌨️ Trenutna tipkovnička prečica: Otvori ploču odmah s bilo kojeg kartice pomoću Ctrl+Shift+1 (ili Cmd+Shift+1 na Macu).
 🪟 Sada na bočnoj ploči: Usidrite proširenje na bočnu ploču preglednika: ostaje otvoreno dok mijenjate kartice, a mape i upiti uvijek su vam pri ruci. Otvorite ga novim gumbom na vrhu skočnog prozora.
@@ -33,7 +33,7 @@ Gemini Mape postaju tvoj pravi Gemini cockpit: organiziraj razgovore u mape, izg
 
 🛠️ KAKO TO FUNKCIONIRA?
 
-Način mapa:
+Način razgovora:
 Otvori razgovor na gemini.google.com.
 Otvori ploču: Ctrl+Shift+1 (ili Cmd+Shift+1 na Macu).
 Brzo spremi: Ctrl+Shift+S (ili Cmd+Shift+S na Macu), ili desni klik > «Spremi u Gemini Mape».

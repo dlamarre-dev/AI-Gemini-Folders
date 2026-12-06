@@ -8,6 +8,8 @@ const {
   makeChunks,
   sortFolderNames,
   sortChats,
+  compareNames,
+  buildContextMenuModel,
   normalizePromptData,
   syncToBookmarksTree,
   isStorageFullError,
@@ -68,6 +70,52 @@ describe('makeChunks / assembleChunks', () => {
     const merged = { ...makeChunks('AAA', 'fdc'), ...makeChunks('BBB', 'prm') };
     expect(assembleChunks(merged, 'fdc')).toBe('AAA');
     expect(assembleChunks(merged, 'prm')).toBe('BBB');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Alphabetical order ignores a leading emoji or symbol
+// ---------------------------------------------------------------------------
+
+describe('compareNames: alphabetical order starts at the first letter or digit', () => {
+  const sorted = (names) => [...names].sort(compareNames);
+
+  test('a leading emoji does not decide the position', () => {
+    expect(sorted(['🚀 Zeta', 'Beta', '📁 Alpha', '💡Gamma'])).toEqual(['📁 Alpha', 'Beta', '💡Gamma', '🚀 Zeta']);
+  });
+
+  test('neither do symbols, punctuation or a ZWJ emoji sequence', () => {
+    expect(sorted(['[WIP] Delta', '#Charlie', '👨‍💻 Bravo', '— Alpha'])).toEqual(['— Alpha', '👨‍💻 Bravo', '#Charlie', '[WIP] Delta']);
+  });
+
+  test('digits count, and compare as numbers', () => {
+    expect(sorted(['Sprint 10', '🔥 Sprint 2', '1 Intro', 'Alpha'])).toEqual(['1 Intro', 'Alpha', '🔥 Sprint 2', 'Sprint 10']);
+  });
+
+  test('accented and non-Latin letters are letters', () => {
+    expect(sorted(['📌 Été', 'Zèbre', 'Avion'])).toEqual(['Avion', '📌 Été', 'Zèbre']);
+    expect(compareNames('✨ Привет', 'Привет')).not.toBe(0);
+  });
+
+  test('ties on the key fall back to the full name, so the order is stable', () => {
+    expect(sorted(['🚀 Notes', 'Notes', '📁 Notes'])).toEqual(sorted(['📁 Notes', '🚀 Notes', 'Notes']));
+  });
+
+  test('a name with no letter or digit keeps a key', () => {
+    expect(sorted(['🚀', 'Alpha', '⭐'])).toHaveLength(3);
+  });
+
+  test('sortFolderNames and sortChats use it for alphaAsc', () => {
+    const folders = { '🚀 Zeta': [], Beta: [], '📁 Alpha': [] };
+    expect(sortFolderNames(folders, [], 'alphaAsc')).toEqual(['📁 Alpha', 'Beta', '🚀 Zeta']);
+    expect(sortFolderNames(folders, ['🚀 Zeta'], 'alphaAsc')).toEqual(['🚀 Zeta', '📁 Alpha', 'Beta']);
+    expect(sortChats([{ title: '💬 Zed' }, { title: 'Bob' }, { title: '✅ Ann' }], 'alphaAsc').map(c => c.title))
+      .toEqual(['✅ Ann', 'Bob', '💬 Zed']);
+  });
+
+  test('the right-click menu lists folders in the same order', () => {
+    const items = buildContextMenuModel({ '🚀 Zeta': [], Beta: [], '📁 Alpha': [] }, {}, { rootId: 'r' });
+    expect(items.map(i => i.id)).toEqual(['folder_📁 Alpha', 'folder_Beta', 'folder_🚀 Zeta']);
   });
 });
 

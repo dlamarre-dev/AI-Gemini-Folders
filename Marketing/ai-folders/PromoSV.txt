@@ -6,7 +6,7 @@ Organisera konversationer från alla dina favorit-AI-verktyg i delade mappar, by
 
 AI-mappar integrerar nativt med alla större AI-chattassistenter, såsom Claude, ChatGPT och Gemini, och med de lokala LLM:er du kör själv. Konversationer från olika plattformar kan dela exakt samma mapp. Varje chatt visar färgen och logotypen för sin egen tjänst, så att du alltid vet varifrån den kommer.
 
-🌟 MAPPLÄGE
+🌟 KONVERSATIONSLÄGE
 
 ⌨️ Omedelbar panelgenväg: Öppna panelen omedelbart från valflik med Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
 🪟 Nu i sidopanelen: Docka tillägget i webbläsarens sidopanel: det förblir öppet när du byter flik, med dina mappar och prompter alltid till hands. Öppna det med den nya knappen högst upp i popupfönstret.
@@ -42,7 +42,7 @@ Kör du en lokal AI-modell (Ollama, LM Studio, Jan eller annan)? Konfigurera AI-
 
 🛠️ HUR FUNGERAR DET?
 
-Mappläge:
+Konversationsläge:
 Öppna en konversation på någon av de AI-plattformar som stöds.
 Öppna panelen: Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
 Snabbspara: Ctrl+Shift+S (eller Cmd+Shift+S på Mac), eller högerklicka > «Spara i AI-mappar».

@@ -3,7 +3,7 @@ Ang Mga Folder ng Gemini (Gemini Folders) ang extension na kailangan mo.
 
 Ang Mga Folder ng Gemini ay nagiging iyong tunay na Gemini cockpit: ayusin ang mga pag-uusap sa mga folder, bumuo ng library ng mga reusable na prompt, at i-inject ang mga ito nang direkta sa Gemini sa isang click — hindi na kailangang mag-copy-paste.
 
-🌟 FOLDER MODE
+🌟 CONVERSATION MODE
 
 ⌨️ Instant na panel shortcut: Buksan ang panel agad mula sa anumang tab gamit ang Ctrl+Shift+1 (o Cmd+Shift+1 sa Mac).
 🪟 Nasa side panel na: I-dock ang extension sa side panel ng iyong browser: nananatili itong bukas habang nagpapalit ka ng tab, kaya laging abot-kamay ang iyong mga folder at prompt. Buksan ito gamit ang bagong button sa itaas ng popup.
@@ -33,7 +33,7 @@ Ang Mga Folder ng Gemini ay nagiging iyong tunay na Gemini cockpit: ayusin ang m
 
 🛠️ PAANO ITO GUMAGANA?
 
-Folder Mode:
+Conversation Mode:
 Magbukas ng pag-uusap sa gemini.google.com.
 Buksan ang panel: Ctrl+Shift+1 (o Cmd+Shift+1 sa Mac).
 Mabilis na pag-save: Ctrl+Shift+S (o Cmd+Shift+S sa Mac), o right-click > "I-save sa Mga Folder ng Gemini".

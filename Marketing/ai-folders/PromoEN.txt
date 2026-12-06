@@ -6,7 +6,7 @@ Organize conversations from all your favorite AI tools into shared folders, buil
 
 AI Folders works natively across all the major AI chat assistants, such as Claude, ChatGPT, Gemini and the local LLMs you run yourself. Conversations from different platforms share the exact same folder, and each chat shows its native service's color and logo so you always know where it came from.
 
-🌟 FOLDER MODE
+🌟 CONVERSATION MODE
 
 ⌨️ Instant Panel Shortcut: Open the panel instantly from any tab with Ctrl+Shift+1 (or Cmd+Shift+1 on Mac).
 🪟 Now in the side panel: Dock the extension in your browser's side panel: it stays open while you switch tabs, with your folders and prompts always at hand. Open it with the new button at the top of the popup.
@@ -41,7 +41,7 @@ Running a local AI model (Ollama, LM Studio, Jan, or any other)? Configure AI Fo
 
 🛠️ HOW DOES IT WORK?
 
-Folder Mode:
+Conversation Mode:
 Open a conversation on any of the supported AI platforms.
 Open the panel: Ctrl+Shift+1 (or Cmd+Shift+1 on Mac).
 Quick save: Ctrl+Shift+S (or Cmd+Shift+S on Mac), or right-click > "Save to AI Folders".

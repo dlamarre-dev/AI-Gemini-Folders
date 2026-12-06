@@ -65,6 +65,9 @@ const ICON_PATHS = {
   cloud: 'M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z',
   star: 'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
   chat: 'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z',
+  // Gemini's own "new chat" mark (an open frame with a pencil), drawn for this project:
+  // Gemini Folders' new-conversation button shows the picture Gemini's sidebar uses.
+  newChat: 'M11 4H9a6 6 0 0 0-6 6v5a6 6 0 0 0 6 6h5a6 6 0 0 0 6-6v-2h-2v2a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4h2z'+ 'M8.6 15.4l3-1 7.8-7.8a1.414 1.414 0 0 0-2-2l-7.8 7.8z',
 };
 
 // Builds one glyph. `data-icon` names it, which is what the tests (and anything

@@ -3,7 +3,7 @@ Thư mục Gemini (Gemini Folders) chính là tiện ích bạn cần.
 
 Thư mục Gemini trở thành buồng lái Gemini thực sự của bạn: tổ chức cuộc trò chuyện vào thư mục, xây dựng thư viện prompt tái sử dụng được, và chèn chúng trực tiếp vào Gemini chỉ với một cú nhấp — không cần sao chép dán.
 
-🌟 CHẾ ĐỘ THƯ MỤC
+🌟 CHẾ ĐỘ CUỘC TRÒ CHUYỆN
 
 ⌨️ Phím tắt bảng điều khiển tức thì: Mở bảng điều khiển ngay lập tức từ bất kỳ tab nào với Ctrl+Shift+1 (hoặc Cmd+Shift+1 trên Mac).
 🪟 Giờ đã có trong bảng điều khiển bên: Ghim tiện ích vào bảng điều khiển bên của trình duyệt: tiện ích vẫn mở khi bạn chuyển thẻ, giúp thư mục và prompt luôn sẵn trong tầm tay. Mở bằng nút mới ở đầu cửa sổ bật lên.
@@ -33,7 +33,7 @@ Thư mục Gemini trở thành buồng lái Gemini thực sự của bạn: tổ
 
 🛠️ CÁCH HOẠT ĐỘNG?
 
-Chế độ thư mục:
+Chế độ cuộc trò chuyện:
 Mở cuộc trò chuyện trên gemini.google.com.
 Mở bảng điều khiển: Ctrl+Shift+1 (hoặc Cmd+Shift+1 trên Mac).
 Lưu nhanh: Ctrl+Shift+S (hoặc Cmd+Shift+S trên Mac), hoặc nhấp chuột phải > "Lưu vào Thư mục Gemini".

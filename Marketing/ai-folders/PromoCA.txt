@@ -6,7 +6,7 @@ Organitza converses de totes les teves eines d'IA preferides en carpetes compart
 
 Carpetes IA s'integra de manera nativa amb tots els principals assistents de xat d'IA, com ara Claude, ChatGPT i Gemini, així com amb els LLM locals que executes tu mateix. Les converses de plataformes diferents poden compartir exactament la mateixa carpeta. Cada xat mostra el color i el logotip del seu servei, de manera que sempre saps d'on prové.
 
-🌟 MODE CARPETES
+🌟 MODE CONVERSES
 
 ⌨️ Drecera de teclat instantània: Obre el panell instantàniament des de qualsevol pestanya amb Ctrl+Shift+1 (o Cmd+Shift+1 a Mac).
 🪟 Ara al plafó lateral: Fixa l'extensió al plafó lateral del navegador: es queda oberta mentre canvies de pestanya, amb les carpetes i els prompts sempre a mà. Obre-la amb el nou botó de la part superior de la finestra emergent.
@@ -42,7 +42,7 @@ Estàs executant un model d'IA local (Ollama, LM Studio, Jan o un altre)? Config
 
 🛠️ COM FUNCIONA?
 
-Mode carpetes:
+Mode converses:
 Obre una conversa a qualsevol de les plataformes d'IA compatibles.
 Desat ràpid: Ctrl+Maj+S (o Cmd+Maj+S al Mac), o clic dret > «Desa a Carpetes IA».
 Mitjançant l'extensió: Fes clic a la icona, tria una carpeta i desa.

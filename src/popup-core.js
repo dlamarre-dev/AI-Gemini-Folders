@@ -55,7 +55,7 @@ function applyCommonI18n() {
   document.getElementById('promptSortNewest').textContent = chrome.i18n.getMessage("sortNewest");
   document.getElementById('promptSortOldest').textContent = chrome.i18n.getMessage("sortOldest");
   document.getElementById('promptSortAlpha').textContent = chrome.i18n.getMessage("sortAlpha");
-  document.getElementById('modeFolderBtn').title = chrome.i18n.getMessage("folderModeTitle") || "Folder Mode";
+  document.getElementById('modeFolderBtn').title = chrome.i18n.getMessage("folderModeTitle") || "Conversation Mode";
   document.getElementById('modePromptBtn').title = chrome.i18n.getMessage("promptModeTitle") || "Prompt Mode";
   setIconLabel(document.getElementById('toggleAddPromptPanelBtn'), 'add', chrome.i18n.getMessage("promptAddBtn") || "Add Prompt");
   document.getElementById('savePromptBtn').textContent = chrome.i18n.getMessage("saveBtn") || "Save";
@@ -131,7 +131,7 @@ function initSaveConversation(opts) {
       loadData({ folders: {}, folderParents: {} }, (data) => {
         const parents = data.folderParents || {};
         resolve(Object.keys(data.folders).map(n => folderDisplayPath(data.folders, parents, n))
-          .sort((a, b) => a.localeCompare(b)));
+          .sort(compareNames));
       });
     }));
   }

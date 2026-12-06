@@ -6,7 +6,7 @@ Organiza conversaciones de todas tus herramientas de IA favoritas en carpetas co
 
 Carpetas IA se integra de forma nativa con todos los principales asistentes de chat de IA, como Claude, ChatGPT y Gemini, así como con los LLM locales que ejecutas tú mismo. Las conversaciones de diferentes plataformas pueden compartir la misma carpeta. Cada chat muestra el color y el logotipo de su servicio de origen, para que siempre sepas de dónde proviene.
 
-🌟 MODO CARPETAS
+🌟 MODO CONVERSACIONES
 
 ⌨️ Atajo de teclado instantáneo: Abre el panel al instante desde cualquier pestaña con Ctrl+Shift+1 (o Cmd+Shift+1 en Mac).
 🪟 Ahora en el panel lateral: Ancla la extensión en el panel lateral del navegador: permanece abierta mientras cambias de pestaña, con tus carpetas y prompts siempre a mano. Ábrela con el nuevo botón en la parte superior de la ventana emergente.
@@ -42,7 +42,7 @@ Carpetas IA se integra de forma nativa con todos los principales asistentes de c
 
 🛠️ ¿CÓMO FUNCIONA?
 
-Modo Carpetas:
+Modo conversaciones:
 Abre una conversación en cualquiera de las plataformas de IA compatibles.
 Abrir el panel: Ctrl+Shift+1 (o Cmd+Shift+1 en Mac).
 Guardado rápido: Ctrl+Shift+S (o Cmd+Shift+S en Mac), o clic derecho > "Guardar en Carpetas IA".

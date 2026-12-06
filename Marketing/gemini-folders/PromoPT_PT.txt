@@ -3,7 +3,7 @@ Pastas Gemini (Gemini Folders) é a extensão de que precisa.
 
 Pastas Gemini torna-se o seu verdadeiro cockpit do Gemini: organize as suas conversas em pastas, construa uma biblioteca de prompts reutilizáveis e injete-os diretamente no Gemini com um único clique, sem copiar e colar.
 
-🌟 MODO PASTAS
+🌟 MODO CONVERSAS
 
 ⌨️ Atalho instantâneo do painel: Abra o painel instantaneamente a partir de qualquer separador com Ctrl+Shift+1 (ou Cmd+Shift+1 no Mac).
 🪟 Agora no painel lateral: Fixe a extensão no painel lateral do browser: fica aberta enquanto muda de separador, com as suas pastas e prompts sempre à mão. Abra-a com o novo botão no topo da janela.
@@ -33,7 +33,7 @@ Pastas Gemini torna-se o seu verdadeiro cockpit do Gemini: organize as suas conv
 
 🛠️ COMO FUNCIONA?
 
-Modo Pastas:
+Modo conversas:
 Abra uma conversa em gemini.google.com.
 Abrir o painel: Ctrl+Shift+1 (ou Cmd+Shift+1 no Mac).
 Guardar rapidamente: Ctrl+Shift+S (ou Cmd+Shift+S no Mac), ou clique direito > "Guardar em Pastas Gemini".

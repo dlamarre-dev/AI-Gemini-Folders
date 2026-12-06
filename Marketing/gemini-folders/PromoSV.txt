@@ -3,7 +3,7 @@ Gemini-mappar (Gemini Folders) är tillägget du behöver.
 
 Gemini-mappar blir din verkliga Gemini-cockpit: organisera konversationer i mappar, bygg ett bibliotek med återanvändbara prompter och injicera dem direkt i Gemini med ett enda klick – inget kopierande och klistrande.
 
-🌟 MAPPLÄGE
+🌟 KONVERSATIONSLÄGE
 
 ⌨️ Omedelbar panelgenväg: Öppna panelen omedelbart från valflik med Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
 🪟 Nu i sidopanelen: Docka tillägget i webbläsarens sidopanel: det förblir öppet när du byter flik, med dina mappar och prompter alltid till hands. Öppna det med den nya knappen högst upp i popupfönstret.
@@ -33,7 +33,7 @@ Gemini-mappar blir din verkliga Gemini-cockpit: organisera konversationer i mapp
 
 🛠️ HUR FUNGERAR DET?
 
-Mappläge:
+Konversationsläge:
 Öppna en konversation på gemini.google.com.
 Öppna panelen: Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
 Snabbspara: Ctrl+Shift+S (eller Cmd+Shift+S på Mac), eller högerklicka > «Spara i Gemini-mappar».

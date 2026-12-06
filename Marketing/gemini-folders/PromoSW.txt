@@ -3,7 +3,7 @@ Folda za Gemini (Gemini Folders) ni kiendelezi unachohitaji.
 
 Folda za Gemini inakuwa cockpit yako ya kweli ya Gemini: panga mazungumzo katika folda, jenga maktaba ya vidokezo vinavyoweza kutumika tena, na viingize moja kwa moja kwenye Gemini kwa kubofya mara moja — bila kunakili na kubandika.
 
-🌟 HALI YA FOLDA
+🌟 HALI YA MAZUNGUMZO
 
 ⌨️ Mkato wa haraka wa jopo: Fungua jopo mara moja kutoka kichupo chochote na Ctrl+Shift+1 (au Cmd+Shift+1 kwenye Mac).
 🪟 Sasa kwenye paneli ya pembeni: Bandika kiendelezi kwenye paneli ya pembeni ya kivinjari: kinabaki wazi unapobadilisha vichupo, na folda na maagizo yako yanapatikana kila wakati. Kifungue kwa kitufe kipya kilicho juu ya dirisha ibukizi.
@@ -33,7 +33,7 @@ Folda za Gemini inakuwa cockpit yako ya kweli ya Gemini: panga mazungumzo katika
 
 🛠️ INAVYOFANYA KAZI?
 
-Hali ya Folda:
+Hali ya Mazungumzo:
 Fungua mazungumzo kwenye gemini.google.com.
 Fungua jopo: Ctrl+Shift+1 (au Cmd+Shift+1 kwenye Mac).
 Hifadhi ya haraka: Ctrl+Shift+S (au Cmd+Shift+S kwenye Mac), au bofya kulia > "Hifadhi kwenye Folda za Gemini".

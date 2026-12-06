@@ -6,7 +6,7 @@ Panga mazungumzo kutoka kwa zana zako zote unazozipenda za AI katika folda ziliz
 
 Folda za AI huunganishwa kiasili na wasaidizi wakuu wote wa gumzo la AI, kama vile Claude, ChatGPT na Gemini, pamoja na LLM za ndani unazoendesha mwenyewe. Mazungumzo kutoka kwa majukwaa tofauti yanaweza kushiriki folda ile ile. Kila mazungumzo huonyesha rangi na nembo ya huduma yake, hivyo unajua kila wakati yametoka wapi.
 
-🌟 HALI YA FOLDA
+🌟 HALI YA MAZUNGUMZO
 
 ⌨️ Mkato wa haraka wa jopo: Fungua jopo mara moja kutoka kichupo chochote na Ctrl+Shift+1 (au Cmd+Shift+1 kwenye Mac).
 🪟 Sasa kwenye paneli ya pembeni: Bandika kiendelezi kwenye paneli ya pembeni ya kivinjari: kinabaki wazi unapobadilisha vichupo, na folda na maagizo yako yanapatikana kila wakati. Kifungue kwa kitufe kipya kilicho juu ya dirisha ibukizi.
@@ -42,7 +42,7 @@ Unaendesha mfano wa AI wa ndani (Ollama, LM Studio, Jan, au mwingine)? Sanidi Fo
 
 🛠️ INAVYOFANYA KAZI?
 
-Hali ya Folda:
+Hali ya Mazungumzo:
 Fungua mazungumzo kwenye yoyote ya majukwaa ya AI yanayoungwa mkono.
 Fungua jopo: Ctrl+Shift+1 (au Cmd+Shift+1 kwenye Mac).
 Hifadhi ya haraka: Ctrl+Shift+S (au Cmd+Shift+S kwenye Mac), au bofya kulia > "Hifadhi kwenye Folda za AI".

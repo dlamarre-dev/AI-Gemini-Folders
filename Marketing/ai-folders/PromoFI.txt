@@ -6,7 +6,7 @@ Järjestä kaikista suosikki-AI-työkaluistasi käydyt keskustelut jaetuiksi kan
 
 AI-kansiot integroituu natiivisti kaikkiin suuriin tekoälychat-avustajiin, kuten Claude, ChatGPT ja Gemini, sekä itse käyttämiisi paikallisiin LLM-malleihin. Eri alustojen keskustelut voivat jakaa täsmälleen saman kansion. Jokainen keskustelu näyttää oman palvelunsa värin ja logon, joten tiedät aina, mistä se on peräisin.
 
-🌟 KANSIOTILA
+🌟 KESKUSTELUTILA
 
 ⌨️ Välitön pikanäppäin: Avaa paneeli välittömästi mistä tahansa välilehdestä painamalla Ctrl+Shift+1 (tai Cmd+Shift+1 Macissa).
 🪟 Nyt sivupaneelissa: Kiinnitä laajennus selaimen sivupaneeliin: se pysyy auki, kun vaihdat välilehteä, ja kansiot ja kehotteet ovat aina käden ulottuvilla. Avaa se ponnahdusikkunan yläreunan uudella painikkeella.
@@ -42,7 +42,7 @@ Käytätkö paikallista AI-mallia (Ollama, LM Studio, Jan tai muu)? Määritä A
 
 🛠️ MITEN SE TOIMII?
 
-Kansiotila:
+Keskustelutila:
 Avaa keskustelu missä tahansa tuetussa AI-alustassa.
 Avaa paneeli: Ctrl+Shift+1 (tai Cmd+Shift+1 Macissa).
 Pikatallennus: Ctrl+Shift+S (tai Cmd+Shift+S Macissa) tai hiiren oikea painike > «Tallenna Gemini-kansioihin».

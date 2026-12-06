@@ -3,7 +3,7 @@ Gemini-mappák (Gemini Folders) a bővítmény, amelyre szüksége van.
 
 A Gemini-mappák valódi Gemini-kokpitjévé válik: rendszerezze a beszélgetéseket mappákba, építsen fel újrafelhasználható promptokból álló könyvtárat, és egyetlen kattintással illessze be őket közvetlenül a Geminibe — másolás-beillesztés nélkül.
 
-🌟 MAPPAÜZEMMÓD
+🌟 BESZÉLGETÉS-ÜZEMMÓD
 
 ⌨️ Azonnali panel-gyorsbillentyű: Nyissa meg a panelt azonnal bármely lapról a Ctrl+Shift+1 (vagy Mac-en Cmd+Shift+1) kombinációval.
 🪟 Mostantól az oldalpanelen: Rögzítsd a bővítményt a böngésző oldalpaneljén: nyitva marad, miközben lapot váltasz, a mappáid és promptjaid pedig mindig kéznél vannak. Nyisd meg az előugró ablak tetején lévő új gombbal.
@@ -33,7 +33,7 @@ A Gemini-mappák valódi Gemini-kokpitjévé válik: rendszerezze a beszélgeté
 
 🛠️ HOGYAN MŰKÖDIK?
 
-Mappaüzemmód:
+Beszélgetés-üzemmód:
 Nyisson meg egy beszélgetést a gemini.google.com oldalon.
 A panel megnyitása: Ctrl+Shift+1 (vagy Cmd+Shift+1 Macen).
 Gyorsmentés: Ctrl+Shift+S (vagy Mac-en Cmd+Shift+S), vagy jobb kattintás > „Mentés a Gemini-mappákba".

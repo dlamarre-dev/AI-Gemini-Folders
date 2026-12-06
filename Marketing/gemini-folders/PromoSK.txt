@@ -3,7 +3,7 @@ Priečinky Gemini (Gemini Folders) je rozšírenie, ktoré potrebujete.
 
 Priečinky Gemini sa stávajú vaším skutočným kokpitom pre Gemini: organizujte konverzácie do priečinkov, vybudujte knižnicu opakovane použiteľných výziev a vkladajte ich priamo do Gemini jedným kliknutím — bez kopírovania a vkladania.
 
-🌟 REŽIM PRIEČINKOV
+🌟 REŽIM KONVERZÁCIÍ
 
 ⌨️ Okamžitá klávesová skratka panela: Otvorte panel okamžite z ľubovoľnej záložky pomocou Ctrl+Shift+1 (alebo Cmd+Shift+1 na Macu).
 🪟 Novinka: bočný panel: Ukotvite rozšírenie v bočnom paneli prehliadača: zostane otvorené aj pri prepínaní kariet a priečinky aj prompty máte vždy poruke. Otvorte ho novým tlačidlom v hornej časti vyskakovacieho okna.
@@ -33,7 +33,7 @@ Priečinky Gemini sa stávajú vaším skutočným kokpitom pre Gemini: organizu
 
 🛠️ AKO TO FUNGUJE?
 
-Režim priečinkov:
+Režim konverzácií:
 Otvorte konverzáciu na gemini.google.com.
 Otvorenie panela: Ctrl+Shift+1 (alebo Cmd+Shift+1 na Macu).
 Rýchle uloženie: Ctrl+Shift+S (alebo Cmd+Shift+S na Mac), alebo pravý klik > „Uložiť do Priečinkov Gemini".
