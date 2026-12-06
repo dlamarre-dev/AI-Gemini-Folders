@@ -499,7 +499,7 @@ function promptFolderPaths() {
   return new Promise((resolve) => loadData({}, (data) => {
     const tree = data.promptTree;
     resolve(Object.keys(tree.folders).map(n => folderDisplayPath(tree.folders, tree.parents, n))
-      .sort((a, b) => a.localeCompare(b)));
+      .sort(compareNames));
   }));
 }
 

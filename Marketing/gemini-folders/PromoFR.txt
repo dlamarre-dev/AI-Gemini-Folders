@@ -3,7 +3,7 @@ Dossiers Gemini (Gemini Folders) est l'extension qu'il vous faut.
 
 Dossiers Gemini devient votre véritable cockpit Gemini : organisez vos conversations en dossiers, construisez une bibliothèque de prompts réutilisables, et injectez-les en un clic directement dans Gemini, sans copier-coller.
 
-🌟 MODE DOSSIERS
+🌟 MODE CONVERSATIONS
 
 ⌨️ Raccourci instantané : Ouvrez le panneau à tout moment depuis n'importe quel onglet avec Ctrl+Shift+1 (ou Cmd+Shift+1 sur Mac).
 🪟 Maintenant dans le panneau latéral : Ancrez l'extension dans le panneau latéral du navigateur : elle reste ouverte quand vous changez d'onglet, avec vos dossiers et vos prompts toujours à portée de main. Ouvrez-la avec le nouveau bouton en haut de la fenêtre.
@@ -33,7 +33,7 @@ Dossiers Gemini devient votre véritable cockpit Gemini : organisez vos conversa
 
 🛠️ COMMENT ÇA MARCHE ?
 
-Mode Dossiers :
+Mode Conversations :
 Ouvrez une conversation sur gemini.google.com.
 Ouvrir le panneau : Ctrl+Shift+1 (ou Cmd+Shift+1 sur Mac).
 Sauvegarde express : Ctrl+Shift+S (ou Cmd+Shift+S sur Mac), ou clic droit > "Sauvegarder dans Dossiers Gemini".

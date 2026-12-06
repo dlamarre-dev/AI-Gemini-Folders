@@ -6,7 +6,7 @@ Kārtojiet sarunas no visiem saviem iecienītākajiem AI rīkiem koplietotās ma
 
 AI mapes dabiski integrējas ar visiem galvenajiem AI tērzēšanas asistentiem, piemēram, Claude, ChatGPT un Gemini, un ar vietējiem LLM, kurus palaižat pats. Sarunas no dažādām platformām var atrasties vienā un tajā pašā mapē. Katra saruna parāda sava pakalpojuma krāsu un logotipu, tāpēc jūs vienmēr zināt, no kurienes tā nāk.
 
-🌟 MAPJU REŽĪMS
+🌟 SARUNU REŽĪMS
 
 ⌨️ Tūlītēja paneļa īsinājumtaustiņš: Atveriet paneli uzreiz no jebkuras cilnes ar Ctrl+Shift+1 (vai Cmd+Shift+1 uz Mac).
 🪟 Tagad sānu panelī: Piestipriniet paplašinājumu pārlūka sānu panelī: tas paliek atvērts, kamēr pārslēdzat cilnes, un mapes un uzvednes vienmēr ir pa rokai. Atveriet to ar jauno pogu uznirstošā loga augšdaļā.
@@ -42,7 +42,7 @@ Vai izmantojat vietējo AI modeli (Ollama, LM Studio, Jan vai citu)? Konfigurēj
 
 🛠️ KĀ TAS DARBOJAS?
 
-Mapju režīms:
+Sarunu režīms:
 Atver sarunu jebkurā no atbalstītajām AI platformām.
 Atvert paneli: Ctrl+Shift+1 (vai Cmd+Shift+1 uz Mac).
 Ātrā saglabāšana: Ctrl+Shift+S (vai Cmd+Shift+S Mac datorā), vai labais klikšķis > «Saglabāt Gemini Mapēs».

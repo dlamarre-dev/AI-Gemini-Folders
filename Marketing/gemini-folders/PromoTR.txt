@@ -3,7 +3,7 @@ Gemini Klasörleri (Gemini Folders) tam aradığınız uzantı.
 
 Gemini Klasörler, gerçek Gemini kokpitiniz haline geliyor: konuşmalarınızı klasörlere düzenleyin, yeniden kullanılabilir istemlerden oluşan bir kütüphane oluşturun ve tek tıklamayla Gemini'ye doğrudan enjekte edin — kopyala-yapıştır yok.
 
-🌟 KLASÖR MODU
+🌟 KONUŞMA MODU
 
 ⌨️ Anlık panel kısayolu: Herhangi bir sekmeden Ctrl+Shift+1 (veya Mac'te Cmd+Shift+1) ile paneli anında açın.
 🪟 Artık yan panelde: Uzantıyı tarayıcının yan paneline sabitleyin: sekme değiştirirken açık kalır, klasörleriniz ve istemleriniz her zaman elinizin altında olur. Açılır pencerenin üstündeki yeni düğmeyle açın.
@@ -33,7 +33,7 @@ Gemini Klasörler, gerçek Gemini kokpitiniz haline geliyor: konuşmalarınızı
 
 🛠️ NASIL ÇALIŞIR?
 
-Klasör Modu:
+Konuşma Modu:
 gemini.google.com'da bir konuşma açın.
 Paneli açın: Ctrl+Shift+1 (veya Mac'te Cmd+Shift+1).
 Hızlı kayıt: Ctrl+Shift+S (veya Mac'te Cmd+Shift+S) ya da sağ tık > "Gemini Klasörleri'ne Kaydet".

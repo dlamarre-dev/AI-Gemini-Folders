@@ -6,7 +6,7 @@ Organisez les conversations de tous vos outils IA favoris dans des dossiers part
 
 Dossiers IA s'intègre nativement avec tous les principaux assistants de chat IA, tels que Claude, ChatGPT et Gemini, ainsi qu'avec les LLM locaux que vous exécutez vous-même. Les conversations de différentes plateformes peuvent partager le même dossier. Chaque discussion affiche la couleur et le logo de son service d'origine, pour que vous sachiez toujours d'où elle vient.
 
-🌟 MODE DOSSIERS
+🌟 MODE CONVERSATIONS
 
 ⌨️ Raccourci instantané : Ouvrez le panneau à tout moment depuis n'importe quel onglet avec Ctrl+Shift+1 (ou Cmd+Shift+1 sur Mac).
 🪟 Maintenant dans le panneau latéral : Ancrez l'extension dans le panneau latéral du navigateur : elle reste ouverte quand vous changez d'onglet, avec vos dossiers et vos prompts toujours à portée de main. Ouvrez-la avec le nouveau bouton en haut de la fenêtre.
@@ -42,7 +42,7 @@ Vous utilisez un modèle IA local (Ollama, LM Studio, Jan ou autre) ? Configurez
 
 🛠️ COMMENT ÇA MARCHE ?
 
-Mode Dossiers :
+Mode Conversations :
 Ouvrez une conversation sur l'une des plateformes IA prises en charge.
 Ouvrir le panneau : Ctrl+Shift+1 (ou Cmd+Shift+1 sur Mac).
 Sauvegarde express : Ctrl+Shift+S (ou Cmd+Shift+S sur Mac), ou clic droit > "Sauvegarder dans Dossiers IA".

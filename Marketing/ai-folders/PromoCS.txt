@@ -6,7 +6,7 @@ Organizujte konverzace ze všech vašich oblíbených AI nástrojů do sdílený
 
 AI složky se nativně integrují se všemi hlavními AI chatovacími asistenty, jako jsou Claude, ChatGPT a Gemini, a s lokálními LLM, které si spustíte sami. Konverzace z různých platforem mohou sdílet úplně stejnou složku. Každý chat zobrazuje barvu a logo své služby, takže vždy víte, odkud pochází.
 
-🌟 REŽIM SLOŽEK
+🌟 REŽIM KONVERZACÍ
 
 ⌨️ Okamžitá klávesová zkratka: Otevřete panel okamžitě z libovolné záložky pomocí Ctrl+Shift+1 (nebo Cmd+Shift+1 na Macu).
 🪟 Nově v bočním panelu: Ukotvěte rozšíření v bočním panelu prohlížeče: zůstane otevřené i při přepínání karet a složky i prompty máte vždy po ruce. Otevřete ho novým tlačítkem v horní části vyskakovacího okna.
@@ -42,7 +42,7 @@ Používáte lokální AI model (Ollama, LM Studio, Jan nebo jiný)? Nakonfiguru
 
 🛠️ JAK TO FUNGUJE?
 
-Režim složek:
+Režim konverzací:
 Otevřete konverzaci na libovolné z podporovaných AI platforem.
 Otevření panelu: Ctrl+Shift+1 (nebo Cmd+Shift+1 na Macu).
 Rychlé uložení: Ctrl+Shift+S (nebo Cmd+Shift+S na Macu), nebo pravý klik > „Uložit do Složek Gemini".

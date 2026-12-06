@@ -3,7 +3,7 @@ Gemini Folderi (Gemini Folders) je proširenje koje ti treba.
 
 Gemini Folderi postaju tvoj pravi Gemini cockpit: organizuj razgovore u foldere, izgradite biblioteku promptova za višekratnu upotrebu i ubacuj ih direktno u Gemini jednim klikom – bez kopiranja i lepljenja.
 
-🌟 MOD FOLDERA
+🌟 MOD RAZGOVORA
 
 ⌨️ Trenutna prečica za panel: Otvori panel odmah s bilo koje kartice pomoću Ctrl+Shift+1 (ili Cmd+Shift+1 na Mac-u).
 🪟 Sada u bočnoj tabli: Zakačite proširenje u bočnu tablu pregledača: ostaje otvoreno dok menjate kartice, a fascikle i promptovi su vam uvek pri ruci. Otvorite ga novim dugmetom na vrhu iskačućeg prozora.
@@ -33,7 +33,7 @@ Gemini Folderi postaju tvoj pravi Gemini cockpit: organizuj razgovore u foldere,
 
 🛠️ KAKO TO FUNKCIONIŠE?
 
-Mod foldera:
+Mod razgovora:
 Otvori razgovor na gemini.google.com.
 Otvori panel: Ctrl+Shift+1 (ili Cmd+Shift+1 na Mac-u).
 Brzo čuvanje: Ctrl+Shift+S (ili Cmd+Shift+S na Macu), ili desni klik > «Sačuvaj u Gemini Foldere».

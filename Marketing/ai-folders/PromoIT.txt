@@ -6,7 +6,7 @@ Organizza conversazioni da tutti i tuoi strumenti AI preferiti in cartelle condi
 
 Cartelle IA si integra in modo nativo con tutti i principali assistenti di chat IA, come Claude, ChatGPT e Gemini, e con i LLM locali che esegui tu stesso. Le conversazioni di piattaforme diverse possono condividere la stessa cartella. Ogni chat mostra il colore e il logo del suo servizio di origine, così sai sempre da dove proviene.
 
-🌟 MODALITÀ CARTELLE
+🌟 MODALITÀ CONVERSAZIONI
 
 ⌨️ Scorciatoia istantanea: Apri il pannello all'istante da qualsiasi scheda con Ctrl+Shift+1 (o Cmd+Shift+1 su Mac).
 🪟 Ora nel pannello laterale: Aggancia l'estensione al pannello laterale del browser: resta aperta mentre cambi scheda, con cartelle e prompt sempre a portata di mano. Aprila con il nuovo pulsante in alto nel popup.
@@ -42,7 +42,7 @@ Stai usando un modello AI locale (Ollama, LM Studio, Jan o altro)? Configura Car
 
 🛠️ COME FUNZIONA?
 
-Modalità Cartelle:
+Modalità conversazioni:
 Apri una conversazione su una qualsiasi delle piattaforme AI supportate.
 Apri il pannello: Ctrl+Shift+1 (o Cmd+Shift+1 su Mac).
 Salvataggio rapido: Ctrl+Shift+S (o Cmd+Shift+S su Mac), o clic destro > "Salva in Cartelle IA".

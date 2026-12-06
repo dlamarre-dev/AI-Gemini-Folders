@@ -3,7 +3,7 @@ Gemini Mapes (Gemini Folders) ir paplašinājums, kas tev nepieciešams.
 
 Gemini Mapes kļūst par tavu īsto Gemini cockpit: organizē sarunas mapēs, veido atkārtoti lietojamu uzvedņu bibliotēku un ievietojiet tās tieši Gemini ar vienu klikšķi – bez kopēšanas un ielīmēšanas.
 
-🌟 MAPJU REŽĪMS
+🌟 SARUNU REŽĪMS
 
 ⌨️ Tūlītēja paneļa īsinājumtaustiņš: Atveriet paneli uzreiz no jebkuras cilnes ar Ctrl+Shift+1 (vai Cmd+Shift+1 uz Mac).
 🪟 Tagad sānu panelī: Piestipriniet paplašinājumu pārlūka sānu panelī: tas paliek atvērts, kamēr pārslēdzat cilnes, un mapes un uzvednes vienmēr ir pa rokai. Atveriet to ar jauno pogu uznirstošā loga augšdaļā.
@@ -33,7 +33,7 @@ Gemini Mapes kļūst par tavu īsto Gemini cockpit: organizē sarunas mapēs, ve
 
 🛠️ KĀ TAS DARBOJAS?
 
-Mapju režīms:
+Sarunu režīms:
 Atver sarunu vietnē gemini.google.com.
 Atvert paneli: Ctrl+Shift+1 (vai Cmd+Shift+1 uz Mac).
 Ātrā saglabāšana: Ctrl+Shift+S (vai Cmd+Shift+S Mac datorā), vai labais klikšķis > «Saglabāt Gemini Mapēs».

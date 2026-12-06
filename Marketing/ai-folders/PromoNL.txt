@@ -6,7 +6,7 @@ Organiseer gesprekken van al uw favoriete AI-tools in gedeelde mappen, bouw een 
 
 AI-mappen integreert native met alle grote AI-chatassistenten, zoals Claude, ChatGPT en Gemini, en met de lokale LLM's die u zelf draait. Gesprekken van verschillende platforms kunnen exact dezelfde map delen. Elke chat toont de kleur en het logo van zijn eigen dienst, zodat u altijd weet waar het vandaan komt.
 
-🌟 MAPPENMODUS
+🌟 GESPREKSMODUS
 
 ⌨️ Directe paneelsneltoets: Open het paneel direct vanuit elk tabblad met Ctrl+Shift+1 (of Cmd+Shift+1 op Mac).
 🪟 Nu in het zijpaneel: Zet de extensie vast in het zijpaneel van je browser: ze blijft open terwijl je van tabblad wisselt, met je mappen en prompts altijd bij de hand. Open het met de nieuwe knop bovenaan de pop-up.
@@ -42,7 +42,7 @@ Gebruikt u een lokaal AI-model (Ollama, LM Studio, Jan of een ander)? Configuree
 
 🛠️ HOE WERKT HET?
 
-Mappenmodus:
+Gespreksmodus:
 Open een gesprek op een van de ondersteunde AI-platforms.
 Open het paneel: Ctrl+Shift+1 (of Cmd+Shift+1 op Mac).
 Snel opslaan: Ctrl+Shift+S (of Cmd+Shift+S op Mac), of rechtsklikken > "Opslaan in AI-mappen".

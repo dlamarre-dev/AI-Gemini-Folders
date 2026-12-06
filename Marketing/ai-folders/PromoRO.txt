@@ -6,7 +6,7 @@ Organizați conversații din toate instrumentele dvs. AI preferate în dosare pa
 
 Dosare IA se integrează nativ cu toți principalii asistenți de chat IA, cum ar fi Claude, ChatGPT și Gemini, precum și cu LLM-urile locale pe care le rulați chiar dumneavoastră. Conversațiile de pe platforme diferite pot împărtăși exact același dosar. Fiecare conversație afișează culoarea și sigla serviciului său, astfel încât să știți întotdeauna de unde provine.
 
-🌟 MODUL FOLDERE
+🌟 MOD CONVERSAȚII
 
 ⌨️ Comandă rapidă instant pentru panou: Deschideți panoul instantaneu din orice filă cu Ctrl+Shift+1 (sau Cmd+Shift+1 pe Mac).
 🪟 Acum în panoul lateral: Fixează extensia în panoul lateral al browserului: rămâne deschisă când schimbi filele, cu dosarele și prompturile mereu la îndemână. Deschide-o cu noul buton din partea de sus a ferestrei pop-up.
@@ -42,7 +42,7 @@ Folosiți un model AI local (Ollama, LM Studio, Jan sau altul)? Configurați Dos
 
 🛠️ CUM FUNCȚIONEAZĂ?
 
-Modul Foldere:
+Mod conversații:
 Deschideți o conversație pe oricare dintre platformele AI acceptate.
 Deschideți panoul: Ctrl+Shift+1 (sau Cmd+Shift+1 pe Mac).
 Salvare rapidă: Ctrl+Shift+S (sau Cmd+Shift+S pe Mac), sau clic dreapta > „Salvează în Dosare IA".

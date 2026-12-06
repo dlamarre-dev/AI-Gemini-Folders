@@ -3,7 +3,7 @@ Carpetas de Gemini (Gemini Folders) es la extensión que necesitas.
 
 Carpetas de Gemini se convierte en tu verdadero cockpit de Gemini: organiza tus conversaciones en carpetas, construye una biblioteca de prompts reutilizables e inyéctalos directamente en Gemini con un solo clic, sin copiar ni pegar.
 
-🌟 MODO CARPETAS
+🌟 MODO CONVERSACIONES
 
 ⌨️ Atajo de teclado instantáneo: Abre el panel al instante desde cualquier pestaña con Ctrl+Shift+1 (o Cmd+Shift+1 en Mac).
 🪟 Ahora en el panel lateral: Ancla la extensión en el panel lateral del navegador: permanece abierta mientras cambias de pestaña, con tus carpetas y prompts siempre a mano. Ábrela con el nuevo botón en la parte superior de la ventana emergente.
@@ -33,7 +33,7 @@ Carpetas de Gemini se convierte en tu verdadero cockpit de Gemini: organiza tus 
 
 🛠️ ¿CÓMO FUNCIONA?
 
-Modo Carpetas:
+Modo conversaciones:
 Abre una conversación en gemini.google.com.
 Abrir el panel: Ctrl+Shift+1 (o Cmd+Shift+1 en Mac).
 Guardado rápido: Ctrl+Shift+S (o Cmd+Shift+S en Mac), o clic derecho > "Guardar en Carpetas Gemini".

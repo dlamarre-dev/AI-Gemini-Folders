@@ -3,7 +3,7 @@ Gemini-Ordner (Gemini Folders) ist die Erweiterung, die Sie brauchen.
 
 Gemini-Ordner wird zu Ihrem echten Gemini-Cockpit: Organisieren Sie Gespräche in Ordnern, bauen Sie eine Bibliothek wiederverwendbarer Prompts auf und injizieren Sie diese mit einem Klick direkt in Gemini — ganz ohne Kopieren und Einfügen.
 
-🌟 ORDNER-MODUS
+🌟 UNTERHALTUNGSMODUS
 
 ⌨️ Sofortiges Tastaturkürzel: Öffnen Sie das Panel direkt von jedem Tab aus mit Strg+Shift+1 (oder Cmd+Shift+1 auf Mac).
 🪟 Jetzt im Seitenbereich: Docken Sie die Erweiterung im Seitenbereich Ihres Browsers an: Sie bleibt geöffnet, während Sie die Tabs wechseln, und Ihre Ordner und Prompts sind immer griffbereit. Öffnen Sie sie über die neue Schaltfläche oben im Pop-up.
@@ -33,7 +33,7 @@ Gemini-Ordner wird zu Ihrem echten Gemini-Cockpit: Organisieren Sie Gespräche i
 
 🛠️ WIE FUNKTIONIERT ES?
 
-Ordner-Modus:
+Unterhaltungsmodus:
 Öffnen Sie ein Gespräch auf gemini.google.com.
 Bereich öffnen: Strg+Shift+1 (oder Cmd+Shift+1 auf Mac).
 Schnellspeicherung: Strg+Shift+S (oder Cmd+Shift+S auf Mac), oder Rechtsklick > „In Gemini-Ordner speichern".

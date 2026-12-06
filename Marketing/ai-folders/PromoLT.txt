@@ -6,7 +6,7 @@ Tvarkykite visų mėgstamiausių AI įrankių pokalbius bendrose aplankuose, kur
 
 AI aplankai natūraliai integruojasi su visais pagrindiniais AI pokalbių asistentais, tokiais kaip Claude, ChatGPT ir Gemini, ir su vietiniais LLM, kuriuos paleidžiate patys. Pokalbiai iš skirtingų platformų gali būti tame pačiame aplanke. Kiekvienas pokalbis rodo savo paslaugos spalvą ir logotipą, todėl visada žinote, iš kur jis atsirado.
 
-🌟 APLANKŲ REŽIMAS
+🌟 POKALBIŲ REŽIMAS
 
 ⌨️ Momentinis skydelio spartusis klavišas: Atidarykite skydelį akimirksniu iš bet kurio skirtuko su Ctrl+Shift+1 (arba Cmd+Shift+1 „Mac").
 🪟 Dabar šoniniame skydelyje: Prisekite plėtinį naršyklės šoniniame skydelyje: jis lieka atidarytas, kai perjungiate skirtukus, o aplankai ir raginimai visada po ranka. Atidarykite jį nauju mygtuku iškylančiojo lango viršuje.
@@ -42,7 +42,7 @@ Ar naudojate vietinį AI modelį (Ollama, LM Studio, Jan ar kitą)? Sukonfigūru
 
 🛠️ KAIP TAI VEIKIA?
 
-Aplankų režimas:
+Pokalbių režimas:
 Atidaryk pokalbį bet kurioje iš palaikomų AI platformų.
 Atidaryti skydelį: Ctrl+Shift+1 (arba Cmd+Shift+1 „Mac").
 Greitas išsaugojimas: Ctrl+Shift+S (arba Cmd+Shift+S „Mac"), arba dešinysis spustelėjimas > «Išsaugoti Gemini Aplankuose».

@@ -27,7 +27,8 @@ const NEW_KEYS = {
 };
 // Rewritten for this release: the old wording described what no longer holds
 // (a synced on/off for the whole library; a folder typed, and so created, at save).
-const CHANGED_KEYS = { syncPromptsTooltip: [], folderPlaceholder: [], welcomeSaveBody: ['{b}'] };
+// folderModeTitle: with prompts in folders too, "Folder Mode" no longer told the two modes apart.
+const CHANGED_KEYS = { syncPromptsTooltip: [], folderPlaceholder: [], welcomeSaveBody: ['{b}'], folderModeTitle: [] };
 
 describe('prompt-folder strings ship in every locale', () => {
   for (const ext of EXTS) {
@@ -65,6 +66,8 @@ describe('prompt-folder strings ship in every locale', () => {
       expect(en.syncPromptsTooltip.message).toMatch(/always/i);
       // A save picks a folder, it no longer names (and creates) one.
       expect(en.welcomeSaveBody.message).not.toMatch(/type a folder name/i);
+      // Both modes have folders now; the conversation side is named for what it holds.
+      expect(en.folderModeTitle.message).toBe('Conversation Mode');
     }
   });
 });

@@ -6,7 +6,7 @@ Organiser samtaler fra alle dine foretrukne AI-værktøjer i delte mapper, opbyg
 
 AI-mapper integreres indbygget med alle de store AI-chatassistenter, såsom Claude, ChatGPT og Gemini, og med de lokale LLM'er, du selv kører. Samtaler fra forskellige platforme kan dele præcis den samme mappe. Hver chat viser farven og logoet for sin egen tjeneste, så du altid ved, hvor den kommer fra.
 
-🌟 MAPPEVISNING
+🌟 SAMTALEVISNING
 
 ⌨️ Øjeblikkelig panelogenvej: Åbn panelet øjeblikkeligt fra enhver fane med Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
 🪟 Nu i sidepanelet: Fastgør udvidelsen i browserens sidepanel: den forbliver åben, mens du skifter faneblad, med dine mapper og prompts altid lige ved hånden. Åbn den med den nye knap øverst i pop op-vinduet.
@@ -42,7 +42,7 @@ Kører du en lokal AI-model (Ollama, LM Studio, Jan eller en anden)? Konfigurer 
 
 🛠️ HVORDAN VIRKER DET?
 
-Mappevisning:
+Samtalevisning:
 Åbn en samtale på en af de understøttede AI-platforme.
 Åbn panelet: Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
 Hurtiggem: Ctrl+Shift+S (eller Cmd+Shift+S på Mac), eller højreklik > «Gem i AI-mapper».

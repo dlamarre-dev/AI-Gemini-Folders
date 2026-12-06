@@ -6,7 +6,7 @@ Organiziraj razgovore iz svih tvojih omiljenih AI alata u dijeljene mape, izgrad
 
 UI mape integrira se izvorno sa svim glavnim AI chat asistentima, kao što su Claude, ChatGPT i Gemini, te s lokalnim LLM modelima koje sami pokrećete. Razgovori s različitih platformi mogu dijeliti potpuno istu mapu. Svaki chat prikazuje boju i logotip svoje usluge, tako da uvijek znaš odakle dolazi.
 
-🌟 NAČIN MAPA
+🌟 NAČIN RAZGOVORA
 
 ⌨️ Trenutna tipkovnička prečica: Otvori ploču odmah s bilo kojeg kartice pomoću Ctrl+Shift+1 (ili Cmd+Shift+1 na Macu).
 🪟 Sada na bočnoj ploči: Usidrite proširenje na bočnu ploču preglednika: ostaje otvoreno dok mijenjate kartice, a mape i upiti uvijek su vam pri ruci. Otvorite ga novim gumbom na vrhu skočnog prozora.
@@ -42,7 +42,7 @@ Koristiš lokalni AI model (Ollama, LM Studio, Jan ili drugi)? Konfiguriraj UI m
 
 🛠️ KAKO TO FUNKCIONIRA?
 
-Način mapa:
+Način razgovora:
 Otvori razgovor na bilo kojoj od podržanih AI platformi.
 Otvori ploču: Ctrl+Shift+1 (ili Cmd+Shift+1 na Macu).
 Brzo spremi: Ctrl+Shift+S (ili Cmd+Shift+S na Macu), ili desni klik > «Spremi u UI mape».

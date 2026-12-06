@@ -6,7 +6,7 @@ Organisieren Sie Gespräche aller Ihrer bevorzugten KI-Tools in gemeinsamen Ordn
 
 KI-Ordner integriert sich nativ mit allen großen KI-Chat-Assistenten wie Claude, ChatGPT und Gemini sowie mit den lokalen LLMs, die Sie selbst betreiben. Gespräche von verschiedenen Plattformen können denselben Ordner teilen. Jeder Chat zeigt die Farbe und das Logo seines Dienstes an, sodass Sie immer wissen, woher er stammt.
 
-🌟 ORDNER-MODUS
+🌟 UNTERHALTUNGSMODUS
 
 ⌨️ Sofortiges Tastaturkürzel: Öffnen Sie das Panel direkt von jedem Tab aus mit Strg+Shift+1 (oder Cmd+Shift+1 auf Mac).
 🪟 Jetzt im Seitenbereich: Docken Sie die Erweiterung im Seitenbereich Ihres Browsers an: Sie bleibt geöffnet, während Sie die Tabs wechseln, und Ihre Ordner und Prompts sind immer griffbereit. Öffnen Sie sie über die neue Schaltfläche oben im Pop-up.
@@ -42,7 +42,7 @@ Verwenden Sie ein lokales KI-Modell (Ollama, LM Studio, Jan oder ein anderes)? K
 
 🛠️ WIE FUNKTIONIERT ES?
 
-Ordner-Modus:
+Unterhaltungsmodus:
 Öffnen Sie ein Gespräch auf einer der unterstützten KI-Plattformen.
 Bereich öffnen: Strg+Shift+1 (oder Cmd+Shift+1 auf Mac).
 Schnellspeicherung: Strg+Shift+S (oder Cmd+Shift+S auf Mac), oder Rechtsklick > „In KI-Ordner speichern".

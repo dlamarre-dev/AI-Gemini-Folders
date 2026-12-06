@@ -6,7 +6,7 @@ Tüm favori AI araçlarınızdan gelen sohbetleri paylaşılan klasörlerde düz
 
 YZ Klasörleri, Claude, ChatGPT ve Gemini gibi tüm büyük yapay zeka sohbet asistanlarıyla ve kendi çalıştırdığınız yerel LLM'lerle yerel olarak entegre olur. Farklı platformlardan gelen sohbetler tamamen aynı klasörü paylaşabilir. Her sohbet, kendi hizmetinin rengini ve logosunu gösterir, böylece nereden geldiğini her zaman bilirsiniz.
 
-🌟 KLASÖR MODU
+🌟 KONUŞMA MODU
 
 ⌨️ Anlık panel kısayolu: Herhangi bir sekmeden Ctrl+Shift+1 (veya Mac'te Cmd+Shift+1) ile paneli anında açın.
 🪟 Artık yan panelde: Uzantıyı tarayıcının yan paneline sabitleyin: sekme değiştirirken açık kalır, klasörleriniz ve istemleriniz her zaman elinizin altında olur. Açılır pencerenin üstündeki yeni düğmeyle açın.
@@ -42,7 +42,7 @@ Yerel bir AI modeli (Ollama, LM Studio, Jan veya başka) mı kullanıyorsunuz? Y
 
 🛠️ NASIL ÇALIŞIR?
 
-Klasör Modu:
+Konuşma Modu:
 Desteklenen AI platformlarından herhangi birinde bir konuşma açın.
 Paneli açın: Ctrl+Shift+1 (veya Mac'te Cmd+Shift+1).
 Hızlı kayıt: Ctrl+Shift+S (veya Mac'te Cmd+Shift+S) ya da sağ tık > "YZ Klasörleri'ne Kaydet".

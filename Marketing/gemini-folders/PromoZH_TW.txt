@@ -3,7 +3,7 @@ Gemini 資料夾（Gemini Folders）正是您所需的擴充功能。
 
 Gemini 資料夾成為您真正的 Gemini 駕駛艙：將對話整理到資料夾中，建立可重複使用的提示詞庫，並一鍵直接注入 Gemini——無需複製貼上。
 
-🌟 資料夾模式
+🌟 對話模式
 
 ⌨️ 即時面板快捷鍵：在任意分頁用 Ctrl+Shift+1（Mac 上用 Cmd+Shift+1）即時開啟面板。
 🪟 現已支援側邊面板：將擴充功能固定在瀏覽器的側邊面板中：切換分頁時它會保持開啟，資料夾和提示詞隨時可用。點選彈出視窗頂端的新按鈕即可開啟。
@@ -33,7 +33,7 @@ Gemini 資料夾成為您真正的 Gemini 駕駛艙：將對話整理到資料�
 
 🛠️ 如何使用？
 
-資料夾模式：
+對話模式：
 在 gemini.google.com 上開啟對話。
 開啟面板：Ctrl+Shift+1（Mac 上為 Cmd+Shift+1）。
 快速儲存：Ctrl+Shift+S（或 Mac 上的 Cmd+Shift+S），或右鍵 > 「儲存到 Gemini 資料夾」。

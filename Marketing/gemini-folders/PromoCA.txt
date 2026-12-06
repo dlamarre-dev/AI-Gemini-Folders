@@ -3,7 +3,7 @@ Carpetes Gemini (Gemini Folders) és l'extensió que necessites.
 
 Carpetes Gemini és el teu veritable cockpit de Gemini: organitza les converses en carpetes, crea una biblioteca de prompts reutilitzables i injecta'ls directament a Gemini amb un sol clic, sense copiar ni enganxar.
 
-🌟 MODE CARPETES
+🌟 MODE CONVERSES
 
 ⌨️ Drecera de teclat instantània: Obre el panell instantàniament des de qualsevol pestanya amb Ctrl+Shift+1 (o Cmd+Shift+1 a Mac).
 🪟 Ara al plafó lateral: Fixa l'extensió al plafó lateral del navegador: es queda oberta mentre canvies de pestanya, amb les carpetes i els prompts sempre a mà. Obre-la amb el nou botó de la part superior de la finestra emergent.
@@ -33,7 +33,7 @@ Carpetes Gemini és el teu veritable cockpit de Gemini: organitza les converses 
 
 🛠️ COM FUNCIONA?
 
-Mode carpetes:
+Mode converses:
 Obre una conversa a gemini.google.com.
 Desat ràpid: Ctrl+Maj+S (o Cmd+Maj+S al Mac), o clic dret > «Desa a Carpetes Gemini».
 Mitjançant l'extensió: Fes clic a la icona, tria una carpeta i desa.

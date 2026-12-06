@@ -3,7 +3,7 @@ Foldery Gemini (Gemini Folders) to rozszerzenie, którego potrzebujesz.
 
 Foldery Gemini stają się Twoim prawdziwym centrum sterowania Gemini: organizuj rozmowy w folderach, buduj bibliotekę wielokrotnego użytku promptów i wstrzykuj je bezpośrednio do Gemini jednym kliknięciem — bez kopiowania i wklejania.
 
-🌟 TRYB FOLDERÓW
+🌟 TRYB KONWERSACJI
 
 ⌨️ Natychmiastowy skrót do panelu: Otwórz panel natychmiast z dowolnej karty za pomocą Ctrl+Shift+1 (lub Cmd+Shift+1 na Macu).
 🪟 Teraz w panelu bocznym: Zadokuj rozszerzenie w panelu bocznym przeglądarki: pozostaje otwarte, gdy przełączasz karty, a foldery i prompty są zawsze pod ręką. Otwórz je nowym przyciskiem u góry okienka.
@@ -33,7 +33,7 @@ Foldery Gemini stają się Twoim prawdziwym centrum sterowania Gemini: organizuj
 
 🛠️ JAK TO DZIAŁA?
 
-Tryb Folderów:
+Tryb konwersacji:
 Otwórz rozmowę na gemini.google.com.
 Otwórz panel: Ctrl+Shift+1 (lub Cmd+Shift+1 na Macu).
 Szybki zapis: Ctrl+Shift+S (lub Cmd+Shift+S na Mac), lub prawy przycisk > „Zapisz w Folderach Gemini".

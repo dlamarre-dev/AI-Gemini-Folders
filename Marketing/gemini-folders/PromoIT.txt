@@ -3,7 +3,7 @@ Cartelle Gemini (Gemini Folders) è l'estensione che fa per te.
 
 Cartelle Gemini diventa il tuo vero cockpit per Gemini: organizza le conversazioni in cartelle, costruisci una libreria di prompt riutilizzabili e iniettali direttamente in Gemini con un solo clic, senza copia e incolla.
 
-🌟 MODALITÀ CARTELLE
+🌟 MODALITÀ CONVERSAZIONI
 
 ⌨️ Scorciatoia istantanea: Apri il pannello all'istante da qualsiasi scheda con Ctrl+Shift+1 (o Cmd+Shift+1 su Mac).
 🪟 Ora nel pannello laterale: Aggancia l'estensione al pannello laterale del browser: resta aperta mentre cambi scheda, con cartelle e prompt sempre a portata di mano. Aprila con il nuovo pulsante in alto nel popup.
@@ -33,7 +33,7 @@ Cartelle Gemini diventa il tuo vero cockpit per Gemini: organizza le conversazio
 
 🛠️ COME FUNZIONA?
 
-Modalità Cartelle:
+Modalità conversazioni:
 Apri una conversazione su gemini.google.com.
 Apri il pannello: Ctrl+Shift+1 (o Cmd+Shift+1 su Mac).
 Salvataggio rapido: Ctrl+Shift+S (o Cmd+Shift+S su Mac), o clic destro > "Salva in Cartelle Gemini".

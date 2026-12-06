@@ -131,7 +131,7 @@ This project uses a Python build pipeline to generate browser-specific versions 
 
 ## 🛠️ Usage
 
-### Folder Mode
+### Conversation Mode
 1. Open a conversation on any supported AI platform.
 2. **Quick save:** `Ctrl+Shift+S` (Chrome, Edge) / `Alt+Shift+Q` (Firefox) to save to Quick Saves, or right-click → hover over the save menu.
 3. **Via the extension:** Click the toolbar icon or press `Ctrl+Shift+1` (`Cmd+Shift+1` on Mac) to open the panel — or keep it docked in the side panel, where the title follows the active tab. The title is auto-detected. Expand the add panel (➕), pick a folder from the suggestions (empty = General), and hit **Save**.

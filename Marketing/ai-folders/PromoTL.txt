@@ -6,7 +6,7 @@ Ayusin ang mga pag-uusap mula sa lahat ng iyong mga paboritong AI tool sa mga ib
 
 Ang Mga AI Folder ay natively na nag-iintegrate sa lahat ng pangunahing AI chat assistant, tulad ng Claude, ChatGPT at Gemini, at sa mga lokal na LLM na pinapatakbo mo mismo. Ang mga pag-uusap mula sa iba't ibang platform ay maaaring magbahagi ng eksaktong parehong folder. Ang bawat chat ay nagpapakita ng kulay at logo ng serbisyo nito, kaya alam mo lagi kung saan ito nanggaling.
 
-🌟 FOLDER MODE
+🌟 CONVERSATION MODE
 
 ⌨️ Instant na panel shortcut: Buksan ang panel agad mula sa anumang tab gamit ang Ctrl+Shift+1 (o Cmd+Shift+1 sa Mac).
 🪟 Nasa side panel na: I-dock ang extension sa side panel ng iyong browser: nananatili itong bukas habang nagpapalit ka ng tab, kaya laging abot-kamay ang iyong mga folder at prompt. Buksan ito gamit ang bagong button sa itaas ng popup.
@@ -42,7 +42,7 @@ Nagpapatakbo ng lokal na AI model (Ollama, LM Studio, Jan, o iba pa)? I-configur
 
 🛠️ PAANO ITO GUMAGANA?
 
-Folder Mode:
+Conversation Mode:
 Magbukas ng pag-uusap sa alinman sa mga sinusuportahang AI platform.
 Buksan ang panel: Ctrl+Shift+1 (o Cmd+Shift+1 sa Mac).
 Mabilis na pag-save: Ctrl+Shift+S (o Cmd+Shift+S sa Mac), o right-click > "I-save sa Mga AI Folder".

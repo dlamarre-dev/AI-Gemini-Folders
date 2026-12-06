@@ -3,7 +3,7 @@ Folder Gemini (Gemini Folders) adalah sambungan yang anda perlukan.
 
 Folder Gemini menjadi cockpit Gemini sebenar anda: susun perbualan dalam folder, bina perpustakaan prompt yang boleh digunakan semula dan masukkannya terus ke Gemini dengan satu klik – tanpa salin dan tampal.
 
-🌟 MOD FOLDER
+🌟 MOD PERBUALAN
 
 ⌨️ Pintasan panel segera: Buka panel secara serta-merta dari mana-mana tab dengan Ctrl+Shift+1 (atau Cmd+Shift+1 di Mac).
 🪟 Kini dalam panel sisi: Sematkan sambungan dalam panel sisi pelayar: ia kekal terbuka semasa anda bertukar tab, dengan folder dan prompt sentiasa dekat di tangan. Bukanya dengan butang baharu di bahagian atas tetingkap timbul.
@@ -33,7 +33,7 @@ Folder Gemini menjadi cockpit Gemini sebenar anda: susun perbualan dalam folder,
 
 🛠️ BAGAIMANA IA BERFUNGSI?
 
-Mod Folder:
+Mod Perbualan:
 Buka perbualan di gemini.google.com.
 Buka panel: Ctrl+Shift+1 (atau Cmd+Shift+1 di Mac).
 Simpan Pantas: Ctrl+Shift+S (atau Cmd+Shift+S pada Mac), atau klik kanan > «Simpan ke Folder Gemini».

@@ -6,7 +6,7 @@ Organizujte konverzácie zo všetkých vašich obľúbených AI nástrojov do zd
 
 AI priečinky sa natívne integrujú so všetkými hlavnými AI chatovacími asistentmi, ako sú Claude, ChatGPT a Gemini, a s lokálnymi LLM, ktoré si spustíte sami. Konverzácie z rôznych platforiem môžu zdieľať úplne ten istý priečinok. Každý chat zobrazuje farbu a logo svojej služby, takže vždy viete, odkiaľ pochádza.
 
-🌟 REŽIM PRIEČINKOV
+🌟 REŽIM KONVERZÁCIÍ
 
 ⌨️ Okamžitá klávesová skratka panela: Otvorte panel okamžite z ľubovoľnej záložky pomocou Ctrl+Shift+1 (alebo Cmd+Shift+1 na Macu).
 🪟 Novinka: bočný panel: Ukotvite rozšírenie v bočnom paneli prehliadača: zostane otvorené aj pri prepínaní kariet a priečinky aj prompty máte vždy poruke. Otvorte ho novým tlačidlom v hornej časti vyskakovacieho okna.
@@ -42,7 +42,7 @@ Používate lokálny model AI (Ollama, LM Studio, Jan alebo iný)? Nakonfigurujt
 
 🛠️ AKO TO FUNGUJE?
 
-Režim priečinkov:
+Režim konverzácií:
 Otvorte konverzáciu na ktorejkoľvek z podporovaných AI platforiem.
 Otvorenie panela: Ctrl+Shift+1 (alebo Cmd+Shift+1 na Macu).
 Rýchle uloženie: Ctrl+Shift+S (alebo Cmd+Shift+S na Mac), alebo pravý klik > „Uložiť do Priečinkov Gemini".

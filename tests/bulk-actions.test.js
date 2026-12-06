@@ -43,7 +43,7 @@ beforeEach(() => {
   global.normalizeUrl = jest.fn((u) => u.split('?')[0].split('#')[0]);
   global.EMOJI_PREFIX_REGEX = EMOJI_PREFIX_REGEX;
   const utils = require('../src/utils');
-  for (const name of ['getRootFolderNames', 'getChildFolders', 'getFolderParent', 'getFolderAncestors', 'folderOpenPath']) {
+  for (const name of ['getRootFolderNames', 'getChildFolders', 'getFolderParent', 'getFolderAncestors', 'folderOpenPath', 'compareNames']) {
     global[name] = utils[name];
   }
   global.window.displayFolders = jest.fn();

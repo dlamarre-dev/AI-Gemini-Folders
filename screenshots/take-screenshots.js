@@ -203,15 +203,41 @@ async function getExtensionId(context) {
   return worker.url().split('/')[2];
 }
 
+// Since 4.9.0 / 1.10.0 the popup reads prompts from a folder tree (ptc chunks,
+// sync) plus bodies (local unless text sync is on), never from a flat `prompts`
+// key. The sample data keeps the old flat shape, so it is converted here with
+// the extension's own migration code (adoptLegacyPrompts, from the popup's
+// utils.js): pinned prompts land in a pinned "Important" folder, the rest in
+// "General", both named in the locale the browser runs in — exactly what a user
+// upgrading sees. Every earlier library is wiped first: captures share a profile.
+async function seedPromptLibrary(page, prompts) {
+  await page.evaluate((prompts) => new Promise((resolve, reject) => {
+    chrome.storage.sync.get(null, (sync) => {
+      const stale = Object.keys(sync || {}).filter(k => /^(ptc|pbc)(\d+|N)$/.test(k));
+      chrome.storage.sync.remove(stale, () => {
+        chrome.storage.local.remove(['promptBodiesCompressed', 'prompts', 'promptsDataCompressed'], () => {
+          const tree = normalizePromptTree(null);
+          const bodies = {};
+          adoptLegacyPrompts(tree, bodies, prompts, promptFolderDefaults());
+          saveData({
+            promptTree: tree, promptBodies: bodies, syncPromptBodies: false,
+            openPromptFolders: Object.keys(tree.folders),
+          }, (err) => (err ? reject(new Error(err)) : resolve()));
+        });
+      });
+    });
+  }), prompts);
+}
+
 async function injectSampleData(page, localeData) {
   const { folders, pinnedFolders, prompts, folderParents = {} } = localeData;
-  await page.evaluate(({ folders, pinnedFolders, prompts, folderParents }) => {
+  await page.evaluate(({ folders, pinnedFolders, folderParents }) => {
     return Promise.all([
       // syncBookmarksEnabled is a sync key: the mobile-sync shot turns it on, and a
       // later capture in the same profile (the side panel) must not inherit it.
       new Promise(r => chrome.storage.sync.set({ folders, pinnedFolders, folderParents, sortPref: 'dateDesc', syncBookmarksEnabled: false }, r)),
       new Promise(r => chrome.storage.local.set({
-        prompts, promptSortPref: 'dateDesc', syncBookmarksEnabled: false,
+        promptSortPref: 'dateDesc', syncBookmarksEnabled: false,
         // A marketing shot must show the product, never a banner asking the user for
         // something. Both the review prompt and Gemini Folders' cross-promo are gated
         // on usageStats.opens, which every capture bumps — so a long enough run
@@ -221,7 +247,8 @@ async function injectSampleData(page, localeData) {
         afPromoState: { status: 'dismissed' },
       }, r)),
     ]);
-  }, { folders, pinnedFolders, prompts, folderParents });
+  }, { folders, pinnedFolders, folderParents });
+  await seedPromptLibrary(page, prompts);
 }
 
 async function waitForRender(page) {
@@ -374,7 +401,7 @@ async function screenshotMobileSyncFolder(page, extId, localeData, outPath) {
   await waitForRender(page);
 
   const { folders, pinnedFolders, prompts, folderParents = {} } = localeData;
-  await page.evaluate(({ folders, pinnedFolders, prompts, folderParents }) => {
+  await page.evaluate(({ folders, pinnedFolders, folderParents }) => {
     return Promise.all([
       new Promise(r => chrome.storage.sync.set({ folders, pinnedFolders, folderParents, sortPref: 'dateDesc', syncBookmarksEnabled: true }, r)),
       // openFolders reset for the same reason as in screenshotFolderMode: the
@@ -382,11 +409,12 @@ async function screenshotMobileSyncFolder(page, extId, localeData, outPath) {
       // their state made this shot CLOSE what they had opened — the popup came out
       // with every folder collapsed, which is what made it look too small.
       new Promise(r => chrome.storage.local.set({
-        prompts, promptSortPref: 'dateDesc', lastMode: 'folder', openFolders: [],
+        promptSortPref: 'dateDesc', lastMode: 'folder', openFolders: [],
         usageStats: { opens: 0, saves: 0 }, afPromoState: { status: 'dismissed' },
       }, r)),
     ]);
-  }, { folders, pinnedFolders, prompts, folderParents });
+  }, { folders, pinnedFolders, folderParents });
+  await seedPromptLibrary(page, prompts);
 
   await page.reload();
   await waitForRender(page);
@@ -488,6 +516,16 @@ async function screenshotPromptMode(page, extId, localeData, outPath, { expandFi
       ta.style.height = ta.scrollHeight + 'px';
       ta.style.overflowY = 'hidden';
     });
+    // Prompt folders (4.9.0 / 1.10.0) add a header per folder, which can take
+    // the list past body's popup cap (max-height: 576px); a capped body scrolls
+    // inside itself and the footer came out cut in half. Lift the cap so the
+    // capture holds the whole popup. A stylesheet rule with !important, not an
+    // inline style: the viewport resize below fires fitPopupToWindow, which writes
+    // its own inline cap back (html measures taller than body) and would cut the
+    // footer again.
+    const capStyle = document.createElement('style');
+    capStyle.textContent = 'body { max-height: none !important; }';
+    document.head.appendChild(capStyle);
     // Suppress all scrollbars
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
@@ -1769,12 +1807,12 @@ async function run() {
         }
         if (modeArg === 'both' || modeArg === 'prompt') {
           // This dark capture feeds image 1, where the prompt popup is judged against
-          // the folder popup beside it. Gemini Folders needs a second expanded prompt
-          // to match: its popup has no service-button rows, which is what already
-          // makes AI Folders' prompt pane the taller of the two — expanding a second
-          // prompt there overshoots instead.
-          await screenshotPromptMode(page, extId, localeData, promptPath,
-            { expandFirst: EXTENSION === 'gemini-folders' });
+          // the folder popup beside it. Gemini Folders used to expand a second prompt
+          // to match its height (no service-button rows); since 4.9.0 the prompt
+          // folder headers already supply that height, and the second expansion
+          // made the prompt popup overshoot by about 100 px. expandFirst stays
+          // available for a future layout that needs it.
+          await screenshotPromptMode(page, extId, localeData, promptPath);
         }
         if (modeArg === 'both' && fs.existsSync(folderPath) && fs.existsSync(promptPath)) {
           // Image 1: side-by-side overview

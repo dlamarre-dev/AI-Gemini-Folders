@@ -60,6 +60,22 @@ function makeChunks(compressed, prefix) {
 // Sorting helpers (shared by folders.js and syncToBookmarksTree)
 // ---------------------------------------------------------------------------
 
+// Alphabetical order reads a name from its first letter or digit: an emoji (or
+// any symbol) the user put in front — "🚀 Launch", "[WIP] Notes" — must not
+// decide where it lands, or every emoji-prefixed name clusters at one end.
+// Digits compare as numbers ("Sprint 2" before "Sprint 10"). Equal keys fall
+// back to the full name so the order stays deterministic; a name with no
+// letter or digit at all keeps its full text as its key.
+const SORT_LEAD_REGEX = /^[^\p{L}\p{N}]+/u;
+function nameSortKey(name) {
+  const s = String(name == null ? '' : name);
+  return s.replace(SORT_LEAD_REGEX, '') || s;
+}
+function compareNames(a, b) {
+  return nameSortKey(a).localeCompare(nameSortKey(b), undefined, { numeric: true })
+    || String(a == null ? '' : a).localeCompare(String(b == null ? '' : b));
+}
+
 function sortFolderNames(folders, pinnedFolders, sortPref) {
   const pinned = pinnedFolders || [];
   const getFolderTime = (name) => {
@@ -72,12 +88,12 @@ function sortFolderNames(folders, pinnedFolders, sortPref) {
     const aPinned = pinned.includes(a);
     const bPinned = pinned.includes(b);
     if (aPinned !== bPinned) return bPinned ? 1 : -1;
-    if (sortPref === 'alphaAsc') return a.localeCompare(b);
+    if (sortPref === 'alphaAsc') return compareNames(a, b);
     const timeA = getFolderTime(a);
     const timeB = getFolderTime(b);
     if (sortPref === 'dateDesc') return timeB - timeA;
     if (sortPref === 'dateAsc') return timeA - timeB;
-    return a.localeCompare(b);
+    return compareNames(a, b);
   });
 }
 
@@ -87,7 +103,7 @@ function sortChats(chats, sortPref) {
     const tB = b.timestamp || 0;
     if (sortPref === 'dateDesc') return tB - tA;
     if (sortPref === 'dateAsc') return tA - tB;
-    if (sortPref === 'alphaAsc') return (a.title || '').localeCompare(b.title || '');
+    if (sortPref === 'alphaAsc') return compareNames(a.title || '', b.title || '');
     return 0;
   });
 }
@@ -456,7 +472,7 @@ function buildContextMenuModel(folders, folderParents, opts = {}) {
 
   const items = [];
   const add = (name, parentId) => {
-    const children = getChildFolders(folders, folderParents, name).sort();
+    const children = getChildFolders(folders, folderParents, name).sort(compareNames);
     if (children.length === 0) {
       items.push({ id: `folder_${name}`, parentId, title: label(name) });
       return;
@@ -467,7 +483,7 @@ function buildContextMenuModel(folders, folderParents, opts = {}) {
     items.push({ id: `sep_${name}`, parentId: subId, type: 'separator' });
     for (const child of children) add(child, subId);
   };
-  for (const root of getRootFolderNames(folders, folderParents).sort()) add(root, rootId);
+  for (const root of getRootFolderNames(folders, folderParents).sort(compareNames)) add(root, rootId);
   return items;
 }
 
@@ -2085,6 +2101,8 @@ if (typeof module !== 'undefined') {
     makeChunks,
     sortFolderNames,
     sortChats,
+    compareNames,
+    nameSortKey,
     MAX_FOLDER_DEPTH,
     getFolderParent,
     getFolderAncestors,

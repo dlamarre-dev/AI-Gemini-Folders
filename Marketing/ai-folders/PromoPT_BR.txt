@@ -6,7 +6,7 @@ Organize conversas de todas as suas ferramentas de IA favoritas em pastas compar
 
 Pastas IA integra-se nativamente com todos os principais assistentes de chat de IA, como Claude, ChatGPT e Gemini, e com os LLMs locais que você mesmo executa. Conversas de plataformas diferentes podem compartilhar a mesma pasta. Cada chat exibe a cor e o logotipo do seu serviço de origem, para que você sempre saiba de onde ele veio.
 
-🌟 MODO PASTAS
+🌟 MODO CONVERSAS
 
 ⌨️ Atalho instantâneo do painel: Abra o painel instantaneamente de qualquer aba com Ctrl+Shift+1 (ou Cmd+Shift+1 no Mac).
 🪟 Agora no painel lateral: Fixe a extensão no painel lateral do navegador: ela continua aberta enquanto você troca de aba, com suas pastas e prompts sempre à mão. Abra-a pelo novo botão no topo do pop-up.
@@ -42,7 +42,7 @@ Está usando um modelo de IA local (Ollama, LM Studio, Jan ou outro)? Configure 
 
 🛠️ COMO FUNCIONA?
 
-Modo Pastas:
+Modo conversas:
 Abra uma conversa em qualquer uma das plataformas de IA compatíveis.
 Abrir o painel: Ctrl+Shift+1 (ou Cmd+Shift+1 no Mac).
 Salvar rapidamente: Ctrl+Shift+S (ou Cmd+Shift+S no Mac), ou clique direito > "Salvar nas Pastas IA".

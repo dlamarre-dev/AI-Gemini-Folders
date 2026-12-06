@@ -3,7 +3,7 @@ Gemini Aplankai (Gemini Folders) – plėtinys, kurio reikia.
 
 Gemini Aplankai tampa tikru tavo Gemini cockpit: tvarkyk pokalbius aplankuose, kurkite pakartotinai naudojamų promptų biblioteką ir įterpk juos tiesiai į Gemini vienu paspaudimu – jokio kopijavimo ir įklijavimo.
 
-🌟 APLANKŲ REŽIMAS
+🌟 POKALBIŲ REŽIMAS
 
 ⌨️ Momentinis skydelio spartusis klavišas: Atidarykite skydelį akimirksniu iš bet kurio skirtuko su Ctrl+Shift+1 (arba Cmd+Shift+1 „Mac").
 🪟 Dabar šoniniame skydelyje: Prisekite plėtinį naršyklės šoniniame skydelyje: jis lieka atidarytas, kai perjungiate skirtukus, o aplankai ir raginimai visada po ranka. Atidarykite jį nauju mygtuku iškylančiojo lango viršuje.
@@ -33,7 +33,7 @@ Gemini Aplankai tampa tikru tavo Gemini cockpit: tvarkyk pokalbius aplankuose, k
 
 🛠️ KAIP TAI VEIKIA?
 
-Aplankų režimas:
+Pokalbių režimas:
 Atidaryk pokalbį adresu gemini.google.com.
 Atidaryti skydelį: Ctrl+Shift+1 (arba Cmd+Shift+1 „Mac").
 Greitas išsaugojimas: Ctrl+Shift+S (arba Cmd+Shift+S „Mac"), arba dešinysis spustelėjimas > «Išsaugoti Gemini Aplankuose».

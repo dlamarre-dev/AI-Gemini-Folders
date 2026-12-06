@@ -107,10 +107,8 @@ function make(locale) {
         text: 'Explain the following concept as if I were a smart 12-year-old. Use simple language, a real-world analogy, and one concrete example.',
         timestamp: NOW - 7 * DAY,
       },
-      [debugHelper]: {
-        text: debugHelperText,
-        timestamp: NOW - 10 * DAY,
-      },
+      // (Debug Helper removed 2026-12: prompt folders add a header per folder,
+      // and the prompt-mode capture outgrew the 598px native-scale budget)
       // (5th sample prompt removed 2026-07: the 1.6 prompt-mode popup gained a
       // second row of service buttons; with 5 prompts the capture exceeded the
       // 598px budget that keeps the popup at native scale in the compositions)
@@ -121,7 +119,7 @@ function make(locale) {
 // ─── Locale definitions ───────────────────────────────────────────────────────
 
 const LOCALES = {
-  en: make({ title: 'Organize your AI conversations', folderLabel: '📁 Folder Mode', promptLabel: '📝 Prompt Mode',
+  en: make({ title: 'Organize your AI conversations', folderLabel: '💬 Conversation Mode', promptLabel: '📝 Prompt Mode',
     dev: 'Dev', research: 'Research', writing: 'Writing',
     bugs: 'Bugs',
     ctxMenuSaveLabel: 'Save to AI Folders', syncFolderName: 'AI Folders (Sync)',
@@ -136,7 +134,7 @@ const LOCALES = {
     explainSimply: 'Explain Simply', blogOutline: 'Blog Outline',
   }),
 
-  fr: make({ title: 'Organisez vos conversations IA', folderLabel: '📁 Mode Dossiers', promptLabel: '📝 Mode Prompts',
+  fr: make({ title: 'Organisez vos conversations IA', folderLabel: '💬 Mode Conversations', promptLabel: '📝 Mode Prompts',
     dev: 'Dev', research: 'Recherche', writing: 'Rédaction',
     bugs: 'Bugs',
     ctxMenuSaveLabel: 'Sauvegarder dans Dossiers IA', syncFolderName: 'Dossiers IA (Sync)',
@@ -157,7 +155,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Sauvegardez une conversation IA en un clic droit',
   }),
 
-  de: make({ title: 'KI-Gespräche organisieren', folderLabel: '📁 Ordner-Modus', promptLabel: '📝 Prompt-Modus',
+  de: make({ title: 'KI-Gespräche organisieren', folderLabel: '💬 Unterhaltungsmodus', promptLabel: '📝 Prompt-Modus',
     dev: 'Entwicklung', research: 'Recherche', writing: 'Texte',
     bugs: 'Fehler',
     ctxMenuSaveLabel: 'In KI-Ordner speichern', syncFolderName: 'KI-Ordner (Sync)',
@@ -178,7 +176,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'KI-Gespräch per Rechtsklick speichern',
   }),
 
-  es: make({ title: 'Organiza tus conversaciones de IA', folderLabel: '📁 Modo Carpetas', promptLabel: '📝 Modo Prompts',
+  es: make({ title: 'Organiza tus conversaciones de IA', folderLabel: '💬 Modo Conversaciones', promptLabel: '📝 Modo Prompts',
     dev: 'Desarrollo', research: 'Investigación', writing: 'Escritura',
     bugs: 'Errores',
     ctxMenuSaveLabel: 'Guardar en Carpetas IA', syncFolderName: 'Carpetas IA (Sync)',
@@ -199,7 +197,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Guarda una conversación IA con un clic derecho',
   }),
 
-  it: make({ title: 'Organizza le tue conversazioni IA', folderLabel: '📁 Modalità Cartelle', promptLabel: '📝 Modalità Prompt',
+  it: make({ title: 'Organizza le tue conversazioni IA', folderLabel: '💬 Modalità Conversazioni', promptLabel: '📝 Modalità Prompt',
     dev: 'Dev', research: 'Ricerca', writing: 'Scrittura',
     bugs: 'Bug',
     ctxMenuSaveLabel: 'Salva in Cartelle IA', syncFolderName: 'Cartelle IA (Sync)',
@@ -220,7 +218,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Salva una conversazione IA con un clic destro',
   }),
 
-  pt_BR: make({ title: 'Organize suas conversas de IA', folderLabel: '📁 Modo Pastas', promptLabel: '📝 Modo Prompts',
+  pt_BR: make({ title: 'Organize suas conversas de IA', folderLabel: '💬 Modo Conversas', promptLabel: '📝 Modo Prompts',
     dev: 'Dev', research: 'Pesquisa', writing: 'Escrita',
     bugs: 'Bugs',
     ctxMenuSaveLabel: 'Salvar em Pastas IA', syncFolderName: 'Pastas IA (Sync)',
@@ -241,7 +239,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Salve uma conversa IA com um clique direito',
   }),
 
-  pt_PT: make({ title: 'Organize as suas conversas de IA', folderLabel: '📁 Modo Pastas', promptLabel: '📝 Modo Prompts',
+  pt_PT: make({ title: 'Organize as suas conversas de IA', folderLabel: '💬 Modo Conversas', promptLabel: '📝 Modo Prompts',
     dev: 'Dev', research: 'Pesquisa', writing: 'Redação',
     bugs: 'Bugs',
     ctxMenuSaveLabel: 'Guardar nas Pastas IA', syncFolderName: 'Pastas IA (Sync)',
@@ -262,7 +260,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Guarde conversas IA com um clique direito',
   }),
 
-  ru: make({ title: 'Организуйте беседы с ИИ', folderLabel: '📁 Режим папок', promptLabel: '📝 Режим промптов',
+  ru: make({ title: 'Организуйте беседы с ИИ', folderLabel: '💬 Режим бесед', promptLabel: '📝 Режим промптов',
     dev: 'Разработка', research: 'Исследования', writing: 'Тексты',
     bugs: 'Баги',
     ctxMenuSaveLabel: 'Сохранить в ИИ-папки', syncFolderName: 'ИИ-папки (Sync)',
@@ -283,7 +281,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Сохраните беседу ИИ одним правым кликом',
   }),
 
-  pl: make({ title: 'Organizuj rozmowy z AI', folderLabel: '📁 Tryb folderów', promptLabel: '📝 Tryb promptów',
+  pl: make({ title: 'Organizuj rozmowy z AI', folderLabel: '💬 Tryb konwersacji', promptLabel: '📝 Tryb promptów',
     dev: 'Dev', research: 'Badania', writing: 'Pisanie',
     bugs: 'Błędy',
     ctxMenuSaveLabel: 'Zapisz w Folderach AI', syncFolderName: 'Foldery AI (Sync)',
@@ -304,7 +302,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Zapisz rozmowę AI jednym prawym kliknięciem',
   }),
 
-  zh_CN: make({ title: '整理您的 AI 对话', folderLabel: '📁 文件夹模式', promptLabel: '📝 提示词模式',
+  zh_CN: make({ title: '整理您的 AI 对话', folderLabel: '💬 对话模式', promptLabel: '📝 提示词模式',
     dev: '开发', research: '研究', writing: '写作',
     bugs: '缺陷',
     ctxMenuSaveLabel: '保存到 AI 文件夹', syncFolderName: 'AI 文件夹 (同步)',
@@ -325,7 +323,7 @@ const LOCALES = {
     contextMenuScreenTitle: '右键一键保存任意 AI 对话',
   }),
 
-  ja: make({ title: 'AI の会話を整理しよう', folderLabel: '📁 フォルダモード', promptLabel: '📝 プロンプトモード',
+  ja: make({ title: 'AI の会話を整理しよう', folderLabel: '💬 会話モード', promptLabel: '📝 プロンプトモード',
     dev: '開発', research: 'リサーチ', writing: 'ライティング',
     bugs: 'バグ',
     ctxMenuSaveLabel: 'AI フォルダに保存', syncFolderName: 'AI フォルダ (同期)',
@@ -346,7 +344,7 @@ const LOCALES = {
     contextMenuScreenTitle: '右クリック一発で AI 会話を保存',
   }),
 
-  ko: make({ title: 'AI 대화를 정리하세요', folderLabel: '📁 폴더 모드', promptLabel: '📝 프롬프트 모드',
+  ko: make({ title: 'AI 대화를 정리하세요', folderLabel: '💬 대화 모드', promptLabel: '📝 프롬프트 모드',
     dev: '개발', research: '연구', writing: '글쓰기',
     bugs: '버그',
     ctxMenuSaveLabel: 'AI 폴더에 저장', syncFolderName: 'AI 폴더 (동기화)',
@@ -367,7 +365,7 @@ const LOCALES = {
     contextMenuScreenTitle: '우클릭 한 번으로 AI 대화 저장',
   }),
 
-  hi: make({ title: 'AI वार्तालाप व्यवस्थित करें', folderLabel: '📁 फ़ोल्डर मोड', promptLabel: '📝 प्रॉम्प्ट मोड',
+  hi: make({ title: 'AI वार्तालाप व्यवस्थित करें', folderLabel: '💬 बातचीत मोड', promptLabel: '📝 प्रॉम्प्ट मोड',
     dev: 'कोड', research: 'शोध', writing: 'लेखन',
     bugs: 'बग',
     ctxMenuSaveLabel: 'AI फ़ोल्डर में सहेजें', syncFolderName: 'AI फ़ोल्डर (Sync)',
@@ -388,7 +386,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'एक राइट-क्लिक में AI बातचीत सेव करें',
   }),
 
-  ro: make({ title: 'Organizați conversațiile IA', folderLabel: '📁 Mod Foldere', promptLabel: '📝 Mod Prompturi',
+  ro: make({ title: 'Organizați conversațiile IA', folderLabel: '💬 Mod Conversații', promptLabel: '📝 Mod Prompturi',
     dev: 'Dev', research: 'Cercetare', writing: 'Scriere',
     bugs: 'Erori',
     ctxMenuSaveLabel: 'Salvează în Dosare IA', syncFolderName: 'Dosare IA (Sync)',
@@ -409,7 +407,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Salvați orice conversație IA cu un clic dreapta',
   }),
 
-  sk: make({ title: 'Organizujte konverzácie s AI', folderLabel: '📁 Režim priečinkov', promptLabel: '📝 Režim promptov',
+  sk: make({ title: 'Organizujte konverzácie s AI', folderLabel: '💬 Režim konverzácií', promptLabel: '📝 Režim promptov',
     dev: 'Vývoj', research: 'Výskum', writing: 'Písanie',
     bugs: 'Chyby',
     ctxMenuSaveLabel: 'Uložiť do AI priečinkov', syncFolderName: 'AI priečinky (Sync)',
@@ -430,7 +428,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Uložte AI konverzáciu jedným pravým kliknutím',
   }),
 
-  cs: make({ title: 'Organizujte konverzace s AI', folderLabel: '📁 Režim složek', promptLabel: '📝 Režim promptů',
+  cs: make({ title: 'Organizujte konverzace s AI', folderLabel: '💬 Režim konverzací', promptLabel: '📝 Režim promptů',
     dev: 'Vývoj', research: 'Výzkum', writing: 'Psaní',
     bugs: 'Chyby',
     ctxMenuSaveLabel: 'Uložit do AI složek', syncFolderName: 'AI složky (Sync)',
@@ -451,7 +449,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Uložte AI konverzaci jedním pravým kliknutím',
   }),
 
-  tr: make({ title: 'YZ konuşmalarınızı düzenleyin', folderLabel: '📁 Klasör Modu', promptLabel: '📝 İstem Modu',
+  tr: make({ title: 'YZ konuşmalarınızı düzenleyin', folderLabel: '💬 Konuşma Modu', promptLabel: '📝 İstem Modu',
     dev: 'Geliştirme', research: 'Araştırma', writing: 'Yazım',
     bugs: 'Hatalar',
     ctxMenuSaveLabel: "YZ Klasörleri'ne Kaydet", syncFolderName: 'YZ Klasörleri (Sync)',
@@ -472,7 +470,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Herhangi bir YZ konuşmasını tek sağ tıkla kaydedin',
   }),
 
-  id: make({ title: 'Susun percakapan AI Anda', folderLabel: '📁 Mode Folder', promptLabel: '📝 Mode Prompt',
+  id: make({ title: 'Susun percakapan AI Anda', folderLabel: '💬 Mode Percakapan', promptLabel: '📝 Mode Prompt',
     dev: 'Pengembangan', research: 'Riset', writing: 'Penulisan',
     bugs: 'Bug',
     ctxMenuSaveLabel: 'Simpan ke Folder AI', syncFolderName: 'Folder AI (Sync)',
@@ -493,7 +491,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Simpan percakapan AI dengan satu klik kanan',
   }),
 
-  zh_TW: make({ title: '整理您的 AI 對話', folderLabel: '📁 資料夾模式', promptLabel: '📝 提示詞模式',
+  zh_TW: make({ title: '整理您的 AI 對話', folderLabel: '💬 對話模式', promptLabel: '📝 提示詞模式',
     dev: '開發', research: '研究', writing: '寫作',
     bugs: '錯誤',
     ctxMenuSaveLabel: '儲存到 AI 資料夾', syncFolderName: 'AI 資料夾 (同步)',
@@ -514,7 +512,7 @@ const LOCALES = {
     contextMenuScreenTitle: '右鍵一鍵儲存任意 AI 對話',
   }),
 
-  vi: make({ title: 'Sắp xếp các cuộc trò chuyện AI', folderLabel: '📁 Chế độ thư mục', promptLabel: '📝 Chế độ prompt',
+  vi: make({ title: 'Sắp xếp các cuộc trò chuyện AI', folderLabel: '💬 Chế độ cuộc trò chuyện', promptLabel: '📝 Chế độ prompt',
     dev: 'Lập trình', research: 'Nghiên cứu', writing: 'Viết lách',
     bugs: 'Lỗi',
     ctxMenuSaveLabel: 'Lưu vào Thư mục AI', syncFolderName: 'Thư mục AI (Sync)',
@@ -535,7 +533,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Lưu cuộc trò chuyện AI bằng cú nhấp chuột phải',
   }),
 
-  bn: make({ title: 'আপনার AI কথোপকথন সংগঠিত করুন', folderLabel: '📁 ফোল্ডার মোড', promptLabel: '📝 প্রম্পট মোড',
+  bn: make({ title: 'আপনার AI কথোপকথন সংগঠিত করুন', folderLabel: '💬 কথোপকথন মোড', promptLabel: '📝 প্রম্পট মোড',
     dev: 'ডেভেলপমেন্ট', research: 'গবেষণা', writing: 'লেখালেখি',
     bugs: 'বাগ',
     ctxMenuSaveLabel: 'AI ফোল্ডারে সংরক্ষণ করুন', syncFolderName: 'AI ফোল্ডার (Sync)',
@@ -556,7 +554,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'এক রাইট-ক্লিকে যেকোনো AI কথোপকথন সংরক্ষণ',
   }),
 
-  nl: make({ title: 'Organiseer uw AI-gesprekken', folderLabel: '📁 Mappenmodus', promptLabel: '📝 Promptmodus',
+  nl: make({ title: 'Organiseer uw AI-gesprekken', folderLabel: '💬 Gespreksmodus', promptLabel: '📝 Promptmodus',
     dev: 'Ontwikkeling', research: 'Onderzoek', writing: 'Schrijven',
     bugs: 'Bugs',
     ctxMenuSaveLabel: 'Opslaan in AI-mappen', syncFolderName: 'AI-mappen (Sync)',
@@ -577,7 +575,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Sla een AI-gesprek op met één rechtsklik',
   }),
 
-  sw: make({ title: 'Panga mazungumzo yako ya AI', folderLabel: '📁 Hali ya Folda', promptLabel: '📝 Hali ya Kidokezo',
+  sw: make({ title: 'Panga mazungumzo yako ya AI', folderLabel: '💬 Hali ya Mazungumzo', promptLabel: '📝 Hali ya Kidokezo',
     dev: 'Maendeleo', research: 'Utafiti', writing: 'Uandishi',
     bugs: 'Hitilafu',
     ctxMenuSaveLabel: 'Hifadhi kwenye Folda za AI', syncFolderName: 'Folda za AI (Sync)',
@@ -598,7 +596,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Hifadhi mazungumzo ya AI kwa kubofya kulia',
   }),
 
-  tl: make({ title: 'Ayusin ang iyong mga pag-uusap sa AI', folderLabel: '📁 Folder Mode', promptLabel: '📝 Prompt Mode',
+  tl: make({ title: 'Ayusin ang iyong mga pag-uusap sa AI', folderLabel: '💬 Conversation Mode', promptLabel: '📝 Prompt Mode',
     dev: 'Pagbuo', research: 'Pananaliksik', writing: 'Pagsusulat',
     bugs: 'Mga bug',
     ctxMenuSaveLabel: 'I-save sa Mga AI Folder', syncFolderName: 'Mga AI Folder (Sync)',
@@ -619,7 +617,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'I-save ang AI na pag-uusap sa isang right-click',
   }),
 
-  th: make({ title: 'จัดระเบียบการสนทนา AI ของคุณ', folderLabel: '📁 โหมดโฟลเดอร์', promptLabel: '📝 โหมดพรอมต์',
+  th: make({ title: 'จัดระเบียบการสนทนา AI ของคุณ', folderLabel: '💬 โหมดการสนทนา', promptLabel: '📝 โหมดพรอมต์',
     dev: 'การพัฒนา', research: 'การวิจัย', writing: 'การเขียน',
     bugs: 'บั๊ก',
     ctxMenuSaveLabel: 'บันทึกไปยังโฟลเดอร์ AI', syncFolderName: 'โฟลเดอร์ AI (Sync)',
@@ -640,7 +638,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'บันทึกการสนทนา AI ด้วยการคลิกขวาครั้งเดียว',
   }),
 
-  hu: make({ title: 'Rendszerezze MI-beszélgetéseit', folderLabel: '📁 Mappaüzemmód', promptLabel: '📝 Promptüzemmód',
+  hu: make({ title: 'Rendszerezze MI-beszélgetéseit', folderLabel: '💬 Beszélgetés-üzemmód', promptLabel: '📝 Promptüzemmód',
     dev: 'Fejlesztés', research: 'Kutatás', writing: 'Írás',
     bugs: 'Hibák',
     ctxMenuSaveLabel: 'Mentés a MI-mappákba', syncFolderName: 'MI mappák (Sync)',
@@ -661,7 +659,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Mentse el a AI-beszélgetést egy jobb kattintással',
   }),
 
-  ar: make({ title: 'نظّم محادثات AI الخاصة بك', folderLabel: '📁 وضع المجلدات', promptLabel: '📝 وضع المطالبات',
+  ar: make({ title: 'نظّم محادثات AI الخاصة بك', folderLabel: '💬 وضع المحادثات', promptLabel: '📝 وضع المطالبات',
     dev: 'التطوير', research: 'البحث', writing: 'الكتابة',
     bugs: 'أخطاء',
     ctxMenuSaveLabel: 'حفظ في مجلدات AI', syncFolderName: 'مجلدات AI (مزامنة)',
@@ -682,7 +680,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'احفظ أي محادثة ذكاء اصطناعي بنقرة يمنى واحدة',
   }),
 
-  ms: make({ title: 'Susun perbualan AI anda', folderLabel: '📁 Mod Folder', promptLabel: '📝 Mod Prompt',
+  ms: make({ title: 'Susun perbualan AI anda', folderLabel: '💬 Mod Perbualan', promptLabel: '📝 Mod Prompt',
     dev: 'Pembangunan', research: 'Penyelidikan', writing: 'Penulisan',
     bugs: 'Pepijat',
     ctxMenuSaveLabel: 'Simpan ke Folder AI', syncFolderName: 'Folder AI (Sync)',
@@ -703,7 +701,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Simpan perbualan AI dengan satu klik kanan',
   }),
 
-  sl: make({ title: 'Organiziraj svoje pogovore z AI', folderLabel: '📁 Način map', promptLabel: '📝 Način pozivov',
+  sl: make({ title: 'Organiziraj svoje pogovore z AI', folderLabel: '💬 Način pogovorov', promptLabel: '📝 Način pozivov',
     dev: 'Razvoj', research: 'Raziskava', writing: 'Pisanje',
     bugs: 'Napake',
     ctxMenuSaveLabel: 'Shrani v Mape AI', syncFolderName: 'Mape AI (Sync)',
@@ -724,7 +722,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Shrani kateri koli AI pogovor z enim desnim klikom',
   }),
 
-  bg: make({ title: 'Организирайте разговорите си с ИИ', folderLabel: '📁 Режим папки', promptLabel: '📝 Режим промпти',
+  bg: make({ title: 'Организирайте разговорите си с ИИ', folderLabel: '💬 Режим разговори', promptLabel: '📝 Режим промпти',
     dev: 'Разработка', research: 'Изследване', writing: 'Писане',
     bugs: 'Грешки',
     ctxMenuSaveLabel: 'Запази в ИИ папки', syncFolderName: 'ИИ папки (Sync)',
@@ -745,7 +743,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Запазете AI разговор с десен клик',
   }),
 
-  sr: make({ title: 'Organizuj VI razgovore', folderLabel: '📁 Mod foldera', promptLabel: '📝 Mod promptova',
+  sr: make({ title: 'Organizuj VI razgovore', folderLabel: '💬 Mod razgovora', promptLabel: '📝 Mod promptova',
     dev: 'Razvoj', research: 'Istraživanje', writing: 'Pisanje',
     bugs: 'Bagovi',
     ctxMenuSaveLabel: 'Sačuvaj u VI fascikle', syncFolderName: 'VI fascikle (Sync)',
@@ -766,7 +764,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Sačuvaj AI razgovor jednim desnim klikom',
   }),
 
-  hr: make({ title: 'Organiziraj UI razgovore', folderLabel: '📁 Način mapa', promptLabel: '📝 Način upita',
+  hr: make({ title: 'Organiziraj UI razgovore', folderLabel: '💬 Način razgovora', promptLabel: '📝 Način upita',
     dev: 'Razvoj', research: 'Istraživanje', writing: 'Pisanje',
     bugs: 'Greške',
     ctxMenuSaveLabel: 'Spremi u UI mape', syncFolderName: 'UI mape (Sync)',
@@ -787,7 +785,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Spremi AI razgovor jednim desnim klikom',
   }),
 
-  et: make({ title: 'Korralda oma AI vestlused', folderLabel: '📁 Kaustade režiim', promptLabel: '📝 Prompti režiim',
+  et: make({ title: 'Korralda oma AI vestlused', folderLabel: '💬 Vestluste režiim', promptLabel: '📝 Prompti režiim',
     dev: 'Arendus', research: 'Uurimine', writing: 'Kirjutamine',
     bugs: 'Vead',
     ctxMenuSaveLabel: 'Salvesta AI kaustadesse', syncFolderName: 'AI kaustad (Sync)',
@@ -808,7 +806,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Salvesta AI vestlus ühe paremklõpsuga',
   }),
 
-  lt: make({ title: 'Tvarkyk savo AI pokalbius', folderLabel: '📁 Aplankų režimas', promptLabel: '📝 Promptų režimas',
+  lt: make({ title: 'Tvarkyk savo AI pokalbius', folderLabel: '💬 Pokalbių režimas', promptLabel: '📝 Promptų režimas',
     dev: 'Plėtojimas', research: 'Tyrimas', writing: 'Rašymas',
     bugs: 'Klaidos',
     ctxMenuSaveLabel: 'Išsaugoti AI aplankuose', syncFolderName: 'AI aplankai (Sync)',
@@ -829,7 +827,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Išsaugok AI pokalbį vienu dešiniuoju paspaudimu',
   }),
 
-  lv: make({ title: 'Organizē savas AI sarunas', folderLabel: '📁 Mapju režīms', promptLabel: '📝 Uzvedņu režīms',
+  lv: make({ title: 'Organizē savas AI sarunas', folderLabel: '💬 Sarunu režīms', promptLabel: '📝 Uzvedņu režīms',
     dev: 'Izstrāde', research: 'Pētīšana', writing: 'Rakstīšana',
     bugs: 'Kļūdas',
     ctxMenuSaveLabel: 'Saglabāt AI Mapēs', syncFolderName: 'AI mapes (Sync)',
@@ -850,7 +848,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Saglabā AI sarunu ar vienu labo klikšķi',
   }),
 
-  ca: make({ title: 'Organitza les teves converses de IA', folderLabel: '📁 Mode carpetes', promptLabel: '📝 Mode prompts',
+  ca: make({ title: 'Organitza les teves converses de IA', folderLabel: '💬 Mode converses', promptLabel: '📝 Mode prompts',
     dev: 'Codi', research: 'Recerca', writing: 'Redacció',
     bugs: 'Errors',
     ctxMenuSaveLabel: 'Desa a Carpetes IA', syncFolderName: 'Carpetes IA (Sync)',
@@ -871,7 +869,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Deseu qualsevol conversa IA amb un clic dret',
   }),
 
-  uk: make({ title: 'Організуйте свої розмови зі ШІ', folderLabel: '📁 Режим тек', promptLabel: '📝 Режим промптів',
+  uk: make({ title: 'Організуйте свої розмови зі ШІ', folderLabel: '💬 Режим розмов', promptLabel: '📝 Режим промптів',
     dev: 'Розробка', research: 'Дослідження', writing: 'Написання',
     bugs: 'Баги',
     ctxMenuSaveLabel: 'Зберегти в Теки ШІ', syncFolderName: 'Теки ШІ (Sync)',
@@ -892,7 +890,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Збережіть AI-розмову одним правим кліком',
   }),
 
-  el: make({ title: 'Οργανώστε τις συνομιλίες σας με ΤΝ', folderLabel: '📁 Λειτουργία φακέλων', promptLabel: '📝 Λειτουργία prompt',
+  el: make({ title: 'Οργανώστε τις συνομιλίες σας με ΤΝ', folderLabel: '💬 Λειτουργία συνομιλιών', promptLabel: '📝 Λειτουργία prompt',
     dev: 'Ανάπτυξη', research: 'Έρευνα', writing: 'Συγγραφή',
     bugs: 'Σφάλματα',
     ctxMenuSaveLabel: 'Αποθήκευση στους Φακέλους ΤΝ', syncFolderName: 'Φάκελοι ΤΝ (Sync)',
@@ -913,7 +911,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Αποθηκεύστε συνομιλία AI με δεξί κλικ',
   }),
 
-  he: make({ title: 'ארגן את שיחות ה-AI שלך', folderLabel: '📁 מצב תיקיות', promptLabel: '📝 מצב פרומפטים',
+  he: make({ title: 'ארגן את שיחות ה-AI שלך', folderLabel: '💬 מצב שיחות', promptLabel: '📝 מצב פרומפטים',
     dev: 'פיתוח', research: 'מחקר', writing: 'כתיבה',
     bugs: 'באגים',
     ctxMenuSaveLabel: 'שמור בתיקיות AI', syncFolderName: 'תיקיות AI (Sync)',
@@ -934,7 +932,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'שמור כל שיחת AI בלחיצת עכבר ימנית אחת',
   }),
 
-  nb: make({ title: 'Organiser AI-samtalene dine', folderLabel: '📁 Mappemodus', promptLabel: '📝 Promptmodus',
+  nb: make({ title: 'Organiser AI-samtalene dine', folderLabel: '💬 Samtalemodus', promptLabel: '📝 Promptmodus',
     dev: 'Utvikling', research: 'Forskning', writing: 'Skriving',
     bugs: 'Feil',
     ctxMenuSaveLabel: 'Lagre i AI-mapper', syncFolderName: 'AI-mapper (Sync)',
@@ -955,7 +953,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Lagre enhver AI-samtale med ett høyreklikk',
   }),
 
-  sv: make({ title: 'Organisera dina AI-konversationer', folderLabel: '📁 Mappläge', promptLabel: '📝 Promptläge',
+  sv: make({ title: 'Organisera dina AI-konversationer', folderLabel: '💬 Konversationsläge', promptLabel: '📝 Promptläge',
     dev: 'Utveckling', research: 'Forskning', writing: 'Skrivande',
     bugs: 'Buggar',
     ctxMenuSaveLabel: 'Spara i AI-mappar', syncFolderName: 'AI-mappar (Sync)',
@@ -976,7 +974,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Spara en AI-konversation med ett högerklick',
   }),
 
-  fi: make({ title: 'Järjestä AI-keskustelusi', folderLabel: '📁 Kansiotila', promptLabel: '📝 Prompttila',
+  fi: make({ title: 'Järjestä AI-keskustelusi', folderLabel: '💬 Keskustelutila', promptLabel: '📝 Prompttila',
     dev: 'Kehitys', research: 'Tutkimus', writing: 'Kirjoittaminen',
     bugs: 'Virheet',
     ctxMenuSaveLabel: 'Tallenna AI-kansioihin', syncFolderName: 'AI-kansiot (Sync)',
@@ -997,7 +995,7 @@ const LOCALES = {
     contextMenuScreenTitle: 'Tallenna AI-keskustelu oikealla napsautuksella',
   }),
 
-  da: make({ title: 'Organiser dine AI-samtaler', folderLabel: '📁 Mappevisning', promptLabel: '📝 Promptvisning',
+  da: make({ title: 'Organiser dine AI-samtaler', folderLabel: '💬 Samtalevisning', promptLabel: '📝 Promptvisning',
     dev: 'Udvikling', research: 'Forskning', writing: 'Skrivning',
     bugs: 'Fejl',
     ctxMenuSaveLabel: 'Gem i AI-mapper', syncFolderName: 'AI-mapper (Sync)',
