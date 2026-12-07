@@ -13,19 +13,21 @@ deliberate steps to keep.
 The three stores are not always on the same version, because each reviews
 independently and a release reaches them at its own pace.
 
-A snapshot, accurate on **05/12/2026** — the rule above is what holds, and the
+A snapshot, accurate on **07/12/2026** — the rule above is what holds, and the
 numbers move:
 
 | | AI Folders | Gemini Folders | |
 |---|---|---|---|
-| Latest release here | 1.10.0 | 4.9.0 | ✅ supported |
+| Latest release here | 1.10.1 (Firefox) / 1.10.0 | 4.9.1 (Firefox) / 4.9.0 | ✅ supported |
 | Chrome Web Store | 1.9.1 | 4.8.1 | ✅ supported |
 | Firefox Add-ons (AMO) | 1.9.1 | 4.8.1 | ✅ supported |
 | Microsoft Edge Add-ons | 1.9.1 | 4.8.1 | ✅ supported |
 | Anything earlier | | | ❌ not supported |
 
-1.10.0 / 4.9.0 is on its way through store review; until each store publishes
-it, the version that store serves (1.9.1 / 4.8.1) stays supported too.
+1.10.1 / 4.9.1 is a Firefox-only build of 1.10.0 / 4.9.0 (it drops a
+Chromium-only call AMO's linter flagged); Chrome and Edge get 1.10.0 / 4.9.0.
+Both are on their way through store review; until each store publishes, the
+version that store serves (1.9.1 / 4.8.1) stays supported too.
 
 ## Reporting a vulnerability
 

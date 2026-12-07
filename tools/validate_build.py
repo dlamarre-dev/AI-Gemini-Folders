@@ -219,6 +219,37 @@ def check_firefox_shortcut(ext):
                         fail(f"{ext}/firefox: {os.path.relpath(path, DIST)} still names {old}")
 
 
+# Chromium-only calls are cut from the Firefox package (build.py strip_js_blocks):
+# AMO's linter warns on each sidePanel.open. Chrome and Edge must keep them, or
+# the side-panel button disappears there. Matched as a member access, so a
+# comment naming the API does not count.
+CHROMIUM_ONLY_CALLS = (re.compile(r"\.sidePanel\.open\b"),)
+
+
+def read_js(root):
+    for dirpath, _, files in os.walk(root):
+        for name in files:
+            if name.endswith(".js"):
+                path = os.path.join(dirpath, name)
+                with open(path, encoding="utf-8") as f:
+                    yield path, f.read()
+
+
+def check_chromium_only(ext):
+    for path, text in read_js(os.path.join(DIST, ext, "firefox")):
+        rel = os.path.relpath(path, DIST)
+        if "chromium-only:" in text:
+            fail(f"{ext}/firefox: {rel} still carries a chromium-only marker")
+        for call in CHROMIUM_ONLY_CALLS:
+            if call.search(text):
+                fail(f"{ext}/firefox: {rel} still calls {call.pattern}")
+    for browser in ("chrome", "edge"):
+        blob = "".join(text for _, text in read_js(os.path.join(DIST, ext, browser)))
+        for call in CHROMIUM_ONLY_CALLS:
+            if not call.search(blob):
+                fail(f"{ext}/{browser}: {call.pattern} was stripped, but this target needs it")
+
+
 def main():
     if not os.path.isdir(DIST):
         print("❌ dist/ not found — run `python build.py` first.")
@@ -234,6 +265,7 @@ def main():
             check_placeholders(ext, browser)
             check_marketing_placeholders(ext, browser)
         check_firefox_shortcut(ext)
+        check_chromium_only(ext)
         if version:
             check_zip(ext, version)
 

@@ -185,8 +185,8 @@ describe('the update trigger', () => {
       // AFTER this one, carrying notes written for a version already installed.
       //
       // Behind is not. It is the documented way to ship a release with nothing to
-      // explain — the gate is an equality, so a constant left where it was simply
-      // never fires. This test used to demand equality outright, which forbade
+      // explain — the gate is a crossing (previous < constant <= installed), so a
+      // constant left where it was fires only for someone who skipped it. This test used to demand equality outright, which forbade
       // exactly the case CLAUDE.md §10b describes, and made a patch release
       // reopen the previous release's notes.
       expect(isAhead(declared[1], manifestVersion(ext))).toBe(false);
@@ -210,6 +210,6 @@ describe('the update trigger', () => {
       // The seen-marker is what survives an unpacked reload, which also fires
       // onInstalled with reason 'update'.
       expect(src).toMatch(/whatsNewSeenFor === WHATS_NEW_VERSION/);
-      expect(src).toMatch(/openWhatsNewTab\(details && details\.reason\)/);
+      expect(src).toMatch(/openWhatsNewTab\(details && details\.reason, details && details\.previousVersion\)/);
     });
 });

@@ -135,7 +135,8 @@ function openWelcomeTab(reason) {
 
 // --- WHAT'S NEW PAGE ---
 // Opened once on update, and only for a release that has something to explain.
-// The gate is this constant: leave it alone for a minor version and no tab opens.
+// The gate is this constant: leave it alone for a minor version and no tab opens
+// for anyone who already had it.
 //
 // It exists because 1.6.4 / 4.5.6 were finished but never published, so their tab-
 // reuse gesture has never been seen by anyone — a feature nobody knows about is a
@@ -144,12 +145,30 @@ function openWelcomeTab(reason) {
 // The seen-marker is not redundant with the version check: reloading an unpacked
 // extension also fires onInstalled with reason 'update', which would reopen the tab
 // on every dev cycle, and a reinstall over the same version would too.
+//
+// The gate is a crossing, not an equality: the page opens when an update goes from
+// below WHATS_NEW_VERSION to at or above it. A patch release on top of the notes
+// version must still show them to someone who skipped straight to it — AMO and the
+// stores serve only the latest version, so 1.9.1 -> 1.10.1 never passes through
+// 1.10.0 — while someone who already had the notes version sees nothing new.
 const WHATS_NEW_VERSION = '4.9.0';
 
-async function openWhatsNewTab(reason) {
+// -1 / 0 / 1 on dotted numeric versions ('1.10.0' > '1.9.1'); missing parts are 0.
+function compareVersions(a, b) {
+  const pa = String(a).split('.').map(Number);
+  const pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d < 0 ? -1 : 1;
+  }
+  return 0;
+}
+
+async function openWhatsNewTab(reason, previousVersion) {
   if (reason !== 'update') return;
   try {
-    if (chrome.runtime.getManifest().version !== WHATS_NEW_VERSION) return;
+    if (!previousVersion || compareVersions(previousVersion, WHATS_NEW_VERSION) >= 0) return;
+    if (compareVersions(chrome.runtime.getManifest().version, WHATS_NEW_VERSION) < 0) return;
     const { whatsNewSeenFor } = await chrome.storage.local.get(['whatsNewSeenFor']);
     if (whatsNewSeenFor === WHATS_NEW_VERSION) return;
     await chrome.storage.local.set({ whatsNewSeenFor: WHATS_NEW_VERSION });
@@ -192,7 +211,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   openWelcomeTab(details && details.reason);
   // Awaited: the worker may be shut down once this listener resolves, and this
   // one reads storage before it can open its tab.
-  await openWhatsNewTab(details && details.reason);
+  await openWhatsNewTab(details && details.reason, details && details.previousVersion);
 });
 chrome.runtime.onStartup.addListener(() => { updateContextMenu(); refreshUninstallUrl(); migratePrompts(); });
 chrome.storage.onChanged.addListener((changes, namespace) => {
