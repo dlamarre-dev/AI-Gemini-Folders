@@ -385,6 +385,9 @@ function sidePanelOpener() {
   if (ns.sidebarAction && typeof ns.sidebarAction.open === 'function') {
     return () => ns.sidebarAction.open();
   }
+  // chromium-only:start — build.py removes this branch from the Firefox
+  // package: Firefox never reaches it (sidebarAction answers first), and AMO's
+  // linter flags every sidePanel.open call as an API Firefox lacks.
   if (chrome.sidePanel && typeof chrome.sidePanel.open === 'function') {
     let windowId = null;
     if (chrome.windows && chrome.windows.getCurrent) {
@@ -392,6 +395,7 @@ function sidePanelOpener() {
     }
     return () => chrome.sidePanel.open(windowId != null ? { windowId } : {});
   }
+  // chromium-only:end
   return null;
 }
 

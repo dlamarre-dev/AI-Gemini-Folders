@@ -81,32 +81,64 @@ describe.each(['ai-folders', 'gemini-folders'])('%s: install vs update', (ext) =
     // Reloading an unpacked extension fires onInstalled with reason 'update' too.
     const onInstalled = loadBackground(ext, { version: notesVersion(ext) });
 
-    await onInstalled({ reason: 'update' });
-    await onInstalled({ reason: 'update' });
+    await onInstalled({ reason: 'update', previousVersion: '1.0.0' });
+    await onInstalled({ reason: 'update', previousVersion: '1.0.0' });
 
     expect(openedPages()).toEqual(['whats-new.html']);
   });
 
   // And this one says what the CURRENTLY SHIPPED pair does, without hardcoding
-  // which release we are on: notes open exactly when the two versions agree. It
-  // is the line to read when a release goes out and nobody can remember whether
-  // the page was meant to appear.
+  // which release we are on: an update from an old version reaches the notes
+  // whenever the shipped version is at or past them, and an update from the
+  // notes version itself never does. It is the line to read when a release goes
+  // out and nobody can remember whether the page was meant to appear.
   test('what the shipped version and the notes version add up to', async () => {
     const onInstalled = loadBackground(ext);
-
     await onInstalled({ reason: 'update', previousVersion: '1.0.0' });
+    expect(openedPages()).toEqual(['whats-new.html']);
 
-    expect(openedPages()).toEqual(
-      notesVersion(ext) === manifestVersion(ext) ? ['whats-new.html'] : []);
+    const again = loadBackground(ext);
+    chrome.tabs.create.mockClear();
+    await again({ reason: 'update', previousVersion: notesVersion(ext) });
+    expect(openedPages()).toEqual([]);
+  });
+
+  // A patch release on top of the notes version: the stores serve only the
+  // latest, so someone on the release before skips straight to the patch and
+  // must still get the notes; someone who had the notes version gets nothing.
+  test('a patch on top of the notes version still shows them to a skipper', async () => {
+    const [maj, min, pat = 0] = notesVersion(ext).split('.').map(Number);
+    const patch = `${maj}.${min}.${pat + 1}`;
+    const before = `${maj}.${min - 1}.9`;
+
+    const skipper = loadBackground(ext, { version: patch });
+    await skipper({ reason: 'update', previousVersion: before });
+    expect(openedPages()).toEqual(['whats-new.html']);
+
+    const upToDate = loadBackground(ext, { version: patch });
+    chrome.tabs.create.mockClear();
+    await upToDate({ reason: 'update', previousVersion: notesVersion(ext) });
+    expect(openedPages()).toEqual([]);
+  });
+
+  test('an update below the notes version, or a reload without previousVersion, opens nothing', async () => {
+    const [maj, min] = notesVersion(ext).split('.').map(Number);
+    const below = loadBackground(ext, { version: `${maj}.${min - 1}.9` });
+    await below({ reason: 'update', previousVersion: `${maj}.${min - 1}.0` });
+    expect(openedPages()).toEqual([]);
+
+    const bare = loadBackground(ext, { version: notesVersion(ext) });
+    await bare({ reason: 'update' });
+    expect(openedPages()).toEqual([]);
   });
 
 
   test('an update to a version with no release notes opens nothing', async () => {
-    // WHATS_NEW_VERSION is left alone for a minor release; the page then belongs
-    // to a version that is no longer the one installed.
+    // WHATS_NEW_VERSION is left alone for a minor release; someone who already
+    // had the notes version has nothing new to read.
     const onInstalled = loadBackground(ext, { version: '99.0.0' });
 
-    await onInstalled({ reason: 'update' });
+    await onInstalled({ reason: 'update', previousVersion: '98.0.0' });
 
     expect(openedPages()).toEqual([]);
   });

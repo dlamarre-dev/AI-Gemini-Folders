@@ -97,6 +97,8 @@ FIREFOX_QUICK_SAVE_KEY = "Alt+Shift+Q"
 #                     product
 #   collapse_mac      drop the now-redundant "(or X on Mac)" parenthetical
 #   patch_manifest    optional callable(manifest, dest, cfg)
+#   strip_js_tag      optional tag: every `// <tag>:start` … `// <tag>:end`
+#                     region is cut out of the target's .js files
 #
 # The per-target URLs are read as review_url_<target> / af_download_url_<target>.
 TARGETS = {
@@ -110,6 +112,7 @@ TARGETS = {
         "description_max": None,
         "collapse_mac": False,
         "patch_manifest": None,
+        "strip_js_tag": None,
     },
     "edge": {
         "emoji": "🌊",
@@ -142,6 +145,7 @@ TARGETS = {
         "message_aliases": {"syncBookmarksTooltip": "syncFavoritesTooltip"},
         "collapse_mac": False,
         "patch_manifest": None,
+        "strip_js_tag": None,
     },
     "firefox": {
         "emoji": "🦊",
@@ -156,6 +160,10 @@ TARGETS = {
         "description_max": None,
         "collapse_mac": True,
         "patch_manifest": "firefox",
+        # Chromium-only API calls behind feature detection (sidePanel.open).
+        # Firefox never runs them, but AMO's linter warns on each one, so the
+        # Firefox package does not carry them at all.
+        "strip_js_tag": "chromium-only",
     },
 }
 
@@ -608,6 +616,38 @@ def build_marketing(ext_name, cfg, target_name, target):
               f"{len(trimmed)} file(s) — {', '.join(sorted(trimmed))}")
 
 
+def strip_js_blocks(dest, tag):
+    """Cuts every `// <tag>:start` … `// <tag>:end` region (marker lines
+    included) out of the .js files under dest. An unbalanced marker aborts the
+    build: silently keeping or cutting the wrong half would ship broken code."""
+    start_mark, end_mark = f"// {tag}:start", f"// {tag}:end"
+    for root, _, files in os.walk(dest):
+        for fn in files:
+            if not fn.endswith(".js"):
+                continue
+            fp = os.path.join(root, fn)
+            with open(fp, "r", encoding="utf-8", newline="") as f:
+                text = f.read()
+            if start_mark not in text:
+                continue
+            out, inside = [], False
+            for line in text.splitlines(keepends=True):
+                if start_mark in line:
+                    if inside:
+                        raise SystemExit(f"❌ {fp}: nested '{start_mark}'")
+                    inside = True
+                elif end_mark in line:
+                    if not inside:
+                        raise SystemExit(f"❌ {fp}: '{end_mark}' without start")
+                    inside = False
+                elif not inside:
+                    out.append(line)
+            if inside:
+                raise SystemExit(f"❌ {fp}: '{start_mark}' never closed")
+            with open(fp, "w", encoding="utf-8", newline="") as f:
+                f.write("".join(out))
+
+
 def build_target(ext_name, version, target_name):
     """Builds one store target. Every per-target difference is data in TARGETS."""
     cfg = EXTENSION_CONFIG[ext_name]
@@ -631,6 +671,9 @@ def build_target(ext_name, version, target_name):
         patcher(manifest, dest, cfg)
         with open(mfp, "w", encoding="utf-8") as f:
             json.dump(manifest, f, indent=2, ensure_ascii=False)
+
+    if target.get("strip_js_tag"):
+        strip_js_blocks(dest, target["strip_js_tag"])
 
     inject_popup_urls(dest, cfg, target_name)
     patch_locales(dest, target)

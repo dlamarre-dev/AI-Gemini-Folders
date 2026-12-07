@@ -12,7 +12,7 @@ the codebase. Keep it accurate: update it when procedures or constraints change.
 Two Manifest V3 browser extensions (Chrome, Edge **and** Firefox) that organize AI
 conversations into folders and provide a reusable prompt library:
 
-- **Gemini Folders (GF)** — Google Gemini only. Current version **4.9.0**.
+- **Gemini Folders (GF)** — Google Gemini only. Current version **4.9.1** (Firefox; 4.9.0 on Chrome/Edge).
 - **AI Folders (AF)** — 17 web platforms (Gemini, Claude, ChatGPT, Copilot,
   DeepSeek, Grok, Perplexity, Baidu, Z.ai, Kimi, Qwen, Meta AI, Mistral, Poe,
   Duck.ai, Pi, Character.AI) **+ a user-configured local LLM**. You.com was
@@ -38,7 +38,7 @@ conversations into folders and provide a reusable prompt library:
   declared **before** the redirect lands, which is the whole lesson of #82 and of
   the Baidu move (§8): a manifest match pattern cannot follow a 302, so a host
   added only once users complain is a host that was broken for a month.
-  Current version **1.10.0**. The popup's per-site "new conversation" buttons
+  Current version **1.10.1** (Firefox; 1.10.0 on Chrome/Edge). The popup's per-site "new conversation" buttons
   are generated from the `SITES` registry (site-config.js) into wrapping
   grid rows — adding a site does not touch popup.html.
   **Site logos**: the extension ships pre-rasterized PNGs
@@ -212,6 +212,15 @@ follow from that and are easy to get wrong:
 - **`validate_build.py` now also walks `marketing_<target>/`.** It never did, and
   that was survivable only while every promo placeholder was always substituted.
   A promo file is store copy: a placeholder left in one is read by users.
+- **A target can cut Chromium-only code out of its package** (`strip_js_tag`).
+  Firefox uses it for `chrome.sidePanel.open`: the call sits behind feature
+  detection and Firefox never reaches it (`sidebarAction` answers first), but
+  AMO's linter warns "This API has not been implemented by Firefox" on every
+  occurrence. Wrap such a branch in `// chromium-only:start` /
+  `// chromium-only:end` lines; `strip_js_blocks` removes the region (markers
+  included) and aborts the build on an unbalanced marker.
+  `validate_build.py` fails a Firefox package that still calls
+  `.sidePanel.open` or carries a marker, and a Chrome/Edge package that lost it.
 - **A target can swap in a whole alternative string, not just substitute words**
   (`message_aliases`). Edge uses it for one thing: `chrome.bookmarks` manipulates
   *Favorites* on Edge, so `syncBookmarksTooltip` was wrong twice over there —
@@ -1050,8 +1059,12 @@ and `welcomeCta` rather than adding keys, and shows the installed version from
 
 - **Opened on update, gated on a constant**: `WHATS_NEW_VERSION` in *each*
   `background.js` (not shared, §6). The page opens only when
-  `reason === 'update'` **and** the manifest version equals that constant, so a
-  minor release with nothing to explain simply leaves the constant alone —
+  `reason === 'update'` **and** the update *crosses* that constant:
+  `previousVersion < WHATS_NEW_VERSION <= installed` (`compareVersions`). Until
+  1.10.1 / 4.9.1 it was an equality, which a patch on top of a notes release
+  broke: the stores serve only the latest version, so 1.9.1 → 1.10.1 never
+  passes through 1.10.0 and its users would have missed the notes. A minor
+  release with nothing to explain simply leaves the constant alone —
   4.6.3 / 1.7.3, 4.6.4 / 1.7.4, 4.6.5 / 1.7.5, 1.7.6 and 4.8.1 / 1.9.1
   (the icon glyphs) were exactly that. 4.7.0 / 1.8.0
   (the side panel), 4.8.0 / 1.9.0 (sub-folders four levels deep) and
@@ -1061,8 +1074,8 @@ and `welcomeCta` rather than adding keys, and shows the installed version from
   one, carrying notes for a version already installed. It used to demand equality,
   which forbade the very case this paragraph describes and made a patch release
   reopen the previous release's notes. `tests/install-update-tabs.test.js` states
-  the shipped pair's outcome without hardcoding it — notes open exactly when the
-  two versions agree — so a release can be checked by reading one test.
+  the shipped pair's outcome without hardcoding it — an update from an old
+  version opens the notes, one from the notes version does not — so a release can be checked by reading one test.
 - **`whatsNewSeenFor` (storage.local) is not redundant** with that check: reloading
   an unpacked extension also fires `onInstalled` with `reason === 'update'`, which
   would reopen the tab on every dev cycle, and so would reinstalling over the same
