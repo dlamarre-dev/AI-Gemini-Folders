@@ -19,15 +19,15 @@ numbers move:
 | | AI Folders | Gemini Folders | |
 |---|---|---|---|
 | Latest release here | 1.10.1 (Firefox) / 1.10.0 | 4.9.1 (Firefox) / 4.9.0 | ✅ supported |
-| Chrome Web Store | 1.9.1 | 4.8.1 | ✅ supported |
-| Firefox Add-ons (AMO) | 1.9.1 | 4.8.1 | ✅ supported |
-| Microsoft Edge Add-ons | 1.9.1 | 4.8.1 | ✅ supported |
+| Chrome Web Store | 1.10.0 | 4.9.0 | ✅ supported |
+| Firefox Add-ons (AMO) | 1.10.1 | 4.9.1 | ✅ supported |
+| Microsoft Edge Add-ons | 1.10.0 | 4.9.0 | ✅ supported |
 | Anything earlier | | | ❌ not supported |
 
 1.10.1 / 4.9.1 is a Firefox-only build of 1.10.0 / 4.9.0 (it drops a
-Chromium-only call AMO's linter flagged); Chrome and Edge get 1.10.0 / 4.9.0.
-Both are on their way through store review; until each store publishes, the
-version that store serves (1.9.1 / 4.8.1) stays supported too.
+Chromium-only call AMO's linter flagged); Chrome and Edge serve 1.10.0 / 4.9.0,
+which is the same code. All three stores have published, so 1.9.1 / 4.8.1 is no
+longer supported.
 
 ## Reporting a vulnerability
 
