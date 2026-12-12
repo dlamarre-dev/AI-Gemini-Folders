@@ -151,9 +151,9 @@ function initSaveConversation(opts) {
       isSaving = false;
       return;
     }
-    // A supported site can still be unsaveable: Duck.ai serves every chat at
-    // one address, so there is no conversation to point at. It needs its own
-    // message -- telling someone on a site the extension does support to "use
+    // A supported site can still be unsaveable (`noSave`, as Duck.ai was in
+    // 09-12/2026): one address for every chat, so there is no conversation to
+    // point at. It needs its own message -- telling someone on a site the extension does support to "use
     // a supported AI site" is how a non-bug becomes a bug report. Optional, so
     // Gemini Folders (one site, real per-chat URLs) passes neither.
     if (opts.canSave && !opts.canSave(siteKey)) {

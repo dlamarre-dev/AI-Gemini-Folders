@@ -29,10 +29,9 @@ const SUPPORTED_URL_PATTERNS = [
   "*://chat.mistral.ai/*",
   "*://poe.com/*",
   "*://*.poe.com/*",
-  // Duck.ai is absent on purpose: it is `noSave` (no per-conversation URL),
-  // and this constant feeds nothing but the save menu's documentUrlPatterns,
-  // so leaving it out is exactly how the menu stops being offered there. Its
-  // host permissions and content-script match stay -- injection needs them.
+  "*://duck.ai/*",
+  "*://*.duck.ai/*",
+  "*://duckduckgo.com/*",
   "*://pi.ai/*",
   "*://*.pi.ai/*",
   "*://character.ai/*",
@@ -638,7 +637,7 @@ chrome.commands.onCommand.addListener(async (command) => {
     const { localLlmUrl } = await chrome.storage.sync.get(['localLlmUrl']);
     const siteKey = getSiteByUrl(tab?.url, localLlmUrl);
     if (!siteKey) return;
-    // Supported but unsaveable (Duck.ai: one address for every chat). Unlike an
+    // Supported but unsaveable (`noSave`: one address for every chat). Unlike an
     // unsupported tab this gets a toast rather than silence -- the shortcut did
     // fire on a site the extension works on, so saying nothing reads as a bug.
     if (!canSaveSite(siteKey)) {

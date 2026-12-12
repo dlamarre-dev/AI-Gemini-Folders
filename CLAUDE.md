@@ -20,9 +20,10 @@ conversations into folders and provide a reusable prompt library:
   Two more registry facts land in 1.7.3, both in §8: **Kimi is two domains**
   (`kimi.ai` internationally — the default — and `kimi.com` for China, one
   `altDomains` entry, so a conversation saved on either resolves to one key),
-  and **Duck.ai is
-  `noSave`** — it stopped giving each conversation its own address, so saving
-  is off there while injection and the `#` trigger keep working. `noSave` and
+  and **Duck.ai was
+  `noSave`** from 09/2026 to 1.10.2 — it had stopped giving each conversation
+  its own address, so saving was off there while injection and the `#` trigger
+  kept working. It is saveable again (`?chatID=`, §8). `noSave` and
   `retired` are deliberately different sizes of switch; don't merge them.
   Copilot covers **four hosts**, all `altDomains` of one site rather than four
   sites: same product, same title strategy, same editor — only the address
@@ -38,7 +39,7 @@ conversations into folders and provide a reusable prompt library:
   declared **before** the redirect lands, which is the whole lesson of #82 and of
   the Baidu move (§8): a manifest match pattern cannot follow a 302, so a host
   added only once users complain is a host that was broken for a month.
-  Current version **1.10.1** (Firefox; 1.10.0 on Chrome/Edge). The popup's per-site "new conversation" buttons
+  Current version **1.10.2**. The popup's per-site "new conversation" buttons
   are generated from the `SITES` registry (site-config.js) into wrapping
   grid rows — adding a site does not touch popup.html.
   **Site logos**: the extension ships pre-rasterized PNGs
@@ -841,8 +842,22 @@ The P1–P5 improvement plan is essentially complete. What's left:
     against retiring the site over our own difficulty reading the UI. Still
     outstanding: `editorSelectors` and the sidebar title strategy have never been
     re-run live on the new domain.
-  - **Duck.ai — `noSave` since 09/2026, and that flag is narrower than
-    `retired` on purpose.** It stopped giving each conversation its own address:
+  - **Duck.ai — saveable again since 1.10.2 (12/2026, #131).** Each
+    conversation has its own address again, `https://duck.ai/?chatID=<uuid>`.
+    The id sits in the **query**, and `normalizeUrl` (utils.js) used to keep
+    only origin + path: every Duck.ai conversation compared equal, so the
+    second save of any folder read "Already saved" and a click focused
+    whichever Duck.ai tab was open. It now keeps the parameters listed in
+    `CONVERSATION_QUERY_PARAMS` and drops every other one; a site whose id
+    lives in the query declares it as `conversationParam`, and a test ties the
+    two together. **Add a site's id parameter there, never a blanket "keep the
+    query"**: tracking parameters would split one conversation into several
+    entries. The site entry lost `noSave` and its three patterns came back to
+    `SUPPORTED_URL_PATTERNS`; links saved during the gap point at the chat
+    home and are left alone.
+    **The `noSave` mechanism stays, unused**, for the next site that loses its
+    per-chat URLs. What follows is how it worked for Duck.ai in 09-12/2026,
+    and that flag is narrower than `retired` on purpose. Duck.ai stopped giving each conversation its own address:
     every chat lives at one URL. Since this extension stores by URL (§6), a
     saved entry would point at the chat home and a second save would collide
     with the first on the same key. But the site is perfectly alive, so the

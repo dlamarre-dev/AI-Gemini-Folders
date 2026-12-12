@@ -92,8 +92,8 @@ describe('getSiteByUrl', () => {
 //   host_permissions + content_scripts  -> every live site (injection needs the
 //       first, the #-trigger the second), so a `noSave` site keeps both.
 //   SUPPORTED_URL_PATTERNS              -> only sites you can save on. That
-//       constant feeds nothing but the save menu's documentUrlPatterns, so
-//       Duck.ai's absence from it IS the feature, not a gap.
+//       constant feeds nothing but the save menu's documentUrlPatterns, so a
+//       `noSave` site's absence from it IS the feature, not a gap.
 describe('host permissions cover every registered domain', () => {
   const fs = require('fs');
   const path = require('path');
@@ -119,9 +119,9 @@ describe('host permissions cover every registered domain', () => {
   });
 
   test('a noSave site is absent from the save menu patterns', () => {
+    // Empty since Duck.ai got its per-chat URLs back (1.10.2); the loop below
+    // proves something again the day a site is flagged.
     const noSave = Object.values(SITES).filter(s => s.noSave && !s.retired);
-    // If this ever empties, the assertion below stops proving anything.
-    expect(noSave.map(s => s.key)).toEqual(['duckai']);
     const patterns = backgroundSrc.slice(backgroundSrc.indexOf('SUPPORTED_URL_PATTERNS'),
                                          backgroundSrc.indexOf('];'));
     for (const domain of noSave.flatMap(hosts)) {
@@ -406,14 +406,20 @@ describe('retired sites (You.com, 09/2026)', () => {
   });
 });
 
-// Duck.ai stopped giving each conversation its own address (09/2026). That is a
-// narrower failure than a retirement: the site is alive, so injection and the
-// #-trigger must keep working, and only the save path goes. Each half is
-// asserted, because a flag that switched off too much would be invisible here.
-describe('unsaveable sites (Duck.ai, 09/2026)', () => {
+// A site that stops giving each conversation its own address is `noSave`. That
+// is a narrower failure than a retirement: the site is alive, so injection and
+// the #-trigger must keep working, and only the save path goes. Duck.ai was the
+// case from 09/2026 until 1.10.2 (#131), when per-chat `?chatID=` URLs came back.
+// No site carries the flag today, so the predicate is exercised on a stand-in.
+describe('unsaveable sites (noSave)', () => {
   test('canSaveSite refuses a noSave site and allows the rest', () => {
-    expect(SITES.duckai.noSave).toBe(true);
-    expect(canSaveSite('duckai')).toBe(false);
+    SITES.claude.noSave = true;
+    try {
+      expect(canSaveSite('claude')).toBe(false);
+    } finally {
+      delete SITES.claude.noSave;
+    }
+    expect(canSaveSite('duckai')).toBe(true);
     expect(canSaveSite('claude')).toBe(true);
     expect(canSaveSite('local')).toBe(true);
     expect(canSaveSite(null)).toBe(false);
@@ -421,10 +427,23 @@ describe('unsaveable sites (Duck.ai, 09/2026)', () => {
     expect(canSaveSite('nosuchsite')).toBe(true);   // unknown key: not a noSave site
   });
 
-  test('the site itself stays fully supported: it still resolves and still injects', () => {
-    // Not retired -- the URL must keep resolving, or the #-trigger and the
-    // popup's insert button would stop working along with the save.
+  test('a site whose conversation id is in the query has it kept by normalizeUrl', () => {
+    // Otherwise every conversation of that site compares equal to every other,
+    // and the second save reads "Already saved" (#131).
+    const { CONVERSATION_QUERY_PARAMS, normalizeUrl } = require('../src/utils.js');
+    const withParam = Object.values(SITES).filter(s => s.conversationParam);
+    expect(withParam.map(s => s.key)).toEqual(['duckai']);
+    for (const s of withParam) {
+      expect(CONVERSATION_QUERY_PARAMS).toContain(s.conversationParam);
+      const url = `https://${s.domain}/?${s.conversationParam}=x1`;
+      expect(normalizeUrl(url)).toBe(url);
+    }
+  });
+
+  test('Duck.ai is fully supported again: it resolves, injects and saves', () => {
     expect(SITES.duckai.retired).toBeUndefined();
+    expect(SITES.duckai.noSave).toBeUndefined();
+    expect(getSiteByUrl('https://duck.ai/?chatID=5ff1690f-87f5-4fc1-8fc7-7284f3174779')).toBe('duckai');
     expect(getSiteByUrl('https://duck.ai/')).toBe('duckai');
     expect(getSiteByUrl('https://duckduckgo.com/?q=x&ia=chat')).toBe('duckai');
     expect(SITES.duckai.editorSelectors.length).toBeGreaterThan(0);

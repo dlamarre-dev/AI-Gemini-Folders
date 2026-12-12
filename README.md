@@ -30,7 +30,7 @@ A family of lightweight, multilingual browser extensions to **organize your AI c
 | Z.ai                           | ✅ | ✅ | ✅ |
 | Kimi                           | ✅ | ✅ | ✅ *(exact-match trigger)* |
 | Poe                            | ✅ | ✅ | ✅ |
-| Duck.ai                        | ❌¹ | ❌¹ | ✅ |
+| Duck.ai                        | ✅¹ | ✅¹ | ✅ |
 | Pi                             | ✅ | ✅ | ✅ |
 | Character.AI                   | ✅ | ✅ | ✅ |
 | Baidu Chat                     | ✅ | ✅ | ✅ *(exact-match trigger)* |
@@ -38,7 +38,7 @@ A family of lightweight, multilingual browser extensions to **organize your AI c
 
 *(exact-match trigger)*: these composers turn `#word` into token chips or mangle multi-line suggestions, so the `#` trigger skips inline suggestions there — type the exact prompt name and press Space to inject.
 
-¹ **Duck.ai stopped giving each conversation its own address** (09/2026): every chat lives at the same URL, so there is no conversation for a folder entry to point at and saving is switched off there — the popup and the keyboard shortcut say why, and the right-click menu is not offered. Prompt injection and the `#` trigger are unaffected, and links saved before the change are left untouched.
+¹ **Duck.ai can be saved again since AI Folders 1.10.2.** From 09/2026 every Duck.ai chat lived at the same URL, so saving was switched off there; each conversation now has its own address again (`duck.ai/?chatID=…`), and the popup, the keyboard shortcut and the right-click menu all save it. Links saved during the gap point at the chat home and are left untouched.
 
 ---
 
