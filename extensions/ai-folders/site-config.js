@@ -226,27 +226,14 @@ const SITES = {
     newConvUrl: 'https://duck.ai/',
     // Duck.ai (duckduckgo.com AI chat); selectors validated live 2026-07
     editorSelectors: ['textarea[name="user-prompt"]', 'form textarea', 'textarea[placeholder]', 'textarea', '[contenteditable="true"]'],
-    // NOT SAVEABLE since 09/2026: Duck.ai stopped giving each conversation its
-    // own address. Every chat lives at the same URL, so a saved entry would be
-    // a link to "wherever that tab happens to be" -- and worse, two saves would
-    // collide on one URL, which is the key this extension stores by (§6).
-    //
-    // `noSave` is deliberately narrower than `retired` (You.com): the site is
-    // perfectly alive, so the composer is still there and prompt injection, the
-    // "#" trigger and the new-conversation button all stay. Only the save path
-    // goes -- through `canSaveSite`, at the three entry points that each ask the
-    // question differently: the popup's Save button, the Ctrl+Shift+S
-    // quick-save, and the right-click menu, which simply stops being offered
-    // because duck.ai's patterns leave SUPPORTED_URL_PATTERNS (that constant
-    // feeds nothing but `documentUrlPatterns`).
-    //
-    // Host permissions and the content-script match STAY: injection needs the
-    // first and the "#" trigger needs the second.
-    //
-    // Links users already saved are left alone. They resolve to the chat home
-    // rather than to their conversation, which is not much use, but deleting
-    // someone's folder contents on their behalf would be worse.
-    noSave: true,
+    // Saveable again since 1.10.2 (12/2026, #131). From 09/2026 every chat
+    // lived at one address and the site was `noSave`; Duck.ai now gives each
+    // conversation its own `?chatID=<uuid>`. The id is in the QUERY, which
+    // normalizeUrl used to drop -- it now keeps the parameters listed in
+    // CONVERSATION_QUERY_PARAMS (utils.js), or every Duck.ai conversation
+    // would compare equal to every other. Links saved during the gap point at
+    // the chat home and are left as they are.
+    conversationParam: 'chatID',
     logo: 'icons/duckai.png',
   },
   // RETIRED 09/2026 — visuals only, no longer a supported site.
@@ -364,7 +351,8 @@ function getSiteByUrl(url, localUrl) {
 // Can a conversation on this site be saved at all?
 //
 // False only for a site that stopped giving each conversation its own address
-// (`noSave`, Duck.ai since 09/2026). The distinction matters because this
+// (`noSave`). No site carries it today: Duck.ai did from 09/2026 until it got
+// per-chat URLs back in 1.10.2. The mechanism stays for the next one. The distinction matters because this
 // extension stores by URL (CLAUDE.md §6): with one address for every chat, a
 // saved entry points at the chat home and a second save collides with the
 // first. Everything else on such a site keeps working -- it is alive, so the

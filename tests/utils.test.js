@@ -72,6 +72,29 @@ describe('normalizeUrl', () => {
   test('handles malformed URLs gracefully via fallback', () => {
     expect(normalizeUrl('not-a-url?query#hash')).toBe('not-a-url');
   });
+
+  // Duck.ai (#131): every chat on one path, told apart only by ?chatID=.
+  test('keeps a conversation id carried in the query (Duck.ai chatID)', () => {
+    const a = 'https://duck.ai/?chatID=5ff1690f-87f5-4fc1-8fc7-7284f3174779';
+    const b = 'https://duck.ai/?chatID=0b7c2e4a-1111-4c2d-9e3f-aaaaaaaaaaaa';
+    expect(normalizeUrl(a)).toBe(a);
+    expect(normalizeUrl(a)).not.toBe(normalizeUrl(b));
+  });
+
+  test('drops the other parameters around a kept id, in any order', () => {
+    expect(normalizeUrl('https://duck.ai/?utm_source=x&chatID=abc&q=1#top'))
+      .toBe('https://duck.ai/?chatID=abc');
+    expect(normalizeUrl('https://duck.ai/?chatID=abc&utm_source=x'))
+      .toBe(normalizeUrl('https://duck.ai/?utm_source=y&chatID=abc'));
+  });
+
+  test('the chat home and a conversation are different entries', () => {
+    expect(normalizeUrl('https://duck.ai/')).not.toBe(normalizeUrl('https://duck.ai/?chatID=abc'));
+  });
+
+  test('the kept parameter name is case-sensitive, as the site sends it', () => {
+    expect(normalizeUrl('https://duck.ai/?chatid=abc')).toBe('https://duck.ai/');
+  });
 });
 
 // ---------------------------------------------------------------------------

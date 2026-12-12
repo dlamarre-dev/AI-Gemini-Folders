@@ -1517,10 +1517,23 @@ function currentModifierKeyLabel() {
     chrome.i18n.getMessage("keyCtrl"));
 }
 
+// Query parameters that ARE a conversation's identity on some site, so
+// normalizeUrl keeps them; every other parameter is noise (tracking, UI state)
+// and is dropped. Duck.ai (12/2026, #131) serves every chat on one path and tells
+// them apart only by `?chatID=<uuid>` -- without it two conversations compare
+// equal, and the second save reads "Already saved". Case-sensitive, as sent.
+const CONVERSATION_QUERY_PARAMS = ['chatID'];
+
 function normalizeUrl(rawUrl) {
   try {
     const urlObj = new URL(rawUrl);
-    return urlObj.origin + urlObj.pathname;
+    const kept = new URLSearchParams();
+    for (const name of CONVERSATION_QUERY_PARAMS) {
+      const value = urlObj.searchParams.get(name);
+      if (value !== null) kept.set(name, value);
+    }
+    const query = kept.toString();
+    return urlObj.origin + urlObj.pathname + (query ? '?' + query : '');
   } catch (error) {
     // Security Fallback
     return rawUrl.split('?')[0].split('#')[0];
@@ -2164,6 +2177,7 @@ if (typeof module !== 'undefined') {
     modifierKeyLabel,
     currentModifierKeyLabel,
     normalizeUrl,
+    CONVERSATION_QUERY_PARAMS,
     normalizePromptData,
     mergeImportData,
     findPromptsByPrefix,
