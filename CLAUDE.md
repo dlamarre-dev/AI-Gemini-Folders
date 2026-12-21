@@ -22,8 +22,12 @@ conversations into folders and provide a reusable prompt library:
     pour Gemini"; SOV languages use a parenthesis, ja "AI フォルダ（Gemini 用）").
     Never "Gemini" as the first word or as the product name. That dozens of other
     extensions do is no defence: complaints are filed item by item;
-  - **the icon is a teal folder**, never the Gemini four-pointed star or its
-    blue-violet gradient (the old icon was both). `icons/gemini.png` stays: in the
+  - **the icon is a folder** (AI Folders' outline) in the indigo of Gemini's own
+    buttons, with a white four-pointed sparkle at its centre. The maintainer's
+    choice, made knowing the risk: the sparkle is Gemini's symbol, so if a second
+    complaint targets the logo, this is what changes next (a non-Gemini glyph in
+    the same place). The pre-5.0.0 icon was the bare star in Gemini's
+    blue-violet gradient. `icons/gemini.png` stays: in the
     welcome page's site row it identifies the site we work with (§10);
   - **every listing ends with a non-affiliation disclaimer** (before the
     cross-promotion section, so `drop_cross_promo` cannot cut it), and the site

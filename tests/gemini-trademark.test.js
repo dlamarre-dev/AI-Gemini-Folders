@@ -6,7 +6,9 @@
 //   after it — never the product name, never the first word;
 // - the store title fits the 75-character cap of the manifest name and the CWS;
 // - every listing says the extension is independent from Google;
-// - the toolbar icon is no longer the Gemini four-pointed star;
+// - the toolbar icon is a folder (indigo, with a white sparkle at its centre —
+//   the maintainer's choice, made knowing the complaint was about GEMINI), never
+//   the bare blue-violet star it used to be;
 // - the bookmark mirror keeps its old name: findMasterFolders matches it by name
 //   and syncToBookmarksTree deletes what it finds, so renaming it would orphan
 //   every user's existing mirror, and aligning it on AI Folders' name would make
@@ -62,10 +64,11 @@ describe('the Gemini Folders name after the trademark complaint', () => {
     }
   });
 
-  test('the icon is a folder, not the Gemini star', () => {
+  test('the icon is a folder, not the old bare star', () => {
     const svg = fs.readFileSync(path.join(ROOT, 'extensions/gemini-folders/icon.svg'), 'utf8');
-    // The old mark: a four-pointed star drawn from 12,0 with the blue-violet gradient.
-    expect(svg).not.toMatch(/M12 0C12 6\.627/);
+    // The folder outline shared with AI Folders' icon.
+    expect(svg).toContain('M 8 38 Q 8 28 18 28 H 48');
+    // The pre-5.0.0 mark: the star alone, in Gemini's blue-violet gradient.
     expect(svg).not.toMatch(/#9013fe/i);
     expect(svg).not.toMatch(/geminiGrad/);
   });
