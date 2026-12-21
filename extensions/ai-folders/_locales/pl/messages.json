@@ -102,7 +102,7 @@
     "message": "Od A do Z"
   },
   "ctxMenuSave": {
-    "message": "Zapisz w Folderach Gemini"
+    "message": "Zapisz w Folderach AI"
   },
   "ctxMenuNoFolder": {
     "message": "(Brak folderów - Otwórz rozszerzenie)"
@@ -141,7 +141,7 @@
     "message": "⚡ Szybki zapis"
   },
   "toastSaved": {
-    "message": "Zapisano w Folderach Gemini!"
+    "message": "Zapisano w Folderach AI!"
   },
   "btnOpenGroup": {
     "message": "Otwórz w grupie kart"

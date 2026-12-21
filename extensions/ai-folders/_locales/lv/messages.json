@@ -102,7 +102,7 @@
     "message": "A līdz Z"
   },
   "ctxMenuSave": {
-    "message": "Saglabāt Gemini Mapēs"
+    "message": "Saglabāt AI mapēs"
   },
   "ctxMenuNoFolder": {
     "message": "(Nav mapju – Atvērt paplašinājumu)"
@@ -141,7 +141,7 @@
     "message": "⚡ Ātrā saglabāšana"
   },
   "toastSaved": {
-    "message": "Saglabāts Gemini Mapēs!"
+    "message": "Saglabāts AI mapēs!"
   },
   "btnOpenGroup": {
     "message": "Atvērt cilņu grupā"
