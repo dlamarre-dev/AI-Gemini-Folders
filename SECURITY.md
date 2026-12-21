@@ -19,7 +19,7 @@ numbers move:
 
 | | AI Folders | AI Folders for Gemini | |
 |---|---|---|---|
-| Latest release here | 1.10.2 | 4.9.1 (Firefox) / 4.9.0 | ✅ supported |
+| Latest release here | 1.10.3 | 5.0.0 | ✅ supported |
 | Chrome Web Store | 1.10.0 | 4.9.0 | ✅ supported |
 | Firefox Add-ons (AMO) | 1.10.1 | 4.9.1 | ✅ supported |
 | Microsoft Edge Add-ons | 1.10.0 | 4.9.0 | ✅ supported |
@@ -29,7 +29,8 @@ numbers move:
 Chromium-only call AMO's linter flagged); Chrome and Edge serve 1.10.0 / 4.9.0,
 which is the same code. All three stores have published, so 1.9.1 / 4.8.1 is no
 longer supported. AI Folders 1.10.2 (Duck.ai conversations can be saved again)
-is on its way through store review; until each store publishes, the version it
+and 1.10.3 (locale fixes), and AI Folders for Gemini 5.0.0 (the rename from
+Gemini Folders, see CLAUDE.md §1), are on their way through store review; until each store publishes, the version it
 serves stays supported too.
 
 ## Reporting a vulnerability

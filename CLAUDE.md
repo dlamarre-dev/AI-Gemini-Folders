@@ -62,7 +62,8 @@ conversations into folders and provide a reusable prompt library:
   declared **before** the redirect lands, which is the whole lesson of #82 and of
   the Baidu move (§8): a manifest match pattern cannot follow a 302, so a host
   added only once users complain is a host that was broken for a month.
-  Current version **1.10.2**. The popup's per-site "new conversation" buttons
+  Current version **1.10.3** (1.10.3: ten locales whose context menu, toast or
+  review banner still called the product "Gemini" folders, copied from GF). The popup's per-site "new conversation" buttons
   are generated from the `SITES` registry (site-config.js) into wrapping
   grid rows — adding a site does not touch popup.html.
   **Site logos**: the extension ships pre-rasterized PNGs
