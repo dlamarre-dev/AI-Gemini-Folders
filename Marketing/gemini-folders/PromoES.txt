@@ -1,7 +1,7 @@
 ﻿¿Usas Google Gemini a diario — para trabajo, código, redacción o investigación — pero sigues reescribiendo los mismos prompts mientras tus mejores conversaciones desaparecen en un historial interminable?
-Carpetas de Gemini (Gemini Folders) es la extensión que necesitas.
+Carpetas IA para Gemini (AI Folders for Gemini) es la extensión que necesitas.
 
-Carpetas de Gemini se convierte en tu verdadero cockpit de Gemini: organiza tus conversaciones en carpetas, construye una biblioteca de prompts reutilizables e inyéctalos directamente en Gemini con un solo clic, sin copiar ni pegar.
+Carpetas IA para Gemini se convierte en tu verdadero cockpit de Gemini: organiza tus conversaciones en carpetas, construye una biblioteca de prompts reutilizables e inyéctalos directamente en Gemini con un solo clic, sin copiar ni pegar.
 
 🌟 MODO CONVERSACIONES
 
@@ -36,7 +36,7 @@ Carpetas de Gemini se convierte en tu verdadero cockpit de Gemini: organiza tus 
 Modo conversaciones:
 Abre una conversación en gemini.google.com.
 Abrir el panel: Ctrl+Shift+1 (o Cmd+Shift+1 en Mac).
-Guardado rápido: Ctrl+Shift+S (o Cmd+Shift+S en Mac), o clic derecho > "Guardar en Carpetas Gemini".
+Guardado rápido: Ctrl+Shift+S (o Cmd+Shift+S en Mac), o clic derecho > "Guardar en Carpetas IA para Gemini".
 Desde la extensión: Haz clic en el icono, elige una carpeta y guarda.
 Móvil: Activa 📱 en el pie de página para sincronizar tus carpetas con el teléfono.
 ¡Usa las casillas para acciones en lote, abre carpetas como Grupos de Pestañas (📑) y arrastra para reorganizar!
@@ -58,8 +58,10 @@ Desarrollada sobre Manifest V3: el propio navegador garantiza que nunca se puede
 Cada línea de código es pública en GitHub. Cualquiera puede clonar el repositorio, compilarlo localmente y comparar los archivos resultantes con lo que está instalado en su navegador — sin necesidad de confianza.
 Explorar el código o contribuir: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Carpetas IA para Gemini es una extensión independiente, no afiliada, respaldada ni patrocinada por Google. Gemini es una marca comercial de Google LLC.
+
 🤖 TAMBIÉN DISPONIBLE: Carpetas IA — LA ACTUALIZACIÓN MULTIPLATAFORMA
 
-¿Te interesa Carpetas Gemini pero también usas otros sistemas de IA como ChatGPT, Claude o un LLM local? Carpetas IA es el paso natural siguiente: una única extensión para organizar conversaciones en todas tus herramientas de IA, con el mismo sistema de carpetas, biblioteca de prompts e inyección con un clic disponibles en Carpetas Gemini.
+¿Te interesa Carpetas IA para Gemini pero también usas otros sistemas de IA como ChatGPT, Claude o un LLM local? Carpetas IA es el paso natural siguiente: una única extensión para organizar conversaciones en todas tus herramientas de IA, con el mismo sistema de carpetas, biblioteca de prompts e inyección con un clic disponibles en Carpetas IA para Gemini.
 
 👉 Instalar Carpetas IA: __AF_STORE_URL__

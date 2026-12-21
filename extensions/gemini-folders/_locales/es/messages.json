@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Carpetas Gemini: organiza chats y prompts"
+    "message": "Carpetas IA para Gemini: organiza conversaciones y prompts"
   },
   "extDesc": {
     "message": "Organiza tus conversaciones de Gemini en carpetas y gestiona una biblioteca de prompts."
   },
   "appTitle": {
-    "message": "Carpetas Gemini"
+    "message": "Carpetas IA para Gemini"
   },
   "searchPlaceholder": {
     "message": "Buscar una conversación..."
@@ -105,7 +105,7 @@
     "message": "De A a Z"
   },
   "ctxMenuSave": {
-    "message": "Guardar en Carpetas Gemini"
+    "message": "Guardar en Carpetas IA para Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Sin carpetas - Abre la extensión)"
@@ -144,7 +144,7 @@
     "message": "⚡ Guardados Rápidos"
   },
   "toastSaved": {
-    "message": "¡Guardado en Carpetas Gemini!"
+    "message": "¡Guardado en Carpetas IA para Gemini!"
   },
   "btnOpenGroup": {
     "message": "Abrir en grupo de pestañas"
@@ -180,7 +180,7 @@
     "message": "Crea una carpeta sincronizada en tus favoritos de Chrome para acceder a tus conversaciones en tu teléfono."
   },
   "reviewTitle": {
-    "message": "¿Te gusta Carpetas Gemini?"
+    "message": "¿Te gusta Carpetas IA para Gemini?"
   },
   "reviewMessage": {
     "message": "¡Tu apoyo ayuda enormemente a este proyecto de código abierto!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Novedades"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Carpetas para tus prompts"
+  "whatsNewRenameTitle": {
+    "message": "Nuevo nombre, la misma extensión"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Tus prompts ahora están en carpetas y subcarpetas, igual que tus conversaciones. Los encontrarás en General, y los que tenías fijados, en Importantes. Fija una carpeta para mantenerla arriba."
+  "whatsNewRenameBody": {
+    "message": "Carpetas Gemini ahora se llama Carpetas IA para Gemini. Nada más cambia: tus carpetas, conversaciones, prompts y ajustes siguen aquí y se siguen sincronizando. No tienes que hacer nada."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Elige una carpeta al guardar"
+  "whatsNewIconTitle": {
+    "message": "Un icono nuevo"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Escribe un título y elige una carpeta existente entre las sugerencias, o deja el campo vacío para guardar en General. El botón de carpeta, junto al botón de añadir, crea carpetas y subcarpetas."
+  "whatsNewIconBody": {
+    "message": "Busca el icono de carpeta en tu barra de herramientas. Si habías fijado la extensión, sigue fijada."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Tus carpetas y títulos, en todas partes"
+  "whatsNewWhyTitle": {
+    "message": "¿Por qué el cambio?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Las carpetas y los títulos de los prompts ahora se sincronizan siempre. El texto de tus prompts solo se sincroniza en los navegadores donde lo actives, desde el pie del panel."
+  "whatsNewWhyBody": {
+    "message": "Gemini es una marca de Google. Para respetar las normas de Google, esta extensión independiente, que no está afiliada a Google, ahora tiene nombre propio. Sigue funcionando con Gemini exactamente igual que antes."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilizar la última pestaña"

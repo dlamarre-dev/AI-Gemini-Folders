@@ -1,7 +1,7 @@
 ﻿您每天都在使用 Google Gemini——用於工作、程式碼、寫作或研究——卻不斷重新輸入相同的提示詞，而最精彩的對話也消失在無盡的歷史記錄中嗎？
-Gemini 資料夾（Gemini Folders）正是您所需的擴充功能。
+AI 資料夾（適用於 Gemini）（AI Folders for Gemini）正是您所需的擴充功能。
 
-Gemini 資料夾成為您真正的 Gemini 駕駛艙：將對話整理到資料夾中，建立可重複使用的提示詞庫，並一鍵直接注入 Gemini——無需複製貼上。
+AI 資料夾（適用於 Gemini）成為您真正的 Gemini 駕駛艙：將對話整理到資料夾中，建立可重複使用的提示詞庫，並一鍵直接注入 Gemini——無需複製貼上。
 
 🌟 對話模式
 
@@ -36,7 +36,7 @@ Gemini 資料夾成為您真正的 Gemini 駕駛艙：將對話整理到資料�
 對話模式：
 在 gemini.google.com 上開啟對話。
 開啟面板：Ctrl+Shift+1（Mac 上為 Cmd+Shift+1）。
-快速儲存：Ctrl+Shift+S（或 Mac 上的 Cmd+Shift+S），或右鍵 > 「儲存到 Gemini 資料夾」。
+快速儲存：Ctrl+Shift+S（或 Mac 上的 Cmd+Shift+S），或右鍵 > 「儲存到 AI 資料夾（適用於 Gemini）」。
 透過擴充功能：點擊圖示，選擇資料夾並儲存。
 行動裝置：勾選底部的 📱 以將資料夾同步到您的手機。
 使用核取方塊進行批次操作，將資料夾作為分頁群組（📑）開啟，拖放以重新整理！
@@ -58,8 +58,10 @@ Gemini 資料夾成為您真正的 Gemini 駕駛艙：將對話整理到資料�
 每一行程式碼都在 GitHub 上公開。任何人都可以複製儲存庫、在本機建置，並將產生的檔案與瀏覽器中安裝的版本進行比對——無需信任。
 瀏覽程式碼或參與貢獻：https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI 資料夾（適用於 Gemini） 是一款獨立擴充功能，與 Google 無關聯，也未獲得 Google 的認可或贊助。Gemini 是 Google LLC 的商標。
+
 🤖 同系列產品：AI 資料夾 — 多平台升級版
 
-對 Gemini 資料夾感興趣，但也在使用 ChatGPT、Claude 或本地 LLM 等其他 AI 系統？AI 資料夾是自然的下一步：用一個擴充功能整理所有 AI 工具的對話，擁有與 Gemini 資料夾相同的資料夾系統、提示詞庫和一鍵注入功能。
+對 AI 資料夾（適用於 Gemini）感興趣，但也在使用 ChatGPT、Claude 或本地 LLM 等其他 AI 系統？AI 資料夾是自然的下一步：用一個擴充功能整理所有 AI 工具的對話，擁有與 AI 資料夾（適用於 Gemini）相同的資料夾系統、提示詞庫和一鍵注入功能。
 
 👉 安裝 AI 資料夾: __AF_STORE_URL__

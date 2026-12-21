@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Foldere Gemini: conversații și prompturi"
+    "message": "Dosare IA pentru Gemini: organizează conversații și prompturi"
   },
   "extDesc": {
     "message": "Organizați-vă conversațiile Gemini în foldere și gestionați o bibliotecă de prompturi."
   },
   "appTitle": {
-    "message": "Foldere Gemini"
+    "message": "Dosare IA pentru Gemini"
   },
   "searchPlaceholder": {
     "message": "Căutați o conversație..."
@@ -105,7 +105,7 @@
     "message": "De la A la Z"
   },
   "ctxMenuSave": {
-    "message": "Salvează în Foldere Gemini"
+    "message": "Salvează în Dosare IA pentru Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Niciun folder - Deschideți extensia)"
@@ -144,7 +144,7 @@
     "message": "⚡ Salvări Rapide"
   },
   "toastSaved": {
-    "message": "Salvat în Foldere Gemini!"
+    "message": "Salvat în Dosare IA pentru Gemini!"
   },
   "btnOpenGroup": {
     "message": "Deschide într-un grup de file"
@@ -180,7 +180,7 @@
     "message": "Creează un folder sincronizat în preferințele Chrome pentru a accesa conversațiile pe telefon."
   },
   "reviewTitle": {
-    "message": "Vă plac Folderele Gemini?"
+    "message": "Vă plac Dosarele IA pentru Gemini?"
   },
   "reviewMessage": {
     "message": "Sprijinul dvs. ajută enorm acest proiect open source!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Ce este nou"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Foldere pentru prompturile tale"
+  "whatsNewRenameTitle": {
+    "message": "Nume nou, aceeași extensie"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Prompturile tale stau acum în foldere și subfoldere, la fel ca și conversațiile. Le găsești în General, iar pe cele fixate în Important. Fixează un folder pentru a-l păstra în partea de sus."
+  "whatsNewRenameBody": {
+    "message": "Foldere Gemini se numește acum Dosare IA pentru Gemini. Nimic altceva nu se schimbă: dosarele, conversațiile, prompturile și setările tale sunt toate aici și continuă să se sincronizeze. Nu trebuie să faci nimic."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Alege un folder când salvezi"
+  "whatsNewIconTitle": {
+    "message": "O pictogramă nouă"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Dă un titlu, apoi alege un folder existent din sugestii sau lasă câmpul gol pentru a salva în General. Butonul de folder de lângă butonul de adăugare creează foldere și subfoldere."
+  "whatsNewIconBody": {
+    "message": "Caută pictograma de dosar în bara de instrumente. Dacă ai fixat extensia, este în continuare fixată."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Folderele și titlurile tale, peste tot"
+  "whatsNewWhyTitle": {
+    "message": "De ce această schimbare?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Folderele și titlurile prompturilor se sincronizează acum mereu. Textul prompturilor se sincronizează doar în browserele în care activezi opțiunea, din subsolul ferestrei."
+  "whatsNewWhyBody": {
+    "message": "Gemini este o marcă Google. Pentru a respecta regulile Google, această extensie independentă, neafiliată cu Google, are acum un nume propriu. Funcționează cu Gemini exact ca înainte."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilizează ultima filă"

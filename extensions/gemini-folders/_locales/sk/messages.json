@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Priečinky Gemini: usporiadajte chaty a prompty"
+    "message": "AI priečinky pre Gemini: usporiadajte chaty a prompty"
   },
   "extDesc": {
     "message": "Usporiadajte si konverzácie Gemini do priečinkov a spravujte knižnicu promptov."
   },
   "appTitle": {
-    "message": "Priečinky Gemini"
+    "message": "AI priečinky pre Gemini"
   },
   "searchPlaceholder": {
     "message": "Hľadať konverzáciu..."
@@ -105,7 +105,7 @@
     "message": "Od A do Z"
   },
   "ctxMenuSave": {
-    "message": "Uložiť do Priečinkov Gemini"
+    "message": "Uložiť do AI priečinkov pre Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Žiadne priečinky - Otvorte rozšírenie)"
@@ -144,7 +144,7 @@
     "message": "⚡ Rýchle uloženie"
   },
   "toastSaved": {
-    "message": "Uložené do Priečinkov Gemini!"
+    "message": "Uložené do AI priečinkov pre Gemini!"
   },
   "btnOpenGroup": {
     "message": "Otvoriť v skupine kariet"
@@ -180,7 +180,7 @@
     "message": "Vytvorí synchronizovaný priečinok v obľúbených položkách Chrome pre prístup ku konverzáciám v telefóne."
   },
   "reviewTitle": {
-    "message": "Páčia sa vám Priečinky Gemini?"
+    "message": "Páčia sa vám AI priečinky pre Gemini?"
   },
   "reviewMessage": {
     "message": "Vaša podpora tomuto open source projektu nesmierne pomáha!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Čo je nové"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Priečinky pre vaše prompty"
+  "whatsNewRenameTitle": {
+    "message": "Nový názov, rovnaké rozšírenie"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaše prompty sú teraz v priečinkoch a podpriečinkoch, rovnako ako konverzácie. Nájdete ich v priečinku Všeobecné a tie, ktoré ste mali pripnuté, v priečinku Dôležité. Pripnite priečinok, aby zostal navrchu."
+  "whatsNewRenameBody": {
+    "message": "Priečinky Gemini sa teraz volá AI priečinky pre Gemini. Nič iné sa nemení: vaše priečinky, chaty, prompty a nastavenia zostávajú a ďalej sa synchronizujú. Nemusíte nič robiť."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pri ukladaní vyberte priečinok"
+  "whatsNewIconTitle": {
+    "message": "Nová ikona"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Zadajte názov a potom vyberte existujúci priečinok z návrhov, alebo nechajte pole prázdne a uložte do priečinka Všeobecné. Tlačidlo priečinka vedľa tlačidla pridania vytvára priečinky a podpriečinky."
+  "whatsNewIconBody": {
+    "message": "Hľadajte ikonu priečinka na paneli nástrojov. Ak ste rozšírenie pripli, zostáva pripnuté."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše priečinky a názvy všade"
+  "whatsNewWhyTitle": {
+    "message": "Prečo táto zmena?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Priečinky a názvy promptov sa teraz synchronizujú vždy. Text promptov sa synchronizuje len v prehliadačoch, v ktorých to zapnete v pätičke."
+  "whatsNewWhyBody": {
+    "message": "Gemini je ochranná známka Googlu. Aby rešpektovalo pravidlá Googlu, má toto nezávislé rozšírenie, ktoré nie je s Googlom pridružené, teraz vlastný názov. S Gemini funguje presne ako predtým."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknutie: použiť poslednú kartu"

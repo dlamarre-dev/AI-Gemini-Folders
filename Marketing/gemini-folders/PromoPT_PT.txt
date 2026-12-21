@@ -1,7 +1,7 @@
 ﻿Utiliza o Google Gemini todos os dias — para trabalho, código, escrita ou pesquisa — mas continua a reescrever os mesmos prompts enquanto as suas melhores conversas desaparecem num histórico interminável?
-Pastas Gemini (Gemini Folders) é a extensão de que precisa.
+Pastas IA para o Gemini (AI Folders for Gemini) é a extensão de que precisa.
 
-Pastas Gemini torna-se o seu verdadeiro cockpit do Gemini: organize as suas conversas em pastas, construa uma biblioteca de prompts reutilizáveis e injete-os diretamente no Gemini com um único clique, sem copiar e colar.
+Pastas IA para o Gemini torna-se o seu verdadeiro cockpit do Gemini: organize as suas conversas em pastas, construa uma biblioteca de prompts reutilizáveis e injete-os diretamente no Gemini com um único clique, sem copiar e colar.
 
 🌟 MODO CONVERSAS
 
@@ -36,7 +36,7 @@ Pastas Gemini torna-se o seu verdadeiro cockpit do Gemini: organize as suas conv
 Modo conversas:
 Abra uma conversa em gemini.google.com.
 Abrir o painel: Ctrl+Shift+1 (ou Cmd+Shift+1 no Mac).
-Guardar rapidamente: Ctrl+Shift+S (ou Cmd+Shift+S no Mac), ou clique direito > "Guardar em Pastas Gemini".
+Guardar rapidamente: Ctrl+Shift+S (ou Cmd+Shift+S no Mac), ou clique direito > "Guardar em Pastas IA para o Gemini".
 Pela extensão: Clique no ícone, escolha uma pasta e guarde.
 Móvel: Ative 📱 no rodapé para sincronizar as suas pastas com o telemóvel.
 Use as caixas de verificação para ações em lote, abra pastas como Grupos de Separadores (📑), arraste para reorganizar!
@@ -58,8 +58,10 @@ Desenvolvida sobre o Manifest V3: o próprio navegador garante que nenhum códig
 Cada linha de código é pública no GitHub. Qualquer pessoa pode clonar o repositório, compilá-lo localmente e comparar os ficheiros resultantes com o que está instalado no seu navegador — sem necessidade de confiar em ninguém.
 Explorar o código ou contribuir: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Pastas IA para o Gemini é uma extensão independente, não afiliada, aprovada ou patrocinada pela Google. Gemini é uma marca registada da Google LLC.
+
 🤖 TAMBÉM DISPONÍVEL: Pastas IA — A EVOLUÇÃO MULTIPLATAFORMA
 
-Interessado em Pastas Gemini mas também utiliza outros sistemas de IA como ChatGPT, Claude ou um LLM local? Pastas IA é o passo seguinte natural: uma única extensão para organizar conversas em todas as suas ferramentas de IA, com o mesmo sistema de pastas, biblioteca de prompts e injeção com um clique disponíveis em Pastas Gemini.
+Interessado em Pastas IA para o Gemini mas também utiliza outros sistemas de IA como ChatGPT, Claude ou um LLM local? Pastas IA é o passo seguinte natural: uma única extensão para organizar conversas em todas as suas ferramentas de IA, com o mesmo sistema de pastas, biblioteca de prompts e injeção com um clique disponíveis em Pastas IA para o Gemini.
 
 👉 Instalar Pastas IA: __AF_STORE_URL__

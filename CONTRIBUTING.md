@@ -1,6 +1,6 @@
-# 🤝 Contributing to Gemini Folders
+# 🤝 Contributing to AI Folders & AI Folders for Gemini
 
-First off, **thank you** for your interest in this project! Gemini Folders is an open-source project developed with passion, and any help to improve it is greatly appreciated.
+First off, **thank you** for your interest in this project! AI Folders for Gemini (formerly Gemini Folders) is an open-source project developed with passion, and any help to improve it is greatly appreciated.
 
 Whether you want to fix a bug, add a translation, or propose a new feature, this guide is here to help you do it easily.
 
@@ -34,7 +34,7 @@ To keep the code clean and performant, please respect these few principles:
 * **Design:** Try to respect the existing UI guidelines ("Material Design" style, rounded corners, full Dark Mode support).
 
 ## 🌍 Adding a Language
-The extension currently supports over 15 languages worldwide. If you want to translate Gemini Folders into a new language:
+The extension currently supports over 15 languages worldwide. If you want to translate the extensions into a new language:
 1. Create a new folder with the language code in the `_locales/` directory (e.g., `ar/` for Arabic).
 2. Copy the `messages.json` file from another folder (like `en/` or `fr/`).
 3. Translate ONLY the `"message": "..."` values. Keep the variables like `{count}` intact.

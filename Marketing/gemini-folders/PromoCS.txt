@@ -1,7 +1,7 @@
 ﻿Používáte Google Gemini každý den — pro práci, kód, psaní nebo výzkum — ale stále dokola píšete stejné výzvy a vaše nejlepší konverzace mizí v nekonečné historii?
-Složky Gemini (Gemini Folders) je rozšíření, které potřebujete.
+AI složky pro Gemini (AI Folders for Gemini) je rozšíření, které potřebujete.
 
-Složky Gemini se stávají vaším skutečným kokpitem pro Gemini: organizujte konverzace do složek, vybudujte knihovnu opakovaně použitelných výzev a vkládejte je přímo do Gemini jedním kliknutím — bez kopírování a vkládání.
+AI složky pro Gemini se stávají vaším skutečným kokpitem pro Gemini: organizujte konverzace do složek, vybudujte knihovnu opakovaně použitelných výzev a vkládejte je přímo do Gemini jedním kliknutím — bez kopírování a vkládání.
 
 🌟 REŽIM KONVERZACÍ
 
@@ -36,7 +36,7 @@ Složky Gemini se stávají vaším skutečným kokpitem pro Gemini: organizujte
 Režim konverzací:
 Otevřete konverzaci na gemini.google.com.
 Otevření panelu: Ctrl+Shift+1 (nebo Cmd+Shift+1 na Macu).
-Rychlé uložení: Ctrl+Shift+S (nebo Cmd+Shift+S na Macu), nebo pravý klik > „Uložit do Složek Gemini".
+Rychlé uložení: Ctrl+Shift+S (nebo Cmd+Shift+S na Macu), nebo pravý klik > „Uložit do AI složek pro Gemini".
 Přes rozšíření: Klikněte na ikonu, vyberte složku, uložte.
 Mobilní: Aktivujte 📱 v zápatí a synchronizujte složky s telefonem.
 Používejte zaškrtávací políčka pro hromadné akce, otevírejte složky jako skupiny karet (📑), přetahujte pro reorganizaci!
@@ -58,8 +58,10 @@ Postaveno na Manifest V3: samotný prohlížeč vynucuje, že žádný vzdálen�
 Každý řádek kódu je veřejný na GitHub. Kdokoli může klonovat repozitář, sestavit jej lokálně a porovnat výsledné soubory s tím, co je nainstalováno v jejich prohlížeči — bez nutnosti důvěry.
 Prohlédněte kód nebo přispějte: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI složky pro Gemini je nezávislé rozšíření, které není přidružené ke Googlu ani jím schválené či sponzorované. Gemini je ochranná známka společnosti Google LLC.
+
 🤖 TAKÉ K DISPOZICI: AI složky — MULTIPLATFORMNÍ UPGRADE
 
-Zajímají vás Složky Gemini, ale také používáte další AI systémy jako ChatGPT, Claude nebo lokální LLM? AI složky jsou přirozeným dalším krokem: jedno rozšíření pro organizaci konverzací napříč všemi vašimi AI nástroji, se stejným systémem složek, knihovnou promptů a injekcí jedním kliknutím, dostupnými ve Složky Gemini.
+Zajímají vás AI složky pro Gemini, ale také používáte další AI systémy jako ChatGPT, Claude nebo lokální LLM? AI složky jsou přirozeným dalším krokem: jedno rozšíření pro organizaci konverzací napříč všemi vašimi AI nástroji, se stejným systémem složek, knihovnou promptů a injekcí jedním kliknutím, dostupnými ve AI složky pro Gemini.
 
 👉 Nainstalovat AI složky: __AF_STORE_URL__

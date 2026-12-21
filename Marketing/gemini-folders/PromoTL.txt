@@ -1,7 +1,7 @@
 ﻿Ginagamit mo ba ang Google Gemini araw-araw — para sa trabaho, code, pagsusulat, o pananaliksik — ngunit paulit-ulit kang nagta-type ng parehong mga prompt, habang nawawala ang iyong mga pinakamahusay na pag-uusap sa walang katapusang kasaysayan?
-Ang Mga Folder ng Gemini (Gemini Folders) ang extension na kailangan mo.
+Ang Mga AI Folder para sa Gemini (AI Folders for Gemini) ang extension na kailangan mo.
 
-Ang Mga Folder ng Gemini ay nagiging iyong tunay na Gemini cockpit: ayusin ang mga pag-uusap sa mga folder, bumuo ng library ng mga reusable na prompt, at i-inject ang mga ito nang direkta sa Gemini sa isang click — hindi na kailangang mag-copy-paste.
+Ang Mga AI Folder para sa Gemini ay nagiging iyong tunay na Gemini cockpit: ayusin ang mga pag-uusap sa mga folder, bumuo ng library ng mga reusable na prompt, at i-inject ang mga ito nang direkta sa Gemini sa isang click — hindi na kailangang mag-copy-paste.
 
 🌟 CONVERSATION MODE
 
@@ -36,7 +36,7 @@ Ang Mga Folder ng Gemini ay nagiging iyong tunay na Gemini cockpit: ayusin ang m
 Conversation Mode:
 Magbukas ng pag-uusap sa gemini.google.com.
 Buksan ang panel: Ctrl+Shift+1 (o Cmd+Shift+1 sa Mac).
-Mabilis na pag-save: Ctrl+Shift+S (o Cmd+Shift+S sa Mac), o right-click > "I-save sa Mga Folder ng Gemini".
+Mabilis na pag-save: Ctrl+Shift+S (o Cmd+Shift+S sa Mac), o right-click > "I-save sa Mga AI Folder para sa Gemini".
 Sa pamamagitan ng extension: I-click ang icon, pumili ng folder, at i-save.
 Mobile: Lagyan ng tsek ang 📱 sa footer para i-sync ang iyong mga folder sa iyong telepono.
 Gumamit ng mga checkbox para sa bulk actions, buksan ang mga folder bilang Tab Groups (📑), mag-drag at drop para muling ayusin!
@@ -58,8 +58,10 @@ Itinayo sa Manifest V3: ang browser mismo ang nagpapatupad na walang remote code
 Bawat linya ng code ay pampubliko sa GitHub. Maaaring i-clone ng sinuman ang repository, buuin ito nang lokal, at ihambing ang mga resultang file sa kung ano ang naka-install sa kanilang browser — hindi kailangan ng walang kondisyong tiwala.
 I-browse ang code o mag-contribute: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Ang Mga AI Folder para sa Gemini ay isang independiyenteng extension na hindi kaakibat, inendorso, o itinataguyod ng Google. Ang Gemini ay trademark ng Google LLC.
+
 🤖 AVAILABLE DIN: Mga AI Folder — ANG MULTI-PLATFORM NA UPGRADE
 
-Interesado sa Mga Folder ng Gemini pero gumagamit din ng ibang AI system tulad ng ChatGPT, Claude o isang lokal na LLM? Mga AI Folder ang natural na susunod na hakbang: isang extension para sa pag-organisa ng mga pag-uusap sa lahat ng iyong AI tools, na may parehong sistema ng folder, library ng prompt, at one-click injection na makukuha sa Mga Folder ng Gemini.
+Interesado sa Mga AI Folder para sa Gemini pero gumagamit din ng ibang AI system tulad ng ChatGPT, Claude o isang lokal na LLM? Mga AI Folder ang natural na susunod na hakbang: isang extension para sa pag-organisa ng mga pag-uusap sa lahat ng iyong AI tools, na may parehong sistema ng folder, library ng prompt, at one-click injection na makukuha sa Mga AI Folder para sa Gemini.
 
 👉 I-install ang Mga AI Folder: __AF_STORE_URL__

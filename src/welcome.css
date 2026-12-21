@@ -165,6 +165,10 @@ img { max-width: 100%; display: block; }
 .glyph-accent svg { fill: var(--violet-2); }
 /* whats-new.html's side-panel glyph is an outline, like the popup button it shows. */
 .glyph-accent svg.ico-line { fill: none; stroke: var(--violet-2); stroke-width: 2; stroke-linejoin: round; }
+/* whats-new.html's identity cards (Gemini Folders 5.0.0): the new toolbar icon shown
+   as itself, and round caps so the info mark's zero-length line draws as a dot. */
+.glyph img.new-icon { width: 28px; height: 28px; display: block; }
+#cardsIdentity .ico-line { stroke-linecap: round; }
 .glyph-sep { color: var(--faint); flex: none; }
 .glyph-sep svg { width: 16px; height: 16px; display: block; }
 

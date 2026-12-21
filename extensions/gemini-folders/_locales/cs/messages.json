@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Složky Gemini: uspořádejte chaty a prompty"
+    "message": "AI složky pro Gemini: uspořádejte chaty a prompty"
   },
   "extDesc": {
     "message": "Uspořádejte si konverzace Gemini do složek a spravujte osobní knihovnu promptů."
   },
   "appTitle": {
-    "message": "Složky Gemini"
+    "message": "AI složky pro Gemini"
   },
   "searchPlaceholder": {
     "message": "Hledat konverzaci..."
@@ -105,7 +105,7 @@
     "message": "Od A do Z"
   },
   "ctxMenuSave": {
-    "message": "Uložit do Složek Gemini"
+    "message": "Uložit do AI složek pro Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Žádné složky - Otevřete rozšíření)"
@@ -144,7 +144,7 @@
     "message": "⚡ Rychlé uložení"
   },
   "toastSaved": {
-    "message": "Uloženo do Složek Gemini!"
+    "message": "Uloženo do AI složek pro Gemini!"
   },
   "btnOpenGroup": {
     "message": "Otevřít ve skupině karet"
@@ -180,7 +180,7 @@
     "message": "Vytvoří synchronizovanou složku v oblíbených položkách Chrome pro přístup ke konverzacím v telefonu."
   },
   "reviewTitle": {
-    "message": "Líbí se vám Složky Gemini?"
+    "message": "Líbí se vám AI složky pro Gemini?"
   },
   "reviewMessage": {
     "message": "Vaše podpora tomuto open source projektu nesmírně pomáhá!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Co je nového"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Složky pro vaše prompty"
+  "whatsNewRenameTitle": {
+    "message": "Nový název, stejné rozšíření"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaše prompty jsou nyní ve složkách a podsložkách, stejně jako konverzace. Najdete je ve složce Obecné a ty, které jste měli připnuté, ve složce Důležité. Připněte složku, aby zůstala nahoře."
+  "whatsNewRenameBody": {
+    "message": "Složky Gemini se nyní jmenuje AI složky pro Gemini. Nic jiného se nemění: vaše složky, chaty, prompty i nastavení zůstávají a dál se synchronizují. Nemusíte nic dělat."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Vyberte složku už při ukládání"
+  "whatsNewIconTitle": {
+    "message": "Nová ikona"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Zadejte název a pak vyberte existující složku z návrhů, nebo nechte pole prázdné a uložte do složky Obecné. Tlačítko složky vedle tlačítka pro přidání vytváří složky a podsložky."
+  "whatsNewIconBody": {
+    "message": "Hledejte ikonu složky na panelu nástrojů. Pokud jste rozšíření připnuli, zůstává připnuté."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše složky a názvy všude"
+  "whatsNewWhyTitle": {
+    "message": "Proč ta změna?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Složky a názvy promptů se nyní synchronizují vždy. Text promptů se synchronizuje jen v prohlížečích, kde to zapnete v zápatí."
+  "whatsNewWhyBody": {
+    "message": "Gemini je ochranná známka Googlu. Aby respektovalo pravidla Googlu, má toto nezávislé rozšíření, které není s Googlem přidružené, nyní vlastní název. S Gemini funguje přesně jako dřív."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknutí: použít poslední kartu"

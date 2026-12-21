@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini Folderi: organizujte ćaskanja i promptove"
+    "message": "VI fascikle za Gemini: organizujte ćaskanja i promptove"
   },
   "extDesc": {
     "message": "Organizuj razgovore u Gemini-ju u foldere i upravljaj ličnom bibliotekom upita."
   },
   "appTitle": {
-    "message": "Gemini Folderi"
+    "message": "VI fascikle za Gemini"
   },
   "searchPlaceholder": {
     "message": "Pretraži razgovor..."
@@ -105,7 +105,7 @@
     "message": "A do Ž"
   },
   "ctxMenuSave": {
-    "message": "Sačuvaj u Gemini Foldere"
+    "message": "Sačuvaj u VI fascikle za Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Nema foldera – Otvori proširenje)"
@@ -144,7 +144,7 @@
     "message": "⚡ Brzo čuvanje"
   },
   "toastSaved": {
-    "message": "Sačuvano u Gemini Foldere!"
+    "message": "Sačuvano u VI fascikle za Gemini!"
   },
   "btnOpenGroup": {
     "message": "Otvori u grupi kartica"
@@ -180,7 +180,7 @@
     "message": "Kreira sinhronizovani folder u Chrome favoritima za pristup razgovorima s telefona."
   },
   "reviewTitle": {
-    "message": "Da li vam se sviđa Gemini Folderi?"
+    "message": "Da li vam se sviđaju VI fascikle za Gemini?"
   },
   "reviewMessage": {
     "message": "Vaša podrška ogromno pomaže ovom projektu otvorenog koda!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Šta je novo"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Fascikle za vaše promptove"
+  "whatsNewRenameTitle": {
+    "message": "Novo ime, isto proširenje"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaši promptovi su sada u fasciklama i podfasciklama, baš kao i vaši razgovori. Naći ćete ih u fascikli Opšte, a one koje ste zakačili u fascikli Važno. Zakačite fasciklu da bi ostala na vrhu."
+  "whatsNewRenameBody": {
+    "message": "Gemini Folderi se sada zove VI fascikle za Gemini. Ništa drugo se ne menja: vaše fascikle, ćaskanja, promptovi i podešavanja su i dalje tu i nastavljaju da se sinhronizuju. Ne morate ništa da radite."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Izaberite fasciklu dok čuvate"
+  "whatsNewIconTitle": {
+    "message": "Nova ikona"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Unesite naslov, zatim izaberite postojeću fasciklu iz predloga ili ostavite polje prazno da biste sačuvali u Opšte. Dugme za fascikle pored dugmeta za dodavanje pravi fascikle i podfascikle."
+  "whatsNewIconBody": {
+    "message": "Potražite ikonu fascikle na traci sa alatkama. Ako ste proširenje zakačili, i dalje je zakačeno."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše fascikle i naslovi, svuda"
+  "whatsNewWhyTitle": {
+    "message": "Zašto ova promena?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Fascikle i naslovi promptova se sada uvek sinhronizuju. Tekst promptova se sinhronizuje samo u pregledačima u kojima to uključite, u podnožju."
+  "whatsNewWhyBody": {
+    "message": "Gemini je žig Google-a. Da bi poštovalo pravila Google-a, ovo nezavisno proširenje, koje nije povezano sa Google-om, sada ima sopstveno ime. Sa Gemini-jem radi tačno kao i ranije."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: ponovo koristi poslednju karticu"

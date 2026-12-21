@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini Klasörleri: sohbet ve istem düzenle"
+    "message": "YZ Klasörleri (Gemini için): sohbetleri ve istemleri düzenle"
   },
   "extDesc": {
     "message": "Gemini konuşmalarınızı klasörlere düzenleyin ve kişisel komut istemi kitaplığınızı yönetin."
   },
   "appTitle": {
-    "message": "Gemini Klasörleri"
+    "message": "YZ Klasörleri (Gemini için)"
   },
   "searchPlaceholder": {
     "message": "Konuşma ara..."
@@ -105,7 +105,7 @@
     "message": "A'dan Z'ye"
   },
   "ctxMenuSave": {
-    "message": "Gemini Klasörleri'ne Kaydet"
+    "message": "Gemini için YZ Klasörleri'ne Kaydet"
   },
   "ctxMenuNoFolder": {
     "message": "(Klasör yok - Uzantıyı aç)"
@@ -144,7 +144,7 @@
     "message": "⚡ Hızlı Kayıtlar"
   },
   "toastSaved": {
-    "message": "Gemini Klasörleri'ne kaydedildi!"
+    "message": "Gemini için YZ Klasörleri'ne kaydedildi!"
   },
   "btnOpenGroup": {
     "message": "Sekme Grubunda Aç"
@@ -180,7 +180,7 @@
     "message": "Telefonunuzdan konuşmalarınıza erişmek için Chrome sık kullanılanlarınızda senkronize edilmiş bir klasör oluşturur."
   },
   "reviewTitle": {
-    "message": "Gemini Klasörleri'ni beğeniyor musunuz?"
+    "message": "Gemini için YZ Klasörleri'ni beğeniyor musunuz?"
   },
   "reviewMessage": {
     "message": "Desteğiniz bu açık kaynaklı projeye çok yardımcı oluyor!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Yenilikler"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "İstemleriniz için klasörler"
+  "whatsNewRenameTitle": {
+    "message": "Yeni ad, aynı uzantı"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "İstemleriniz artık tıpkı konuşmalarınız gibi klasörlerde ve alt klasörlerde. Onları Genel klasöründe, sabitlediklerinizi ise Önemli klasöründe bulacaksınız. Bir klasörü en üstte tutmak için sabitleyin."
+  "whatsNewRenameBody": {
+    "message": "Gemini Klasörleri artık YZ Klasörleri (Gemini için) adını taşıyor. Başka hiçbir şey değişmiyor: klasörleriniz, sohbetleriniz, istemleriniz ve ayarlarınız yerinde ve eşitlenmeye devam ediyor. Hiçbir şey yapmanıza gerek yok."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Kaydederken bir klasör seçin"
+  "whatsNewIconTitle": {
+    "message": "Yeni bir simge"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Bir başlık girin, ardından önerilerden mevcut bir klasör seçin ya da Genel klasörüne kaydetmek için alanı boş bırakın. Ekle düğmesinin yanındaki klasör düğmesi klasör ve alt klasör oluşturur."
+  "whatsNewIconBody": {
+    "message": "Araç çubuğunuzda klasör simgesini arayın. Uzantıyı sabitlediyseniz hâlâ sabitli."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Klasörleriniz ve başlıklarınız her yerde"
+  "whatsNewWhyTitle": {
+    "message": "Neden bu değişiklik?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Klasörler ve istem başlıkları artık her zaman senkronize edilir. İstemlerinizin metni yalnızca alt bilgiden açtığınız tarayıcılarda senkronize edilir."
+  "whatsNewWhyBody": {
+    "message": "Gemini, Google'ın ticari markasıdır. Google'ın kurallarına uymak için Google ile bağlantısı olmayan bu bağımsız uzantı artık kendi adını taşıyor. Gemini ile tam olarak eskisi gibi çalışıyor."
   },
   "chatLinkReuseHint": {
     "message": "{k} + tıklama: son sekmeyi yeniden kullan"

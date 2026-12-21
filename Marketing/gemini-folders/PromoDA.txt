@@ -1,7 +1,7 @@
 ﻿Bruger du Google Gemini hver dag – til arbejde, kodning, skrivning eller forskning – men skriver du de samme prompts igen og igen, mens dine bedste samtaler forsvinder i en uendelig historik?
-Gemini Mapper (Gemini Folders) er udvidelsen, du har brug for.
+AI-mapper til Gemini (AI Folders for Gemini) er udvidelsen, du har brug for.
 
-Gemini Mapper bliver dit sande Gemini-cockpit: organiser samtaler i mapper, byg et bibliotek med genbrugelige prompts og indsæt dem direkte i Gemini med ét klik – ingen kopiering og indsætning.
+AI-mapper til Gemini bliver dit sande Gemini-cockpit: organiser samtaler i mapper, byg et bibliotek med genbrugelige prompts og indsæt dem direkte i Gemini med ét klik – ingen kopiering og indsætning.
 
 🌟 SAMTALEVISNING
 
@@ -36,7 +36,7 @@ Gemini Mapper bliver dit sande Gemini-cockpit: organiser samtaler i mapper, byg 
 Samtalevisning:
 Åbn en samtale på gemini.google.com.
 Åbn panelet: Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
-Hurtiggem: Ctrl+Shift+S (eller Cmd+Shift+S på Mac), eller højreklik > «Gem i Gemini Mapper».
+Hurtiggem: Ctrl+Shift+S (eller Cmd+Shift+S på Mac), eller højreklik > «Gem i AI-mapper til Gemini».
 Via udvidelsen: Klik på ikonet, vælg en mappe og gem.
 Mobil: Markér 📱 i sidefoden for at synkronisere dine mapper til din telefon.
 Brug afkrydsningsfelter til massehandlinger, åbn mapper som fanegrupper (📑), træk og slip for at reorganisere!
@@ -58,8 +58,10 @@ Bygget på Manifest V3: browseren selv håndhæver, at der aldrig kan indlæses 
 Hver eneste kodelinje er offentlig på GitHub. Alle kan klone arkivet, bygge det lokalt og sammenligne de resulterende filer med det, der er installeret i deres browser — intet blindt tillid påkrævet.
 Gennemse koden eller bidrag: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI-mapper til Gemini er en uafhængig udvidelse, der ikke er tilknyttet, godkendt eller sponsoreret af Google. Gemini er et varemærke tilhørende Google LLC.
+
 🤖 OGSÅ TILGÆNGELIGT: AI-mapper — MULTI-PLATFORM OPGRADERINGEN
 
-Interesseret i Gemini Mapper men bruger du også andre AI-systemer såsom ChatGPT, Claude eller en lokal LLM? AI-mapper er det naturlige næste skridt: én udvidelse til at organisere samtaler på tværs af alle dine AI-værktøjer, med det samme mappesystem, prompt-bibliotek og indsættelse med ét klik, der er tilgængeligt i Gemini Mapper.
+Interesseret i AI-mapper til Gemini men bruger du også andre AI-systemer såsom ChatGPT, Claude eller en lokal LLM? AI-mapper er det naturlige næste skridt: én udvidelse til at organisere samtaler på tværs af alle dine AI-værktøjer, med det samme mappesystem, prompt-bibliotek og indsættelse med ét klik, der er tilgængeligt i AI-mapper til Gemini.
 
 👉 Installer AI-mapper: __AF_STORE_URL__

@@ -4,10 +4,16 @@
   to say (background.js, reason === 'update' gated on WHATS_NEW_VERSION). Minor
   releases bump nothing here and open no tab.
 
-  1.10.0 / 4.9.0 announce prompt folders: existing prompts were moved into
-  General and Important without being asked, the save form changed under the
-  user's hands, and what syncs changed too. All three need saying. Earlier
-  releases' cards are in git history.
+  Two sets of cards, and exactly one survives (whats-new.js):
+  - #cardsRelease, AI Folders 1.10.0's: prompt folders (existing prompts were
+    moved into General and Important without being asked), the folder picker in
+    the save forms, and what syncs now.
+  - #cardsIdentity, Gemini Folders 5.0.0's: the extension was renamed "AI Folders
+    for Gemini" and lost its Gemini-like icon after a GEMINI trademark complaint
+    (12/2026). Its only job is to reassure: same extension, same data, nothing
+    to do. Shown when the locale carries whatsNewRenameTitle, which only Gemini
+    Folders' _locales do.
+  Earlier releases' cards are in git history.
 
   Same shell, stylesheet and rules as welcome.html: shared by both extensions,
   every string from chrome.i18n, dark-only (welcome.css), and nothing here talks to
@@ -33,7 +39,7 @@
     </div>
     <h1 class="h1" id="nHeading"></h1>
 
-    <ul class="steps cards">
+    <ul class="steps cards" id="cardsRelease">
       <li class="step">
         <div class="step-text">
           <h2 class="step-title" id="nFoldersTitle"></h2>
@@ -76,6 +82,49 @@
               <path d="M7.5 11a3.5 3.5 0 0 1 .4-7 4.5 4.5 0 0 1 8.4 1.2A3 3 0 0 1 16.5 11z"/>
               <rect x="2.5" y="15" width="8" height="6" rx="1"/><rect x="13.5" y="15" width="8" height="6" rx="1"/>
               <path d="M9 11v4M15 11v4"/>
+            </svg>
+          </span>
+        </div>
+      </li>
+    </ul>
+
+    <ul class="steps cards" id="cardsIdentity">
+      <li class="step">
+        <div class="step-text">
+          <h2 class="step-title" id="nRenameTitle"></h2>
+          <p class="step-body" id="nRenameBody"></p>
+        </div>
+        <!-- A tag: the label changes, what it is attached to does not. -->
+        <div class="step-art">
+          <span class="glyph glyph-accent">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" class="ico-line">
+              <path d="M3 12.6V4.5A1.5 1.5 0 0 1 4.5 3h8.1a1.5 1.5 0 0 1 1.06.44l7 7a1.5 1.5 0 0 1 0 2.12l-8.1 8.1a1.5 1.5 0 0 1-2.12 0l-7-7A1.5 1.5 0 0 1 3 12.6z"/>
+              <circle cx="8" cy="8" r="1.5"/>
+            </svg>
+          </span>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <h2 class="step-title" id="nIconTitle"></h2>
+          <p class="step-body" id="nIconBody"></p>
+        </div>
+        <!-- The new toolbar icon itself: someone who no longer recognizes it may
+             think the extension is gone, so show the exact picture to look for. -->
+        <div class="step-art">
+          <span class="glyph"><img src="icon.svg" alt="" class="new-icon"></span>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-text">
+          <h2 class="step-title" id="nWhyTitle"></h2>
+          <p class="step-body" id="nWhyBody"></p>
+        </div>
+        <!-- An info mark. Plain lines, no icon set. -->
+        <div class="step-art">
+          <span class="glyph glyph-accent">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" class="ico-line">
+              <circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><line x1="12" y1="7.5" x2="12" y2="7.6"/>
             </svg>
           </span>
         </div>

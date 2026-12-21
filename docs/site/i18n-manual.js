@@ -78,17 +78,65 @@ window.AF_MANUAL = {
   const DEMONAME = {en:"Code Reviewer",fr:"Relecteur de code",es:"Revisor de código",de:"Code-Reviewer",it:"Revisore di codice",pt_BR:"Revisor de código",pt_PT:"Revisor de código",nl:"Code-reviewer",pl:"Recenzent kodu",ru:"Ревью кода",uk:"Рев’ю коду",cs:"Revize kódu",sk:"Revízia kódu",ja:"コードレビュー",ko:"코드 리뷰어",zh_CN:"代码审查",zh_TW:"程式碼審查",ar:"مُراجِع الكود",he:"בודק קוד",tr:"Kod İnceleyici",sv:"Kodgranskare",da:"Kodegennemgang",nb:"Kodegjennomgang",fi:"Koodikatselmoija",el:"Έλεγχος κώδικα",ro:"Recenzent de cod",hu:"Kódellenőr",hr:"Pregled koda",sr:"Преглед кода",bg:"Преглед на код",sl:"Pregled kode",lt:"Kodo recenzentas",lv:"Koda recenzents",et:"Koodi ülevaataja",ca:"Revisor de codi",id:"Peninjau Kode",ms:"Penyemak Kod",vi:"Người duyệt mã",th:"ผู้ตรวจโค้ด",hi:"कोड समीक्षक",bn:"কোড রিভিউয়ার",sw:"Mkaguzi wa Kodi",tl:"Tagasuri ng Code"};
   const DEMOBODY = {en:"Review this code and suggest improvements.",fr:"Relis ce code et propose des améliorations.",es:"Revisa este código y sugiere mejoras.",de:"Überprüfe diesen Code und schlage Verbesserungen vor.",it:"Esamina questo codice e suggerisci miglioramenti.",pt_BR:"Revise este código e sugira melhorias.",pt_PT:"Reveja este código e sugira melhorias.",nl:"Beoordeel deze code en stel verbeteringen voor.",pl:"Przejrzyj ten kod i zaproponuj ulepszenia.",ru:"Проверь этот код и предложи улучшения.",uk:"Перевір цей код і запропонуй покращення.",cs:"Zkontroluj tento kód a navrhni vylepšení.",sk:"Skontroluj tento kód a navrhni vylepšenia.",ja:"このコードをレビューして改善案を提案してください。",ko:"이 코드를 검토하고 개선점을 제안해 주세요.",zh_CN:"审查这段代码并提出改进建议。",zh_TW:"審查這段程式碼並提出改進建議。",ar:"راجِع هذا الكود واقترح تحسينات.",he:"בדוק את הקוד הזה והצע שיפורים.",tr:"Bu kodu incele ve iyileştirmeler öner.",sv:"Granska den här koden och föreslå förbättringar.",da:"Gennemgå denne kode og foreslå forbedringer.",nb:"Gå gjennom denne koden og foreslå forbedringer.",fi:"Tarkista tämä koodi ja ehdota parannuksia.",el:"Έλεγξε αυτόν τον κώδικα και πρότεινε βελτιώσεις.",ro:"Revizuiește acest cod și sugerează îmbunătățiri.",hu:"Nézd át ezt a kódot, és javasolj fejlesztéseket.",hr:"Pregledaj ovaj kôd i predloži poboljšanja.",sr:"Прегледај овај кôд и предложи побољшања.",bg:"Прегледай този код и предложи подобрения.",sl:"Preglej to kodo in predlagaj izboljšave.",lt:"Peržiūrėk šį kodą ir pasiūlyk patobulinimų.",lv:"Pārskati šo kodu un iesaki uzlabojumus.",et:"Vaata see kood üle ja paku parandusi.",ca:"Revisa aquest codi i suggereix millores.",id:"Tinjau kode ini dan sarankan perbaikan.",ms:"Semak kod ini dan cadangkan penambahbaikan.",vi:"Xem lại đoạn mã này và đề xuất cải tiến.",th:"ตรวจสอบโค้ดนี้และเสนอแนะการปรับปรุง",hi:"इस कोड की समीक्षा करें और सुधार सुझाएं।",bn:"এই কোড পর্যালোচনা করুন এবং উন্নতির পরামর্শ দিন।",sw:"Kagua msimbo huu na pendekeza maboresho.",tl:"Suriin ang code na ito at magmungkahi ng mga pagpapabuti."};
   const GF_NAME = {
-    en:"Gemini Folders",fr:"Dossiers Gemini",es:"Carpetas de Gemini",de:"Gemini-Ordner",
-    it:"Cartelle Gemini",pt_BR:"Pastas Gemini",pt_PT:"Pastas Gemini",nl:"Gemini-mappen",
-    pl:"Foldery Gemini",ru:"Папки Gemini",uk:"Теки Gemini",cs:"Složky Gemini",
-    sk:"Priečinky Gemini",ja:"Gemini フォルダ",ko:"Gemini 폴더",zh_CN:"Gemini 文件夹",
-    zh_TW:"Gemini 資料夾",ar:"مجلدات Gemini",he:"תיקיות Gemini",tr:"Gemini Klasörleri",
-    sv:"Gemini-mappar",da:"Gemini Mapper",nb:"Gemini Mapper",fi:"Gemini-kansiot",
-    el:"Φάκελοι Gemini",ro:"Foldere Gemini",hu:"Gemini-mappák",hr:"Gemini Mape",
-    sr:"Gemini Folderi",bg:"Gemini Папки",sl:"Mape Gemini",lt:"Gemini Aplankai",
-    lv:"Gemini Mapes",et:"Gemini Kaustad",ca:"Carpetes Gemini",id:"Folder Gemini",
-    ms:"Folder Gemini",vi:"Thư mục Gemini",th:"โฟลเดอร์ Gemini",hi:"Gemini फ़ोल्डर्स",
-    bn:"Gemini ফোল্ডার",sw:"Folda za Gemini",tl:"Mga Folder ng Gemini"
+    ar:"مجلدات AI لـ Gemini",bg:"ИИ папки за Gemini",bn:"AI ফোল্ডার (Gemini-এর জন্য)",ca:"Carpetes IA per a Gemini",
+    cs:"AI složky pro Gemini",da:"AI-mapper til Gemini",de:"KI-Ordner für Gemini",el:"Φάκελοι ΤΝ για το Gemini",
+    en:"AI Folders for Gemini",es:"Carpetas IA para Gemini",et:"AI kaustad Gemini jaoks",fi:"AI-kansiot Geminille",
+    fr:"Dossiers IA pour Gemini",he:"תיקיות AI ל-Gemini",hi:"AI फ़ोल्डर (Gemini के लिए)",hr:"UI mape za Gemini",
+    hu:"MI mappák Geminihez",id:"Folder AI untuk Gemini",it:"Cartelle IA per Gemini",ja:"AI フォルダ（Gemini 用）",
+    ko:"AI 폴더 (Gemini용)",lt:"AI aplankai, skirti Gemini",lv:"AI mapes Gemini vajadzībām",ms:"Folder AI untuk Gemini",
+    nb:"AI-mapper for Gemini",nl:"AI-mappen voor Gemini",pl:"Foldery AI dla Gemini",pt_BR:"Pastas IA para o Gemini",
+    pt_PT:"Pastas IA para o Gemini",ro:"Dosare IA pentru Gemini",ru:"ИИ-папки для Gemini",sk:"AI priečinky pre Gemini",
+    sl:"Mape AI za Gemini",sr:"VI fascikle za Gemini",sv:"AI-mappar för Gemini",sw:"Folda za AI kwa Gemini",
+    th:"โฟลเดอร์ AI สำหรับ Gemini",tl:"Mga AI Folder para sa Gemini",tr:"YZ Klasörleri (Gemini için)",uk:"Теки ШІ для Gemini",
+    vi:"Thư mục AI cho Gemini",zh_CN:"AI 文件夹（适用于 Gemini）",zh_TW:"AI 資料夾（適用於 Gemini）"
+  };
+  // Trademark note under every footer (12/2026): a GEMINI trademark complaint made
+  // Gemini Folders become "AI Folders for Gemini"; the site states the same
+  // independence the store listings now do.
+  const TM_NOTE = {
+    ar:"مشروع مستقل، غير تابع لمزوّدي الذكاء الاصطناعي الذين يعمل معهم وغير معتمد منهم. Gemini علامة تجارية لشركة Google LLC؛ وأسماء المنتجات الأخرى علامات تجارية لمالكيها.",
+    bg:"Независим проект, който не е свързан с доставчиците на ИИ, с които работи, и не е одобрен от тях. Gemini е търговска марка на Google LLC; другите имена на продукти са търговски марки на съответните им собственици.",
+    bn:"স্বাধীন প্রকল্প, যে AI প্রদানকারীদের সাথে এটি কাজ করে তাদের সাথে যুক্ত বা তাদের দ্বারা অনুমোদিত নয়। Gemini হলো Google LLC-এর ট্রেডমার্ক; অন্যান্য পণ্যের নাম তাদের নিজ নিজ মালিকের ট্রেডমার্ক।",
+    ca:"Projecte independent, no afiliat ni avalat pels proveïdors d'IA amb què funciona. Gemini és una marca comercial de Google LLC; els altres noms de productes són marques dels seus respectius propietaris.",
+    cs:"Nezávislý projekt, který není přidružený k poskytovatelům AI, se kterými funguje, ani jimi schválený. Gemini je ochranná známka společnosti Google LLC; ostatní názvy produktů jsou ochranné známky příslušných vlastníků.",
+    da:"Uafhængigt projekt, ikke tilknyttet eller godkendt af de AI-udbydere, det fungerer med. Gemini er et varemærke tilhørende Google LLC; andre produktnavne er varemærker tilhørende deres respektive ejere.",
+    de:"Unabhängiges Projekt, weder mit den KI-Anbietern verbunden, mit denen es funktioniert, noch von ihnen unterstützt. Gemini ist eine Marke der Google LLC; andere Produktnamen sind Marken ihrer jeweiligen Inhaber.",
+    el:"Ανεξάρτητο έργο, χωρίς σύνδεση ή έγκριση από τους παρόχους ΤΝ με τους οποίους λειτουργεί. Το Gemini είναι εμπορικό σήμα της Google LLC· τα υπόλοιπα ονόματα προϊόντων είναι εμπορικά σήματα των αντίστοιχων κατόχων τους.",
+    en:"Independent project, not affiliated with or endorsed by the AI providers it works with. Gemini is a trademark of Google LLC; other product names are trademarks of their respective owners.",
+    es:"Proyecto independiente, no afiliado ni respaldado por los proveedores de IA con los que funciona. Gemini es una marca comercial de Google LLC; los demás nombres de productos son marcas de sus respectivos propietarios.",
+    et:"Sõltumatu projekt, mis ei ole seotud tehisintellekti teenusepakkujatega, kellega see töötab, ega nende poolt heaks kiidetud. Gemini on Google LLC kaubamärk; teised tootenimed on nende omanike kaubamärgid.",
+    fi:"Itsenäinen projekti, joka ei ole niiden tekoälypalveluiden kumppani tai hyväksymä, joiden kanssa se toimii. Gemini on Google LLC:n tavaramerkki; muut tuotenimet ovat omistajiensa tavaramerkkejä.",
+    fr:"Projet indépendant, ni affilié aux fournisseurs d'IA avec lesquels il fonctionne, ni approuvé par eux. Gemini est une marque de commerce de Google LLC ; les autres noms de produits sont des marques de leurs propriétaires respectifs.",
+    he:"פרויקט עצמאי, שאינו קשור לספקי ה-AI שאיתם הוא עובד ואינו מאושר על ידם. Gemini הוא סימן מסחרי של Google LLC; שמות מוצרים אחרים הם סימנים מסחריים של בעליהם.",
+    hi:"स्वतंत्र प्रोजेक्ट, जिन AI प्रदाताओं के साथ यह काम करता है उनसे संबद्ध या समर्थित नहीं। Gemini, Google LLC का ट्रेडमार्क है; अन्य उत्पाद नाम उनके संबंधित स्वामियों के ट्रेडमार्क हैं।",
+    hr:"Neovisan projekt, nije povezan s pružateljima AI-ja s kojima radi niti ga oni odobravaju. Gemini je zaštitni znak tvrtke Google LLC; ostali nazivi proizvoda zaštitni su znakovi svojih vlasnika.",
+    hu:"Független projekt, nem áll kapcsolatban azokkal az MI-szolgáltatókkal, amelyekkel működik, és azok nem hagyták jóvá. A Gemini a Google LLC védjegye; a többi terméknév a megfelelő tulajdonosok védjegye.",
+    id:"Proyek independen, tidak berafiliasi dengan atau didukung oleh penyedia AI tempatnya bekerja. Gemini adalah merek dagang Google LLC; nama produk lainnya adalah merek dagang pemiliknya masing-masing.",
+    it:"Progetto indipendente, non affiliato né approvato dai fornitori di IA con cui funziona. Gemini è un marchio di Google LLC; gli altri nomi di prodotti sono marchi dei rispettivi proprietari.",
+    ja:"独立したプロジェクトであり、連携する AI プロバイダーとの提携関係や承認はありません。Gemini は Google LLC の商標です。その他の製品名は各所有者の商標です。",
+    ko:"독립 프로젝트로, 함께 작동하는 AI 제공업체와 제휴하거나 그 승인을 받지 않았습니다. Gemini는 Google LLC의 상표이며, 기타 제품명은 각 소유자의 상표입니다.",
+    lt:"Nepriklausomas projektas, nesusijęs su DI paslaugų teikėjais, su kuriais veikia, ir jų nepatvirtintas. „Gemini“ yra „Google LLC“ prekių ženklas; kiti produktų pavadinimai yra atitinkamų savininkų prekių ženklai.",
+    lv:"Neatkarīgs projekts, kas nav saistīts ar AI pakalpojumu sniedzējiem, ar kuriem tas darbojas, un ko tie nav apstiprinājuši. Gemini ir Google LLC preču zīme; citi produktu nosaukumi ir to attiecīgo īpašnieku preču zīmes.",
+    ms:"Projek bebas, tidak bergabung dengan atau disokong oleh penyedia AI yang digunakan bersamanya. Gemini ialah tanda dagangan Google LLC; nama produk lain ialah tanda dagangan pemilik masing-masing.",
+    nb:"Uavhengig prosjekt, ikke tilknyttet eller godkjent av AI-leverandørene det fungerer med. Gemini er et varemerke som tilhører Google LLC; andre produktnavn er varemerker som tilhører sine respektive eiere.",
+    nl:"Onafhankelijk project, niet gelieerd aan of goedgekeurd door de AI-aanbieders waarmee het werkt. Gemini is een handelsmerk van Google LLC; andere productnamen zijn handelsmerken van hun respectieve eigenaars.",
+    pl:"Niezależny projekt, niepowiązany z dostawcami AI, z którymi współpracuje, ani przez nich niezatwierdzony. Gemini jest znakiem towarowym Google LLC; pozostałe nazwy produktów są znakami towarowymi ich właścicieli.",
+    pt_BR:"Projeto independente, não afiliado nem endossado pelos provedores de IA com que funciona. Gemini é uma marca registrada da Google LLC; os demais nomes de produtos são marcas de seus respectivos proprietários.",
+    pt_PT:"Projeto independente, não afiliado nem aprovado pelos fornecedores de IA com que funciona. Gemini é uma marca registada da Google LLC; os restantes nomes de produtos são marcas dos respetivos proprietários.",
+    ro:"Proiect independent, neafiliat și neaprobat de furnizorii de IA cu care funcționează. Gemini este o marcă comercială a Google LLC; celelalte nume de produse sunt mărci ale proprietarilor lor.",
+    ru:"Независимый проект, не связанный с поставщиками ИИ, с которыми он работает, и не одобренный ими. Gemini — товарный знак Google LLC; другие названия продуктов — товарные знаки их владельцев.",
+    sk:"Nezávislý projekt, ktorý nie je pridružený k poskytovateľom AI, s ktorými funguje, ani nimi schválený. Gemini je ochranná známka spoločnosti Google LLC; ostatné názvy produktov sú ochranné známky príslušných vlastníkov.",
+    sl:"Neodvisen projekt, ki ni povezan s ponudniki UI, s katerimi deluje, in ga ti ne odobravajo. Gemini je blagovna znamka družbe Google LLC; druga imena izdelkov so blagovne znamke njihovih lastnikov.",
+    sr:"Nezavisan projekat, nije povezan sa dobavljačima VI sa kojima radi niti ga oni odobravaju. Gemini je žig kompanije Google LLC; ostali nazivi proizvoda su žigovi njihovih vlasnika.",
+    sv:"Oberoende projekt, inte anknutet till eller godkänt av de AI-leverantörer det fungerar med. Gemini är ett varumärke som tillhör Google LLC; andra produktnamn är varumärken som tillhör respektive ägare.",
+    sw:"Mradi huru, usiohusishwa na wala kuidhinishwa na watoa huduma wa AI unaofanya kazi nao. Gemini ni chapa ya biashara ya Google LLC; majina mengine ya bidhaa ni chapa za biashara za wamiliki wake.",
+    th:"โปรเจกต์อิสระ ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจากผู้ให้บริการ AI ที่ใช้งานร่วมกัน Gemini เป็นเครื่องหมายการค้าของ Google LLC ส่วนชื่อผลิตภัณฑ์อื่นเป็นเครื่องหมายการค้าของเจ้าของแต่ละราย",
+    tl:"Independiyenteng proyekto, hindi kaakibat o inendorso ng mga AI provider na kasama nitong gumagana. Ang Gemini ay trademark ng Google LLC; ang iba pang pangalan ng produkto ay trademark ng kani-kanilang may-ari.",
+    tr:"Birlikte çalıştığı yapay zekâ sağlayıcılarıyla bağlantısı olmayan ve onlar tarafından onaylanmamış bağımsız bir proje. Gemini, Google LLC'nin ticari markasıdır; diğer ürün adları ilgili sahiplerinin ticari markalarıdır.",
+    uk:"Незалежний проєкт, не пов’язаний із постачальниками ШІ, з якими працює, і не схвалений ними. Gemini — торговельна марка Google LLC; інші назви продуктів — торговельні марки їхніх власників.",
+    vi:"Dự án độc lập, không liên kết và không được xác nhận bởi các nhà cung cấp AI mà nó hoạt động cùng. Gemini là nhãn hiệu của Google LLC; các tên sản phẩm khác là nhãn hiệu của chủ sở hữu tương ứng.",
+    zh_CN:"独立项目，与其配合使用的 AI 服务提供商无关联，也未获得其认可。Gemini 是 Google LLC 的商标；其他产品名称是其各自所有者的商标。",
+    zh_TW:"獨立專案，與其搭配使用的 AI 服務供應商無關聯，也未獲得其認可。Gemini 是 Google LLC 的商標；其他產品名稱是其各自所有者的商標。"
   };
   Object.keys(window.AF_MANUAL).forEach(l => {
     const m = window.AF_MANUAL[l];
@@ -97,6 +145,7 @@ window.AF_MANUAL = {
     m.demoName = DEMONAME[l] || DEMONAME.en;
     m.demoBody = DEMOBODY[l] || DEMOBODY.en;
     m.gfName = GF_NAME[l] || GF_NAME.en;
+    m.tmNote = TM_NOTE[l] || TM_NOTE.en;
   });
 
   // --- "N supported AI services" section (heading + body), localized ---

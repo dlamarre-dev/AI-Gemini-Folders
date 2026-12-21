@@ -1,7 +1,7 @@
 ﻿您每天使用 Google Gemini——用于工作、编程、写作或研究——却不断重复输入相同的提示词，而最佳对话也消失在无尽的历史记录中？
-Gemini 文件夹 (Gemini Folders) 就是您需要的扩展程序。
+AI 文件夹（适用于 Gemini） (AI Folders for Gemini) 就是您需要的扩展程序。
 
-Gemini 文件夹成为您真正的 Gemini 控制中心：将对话整理到文件夹中，构建可复用提示词库，并一键直接注入 Gemini——无需复制粘贴。
+AI 文件夹（适用于 Gemini）成为您真正的 Gemini 控制中心：将对话整理到文件夹中，构建可复用提示词库，并一键直接注入 Gemini——无需复制粘贴。
 
 🌟 对话模式
 
@@ -36,7 +36,7 @@ Gemini 文件夹成为您真正的 Gemini 控制中心：将对话整理到文�
 对话模式：
 在 gemini.google.com 打开一个对话。
 打开面板：Ctrl+Shift+1（Mac 上为 Cmd+Shift+1）。
-快速保存：Ctrl+Shift+S（Mac 上为 Cmd+Shift+S），或右键 > "保存到 Gemini 文件夹"。
+快速保存：Ctrl+Shift+S（Mac 上为 Cmd+Shift+S），或右键 > "保存到 AI 文件夹（适用于 Gemini）"。
 通过扩展程序：点击图标，选择文件夹，保存。
 移动端：勾选页脚中的 📱 将文件夹同步到手机。
 使用复选框进行批量操作，以标签页组 (📑) 打开文件夹，拖放重新整理！
@@ -58,8 +58,10 @@ Gemini 文件夹成为您真正的 Gemini 控制中心：将对话整理到文�
 每一行代码都在 GitHub 上公开。任何人都可以克隆仓库、在本地构建，并将生成的文件与浏览器中安装的版本进行比对——无需信任。
 浏览代码或参与贡献：https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI 文件夹（适用于 Gemini） 是一款独立扩展程序，与 Google 无关联，也未获得 Google 的认可或赞助。Gemini 是 Google LLC 的商标。
+
 🤖 同系列产品：AI 文件夹 — 多平台升级版
 
-对 Gemini 文件夹感兴趣，但也在使用 ChatGPT、Claude 或本地 LLM 等其他 AI 系统？AI 文件夹是自然的下一步：用一个扩展程序整理所有 AI 工具的对话，拥有与 Gemini 文件夹相同的文件夹系统、提示词库和一键注入功能。
+对 AI 文件夹（适用于 Gemini）感兴趣，但也在使用 ChatGPT、Claude 或本地 LLM 等其他 AI 系统？AI 文件夹是自然的下一步：用一个扩展程序整理所有 AI 工具的对话，拥有与 AI 文件夹（适用于 Gemini）相同的文件夹系统、提示词库和一键注入功能。
 
 👉 安装 AI 文件夹: __AF_STORE_URL__

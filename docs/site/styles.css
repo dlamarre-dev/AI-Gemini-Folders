@@ -259,6 +259,7 @@ ul{padding:0;margin:0}
 .footer .brand .mark{width:24px;height:24px}
 .footer-links{display:flex;gap:22px;flex-wrap:wrap}
 .footer-links a:hover{color:var(--ink)}
+.footer-note{margin-top:20px;margin-bottom:0;font-size:12px;line-height:1.5;color:var(--faint)}
 
 /* ============================================================ REVEAL */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)}

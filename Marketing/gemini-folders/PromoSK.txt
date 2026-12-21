@@ -1,7 +1,7 @@
 ﻿Používate Google Gemini každý deň — na prácu, kód, písanie alebo výskum — ale stále dookola píšete rovnaké výzvy a vaše najlepšie konverzácie miznú v nekonečnej histórii?
-Priečinky Gemini (Gemini Folders) je rozšírenie, ktoré potrebujete.
+AI priečinky pre Gemini (AI Folders for Gemini) je rozšírenie, ktoré potrebujete.
 
-Priečinky Gemini sa stávajú vaším skutočným kokpitom pre Gemini: organizujte konverzácie do priečinkov, vybudujte knižnicu opakovane použiteľných výziev a vkladajte ich priamo do Gemini jedným kliknutím — bez kopírovania a vkladania.
+AI priečinky pre Gemini sa stávajú vaším skutočným kokpitom pre Gemini: organizujte konverzácie do priečinkov, vybudujte knižnicu opakovane použiteľných výziev a vkladajte ich priamo do Gemini jedným kliknutím — bez kopírovania a vkladania.
 
 🌟 REŽIM KONVERZÁCIÍ
 
@@ -36,7 +36,7 @@ Priečinky Gemini sa stávajú vaším skutočným kokpitom pre Gemini: organizu
 Režim konverzácií:
 Otvorte konverzáciu na gemini.google.com.
 Otvorenie panela: Ctrl+Shift+1 (alebo Cmd+Shift+1 na Macu).
-Rýchle uloženie: Ctrl+Shift+S (alebo Cmd+Shift+S na Mac), alebo pravý klik > „Uložiť do Priečinkov Gemini".
+Rýchle uloženie: Ctrl+Shift+S (alebo Cmd+Shift+S na Mac), alebo pravý klik > „Uložiť do AI priečinkov pre Gemini".
 Cez rozšírenie: Kliknite na ikonu, vyberte priečinok, uložte.
 Mobilné: Aktivujte 📱 v päte stránky a synchronizujte priečinky s telefónom.
 Používajte zaškrtávacie políčka pre hromadné akcie, otvárajte priečinky ako skupiny kariet (📑), presuňte pre reorganizáciu!
@@ -58,8 +58,10 @@ Postavené na Manifest V3: samotný prehliadač vynucuje, že žiadny vzdialený
 Každý riadok kódu je verejný na GitHub. Každý môže klonovať repozitár, zostaviť ho lokálne a porovnať výsledné súbory s tým, čo je nainštalované v jeho prehliadači — bez nutnosti dôvery.
 Prezrite kód alebo prispejte: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI priečinky pre Gemini je nezávislé rozšírenie, ktoré nie je pridružené ku Googlu ani ním schválené či sponzorované. Gemini je ochranná známka spoločnosti Google LLC.
+
 🤖 DOSTUPNÉ AJ: AI priečinky — MULTIPLATFORMOVÁ AKTUALIZÁCIA
 
-Zaujímajú vás Priečinky Gemini, ale používate aj iné AI systémy ako ChatGPT, Claude alebo lokálny LLM? AI priečinky sú prirodzeným ďalším krokom: jedno rozšírenie na organizovanie konverzácií vo všetkých vašich AI nástrojoch, s rovnakým systémom priečinkov, knižnicou výziev a vkladaním jedným kliknutím dostupným v Priečinky Gemini.
+Zaujímajú vás AI priečinky pre Gemini, ale používate aj iné AI systémy ako ChatGPT, Claude alebo lokálny LLM? AI priečinky sú prirodzeným ďalším krokom: jedno rozšírenie na organizovanie konverzácií vo všetkých vašich AI nástrojoch, s rovnakým systémom priečinkov, knižnicou výziev a vkladaním jedným kliknutím dostupným v AI priečinky pre Gemini.
 
 👉 Nainštalovať AI priečinky: __AF_STORE_URL__

@@ -1,7 +1,7 @@
 ﻿Usi Google Gemini ogni giorno — per lavoro, codice, scrittura o ricerca — ma continui a riscrivere gli stessi prompt mentre le tue migliori conversazioni scompaiono in una cronologia infinita?
-Cartelle Gemini (Gemini Folders) è l'estensione che fa per te.
+Cartelle IA per Gemini (AI Folders for Gemini) è l'estensione che fa per te.
 
-Cartelle Gemini diventa il tuo vero cockpit per Gemini: organizza le conversazioni in cartelle, costruisci una libreria di prompt riutilizzabili e iniettali direttamente in Gemini con un solo clic, senza copia e incolla.
+Cartelle IA per Gemini diventa il tuo vero cockpit per Gemini: organizza le conversazioni in cartelle, costruisci una libreria di prompt riutilizzabili e iniettali direttamente in Gemini con un solo clic, senza copia e incolla.
 
 🌟 MODALITÀ CONVERSAZIONI
 
@@ -36,7 +36,7 @@ Cartelle Gemini diventa il tuo vero cockpit per Gemini: organizza le conversazio
 Modalità conversazioni:
 Apri una conversazione su gemini.google.com.
 Apri il pannello: Ctrl+Shift+1 (o Cmd+Shift+1 su Mac).
-Salvataggio rapido: Ctrl+Shift+S (o Cmd+Shift+S su Mac), o clic destro > "Salva in Cartelle Gemini".
+Salvataggio rapido: Ctrl+Shift+S (o Cmd+Shift+S su Mac), o clic destro > "Salva in Cartelle IA per Gemini".
 Tramite l'estensione: Clicca l'icona, scegli una cartella e salva.
 Mobile: Attiva 📱 nel piè di pagina per sincronizzare le cartelle con il telefono.
 Usa le caselle per azioni in blocco, apri le cartelle come Gruppi di schede (📑), trascina per riorganizzare!
@@ -58,8 +58,10 @@ Sviluppata su Manifest V3: il browser stesso garantisce che nessun codice remoto
 Ogni riga di codice è pubblica su GitHub. Chiunque può clonare il repository, compilarlo localmente e confrontare i file risultanti con ciò che è installato nel proprio browser — senza necessità di fiducia.
 Sfogliare il codice o contribuire: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Cartelle IA per Gemini è un'estensione indipendente, non affiliata, approvata o sponsorizzata da Google. Gemini è un marchio di Google LLC.
+
 🤖 DISPONIBILE ANCHE: Cartelle IA — L'AGGIORNAMENTO MULTIPIATTAFORMA
 
-Interessato a Cartelle Gemini ma usi anche altri sistemi di IA come ChatGPT, Claude o un LLM locale? Cartelle IA è il passo naturale successivo: un'unica estensione per organizzare le conversazioni su tutti i tuoi strumenti AI, con lo stesso sistema di cartelle, la libreria di prompt e l'iniezione con un clic disponibili in Cartelle Gemini.
+Interessato a Cartelle IA per Gemini ma usi anche altri sistemi di IA come ChatGPT, Claude o un LLM locale? Cartelle IA è il passo naturale successivo: un'unica estensione per organizzare le conversazioni su tutti i tuoi strumenti AI, con lo stesso sistema di cartelle, la libreria di prompt e l'iniezione con un clic disponibili in Cartelle IA per Gemini.
 
 👉 Installa Cartelle IA: __AF_STORE_URL__

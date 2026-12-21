@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini-mappar: ordna chattar & prompts"
+    "message": "AI-mappar för Gemini: ordna chattar & prompts"
   },
   "extDesc": {
     "message": "Organisera dina Gemini-konversationer i mappar och hantera ett personligt promptbibliotek."
   },
   "appTitle": {
-    "message": "Gemini-mappar"
+    "message": "AI-mappar för Gemini"
   },
   "searchPlaceholder": {
     "message": "Sök en konversation..."
@@ -105,7 +105,7 @@
     "message": "A till Ö"
   },
   "ctxMenuSave": {
-    "message": "Spara i Gemini-mappar"
+    "message": "Spara i AI-mappar för Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Inga mappar – Öppna tillägget)"
@@ -144,7 +144,7 @@
     "message": "⚡ Snabbspar"
   },
   "toastSaved": {
-    "message": "Sparad i Gemini-mappar!"
+    "message": "Sparad i AI-mappar för Gemini!"
   },
   "btnOpenGroup": {
     "message": "Öppna i flikgrupp"
@@ -180,7 +180,7 @@
     "message": "Skapar en synkroniserad mapp i dina Chrome-favoriter för åtkomst till konversationer på telefonen."
   },
   "reviewTitle": {
-    "message": "Gillar du Gemini-mappar?"
+    "message": "Gillar du AI-mappar för Gemini?"
   },
   "reviewMessage": {
     "message": "Ditt stöd hjälper det här öppen källkod-projektet enormt!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Nyheter"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mappar för dina prompter"
+  "whatsNewRenameTitle": {
+    "message": "Nytt namn, samma tillägg"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Dina prompter ligger nu i mappar och undermappar, precis som dina konversationer. Du hittar dem i Allmänt, och de du hade fäst i Viktigt. Fäst en mapp för att hålla den överst."
+  "whatsNewRenameBody": {
+    "message": "Gemini-mappar heter nu AI-mappar för Gemini. Inget annat ändras: dina mappar, chattar, prompts och inställningar finns kvar och fortsätter att synkas. Du behöver inte göra något."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Välj en mapp när du sparar"
+  "whatsNewIconTitle": {
+    "message": "En ny ikon"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Ange en titel och välj sedan en befintlig mapp bland förslagen, eller lämna fältet tomt för att spara i Allmänt. Mappknappen bredvid lägg till-knappen skapar mappar och undermappar."
+  "whatsNewIconBody": {
+    "message": "Leta efter mappikonen i verktygsfältet. Om du hade fäst tillägget är det fortfarande fäst."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Dina mappar och titlar, överallt"
+  "whatsNewWhyTitle": {
+    "message": "Varför ändringen?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Mappar och prompttitlar synkroniseras nu alltid. Texten i dina prompter synkroniseras bara i de webbläsare där du slår på det, i sidfoten."
+  "whatsNewWhyBody": {
+    "message": "Gemini är ett varumärke som tillhör Google. För att följa Googles regler har detta oberoende tillägg, som inte är anknutet till Google, nu ett eget namn. Det fungerar med Gemini precis som förut."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klick: återanvänd den senaste fliken"

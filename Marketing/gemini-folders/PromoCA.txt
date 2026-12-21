@@ -1,7 +1,7 @@
 ﻿Fas servir Google Gemini cada dia – per a feina, programació, escriptura o recerca – però continues reescrivint els mateixos prompts mentre les teves millors converses desapareixen en un historial interminable?
-Carpetes Gemini (Gemini Folders) és l'extensió que necessites.
+Carpetes IA per a Gemini (AI Folders for Gemini) és l'extensió que necessites.
 
-Carpetes Gemini és el teu veritable cockpit de Gemini: organitza les converses en carpetes, crea una biblioteca de prompts reutilitzables i injecta'ls directament a Gemini amb un sol clic, sense copiar ni enganxar.
+Carpetes IA per a Gemini és el teu veritable cockpit de Gemini: organitza les converses en carpetes, crea una biblioteca de prompts reutilitzables i injecta'ls directament a Gemini amb un sol clic, sense copiar ni enganxar.
 
 🌟 MODE CONVERSES
 
@@ -35,7 +35,7 @@ Carpetes Gemini és el teu veritable cockpit de Gemini: organitza les converses 
 
 Mode converses:
 Obre una conversa a gemini.google.com.
-Desat ràpid: Ctrl+Maj+S (o Cmd+Maj+S al Mac), o clic dret > «Desa a Carpetes Gemini».
+Desat ràpid: Ctrl+Maj+S (o Cmd+Maj+S al Mac), o clic dret > «Desa a Carpetes IA per a Gemini».
 Mitjançant l'extensió: Fes clic a la icona, tria una carpeta i desa.
 Mòbil: Marca 📱 al peu de pàgina per sincronitzar les teves carpetes al telèfon.
 Reobertura: fes clic en una conversa per canviar a la pestanya que ja la mostra; Ctrl+clic (o Cmd+clic al Mac) reutilitza la teva darrera pestanya en lloc d’obrir-ne una de nova.
@@ -56,8 +56,10 @@ Construït sobre Manifest V3: el propi navegador garanteix que cap codi remot no
 Cada línia de codi és pública a GitHub. Qualsevol persona pot clonar el repositori, compilar-lo localment i comparar els fitxers resultants amb el que té instal·lat al navegador — sense necessitat de confiar en ningú.
 Explorar el codi o contribuir: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Carpetes IA per a Gemini és una extensió independent, no afiliada, avalada ni patrocinada per Google. Gemini és una marca comercial de Google LLC.
+
 🤖 TAMBÉ DISPONIBLE: Carpetes IA — L'ACTUALITZACIÓ MULTIPLATAFORMA
 
-Interessat en Carpetes Gemini però també fas servir altres sistemes d'IA com ChatGPT, Claude o un LLM local? Carpetes IA és el pas natural següent: una única extensió per organitzar converses a través de totes les teves eines d'IA, amb el mateix sistema de carpetes, la biblioteca de prompts i la injecció amb un clic disponibles a Carpetes Gemini.
+Interessat en Carpetes IA per a Gemini però també fas servir altres sistemes d'IA com ChatGPT, Claude o un LLM local? Carpetes IA és el pas natural següent: una única extensió per organitzar converses a través de totes les teves eines d'IA, amb el mateix sistema de carpetes, la biblioteca de prompts i la injecció amb un clic disponibles a Carpetes IA per a Gemini.
 
 👉 Instal·lar Carpetes IA: __AF_STORE_URL__

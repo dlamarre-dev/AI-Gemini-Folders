@@ -1,6 +1,7 @@
 # 🔒 Security Policy
 
-Two extensions live in this repository — **AI Folders** and **Gemini Folders** —
+Two extensions live in this repository — **AI Folders** and **AI Folders for Gemini**
+(called Gemini Folders before 5.0.0) —
 and they are versioned separately.
 
 ## Supported versions
@@ -16,7 +17,7 @@ independently and a release reaches them at its own pace.
 A snapshot, accurate on **12/12/2026** — the rule above is what holds, and the
 numbers move:
 
-| | AI Folders | Gemini Folders | |
+| | AI Folders | AI Folders for Gemini | |
 |---|---|---|---|
 | Latest release here | 1.10.2 | 4.9.1 (Firefox) / 4.9.0 | ✅ supported |
 | Chrome Web Store | 1.10.0 | 4.9.0 | ✅ supported |

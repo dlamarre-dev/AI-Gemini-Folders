@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Dossiers Gemini: organisez chats et prompts"
+    "message": "Dossiers IA pour Gemini: organisez conversations et prompts"
   },
   "extDesc": {
     "message": "Organisez vos conversations Gemini dans des dossiers et gérez une bibliothèque de prompts."
   },
   "appTitle": {
-    "message": "Dossiers Gemini"
+    "message": "Dossiers IA pour Gemini"
   },
   "searchPlaceholder": {
     "message": "Rechercher une conversation..."
@@ -105,7 +105,7 @@
     "message": "De A à Z"
   },
   "ctxMenuSave": {
-    "message": "Sauvegarder dans Dossiers Gemini"
+    "message": "Sauvegarder dans Dossiers IA pour Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Aucun dossier - Ouvrez l'extension)"
@@ -144,7 +144,7 @@
     "message": "⚡ Sauvegardes Rapides"
   },
   "toastSaved": {
-    "message": "Sauvegardé dans Dossiers Gemini !"
+    "message": "Sauvegardé dans Dossiers IA pour Gemini !"
   },
   "btnOpenGroup": {
     "message": "Ouvrir dans un groupe d'onglets"
@@ -180,7 +180,7 @@
     "message": "Crée un dossier synchronisé dans vos favoris Chrome pour accéder à vos conversations sur votre téléphone."
   },
   "reviewTitle": {
-    "message": "Aimez-vous Dossiers Gemini ?"
+    "message": "Aimez-vous Dossiers IA pour Gemini ?"
   },
   "reviewMessage": {
     "message": "Votre soutien aide énormément ce projet open source !"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Quoi de neuf"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Des dossiers pour vos prompts"
+  "whatsNewRenameTitle": {
+    "message": "Nouveau nom, même extension"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vos prompts sont maintenant rangés dans des dossiers et des sous-dossiers, comme vos conversations. Vous les trouverez dans Général, et ceux que vous aviez épinglés dans Important. Épinglez un dossier pour le garder en haut."
+  "whatsNewRenameBody": {
+    "message": "Dossiers Gemini s'appelle maintenant Dossiers IA pour Gemini. Rien d'autre ne change : vos dossiers, conversations, prompts et réglages sont toujours là et continuent de se synchroniser. Vous n'avez rien à faire."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Choisissez un dossier en enregistrant"
+  "whatsNewIconTitle": {
+    "message": "Une nouvelle icône"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Donnez un titre, puis choisissez un dossier existant parmi les suggestions, ou laissez le champ vide pour enregistrer dans Général. Le bouton Dossier, à côté du bouton d'ajout, crée des dossiers et des sous-dossiers."
+  "whatsNewIconBody": {
+    "message": "Cherchez l'icône de dossier dans votre barre d'outils. Si vous aviez épinglé l'extension, elle l'est toujours."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vos dossiers et vos titres, partout"
+  "whatsNewWhyTitle": {
+    "message": "Pourquoi ce changement ?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Les dossiers et les titres des prompts sont maintenant toujours synchronisés. Le texte de vos prompts n'est synchronisé que dans les navigateurs où vous l'activez, depuis le pied de page."
+  "whatsNewWhyBody": {
+    "message": "Gemini est une marque de Google. Pour respecter les règles de Google, cette extension indépendante, qui n'est pas affiliée à Google, porte maintenant son propre nom. Elle fonctionne avec Gemini exactement comme avant."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic : réutiliser le dernier onglet"

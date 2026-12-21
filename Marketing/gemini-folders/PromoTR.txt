@@ -1,7 +1,7 @@
 ﻿Google Gemini'yi her gün kullanıyor musunuz — iş, kod, yazım veya araştırma için — ama aynı istemleri sürekli yeniden mi yazıyorsunuz? En iyi konuşmalarınız bitmek bilmez bir geçmişin içinde mi kayboluyor?
-Gemini Klasörleri (Gemini Folders) tam aradığınız uzantı.
+YZ Klasörleri (Gemini için) (AI Folders for Gemini) tam aradığınız uzantı.
 
-Gemini Klasörler, gerçek Gemini kokpitiniz haline geliyor: konuşmalarınızı klasörlere düzenleyin, yeniden kullanılabilir istemlerden oluşan bir kütüphane oluşturun ve tek tıklamayla Gemini'ye doğrudan enjekte edin — kopyala-yapıştır yok.
+YZ Klasörleri (Gemini için), gerçek Gemini kokpitiniz haline geliyor: konuşmalarınızı klasörlere düzenleyin, yeniden kullanılabilir istemlerden oluşan bir kütüphane oluşturun ve tek tıklamayla Gemini'ye doğrudan enjekte edin — kopyala-yapıştır yok.
 
 🌟 KONUŞMA MODU
 
@@ -36,7 +36,7 @@ Gemini Klasörler, gerçek Gemini kokpitiniz haline geliyor: konuşmalarınızı
 Konuşma Modu:
 gemini.google.com'da bir konuşma açın.
 Paneli açın: Ctrl+Shift+1 (veya Mac'te Cmd+Shift+1).
-Hızlı kayıt: Ctrl+Shift+S (veya Mac'te Cmd+Shift+S) ya da sağ tık > "Gemini Klasörleri'ne Kaydet".
+Hızlı kayıt: Ctrl+Shift+S (veya Mac'te Cmd+Shift+S) ya da sağ tık > "YZ Klasörleri (Gemini için)'ne Kaydet".
 Uzantı üzerinden: Simgeye tıklayın, bir klasör seçin ve kaydedin.
 Mobil: Telefonunuzda klasörlerinizi senkronize etmek için alt bilgideki 📱 işaretini işaretleyin.
 Toplu işlemler için onay kutularını kullanın, klasörleri Sekme Grupları (📑) olarak açın, yeniden düzenlemek için sürükleyip bırakın!
@@ -58,8 +58,10 @@ Manifest V3 üzerine inşa edilmiştir: tarayıcının kendisi, uzak kodun hiçb
 Her kod satırı GitHub'da herkese açıktır. Herkes depoyu klonlayabilir, yerel olarak derleyebilir ve elde edilen dosyaları tarayıcısında yüklü olanlarla karşılaştırabilir — güvene gerek yok.
 Koda göz atın veya katkıda bulunun: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+YZ Klasörleri (Gemini için), Google ile bağlantısı olmayan, Google tarafından onaylanmamış veya desteklenmemiş bağımsız bir uzantıdır. Gemini, Google LLC'nin ticari markasıdır.
+
 🤖 AYRICA MEVCUT: YZ Klasörleri — ÇOKLU PLATFORM YÜKSELTMESİ
 
-Gemini Klasörleri ilginizi çekiyor ama ChatGPT, Claude veya yerel bir LLM gibi başka yapay zekâ sistemleri de kullanıyor musunuz? YZ Klasörleri doğal bir sonraki adımdır: tüm AI araçlarınızdaki konuşmaları düzenlemek için tek bir uzantı; Gemini Klasörleri'nde bulunan aynı klasör sistemi, prompt kütüphanesi ve tek tıkla enjeksiyonuyla.
+YZ Klasörleri (Gemini için) ilginizi çekiyor ama ChatGPT, Claude veya yerel bir LLM gibi başka yapay zekâ sistemleri de kullanıyor musunuz? YZ Klasörleri doğal bir sonraki adımdır: tüm AI araçlarınızdaki konuşmaları düzenlemek için tek bir uzantı; YZ Klasörleri (Gemini için)'nde bulunan aynı klasör sistemi, prompt kütüphanesi ve tek tıkla enjeksiyonuyla.
 
 👉 YZ Klasörleri'ni yükle: __AF_STORE_URL__

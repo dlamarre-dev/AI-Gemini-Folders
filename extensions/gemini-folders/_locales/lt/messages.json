@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini Aplankai: pokalbiai ir promptai"
+    "message": "AI aplankai, skirti Gemini: tvarkykite pokalbius ir promptus"
   },
   "extDesc": {
     "message": "Tvarkyk savo Gemini pokalbius aplankuose ir valdyk asmeninę užklausų biblioteką."
   },
   "appTitle": {
-    "message": "Gemini Aplankai"
+    "message": "AI aplankai, skirti Gemini"
   },
   "searchPlaceholder": {
     "message": "Ieškoti pokalbio..."
@@ -105,7 +105,7 @@
     "message": "A iki Ž"
   },
   "ctxMenuSave": {
-    "message": "Išsaugoti Gemini Aplankuose"
+    "message": "Išsaugoti AI aplankuose, skirtuose Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Nėra aplankų – Atidaryti plėtinį)"
@@ -144,7 +144,7 @@
     "message": "⚡ Greitas išsaugojimas"
   },
   "toastSaved": {
-    "message": "Išsaugota Gemini Aplankuose!"
+    "message": "Išsaugota AI aplankuose, skirtuose Gemini!"
   },
   "btnOpenGroup": {
     "message": "Atidaryti skirtukų grupėje"
@@ -180,7 +180,7 @@
     "message": "Sukuria sinchronizuotą aplanką Chrome parankiniuose, kad galėtum pasiekti pokalbius iš telefono."
   },
   "reviewTitle": {
-    "message": "Ar tau patinka Gemini Aplankai?"
+    "message": "Ar tau patinka AI aplankai, skirti Gemini?"
   },
   "reviewMessage": {
     "message": "Tavo palaikymas labai padeda šiam atvirojo kodo projektui!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Kas nauja"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Aplankai jūsų promptams"
+  "whatsNewRenameTitle": {
+    "message": "Naujas pavadinimas, tas pats plėtinys"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Jūsų promptai dabar laikomi aplankuose ir poaplankiuose, kaip ir pokalbiai. Juos rasite aplanke Bendra, o prisegtuosius – aplanke Svarbūs. Prisekite aplanką, kad jis liktų viršuje."
+  "whatsNewRenameBody": {
+    "message": "Gemini Aplankai dabar vadinasi AI aplankai, skirti Gemini. Daugiau niekas nesikeičia: jūsų aplankai, pokalbiai, promptai ir nustatymai išlieka ir toliau sinchronizuojami. Nieko daryti nereikia."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pasirinkite aplanką išsaugodami"
+  "whatsNewIconTitle": {
+    "message": "Nauja piktograma"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Įveskite pavadinimą, tada pasiūlymuose pasirinkite esamą aplanką arba palikite lauką tuščią, kad išsaugotumėte aplanke Bendra. Aplanko mygtukas šalia pridėjimo mygtuko kuria aplankus ir poaplankius."
+  "whatsNewIconBody": {
+    "message": "Ieškokite aplanko piktogramos įrankių juostoje. Jei plėtinį buvote prisegę, jis vis dar prisegtas."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Jūsų aplankai ir pavadinimai visur"
+  "whatsNewWhyTitle": {
+    "message": "Kodėl šis pakeitimas?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Aplankai ir promptų pavadinimai dabar sinchronizuojami visada. Promptų tekstas sinchronizuojamas tik tose naršyklėse, kuriose tai įjungiate poraštėje."
+  "whatsNewWhyBody": {
+    "message": "„Gemini“ yra „Google“ prekių ženklas. Kad būtų laikomasi „Google“ taisyklių, šis nepriklausomas, su „Google“ nesusijęs plėtinys dabar turi savo pavadinimą. Su „Gemini“ jis veikia lygiai taip pat kaip anksčiau."
   },
   "chatLinkReuseHint": {
     "message": "{k} + spustelėjimas: naudoti paskutinį skirtuką"

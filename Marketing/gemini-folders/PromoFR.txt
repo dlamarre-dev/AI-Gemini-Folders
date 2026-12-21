@@ -1,7 +1,7 @@
 ﻿Vous utilisez Google Gemini au quotidien, pour le travail, le code, la rédaction ou la recherche, mais vous retapez toujours les mêmes prompts, et vos meilleures conversations disparaissent dans un historique sans fin ?
-Dossiers Gemini (Gemini Folders) est l'extension qu'il vous faut.
+Dossiers IA pour Gemini (AI Folders for Gemini) est l'extension qu'il vous faut.
 
-Dossiers Gemini devient votre véritable cockpit Gemini : organisez vos conversations en dossiers, construisez une bibliothèque de prompts réutilisables, et injectez-les en un clic directement dans Gemini, sans copier-coller.
+Dossiers IA pour Gemini devient votre véritable cockpit Gemini : organisez vos conversations en dossiers, construisez une bibliothèque de prompts réutilisables, et injectez-les en un clic directement dans Gemini, sans copier-coller.
 
 🌟 MODE CONVERSATIONS
 
@@ -36,7 +36,7 @@ Dossiers Gemini devient votre véritable cockpit Gemini : organisez vos conversa
 Mode Conversations :
 Ouvrez une conversation sur gemini.google.com.
 Ouvrir le panneau : Ctrl+Shift+1 (ou Cmd+Shift+1 sur Mac).
-Sauvegarde express : Ctrl+Shift+S (ou Cmd+Shift+S sur Mac), ou clic droit > "Sauvegarder dans Dossiers Gemini".
+Sauvegarde express : Ctrl+Shift+S (ou Cmd+Shift+S sur Mac), ou clic droit > "Sauvegarder dans Dossiers IA pour Gemini".
 Via l'extension : Cliquez sur l'icône, choisissez un dossier et sauvegardez.
 Mobile : Cochez 📱 dans le pied de page pour synchroniser vos dossiers sur votre téléphone.
 Cochez les cases pour des actions groupées, ouvrez des dossiers en onglets (📑), glissez-déposez pour réorganiser !
@@ -58,8 +58,10 @@ Conçue sur Manifest V3 : le navigateur lui-même garantit qu'aucun code distant
 Chaque ligne de code est publique sur GitHub. N'importe qui peut cloner le dépôt, le compiler localement et comparer les fichiers obtenus avec ce qui est installé dans son navigateur — sans avoir à faire confiance à qui que ce soit.
 Parcourir le code ou contribuer : https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Dossiers IA pour Gemini est une extension indépendante, qui n'est ni affiliée à Google, ni approuvée ou commanditée par Google. Gemini est une marque de commerce de Google LLC.
+
 🤖 ÉGALEMENT DISPONIBLE : Dossiers IA — L'ÉVOLUTION MULTI-PLATEFORME
 
-Intéressé par Dossiers Gemini mais vous utilisez aussi d'autres systèmes d'IA comme ChatGPT, Claude ou un LLM local ? Dossiers IA est l'étape suivante naturelle : une seule extension pour organiser vos conversations sur tous vos outils IA, avec le même système de dossiers, la bibliothèque de prompts et l'injection en un clic disponibles dans Dossiers Gemini.
+Intéressé par Dossiers IA pour Gemini mais vous utilisez aussi d'autres systèmes d'IA comme ChatGPT, Claude ou un LLM local ? Dossiers IA est l'étape suivante naturelle : une seule extension pour organiser vos conversations sur tous vos outils IA, avec le même système de dossiers, la bibliothèque de prompts et l'injection en un clic disponibles dans Dossiers IA pour Gemini.
 
 👉 Installer Dossiers IA: __AF_STORE_URL__

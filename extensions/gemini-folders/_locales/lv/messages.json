@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini Mapes: organizē sarunas un uzvednes"
+    "message": "AI mapes Gemini vajadzībām: organizē sarunas un uzvednes"
   },
   "extDesc": {
     "message": "Organizē savas Gemini sarunas mapēs un pārvaldi personīgu uzvedņu bibliotēku."
   },
   "appTitle": {
-    "message": "Gemini Mapes"
+    "message": "AI mapes Gemini vajadzībām"
   },
   "searchPlaceholder": {
     "message": "Meklēt sarunu..."
@@ -105,7 +105,7 @@
     "message": "A līdz Z"
   },
   "ctxMenuSave": {
-    "message": "Saglabāt Gemini Mapēs"
+    "message": "Saglabāt AI mapēs Gemini vajadzībām"
   },
   "ctxMenuNoFolder": {
     "message": "(Nav mapju – Atvērt paplašinājumu)"
@@ -144,7 +144,7 @@
     "message": "⚡ Ātrā saglabāšana"
   },
   "toastSaved": {
-    "message": "Saglabāts Gemini Mapēs!"
+    "message": "Saglabāts AI mapēs Gemini vajadzībām!"
   },
   "btnOpenGroup": {
     "message": "Atvērt cilņu grupā"
@@ -180,7 +180,7 @@
     "message": "Izveido sinhronizētu mapi Chrome izlasē, lai piekļūtu sarunām no tālruņa."
   },
   "reviewTitle": {
-    "message": "Vai tev patīk Gemini Mapes?"
+    "message": "Vai tev patīk AI mapes Gemini vajadzībām?"
   },
   "reviewMessage": {
     "message": "Tavs atbalsts ārkārtīgi palīdz šim atvērtā koda projektam!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Kas jauns"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mapes jūsu uzvednēm"
+  "whatsNewRenameTitle": {
+    "message": "Jauns nosaukums, tas pats paplašinājums"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Jūsu uzvednes tagad atrodas mapēs un apakšmapēs, tāpat kā sarunas. Tās atradīsiet mapē Vispārīgi, bet piespraustās — mapē Svarīgi. Piespraudiet mapi, lai tā paliktu augšā."
+  "whatsNewRenameBody": {
+    "message": "Gemini Mapes tagad saucas AI mapes Gemini vajadzībām. Nekas cits nemainās: jūsu mapes, sarunas, uzvednes un iestatījumi joprojām ir šeit un turpina sinhronizēties. Jums nekas nav jādara."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Izvēlieties mapi saglabājot"
+  "whatsNewIconTitle": {
+    "message": "Jauna ikona"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Ierakstiet nosaukumu, tad ieteikumos izvēlieties esošu mapi vai atstājiet lauku tukšu, lai saglabātu mapē Vispārīgi. Mapes poga blakus pievienošanas pogai izveido mapes un apakšmapes."
+  "whatsNewIconBody": {
+    "message": "Meklējiet mapes ikonu rīkjoslā. Ja paplašinājumu bijāt piesprauduši, tas joprojām ir piesprausts."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Jūsu mapes un nosaukumi visur"
+  "whatsNewWhyTitle": {
+    "message": "Kāpēc šī maiņa?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Mapes un uzvedņu nosaukumi tagad tiek sinhronizēti vienmēr. Uzvedņu teksts tiek sinhronizēts tikai tajos pārlūkos, kuros to ieslēdzat kājenē."
+  "whatsNewWhyBody": {
+    "message": "Gemini ir Google preču zīme. Lai ievērotu Google noteikumus, šim neatkarīgajam paplašinājumam, kas nav saistīts ar Google, tagad ir savs nosaukums. Ar Gemini tas darbojas tieši tāpat kā iepriekš."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klikšķis: izmantot pēdējo cilni"

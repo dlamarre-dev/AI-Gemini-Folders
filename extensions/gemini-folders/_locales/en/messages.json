@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini Folders: organize conversations & prompts"
+    "message": "AI Folders for Gemini: organize conversations & prompts"
   },
   "extDesc": {
     "message": "Organize your Gemini conversations into folders and manage a personal prompt library."
   },
   "appTitle": {
-    "message": "Gemini Folders"
+    "message": "AI Folders for Gemini"
   },
   "searchPlaceholder": {
     "message": "Search a conversation..."
@@ -105,7 +105,7 @@
     "message": "A to Z"
   },
   "ctxMenuSave": {
-    "message": "Save to Gemini Folders"
+    "message": "Save to AI Folders for Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(No folders - Open extension)"
@@ -144,7 +144,7 @@
     "message": "⚡ Quick Saves"
   },
   "toastSaved": {
-    "message": "Saved to Gemini Folders!"
+    "message": "Saved to AI Folders for Gemini!"
   },
   "btnOpenGroup": {
     "message": "Open in Tab Group"
@@ -180,7 +180,7 @@
     "message": "Creates a synced folder in your Chrome favorites to access your conversations on your phone."
   },
   "reviewTitle": {
-    "message": "Are you enjoying Gemini Folders?"
+    "message": "Are you enjoying AI Folders for Gemini?"
   },
   "reviewMessage": {
     "message": "Your support helps this open-source project immensely!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "What's new"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Folders for your prompts"
+  "whatsNewRenameTitle": {
+    "message": "New name, same extension"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Your prompts now live in folders and sub-folders, just like your conversations. You will find them in General, and the ones you had pinned in Important. Pin a folder to keep it on top."
+  "whatsNewRenameBody": {
+    "message": "Gemini Folders is now called AI Folders for Gemini. Nothing else changes: your folders, conversations, prompts and settings are all still here and keep syncing. There is nothing to do."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Choose a folder as you save"
+  "whatsNewIconTitle": {
+    "message": "A new icon"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Give a title, then pick an existing folder from the suggestions, or leave the field empty to save to General. The folder button next to the add button creates folders and sub-folders."
+  "whatsNewIconBody": {
+    "message": "Look for the folder icon in your toolbar. If you had pinned the extension, it is still pinned."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Your folders and titles, everywhere"
+  "whatsNewWhyTitle": {
+    "message": "Why the change?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Folders and prompt titles now always sync. The text of your prompts syncs only on the browsers where you turn it on, from the footer."
+  "whatsNewWhyBody": {
+    "message": "Gemini is a trademark of Google. To respect Google's rules, this independent extension, which is not affiliated with Google, now has a name of its own. It still works with Gemini exactly as before."
   },
   "chatLinkReuseHint": {
     "message": "{k}-click: reuse the last tab"

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Carpetes Gemini: organitza xats i prompts"
+    "message": "Carpetes IA per a Gemini: organitza xats i prompts"
   },
   "extDesc": {
     "message": "Organitza les teves converses de Gemini en carpetes i gestiona una biblioteca de prompts."
   },
   "appTitle": {
-    "message": "Carpetes Gemini"
+    "message": "Carpetes IA per a Gemini"
   },
   "searchPlaceholder": {
     "message": "Cerca una conversa..."
@@ -105,7 +105,7 @@
     "message": "A fins a Z"
   },
   "ctxMenuSave": {
-    "message": "Desa a Carpetes Gemini"
+    "message": "Desa a Carpetes IA per a Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Cap carpeta – Obre l'extensió)"
@@ -144,7 +144,7 @@
     "message": "⚡ Desat ràpid"
   },
   "toastSaved": {
-    "message": "Desat a Carpetes Gemini!"
+    "message": "Desat a Carpetes IA per a Gemini!"
   },
   "btnOpenGroup": {
     "message": "Obre en grup de pestanyes"
@@ -180,7 +180,7 @@
     "message": "Crea una carpeta sincronitzada als preferits de Chrome per accedir a les converses al telèfon."
   },
   "reviewTitle": {
-    "message": "T'agrada Gemini Carpetes?"
+    "message": "T'agrada Carpetes IA per a Gemini?"
   },
   "reviewMessage": {
     "message": "El teu suport ajuda enormement aquest projecte de codi obert!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Novetats"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Carpetes per als vostres prompts"
+  "whatsNewRenameTitle": {
+    "message": "Nom nou, la mateixa extensió"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Ara els vostres prompts són en carpetes i subcarpetes, igual que les converses. Els trobareu a General, i els que teníeu fixats, a Importants. Fixeu una carpeta per mantenir-la a dalt de tot."
+  "whatsNewRenameBody": {
+    "message": "Carpetes Gemini ara es diu Carpetes IA per a Gemini. No canvia res més: les teves carpetes, converses, prompts i configuració continuen aquí i es continuen sincronitzant. No cal que facis res."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Trieu una carpeta en desar"
+  "whatsNewIconTitle": {
+    "message": "Una icona nova"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Escriviu un títol i trieu una carpeta existent dels suggeriments, o deixeu el camp buit per desar a General. El botó de carpeta, al costat del botó d'afegir, crea carpetes i subcarpetes."
+  "whatsNewIconBody": {
+    "message": "Busca la icona de carpeta a la barra d'eines. Si havies fixat l'extensió, continua fixada."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Les vostres carpetes i títols, a tot arreu"
+  "whatsNewWhyTitle": {
+    "message": "Per què el canvi?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Les carpetes i els títols dels prompts ara se sincronitzen sempre. El text dels prompts només se sincronitza als navegadors on ho activeu, des del peu."
+  "whatsNewWhyBody": {
+    "message": "Gemini és una marca de Google. Per respectar les normes de Google, aquesta extensió independent, que no està afiliada a Google, ara té nom propi. Continua funcionant amb Gemini exactament com abans."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilitza la darrera pestanya"

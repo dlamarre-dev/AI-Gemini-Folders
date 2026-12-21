@@ -1,7 +1,7 @@
 ﻿Koristiš li Google Gemini svaki dan – za posao, kodiranje, pisanje ili istraživanje – ali neprestano iznova kucaš iste promptove, dok ti se najbolji razgovori gube u beskonačnoj istoriji?
-Gemini Folderi (Gemini Folders) je proširenje koje ti treba.
+VI fascikle za Gemini (AI Folders for Gemini) je proširenje koje ti treba.
 
-Gemini Folderi postaju tvoj pravi Gemini cockpit: organizuj razgovore u foldere, izgradite biblioteku promptova za višekratnu upotrebu i ubacuj ih direktno u Gemini jednim klikom – bez kopiranja i lepljenja.
+VI fascikle za Gemini postaju tvoj pravi Gemini cockpit: organizuj razgovore u foldere, izgradite biblioteku promptova za višekratnu upotrebu i ubacuj ih direktno u Gemini jednim klikom – bez kopiranja i lepljenja.
 
 🌟 MOD RAZGOVORA
 
@@ -36,7 +36,7 @@ Gemini Folderi postaju tvoj pravi Gemini cockpit: organizuj razgovore u foldere,
 Mod razgovora:
 Otvori razgovor na gemini.google.com.
 Otvori panel: Ctrl+Shift+1 (ili Cmd+Shift+1 na Mac-u).
-Brzo čuvanje: Ctrl+Shift+S (ili Cmd+Shift+S na Macu), ili desni klik > «Sačuvaj u Gemini Foldere».
+Brzo čuvanje: Ctrl+Shift+S (ili Cmd+Shift+S na Macu), ili desni klik > «Sačuvaj u VI fascikle za Gemini».
 Putem proširenja: Klikni ikonu, odaberi folder i sačuvaj.
 Mobilno: Označi 📱 u podnožju da sinhronizuješ foldere s telefonom.
 Ponovno otvaranje: kliknite razgovor da biste prešli na karticu koja ga već prikazuje; Ctrl+klik (ili Cmd+klik na Macu) ponovo koristi poslednju karticu umesto otvaranja nove.
@@ -57,8 +57,10 @@ Izgrađeno na Manifest V3: sam pregledač osigurava da nikakav udaljeni kod nika
 Svaki red koda je javan na GitHub-u. Svako može klonirati repozitorijum, izgraditi ga lokalno i uporediti dobijene datoteke s onim što je instalirano u njihovom pregledaču — bez potrebe za poverenjem.
 Pregledaj kod ili doprinesi: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+VI fascikle za Gemini je nezavisno proširenje koje nije povezano sa Google-om niti ga Google odobrava ili sponzoriše. Gemini je žig kompanije Google LLC.
+
 🤖 TAKOĐE DOSTUPNO: VI fascikle — NADOGRADNJA ZA VIŠE PLATFORMI
 
-Zainteresovani za Gemini Folderi, ali koristite i druge AI sisteme poput ChatGPT-a, Claudea ili lokalnog LLM-a? VI fascikle su prirodni sledeći korak: jedno proširenje za organizovanje razgovora na svim vašim AI alatima, sa istim sistemom fascikli, bibliotekom upita i ubacivanjem jednim klikom dostupnim u Gemini Folderi.
+Zainteresovani za VI fascikle za Gemini, ali koristite i druge AI sisteme poput ChatGPT-a, Claudea ili lokalnog LLM-a? VI fascikle su prirodni sledeći korak: jedno proširenje za organizovanje razgovora na svim vašim AI alatima, sa istim sistemom fascikli, bibliotekom upita i ubacivanjem jednim klikom dostupnim u VI fascikle za Gemini.
 
 👉 Instaliraj VI fascikle: __AF_STORE_URL__

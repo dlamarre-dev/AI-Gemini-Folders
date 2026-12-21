@@ -1,7 +1,7 @@
 ﻿Do you use Google Gemini every day — for work, code, writing, or research — but keep retyping the same prompts, while your best conversations vanish into an endless history?
-Gemini Folders is the extension you need.
+AI Folders for Gemini is the extension you need.
 
-Gemini Folders becomes your true Gemini cockpit: organize your conversations into folders, build a library of reusable prompts, and inject them directly into Gemini with a single click — no copy-pasting required.
+AI Folders for Gemini becomes your true Gemini cockpit: organize your conversations into folders, build a library of reusable prompts, and inject them directly into Gemini with a single click — no copy-pasting required.
 
 🌟 CONVERSATION MODE
 
@@ -36,7 +36,7 @@ Gemini Folders becomes your true Gemini cockpit: organize your conversations int
 Conversation Mode:
 Open a conversation on gemini.google.com.
 Open the panel: Ctrl+Shift+1 (or Cmd+Shift+1 on Mac).
-Quick save: Ctrl+Shift+S (or Cmd+Shift+S on Mac), or right-click > "Save to Gemini Folders".
+Quick save: Ctrl+Shift+S (or Cmd+Shift+S on Mac), or right-click > "Save to AI Folders for Gemini".
 Via the extension: Click the icon, choose a folder, and save.
 Mobile: Check 📱 in the footer to sync your folders to your phone.
 Use checkboxes for bulk actions, open folders as Tab Groups (📑), drag and drop to reorganize!
@@ -58,8 +58,10 @@ Built on Manifest V3: the browser itself enforces that no remote code can ever b
 Every line of code is public on GitHub. Anyone can clone the repository, build it locally, and compare the resulting files against what is installed in their browser — no trust required.
 Browse the code or contribute: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI Folders for Gemini is an independent extension, not affiliated with, endorsed or sponsored by Google. Gemini is a trademark of Google LLC.
+
 🤖 ALSO AVAILABLE: AI Folders — THE MULTI-PLATFORM UPGRADE
 
-Interested in Gemini Folders but also use other AI systems such as ChatGPT, Claude or a local LLM? AI Folders is the natural next step: one extension to organize conversations across all your AI tools, with the same folder system, prompt library, and one-click injection available in Gemini Folders.
+Interested in AI Folders for Gemini but also use other AI systems such as ChatGPT, Claude or a local LLM? AI Folders is the natural next step: one extension to organize conversations across all your AI tools, with the same folder system, prompt library, and one-click injection available in AI Folders for Gemini.
 
 👉 Install AI Folders: __AF_STORE_URL__

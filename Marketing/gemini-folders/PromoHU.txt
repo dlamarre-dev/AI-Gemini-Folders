@@ -1,7 +1,7 @@
 ﻿Naponta használja a Google Geminit — munkához, kódoláshoz, íráshoz vagy kutatáshoz —, mégis újra és újra ugyanazokat a promptokat gépeli, miközben legjobb beszélgetései eltűnnek a végtelen előzményekben?
-Gemini-mappák (Gemini Folders) a bővítmény, amelyre szüksége van.
+MI mappák Geminihez (AI Folders for Gemini) a bővítmény, amelyre szüksége van.
 
-A Gemini-mappák valódi Gemini-kokpitjévé válik: rendszerezze a beszélgetéseket mappákba, építsen fel újrafelhasználható promptokból álló könyvtárat, és egyetlen kattintással illessze be őket közvetlenül a Geminibe — másolás-beillesztés nélkül.
+A MI mappák Geminihez valódi Gemini-kokpitjévé válik: rendszerezze a beszélgetéseket mappákba, építsen fel újrafelhasználható promptokból álló könyvtárat, és egyetlen kattintással illessze be őket közvetlenül a Geminibe — másolás-beillesztés nélkül.
 
 🌟 BESZÉLGETÉS-ÜZEMMÓD
 
@@ -36,7 +36,7 @@ A Gemini-mappák valódi Gemini-kokpitjévé válik: rendszerezze a beszélgeté
 Beszélgetés-üzemmód:
 Nyisson meg egy beszélgetést a gemini.google.com oldalon.
 A panel megnyitása: Ctrl+Shift+1 (vagy Cmd+Shift+1 Macen).
-Gyorsmentés: Ctrl+Shift+S (vagy Mac-en Cmd+Shift+S), vagy jobb kattintás > „Mentés a Gemini-mappákba".
+Gyorsmentés: Ctrl+Shift+S (vagy Mac-en Cmd+Shift+S), vagy jobb kattintás > „Mentés a MI mappák Geminihezba".
 A bővítményen keresztül: Kattintson az ikonra, válasszon mappát, és mentse el.
 Mobil: Jelölje be a 📱 ikont a láblécben a mappák telefonra szinkronizálásához.
 Használja a jelölőnégyzeteket tömeges műveletekhez, nyissa meg a mappákat lapcsoportként (📑), húzza-ejtse az átrendezéshez!
@@ -58,8 +58,10 @@ Manifest V3-ra épül: maga a böngésző kényszeríti ki, hogy soha nem tölth
 Minden egyes kódsor nyilvános a GitHubon. Bárki klónozhatja a tárolót, helyben felépítheti, és összehasonlíthatja az eredményül kapott fájlokat a böngészőjébe telepített fájlokkal — nem szükséges bizalom.
 Böngésszen a kódban vagy járuljon hozzá: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+A(z) MI mappák Geminihez független bővítmény, nem áll kapcsolatban a Google-lel, és a Google nem hagyta jóvá és nem szponzorálja. A Gemini a Google LLC védjegye.
+
 🤖 SZINTÉN ELÉRHETŐ: MI mappák — A TÖBBPLATFORMOS FRISSÍTÉS
 
-Érdekli a Gemini-mappák, de más AI-rendszereket is használ, például a ChatGPT-t, a Claude-ot vagy egy helyi LLM-et? A MI mappák a természetes következő lépés: egyetlen bővítmény az összes AI-eszközön folytatott beszélgetések rendszerezéséhez, a Gemini-mappák alkalmazásban is elérhető mappás rendszerrel, prompt-könyvtárral és egyetlen kattintásos beillesztéssel.
+Érdekli a MI mappák Geminihez, de más AI-rendszereket is használ, például a ChatGPT-t, a Claude-ot vagy egy helyi LLM-et? A MI mappák a természetes következő lépés: egyetlen bővítmény az összes AI-eszközön folytatott beszélgetések rendszerezéséhez, a MI mappák Geminihez alkalmazásban is elérhető mappás rendszerrel, prompt-könyvtárral és egyetlen kattintásos beillesztéssel.
 
 👉 Telepítse a MI mappák alkalmazást: __AF_STORE_URL__

@@ -1,7 +1,7 @@
 // Stats dashboard — reads ../data/cws.json and renders KPI cards + charts.
 
 const ITEM_NAMES = {
-  'jffchdehoapigpmifkmleglfimjiilik': 'Gemini Folders',
+  'jffchdehoapigpmifkmleglfimjiilik': 'AI Folders for Gemini',
   'kjmgfajofolnfeaahchpmkpecfimcppf': 'AI Folders',
 };
 

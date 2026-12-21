@@ -1,7 +1,7 @@
 ﻿Uporabljaš Google Gemini vsak dan – za delo, programiranje, pisanje ali raziskovanje – a znova in znova pišeš iste pozive, medtem ko se tvoji najboljši pogovori izgubijo v neskončni zgodovini?
-Mape Gemini (Gemini Folders) je razširitev, ki jo potrebuješ.
+Mape AI za Gemini (AI Folders for Gemini) je razširitev, ki jo potrebuješ.
 
-Mape Gemini postanejo tvoj pravi Gemini cockpit: organiziraj pogovore v mape, ustvari knjižnico pozivov za večkratno uporabo in jih vstavi neposredno v Gemini z enim klikom – brez kopiranja in lepljenja.
+Mape AI za Gemini postanejo tvoj pravi Gemini cockpit: organiziraj pogovore v mape, ustvari knjižnico pozivov za večkratno uporabo in jih vstavi neposredno v Gemini z enim klikom – brez kopiranja in lepljenja.
 
 🌟 NAČIN POGOVOROV
 
@@ -36,7 +36,7 @@ Mape Gemini postanejo tvoj pravi Gemini cockpit: organiziraj pogovore v mape, us
 Način pogovorov:
 Odpri pogovor na gemini.google.com.
 Odprite ploščo: Ctrl+Shift+1 (ali Cmd+Shift+1 na Macu).
-Hitro shranjevanje: Ctrl+Shift+S (ali Cmd+Shift+S na Macu), ali desni klik > «Shrani v Mape Gemini».
+Hitro shranjevanje: Ctrl+Shift+S (ali Cmd+Shift+S na Macu), ali desni klik > «Shrani v Mape AI za Gemini».
 Prek razširitve: Klikni ikono, izberi mapo in shrani.
 Mobilno: Označi 📱 v nogi za sinhronizacijo map s telefonom.
 Ponovno odpiranje: kliknite pogovor, da preklopite na zavihek, ki ga že prikazuje; Ctrl+klik (ali Cmd+klik na Macu) znova uporabi zadnji zavihek, namesto da odpre nov.
@@ -57,8 +57,10 @@ Zgrajeno na Manifest V3: brskalnik sam zagotavlja, da se nikoli ne more naložit
 Vsaka vrstica kode je javna na GitHub-u. Vsakdo lahko klonira repozitorij, ga lokalno zgradi in primerja dobljene datoteke s tistim, kar je nameščeno v njihovem brskalniku — brez potrebe po zaupanju.
 Preglej kodo ali prispevaj: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Mape AI za Gemini je neodvisna razširitev, ki ni povezana z Googlom in je Google ne odobrava ali sponzorira. Gemini je blagovna znamka družbe Google LLC.
+
 🤖 NA VOLJO TUDI: Mape AI — NADGRADNJA ZA VEČ PLATFORM
 
-Vas zanimajo Mape Gemini, a uporabljate tudi druge sisteme AI, kot so ChatGPT, Claude ali lokalni LLM? Mape AI so naravni naslednji korak: ena razširitev za organizacijo pogovorov v vseh vaših AI orodjih, z enakim sistemom map, knjižnico pozivov in vstavljanjem z enim klikom, ki so na voljo v Mape Gemini.
+Vas zanimajo Mape AI za Gemini, a uporabljate tudi druge sisteme AI, kot so ChatGPT, Claude ali lokalni LLM? Mape AI so naravni naslednji korak: ena razširitev za organizacijo pogovorov v vseh vaših AI orodjih, z enakim sistemom map, knjižnico pozivov in vstavljanjem z enim klikom, ki so na voljo v Mape AI za Gemini.
 
 👉 Namesti Mape AI: __AF_STORE_URL__

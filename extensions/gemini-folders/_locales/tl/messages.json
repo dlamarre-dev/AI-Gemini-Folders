@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Mga Folder ng Gemini: usapan at prompts"
+    "message": "Mga AI Folder para sa Gemini: ayusin ang usapan at prompts"
   },
   "extDesc": {
     "message": "Ayusin ang iyong mga pag-uusap sa Gemini sa mga folder at pamahalaan ang personal na prompt library."
   },
   "appTitle": {
-    "message": "Mga Folder ng Gemini"
+    "message": "Mga AI Folder para sa Gemini"
   },
   "searchPlaceholder": {
     "message": "Maghanap ng pag-uusap..."
@@ -105,7 +105,7 @@
     "message": "A hanggang Z"
   },
   "ctxMenuSave": {
-    "message": "I-save sa Mga Folder ng Gemini"
+    "message": "I-save sa Mga AI Folder para sa Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Walang folder - Buksan ang extension)"
@@ -144,7 +144,7 @@
     "message": "⚡ Mabilis na Pag-save"
   },
   "toastSaved": {
-    "message": "Nai-save sa Mga Folder ng Gemini!"
+    "message": "Nai-save sa Mga AI Folder para sa Gemini!"
   },
   "btnOpenGroup": {
     "message": "Buksan sa Tab Group"
@@ -180,7 +180,7 @@
     "message": "Gumagawa ng naka-sync na folder sa iyong mga paborito sa Chrome para ma-access ang iyong mga pag-uusap sa iyong telepono."
   },
   "reviewTitle": {
-    "message": "Nag-eenjoy ka ba sa Mga Folder ng Gemini?"
+    "message": "Nag-eenjoy ka ba sa Mga AI Folder para sa Gemini?"
   },
   "reviewMessage": {
     "message": "Ang iyong suporta ay nakakatulong nang malaki sa open-source na proyektong ito!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Ano ang bago"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mga folder para sa iyong mga prompt"
+  "whatsNewRenameTitle": {
+    "message": "Bagong pangalan, parehong extension"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Nasa mga folder at subfolder na ngayon ang iyong mga prompt, gaya ng iyong mga pag-uusap. Makikita mo sila sa Pangkalahatan, at ang mga naka-pin mo dati sa Mahalaga. I-pin ang isang folder para manatili ito sa itaas."
+  "whatsNewRenameBody": {
+    "message": "Ang Mga Folder ng Gemini ay tinatawag na ngayong Mga AI Folder para sa Gemini. Wala nang ibang nagbabago: nandito pa rin ang iyong mga folder, usapan, prompt at setting at patuloy na nagsi-sync. Wala kang kailangang gawin."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pumili ng folder habang nagse-save"
+  "whatsNewIconTitle": {
+    "message": "Bagong icon"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Maglagay ng pamagat, saka pumili ng kasalukuyang folder mula sa mga mungkahi, o iwanang blangko ang field para mag-save sa Pangkalahatan. Ang button ng folder sa tabi ng add button ay gumagawa ng mga folder at subfolder."
+  "whatsNewIconBody": {
+    "message": "Hanapin ang icon ng folder sa iyong toolbar. Kung naka-pin ang extension, naka-pin pa rin ito."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Ang iyong mga folder at pamagat, kahit saan"
+  "whatsNewWhyTitle": {
+    "message": "Bakit nagbago?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Laging naka-sync na ngayon ang mga folder at pamagat ng prompt. Ang teksto ng iyong mga prompt ay nagsi-sync lang sa mga browser kung saan mo ito in-on, mula sa footer."
+  "whatsNewWhyBody": {
+    "message": "Ang Gemini ay trademark ng Google. Para sundin ang mga patakaran ng Google, ang independiyenteng extension na ito, na hindi kaakibat ng Google, ay may sarili nang pangalan. Gumagana pa rin ito sa Gemini gaya ng dati."
   },
   "chatLinkReuseHint": {
     "message": "{k} + click: gamitin muli ang huling tab"
