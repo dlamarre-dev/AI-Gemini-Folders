@@ -476,6 +476,11 @@
       font-size: 13px;
       font-weight: 600;
     }
+    /* Export / Import keep their label on one line; the storage bar between
+       them is the flexible part. CJK text may break between any two characters,
+       so without this flex shrank the buttons and Japanese read
+       "エクスポー / ト" over two lines in a narrow side panel. */
+    .footer-actions .secondary-btn { white-space: nowrap; flex-shrink: 0; }
     .secondary-btn:hover {
       background: var(--folder-hover);
       box-shadow: var(--shadow-sm);
