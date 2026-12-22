@@ -12,7 +12,34 @@ the codebase. Keep it accurate: update it when procedures or constraints change.
 Two Manifest V3 browser extensions (Chrome, Edge **and** Firefox) that organize AI
 conversations into folders and provide a reusable prompt library:
 
-- **Gemini Folders (GF)** — Google Gemini only. Current version **4.9.1** (Firefox; 4.9.0 on Chrome/Edge).
+- **AI Folders for Gemini (GF; "Gemini Folders" until 5.0.0)** — Google Gemini only.
+  Current version **5.0.0**. **Renamed after a trademark complaint**: on 21/12/2026
+  the Chrome Web Store relayed a GEMINI complaint from Tracer (Google's
+  brand-enforcement vendor, case 705497408-1880139) against "Gemini" in the item
+  title, with 7 days to comply. 5.0.0 is the answer, and its rules are permanent:
+  - **our brand leads, "Gemini" is only a compatibility descriptor after it** —
+    "AI Folders for Gemini", localized from AF's own `appTitle` (fr "Dossiers IA
+    pour Gemini"; SOV languages use a parenthesis, ja "AI フォルダ（Gemini 用）").
+    Never "Gemini" as the first word or as the product name. That dozens of other
+    extensions do is no defence: complaints are filed item by item;
+  - **the icon is a folder** (AI Folders' outline) in the indigo of Gemini's own
+    buttons, with a white four-pointed sparkle at its centre. The maintainer's
+    choice, made knowing the risk: the sparkle is Gemini's symbol, so if a second
+    complaint targets the logo, this is what changes next (a non-Gemini glyph in
+    the same place). The pre-5.0.0 icon was the bare star in Gemini's
+    blue-violet gradient. `icons/gemini.png` stays: in the
+    welcome page's site row it identifies the site we work with (§10);
+  - **every listing ends with a non-affiliation disclaimer** (before the
+    cross-promotion section, so `drop_cross_promo` cannot cut it), and the site
+    footer carries one (`TM_NOTE`, `i18n-manual.js`);
+  - **`masterFolderName` was deliberately NOT renamed** ("Gemini Folders (Sync)"):
+    `findMasterFolders` finds the bookmark mirror by name and
+    `syncToBookmarksTree` deletes what it finds, so a new name would orphan every
+    existing mirror, and AF's name would make each extension delete the other's.
+    It lives in the user's own bookmarks, not in any listing.
+  Internal slugs (`gemini-folders`, zip names, the store-publisher item, the
+  uninstall URL registered by `setUninstallURL`) are unchanged.
+  `tests/gemini-trademark.test.js` guards all of the above.
 - **AI Folders (AF)** — 17 web platforms (Gemini, Claude, ChatGPT, Copilot,
   DeepSeek, Grok, Perplexity, Baidu, Z.ai, Kimi, Qwen, Meta AI, Mistral, Poe,
   Duck.ai, Pi, Character.AI) **+ a user-configured local LLM**. You.com was
@@ -39,7 +66,8 @@ conversations into folders and provide a reusable prompt library:
   declared **before** the redirect lands, which is the whole lesson of #82 and of
   the Baidu move (§8): a manifest match pattern cannot follow a 302, so a host
   added only once users complain is a host that was broken for a month.
-  Current version **1.10.2**. The popup's per-site "new conversation" buttons
+  Current version **1.10.3** (1.10.3: ten locales whose context menu, toast or
+  review banner still called the product "Gemini" folders, copied from GF). The popup's per-site "new conversation" buttons
   are generated from the `SITES` registry (site-config.js) into wrapping
   grid rows — adding a site does not touch popup.html.
   **Site logos**: the extension ships pre-rasterized PNGs
@@ -1096,6 +1124,15 @@ and `welcomeCta` rather than adding keys, and shows the installed version from
   would reopen the tab on every dev cycle, and so would reinstalling over the same
   version. This is the one deliberate difference from the welcome page, which needs
   no flag because a fresh install happens once.
+- **GF 5.0.0 shows the one per-product set, `#cardsIdentity`**: the rename
+  (`whatsNewRename*`), the new icon shown as itself (`whatsNewIcon*` — someone
+  who no longer recognizes the toolbar button may think the extension is gone)
+  and why (`whatsNewWhy*`). Its keys live in GF's 43 locales **only**, with
+  **no English fallback**, because their presence is what selects the set:
+  `whats-new.js` removes `#cardsRelease` when `whatsNewRenameTitle` resolves,
+  and `#cardsIdentity` otherwise. GF dropped the 4.9.0 release keys at the same
+  time (one set at a time); AF keeps them. When either extension next ships
+  notes, replace its set and delete the other's markup if it is no longer used.
 - **One release's cards at a time, and the old cards go.** 4.9.0 / 1.10.0 show
   three: prompt folders (`whatsNewPromptFolders*`), the folder picker in the
   save forms (`whatsNewSaveForm*`) and what syncs now (`whatsNewPromptSync*`),

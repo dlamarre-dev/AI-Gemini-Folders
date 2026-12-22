@@ -382,8 +382,8 @@
       </div>
     </section>
 
-    <!-- GEMINI FOLDERS (also available) -->
-    <section class="gemini" data-screen-label="Gemini Folders">
+    <!-- AI FOLDERS FOR GEMINI (formerly Gemini Folders; also available) -->
+    <section class="gemini" data-screen-label="AI Folders for Gemini">
       <div class="container">
         <span class="eyebrow reveal" style="display:block;text-align:center;margin-bottom:24px">${esc(man(lang,"alsoAvailable"))}</span>
         <div class="gemini-card reveal d1">
@@ -432,6 +432,7 @@
           <a href="${privacyUrl(lang)}">${esc(priv_link(lang))}</a>
         </div>
       </div>
+      <p class="container footer-note">${esc(man(lang,"tmNote"))}</p>
     </footer>`;
   }
 
@@ -492,6 +493,7 @@
           <a href="${privacyUrl(lang)}" aria-current="page">${esc(priv_link(lang))}</a>
         </div>
       </div>
+      <p class="container footer-note">${esc(man(lang,"tmNote"))}</p>
     </footer>`;
   }
 

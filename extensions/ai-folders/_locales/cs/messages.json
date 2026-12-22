@@ -102,7 +102,7 @@
     "message": "Od A do Z"
   },
   "ctxMenuSave": {
-    "message": "Uložit do Složek Gemini"
+    "message": "Uložit do AI složek"
   },
   "ctxMenuNoFolder": {
     "message": "(Žádné složky - Otevřete rozšíření)"
@@ -141,7 +141,7 @@
     "message": "⚡ Rychlé uložení"
   },
   "toastSaved": {
-    "message": "Uloženo do Složek Gemini!"
+    "message": "Uloženo do AI složek!"
   },
   "btnOpenGroup": {
     "message": "Otevřít ve skupině karet"

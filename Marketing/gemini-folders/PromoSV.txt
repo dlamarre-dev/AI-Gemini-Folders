@@ -1,7 +1,7 @@
 ﻿Använder du Google Gemini varje dag – för arbete, kodning, skrivande eller forskning – men skriver du om samma prompter gång på gång, medan dina bästa konversationer försvinner i en ändlös historik?
-Gemini-mappar (Gemini Folders) är tillägget du behöver.
+AI-mappar för Gemini (AI Folders for Gemini) är tillägget du behöver.
 
-Gemini-mappar blir din verkliga Gemini-cockpit: organisera konversationer i mappar, bygg ett bibliotek med återanvändbara prompter och injicera dem direkt i Gemini med ett enda klick – inget kopierande och klistrande.
+AI-mappar för Gemini blir din verkliga Gemini-cockpit: organisera konversationer i mappar, bygg ett bibliotek med återanvändbara prompter och injicera dem direkt i Gemini med ett enda klick – inget kopierande och klistrande.
 
 🌟 KONVERSATIONSLÄGE
 
@@ -36,7 +36,7 @@ Gemini-mappar blir din verkliga Gemini-cockpit: organisera konversationer i mapp
 Konversationsläge:
 Öppna en konversation på gemini.google.com.
 Öppna panelen: Ctrl+Shift+1 (eller Cmd+Shift+1 på Mac).
-Snabbspara: Ctrl+Shift+S (eller Cmd+Shift+S på Mac), eller högerklicka > «Spara i Gemini-mappar».
+Snabbspara: Ctrl+Shift+S (eller Cmd+Shift+S på Mac), eller högerklicka > «Spara i AI-mappar för Gemini».
 Via tillägget: Klicka på ikonen, välj en mapp och spara.
 Mobil: Markera 📱 i sidfoten för att synkronisera dina mappar till telefonen.
 Använd kryssrutor för massåtgärder, öppna mappar som flikgrupper (📑), dra och släpp för att omorganisera!
@@ -58,8 +58,10 @@ Byggt på Manifest V3: webbläsaren själv säkerställer att ingen extern kod n
 Varje kodrad är offentlig på GitHub. Vem som helst kan klona arkivet, bygga det lokalt och jämföra de resulterande filerna med vad som är installerat i deras webbläsare — inget förtroende krävs.
 Bläddra i koden eller bidra: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI-mappar för Gemini är ett oberoende tillägg som inte är anknutet till, godkänt eller sponsrat av Google. Gemini är ett varumärke som tillhör Google LLC.
+
 🤖 FINNS OCKSÅ: AI-mappar — MULTI-PLATTFORMS UPPGRADERINGEN
 
-Intresserad av Gemini-mappar men använder du också andra AI-system som ChatGPT, Claude eller en lokal LLM? AI-mappar är det naturliga nästa steget: ett tillägg för att organisera konversationer i alla dina AI-verktyg, med samma mappsystem, promptbibliotek och infogning med ett klick tillgängliga i Gemini-mappar.
+Intresserad av AI-mappar för Gemini men använder du också andra AI-system som ChatGPT, Claude eller en lokal LLM? AI-mappar är det naturliga nästa steget: ett tillägg för att organisera konversationer i alla dina AI-verktyg, med samma mappsystem, promptbibliotek och infogning med ett klick tillgängliga i AI-mappar för Gemini.
 
 👉 Installera AI-mappar: __AF_STORE_URL__

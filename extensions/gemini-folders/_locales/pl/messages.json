@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Foldery Gemini: uporządkuj czaty i prompty"
+    "message": "Foldery AI dla Gemini: uporządkuj czaty i prompty"
   },
   "extDesc": {
     "message": "Uporządkuj swoje rozmowy Gemini w folderach i zarządzaj osobistą biblioteką promptów."
   },
   "appTitle": {
-    "message": "Foldery Gemini"
+    "message": "Foldery AI dla Gemini"
   },
   "searchPlaceholder": {
     "message": "Szukaj konwersacji..."
@@ -105,7 +105,7 @@
     "message": "Od A do Z"
   },
   "ctxMenuSave": {
-    "message": "Zapisz w Folderach Gemini"
+    "message": "Zapisz w Folderach AI dla Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Brak folderów - Otwórz rozszerzenie)"
@@ -144,7 +144,7 @@
     "message": "⚡ Szybki zapis"
   },
   "toastSaved": {
-    "message": "Zapisano w Folderach Gemini!"
+    "message": "Zapisano w Folderach AI dla Gemini!"
   },
   "btnOpenGroup": {
     "message": "Otwórz w grupie kart"
@@ -180,7 +180,7 @@
     "message": "Tworzy zsynchronizowany folder w ulubionych Chrome, aby uzyskać dostęp do konwersacji na telefonie."
   },
   "reviewTitle": {
-    "message": "Podobają Ci się Foldery Gemini?"
+    "message": "Podobają Ci się Foldery AI dla Gemini?"
   },
   "reviewMessage": {
     "message": "Twoje wsparcie ogromnie pomaga temu projektowi open source!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Co nowego"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Foldery na prompty"
+  "whatsNewRenameTitle": {
+    "message": "Nowa nazwa, to samo rozszerzenie"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Twoje prompty są teraz w folderach i podfolderach, tak jak rozmowy. Znajdziesz je w folderze Ogólne, a te przypięte w folderze Ważne. Przypnij folder, aby był zawsze na górze."
+  "whatsNewRenameBody": {
+    "message": "Foldery Gemini nazywa się teraz Foldery AI dla Gemini. Nic poza tym się nie zmienia: Twoje foldery, czaty, prompty i ustawienia są na miejscu i nadal się synchronizują. Nie musisz nic robić."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Wybierz folder podczas zapisywania"
+  "whatsNewIconTitle": {
+    "message": "Nowa ikona"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Podaj tytuł, a następnie wybierz istniejący folder z podpowiedzi albo zostaw pole puste, aby zapisać w folderze Ogólne. Przycisk folderu obok przycisku dodawania tworzy foldery i podfoldery."
+  "whatsNewIconBody": {
+    "message": "Szukaj ikony folderu na pasku narzędzi. Jeśli rozszerzenie było przypięte, nadal jest przypięte."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Twoje foldery i tytuły wszędzie"
+  "whatsNewWhyTitle": {
+    "message": "Dlaczego ta zmiana?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Foldery i tytuły promptów są teraz zawsze synchronizowane. Tekst promptów synchronizuje się tylko w przeglądarkach, w których włączysz to w stopce."
+  "whatsNewWhyBody": {
+    "message": "Gemini jest znakiem towarowym Google. Aby przestrzegać zasad Google, to niezależne rozszerzenie, niepowiązane z Google, ma teraz własną nazwę. Nadal działa z Gemini dokładnie tak jak wcześniej."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknięcie: użyj ponownie ostatniej karty"

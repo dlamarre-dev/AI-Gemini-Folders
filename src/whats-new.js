@@ -6,18 +6,35 @@
 // rather than asked for, so anything that fired here would read as a phone-home
 // (the reasoning that governs welcome.html and the uninstall page, CLAUDE.md §9).
 
-// id -> message key. Shared by both extensions, and worded product-neutrally so
-// the AI Folders and Gemini Folders strings are byte-identical.
+// id -> message key. The page shell is shared by both extensions.
 const TEXT = {
   nTitle: 'appTitle',            // reused: no new key for the product name
   nHeading: 'whatsNewHeading',
+  nCta: 'welcomeCta',            // reused: the same "Got it" button
+};
+
+// AI Folders' release cards (1.10.0), in AI Folders' _locales.
+const RELEASE_TEXT = {
   nFoldersTitle: 'whatsNewPromptFoldersTitle',
   nFoldersBody: 'whatsNewPromptFoldersBody',
   nSaveTitle: 'whatsNewSaveFormTitle',
   nSaveBody: 'whatsNewSaveFormBody',
   nSyncTitle: 'whatsNewPromptSyncTitle',
   nSyncBody: 'whatsNewPromptSyncBody',
-  nCta: 'welcomeCta',            // reused: the same "Got it" button
+};
+
+// Gemini Folders' identity cards (5.0.0): the rename to "AI Folders for Gemini"
+// after a GEMINI trademark complaint. These keys exist in Gemini Folders' _locales
+// only, and deliberately have NO English fallback: the presence of
+// whatsNewRenameTitle is what selects this set, so a fallback would make AI Folders
+// announce a rename that never happened to it.
+const IDENTITY_TEXT = {
+  nRenameTitle: 'whatsNewRenameTitle',
+  nRenameBody: 'whatsNewRenameBody',
+  nIconTitle: 'whatsNewIconTitle',
+  nIconBody: 'whatsNewIconBody',
+  nWhyTitle: 'whatsNewWhyTitle',
+  nWhyBody: 'whatsNewWhyBody',
 };
 
 const FALLBACK = {
@@ -49,7 +66,13 @@ function applyI18n() {
     document.body.setAttribute('dir', 'rtl');
   }
 
-  for (const [id, key] of Object.entries(TEXT)) {
+  // Exactly one set of cards survives. Removed rather than hidden, so nothing
+  // empty is left for a screen reader to announce.
+  const identity = !!chrome.i18n.getMessage('whatsNewRenameTitle');
+  document.getElementById(identity ? 'cardsRelease' : 'cardsIdentity')?.remove();
+  const text = { ...TEXT, ...(identity ? IDENTITY_TEXT : RELEASE_TEXT) };
+
+  for (const [id, key] of Object.entries(text)) {
     const el = document.getElementById(id);
     if (el) el.textContent = msg(key);
   }

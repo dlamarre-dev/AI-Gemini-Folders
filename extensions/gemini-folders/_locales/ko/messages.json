@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini 폴더：대화와 프롬프트 정리"
+    "message": "AI 폴더 (Gemini용)：대화와 프롬프트 정리"
   },
   "extDesc": {
     "message": "Gemini 대화를 폴더에 정리하고 개인 프롬프트 라이브러리를 관리하세요."
   },
   "appTitle": {
-    "message": "Gemini 폴더"
+    "message": "AI 폴더 (Gemini용)"
   },
   "searchPlaceholder": {
     "message": "대화 검색..."
@@ -105,7 +105,7 @@
     "message": "가나다순"
   },
   "ctxMenuSave": {
-    "message": "Gemini 폴더에 저장"
+    "message": "AI 폴더 (Gemini용)에 저장"
   },
   "ctxMenuNoFolder": {
     "message": "(폴더 없음 - 확장 프로그램 열기)"
@@ -144,7 +144,7 @@
     "message": "⚡ 빠른 저장"
   },
   "toastSaved": {
-    "message": "Gemini 폴더에 저장되었습니다!"
+    "message": "AI 폴더 (Gemini용)에 저장되었습니다!"
   },
   "btnOpenGroup": {
     "message": "탭 그룹에서 열기"
@@ -180,7 +180,7 @@
     "message": "휴대전화에서 대화에 액세스할 수 있도록 Chrome 즐겨찾기에 동기화된 폴더를 만듭니다."
   },
   "reviewTitle": {
-    "message": "Gemini 폴더가 마음에 드시나요?"
+    "message": "AI 폴더 (Gemini용)가 마음에 드시나요?"
   },
   "reviewMessage": {
     "message": "여러분의 지원은 이 오픈 소스 프로젝트에 큰 도움이 됩니다!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "새로운 기능"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "프롬프트용 폴더"
+  "whatsNewRenameTitle": {
+    "message": "새 이름, 같은 확장 프로그램"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "이제 프롬프트도 대화처럼 폴더와 하위 폴더에 정리됩니다. 기존 프롬프트는 일반에, 고정했던 프롬프트는 중요에 있습니다. 폴더를 고정하면 맨 위에 유지됩니다."
+  "whatsNewRenameBody": {
+    "message": "Gemini 폴더의 이름이 AI 폴더 (Gemini용)(으)로 바뀌었습니다. 그 밖에는 아무것도 바뀌지 않습니다. 폴더, 대화, 프롬프트, 설정이 모두 그대로 있으며 계속 동기화됩니다. 따로 하실 일은 없습니다."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "저장할 때 폴더 선택"
+  "whatsNewIconTitle": {
+    "message": "새 아이콘"
   },
-  "whatsNewSaveFormBody": {
-    "message": "제목을 입력한 다음 추천 목록에서 기존 폴더를 선택하거나, 칸을 비워 두면 일반에 저장됩니다. 추가 버튼 옆의 폴더 버튼으로 폴더와 하위 폴더를 만들 수 있습니다."
+  "whatsNewIconBody": {
+    "message": "도구 모음에서 폴더 아이콘을 찾으세요. 확장 프로그램을 고정해 두셨다면 계속 고정되어 있습니다."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "폴더와 제목을 어디서나"
+  "whatsNewWhyTitle": {
+    "message": "왜 바뀌었나요?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "이제 폴더와 프롬프트 제목은 항상 동기화됩니다. 프롬프트 내용은 하단 영역에서 동기화를 켠 브라우저에서만 동기화됩니다."
+  "whatsNewWhyBody": {
+    "message": "Gemini는 Google의 상표입니다. Google의 규정을 지키기 위해 Google과 제휴하지 않은 이 독립 확장 프로그램은 이제 고유한 이름을 갖습니다. Gemini에서는 이전과 똑같이 작동합니다."
   },
   "chatLinkReuseHint": {
     "message": "{k} + 클릭: 마지막 탭 재사용"

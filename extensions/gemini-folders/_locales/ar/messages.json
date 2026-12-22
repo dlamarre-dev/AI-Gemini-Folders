@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "مجلدات Gemini: نظّم المحادثات والمطالبات"
+    "message": "مجلدات AI لـ Gemini: نظّم المحادثات والمطالبات"
   },
   "extDesc": {
     "message": "نظّم محادثات Gemini في مجلدات وأدِر مكتبة مطالبات شخصية."
   },
   "appTitle": {
-    "message": "مجلدات Gemini"
+    "message": "مجلدات AI لـ Gemini"
   },
   "searchPlaceholder": {
     "message": "بحث في المحادثات..."
@@ -105,7 +105,7 @@
     "message": "من أ إلى ي"
   },
   "ctxMenuSave": {
-    "message": "حفظ في مجلدات Gemini"
+    "message": "حفظ في مجلدات AI لـ Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(لا توجد مجلدات - افتح الإضافة)"
@@ -144,7 +144,7 @@
     "message": "⚡ الحفظ السريع"
   },
   "toastSaved": {
-    "message": "تم الحفظ في مجلدات Gemini!"
+    "message": "تم الحفظ في مجلدات AI لـ Gemini!"
   },
   "btnOpenGroup": {
     "message": "فتح في مجموعة علامات تبويب"
@@ -180,7 +180,7 @@
     "message": "ينشئ مجلداً متزامناً في المفضلة لديك في Chrome للوصول إلى محادثاتك من هاتفك."
   },
   "reviewTitle": {
-    "message": "هل تستمتع بمجلدات Gemini؟"
+    "message": "هل تستمتع بمجلدات AI لـ Gemini؟"
   },
   "reviewMessage": {
     "message": "دعمك يساعد هذا المشروع مفتوح المصدر كثيراً!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "ما الجديد"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "مجلدات لمطالباتك"
+  "whatsNewRenameTitle": {
+    "message": "اسم جديد، والإضافة نفسها"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "أصبحت مطالباتك الآن في مجلدات ومجلدات فرعية، تمامًا مثل محادثاتك. ستجدها في «عام»، والمطالبات التي كنت قد ثبّتها في «مهم». ثبّت مجلدًا لإبقائه في الأعلى."
+  "whatsNewRenameBody": {
+    "message": "أصبح اسم مجلدات Gemini الآن مجلدات AI لـ Gemini. لا شيء آخر يتغيّر: مجلداتك ومحادثاتك ومطالباتك وإعداداتك كلها باقية وتستمر في المزامنة. لا داعي لفعل أي شيء."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "اختر مجلدًا أثناء الحفظ"
+  "whatsNewIconTitle": {
+    "message": "أيقونة جديدة"
   },
-  "whatsNewSaveFormBody": {
-    "message": "أدخل عنوانًا، ثم اختر مجلدًا موجودًا من الاقتراحات، أو اترك الحقل فارغًا للحفظ في «عام». ينشئ زر المجلد بجوار زر الإضافة مجلدات ومجلدات فرعية."
+  "whatsNewIconBody": {
+    "message": "ابحث عن أيقونة المجلد في شريط الأدوات. إذا كنت قد ثبّت الإضافة، فهي لا تزال مثبّتة."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "مجلداتك وعناوينك في كل مكان"
+  "whatsNewWhyTitle": {
+    "message": "لماذا هذا التغيير؟"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "تتم الآن مزامنة المجلدات وعناوين المطالبات دائمًا. أما نص مطالباتك فلا تتم مزامنته إلا في المتصفحات التي تفعّل فيها ذلك من التذييل."
+  "whatsNewWhyBody": {
+    "message": "Gemini علامة تجارية لـ Google. احترامًا لقواعد Google، أصبح لهذه الإضافة المستقلة، غير التابعة لـ Google، اسمها الخاص. وهي تعمل مع Gemini تمامًا كما من قبل."
   },
   "chatLinkReuseHint": {
     "message": "نقر مع {k}: إعادة استخدام آخر علامة تبويب"

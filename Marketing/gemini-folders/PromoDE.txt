@@ -1,7 +1,7 @@
 ﻿Sie nutzen Google Gemini täglich — für Arbeit, Code, Texte oder Recherche — tippen aber immer wieder dieselben Prompts, während Ihre besten Gespräche in einem endlosen Verlauf verschwinden?
-Gemini-Ordner (Gemini Folders) ist die Erweiterung, die Sie brauchen.
+KI-Ordner für Gemini (AI Folders for Gemini) ist die Erweiterung, die Sie brauchen.
 
-Gemini-Ordner wird zu Ihrem echten Gemini-Cockpit: Organisieren Sie Gespräche in Ordnern, bauen Sie eine Bibliothek wiederverwendbarer Prompts auf und injizieren Sie diese mit einem Klick direkt in Gemini — ganz ohne Kopieren und Einfügen.
+KI-Ordner für Gemini wird zu Ihrem echten Gemini-Cockpit: Organisieren Sie Gespräche in Ordnern, bauen Sie eine Bibliothek wiederverwendbarer Prompts auf und injizieren Sie diese mit einem Klick direkt in Gemini — ganz ohne Kopieren und Einfügen.
 
 🌟 UNTERHALTUNGSMODUS
 
@@ -36,7 +36,7 @@ Gemini-Ordner wird zu Ihrem echten Gemini-Cockpit: Organisieren Sie Gespräche i
 Unterhaltungsmodus:
 Öffnen Sie ein Gespräch auf gemini.google.com.
 Bereich öffnen: Strg+Shift+1 (oder Cmd+Shift+1 auf Mac).
-Schnellspeicherung: Strg+Shift+S (oder Cmd+Shift+S auf Mac), oder Rechtsklick > „In Gemini-Ordner speichern".
+Schnellspeicherung: Strg+Shift+S (oder Cmd+Shift+S auf Mac), oder Rechtsklick > „In KI-Ordner für Gemini speichern".
 Über die Erweiterung: Symbol anklicken, Ordner wählen, speichern.
 Mobil: 📱 in der Fußzeile aktivieren, um Ordner auf dem Smartphone zu synchronisieren.
 Checkboxen für Massenaktionen, Ordner als Tabs öffnen (📑), per Drag & Drop reorganisieren!
@@ -58,8 +58,10 @@ Entwickelt auf Basis von Manifest V3: Der Browser selbst erzwingt, dass kein ext
 Jede Zeile Code ist öffentlich auf GitHub einsehbar. Jeder kann das Repository klonen, es lokal kompilieren und die resultierenden Dateien mit dem in seinem Browser installierten vergleichen — kein blindes Vertrauen erforderlich.
 Code einsehen oder beitragen: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+KI-Ordner für Gemini ist eine unabhängige Erweiterung, die weder mit Google verbunden ist noch von Google unterstützt oder gesponsert wird. Gemini ist eine Marke der Google LLC.
+
 🤖 AUCH VERFÜGBAR: KI-Ordner — DAS MULTI-PLATTFORM-UPGRADE
 
-Interessiert an Gemini-Ordner, aber nutzen Sie auch andere KI-Systeme wie ChatGPT, Claude oder ein lokales LLM? KI-Ordner ist der natürliche nächste Schritt: eine einzige Erweiterung zum Organisieren von Gesprächen über alle Ihre KI-Werkzeuge, mit demselben Ordnersystem, der Prompt-Bibliothek und der Ein-Klick-Injektion, die in Gemini-Ordner verfügbar sind.
+Interessiert an KI-Ordner für Gemini, aber nutzen Sie auch andere KI-Systeme wie ChatGPT, Claude oder ein lokales LLM? KI-Ordner ist der natürliche nächste Schritt: eine einzige Erweiterung zum Organisieren von Gesprächen über alle Ihre KI-Werkzeuge, mit demselben Ordnersystem, der Prompt-Bibliothek und der Ein-Klick-Injektion, die in KI-Ordner für Gemini verfügbar sind.
 
 👉 KI-Ordner installieren: __AF_STORE_URL__

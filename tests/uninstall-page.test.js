@@ -76,8 +76,10 @@ describe('rendering', () => {
   });
 
   test('the Gemini Folders page carries its own name and mark', () => {
+    // Renamed "AI Folders for Gemini" in 5.0.0; the URL keeps its old slug because
+    // installed extensions registered it with setUninstallURL.
     load({ product: 'gf', search: '/uninstall-gemini-folders.html?l=fr' });
-    expect(document.querySelector('.uf-brand').textContent).toContain('Dossiers Gemini');
+    expect(document.querySelector('.uf-brand').textContent).toContain('Dossiers IA pour Gemini');
     expect(document.querySelector('.uf-mark svg')).not.toBeNull();  // LOGOS.geminiFolders
   });
 
@@ -118,9 +120,10 @@ describe('rendering', () => {
     // The label must name AI Folders even though the page is about Gemini Folders.
     const first = document.querySelector('.uf-opt span').textContent;
     expect(first).toContain('Dossiers IA');
+    expect(first).not.toContain('pour Gemini');
     expect(first).not.toContain('{p}');
-    // The page itself still identifies as Gemini Folders.
-    expect(document.querySelector('.uf-brand').textContent).toContain('Dossiers Gemini');
+    // The page itself still identifies as the Gemini extension.
+    expect(document.querySelector('.uf-brand').textContent).toContain('Dossiers IA pour Gemini');
   });
 
   test('the AI Folders page never offers the switch option', () => {

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini-mappen: orden chats & prompts"
+    "message": "AI-mappen voor Gemini: orden chats & prompts"
   },
   "extDesc": {
     "message": "Organiseer uw Gemini-gesprekken in mappen en beheer een persoonlijke promptbibliotheek."
   },
   "appTitle": {
-    "message": "Gemini-mappen"
+    "message": "AI-mappen voor Gemini"
   },
   "searchPlaceholder": {
     "message": "Zoek een gesprek..."
@@ -105,7 +105,7 @@
     "message": "A tot Z"
   },
   "ctxMenuSave": {
-    "message": "Opslaan in Gemini-mappen"
+    "message": "Opslaan in AI-mappen voor Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Geen mappen - Open extensie)"
@@ -144,7 +144,7 @@
     "message": "⚡ Snelle opslag"
   },
   "toastSaved": {
-    "message": "Opgeslagen in Gemini-mappen!"
+    "message": "Opgeslagen in AI-mappen voor Gemini!"
   },
   "btnOpenGroup": {
     "message": "Openen in tabgroep"
@@ -180,7 +180,7 @@
     "message": "Maakt een gesynchroniseerde map aan in uw Chrome-favorieten voor toegang tot uw gesprekken op uw telefoon."
   },
   "reviewTitle": {
-    "message": "Bevalt Gemini-mappen u?"
+    "message": "Bevalt AI-mappen voor Gemini u?"
   },
   "reviewMessage": {
     "message": "Uw steun helpt dit open-sourceproject enorm!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Wat is er nieuw"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mappen voor uw prompts"
+  "whatsNewRenameTitle": {
+    "message": "Nieuwe naam, dezelfde extensie"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Uw prompts staan nu in mappen en submappen, net als uw gesprekken. U vindt ze in Algemeen, en de prompts die u had vastgezet in Belangrijk. Zet een map vast om hem bovenaan te houden."
+  "whatsNewRenameBody": {
+    "message": "Gemini-mappen heet nu AI-mappen voor Gemini. Verder verandert er niets: je mappen, chats, prompts en instellingen zijn er allemaal nog en blijven synchroniseren. Je hoeft niets te doen."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Kies een map bij het opslaan"
+  "whatsNewIconTitle": {
+    "message": "Een nieuw pictogram"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Geef een titel en kies dan een bestaande map uit de suggesties, of laat het veld leeg om in Algemeen op te slaan. Met de mapknop naast de knop Toevoegen maakt u mappen en submappen aan."
+  "whatsNewIconBody": {
+    "message": "Zoek het mappictogram in je werkbalk. Als je de extensie had vastgezet, is ze nog steeds vastgezet."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Uw mappen en titels, overal"
+  "whatsNewWhyTitle": {
+    "message": "Waarom deze wijziging?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Mappen en prompttitels worden nu altijd gesynchroniseerd. De tekst van uw prompts wordt alleen gesynchroniseerd in de browsers waarin u dat onderaan het venster inschakelt."
+  "whatsNewWhyBody": {
+    "message": "Gemini is een handelsmerk van Google. Om de regels van Google te respecteren, heeft deze onafhankelijke extensie, die niet aan Google gelieerd is, nu een eigen naam. Ze werkt met Gemini precies zoals voorheen."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: laatste tabblad hergebruiken"

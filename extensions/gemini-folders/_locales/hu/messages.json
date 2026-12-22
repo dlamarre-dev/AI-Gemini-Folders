@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini-mappák: csevegések és promptok rendezése"
+    "message": "MI mappák Geminihez: csevegések és promptok rendezése"
   },
   "extDesc": {
     "message": "Rendszerezze Gemini-beszélgetéseit mappákba, és kezeljen egy személyes prompt-könyvtárat."
   },
   "appTitle": {
-    "message": "Gemini-mappák"
+    "message": "MI mappák Geminihez"
   },
   "searchPlaceholder": {
     "message": "Beszélgetés keresése..."
@@ -105,7 +105,7 @@
     "message": "A-tól Z-ig"
   },
   "ctxMenuSave": {
-    "message": "Mentés a Gemini-mappákba"
+    "message": "Mentés a MI mappák Geminihez bővítménybe"
   },
   "ctxMenuNoFolder": {
     "message": "(Nincs mappa – Bővítmény megnyitása)"
@@ -144,7 +144,7 @@
     "message": "⚡ Gyorsmentések"
   },
   "toastSaved": {
-    "message": "Mentve a Gemini-mappákba!"
+    "message": "Mentve a MI mappák Geminihez bővítménybe!"
   },
   "btnOpenGroup": {
     "message": "Megnyitás lapcsoportban"
@@ -180,7 +180,7 @@
     "message": "Szinkronizált mappát hoz létre a Chrome-kedvencekben, hogy telefonján is elérhesse a beszélgetéseit."
   },
   "reviewTitle": {
-    "message": "Tetszik a Gemini-mappák?"
+    "message": "Tetszik a MI mappák Geminihez bővítmény?"
   },
   "reviewMessage": {
     "message": "Támogatása nagymértékben segíti ezt a nyílt forráskódú projektet!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Újdonságok"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mappák a promptjaihoz"
+  "whatsNewRenameTitle": {
+    "message": "Új név, ugyanaz a bővítmény"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Promptjai mostantól mappákban és almappákban vannak, akárcsak a beszélgetései. Az Általános mappában találja őket, a rögzítetteket pedig a Fontos mappában. Rögzítsen egy mappát, hogy a lista tetején maradjon."
+  "whatsNewRenameBody": {
+    "message": "A(z) Gemini-mappák új neve MI mappák Geminihez. Semmi más nem változik: a mappáid, csevegéseid, promptjaid és beállításaid megmaradtak, és továbbra is szinkronizálódnak. Nincs teendőd."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Válasszon mappát mentéskor"
+  "whatsNewIconTitle": {
+    "message": "Új ikon"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Adjon meg egy nevet, majd válasszon egy meglévő mappát a javaslatok közül, vagy hagyja üresen a mezőt, hogy az Általános mappába mentsen. A hozzáadás gomb melletti mappa gomb mappákat és almappákat hoz létre."
+  "whatsNewIconBody": {
+    "message": "Keresd a mappa ikont az eszköztáron. Ha kitűzted a bővítményt, továbbra is ki van tűzve."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Mappái és promptnevei mindenhol"
+  "whatsNewWhyTitle": {
+    "message": "Miért a változás?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "A mappák és a promptok nevei mostantól mindig szinkronizálódnak. A promptok szövege csak azokban a böngészőkben szinkronizálódik, ahol ezt a láblécben bekapcsolja."
+  "whatsNewWhyBody": {
+    "message": "A Gemini a Google védjegye. A Google szabályainak betartása érdekében ez a Google-lel kapcsolatban nem álló, független bővítmény mostantól saját nevet visel. A Geminivel pontosan úgy működik, mint eddig."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kattintás: az utolsó lap újrahasználata"

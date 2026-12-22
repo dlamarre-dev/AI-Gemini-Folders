@@ -1,7 +1,7 @@
 ﻿Vai izmanto Google Gemini katru dienu – darbam, kodēšanai, rakstīšanai vai pētīšanai – bet turpini rakstīt tos pašus uzdevumus no jauna, kamēr labākās sarunas pazūd bezgalīgajā vēsturē?
-Gemini Mapes (Gemini Folders) ir paplašinājums, kas tev nepieciešams.
+AI mapes Gemini vajadzībām (AI Folders for Gemini) ir paplašinājums, kas tev nepieciešams.
 
-Gemini Mapes kļūst par tavu īsto Gemini cockpit: organizē sarunas mapēs, veido atkārtoti lietojamu uzvedņu bibliotēku un ievietojiet tās tieši Gemini ar vienu klikšķi – bez kopēšanas un ielīmēšanas.
+AI mapes Gemini vajadzībām kļūst par tavu īsto Gemini cockpit: organizē sarunas mapēs, veido atkārtoti lietojamu uzvedņu bibliotēku un ievietojiet tās tieši Gemini ar vienu klikšķi – bez kopēšanas un ielīmēšanas.
 
 🌟 SARUNU REŽĪMS
 
@@ -36,7 +36,7 @@ Gemini Mapes kļūst par tavu īsto Gemini cockpit: organizē sarunas mapēs, ve
 Sarunu režīms:
 Atver sarunu vietnē gemini.google.com.
 Atvert paneli: Ctrl+Shift+1 (vai Cmd+Shift+1 uz Mac).
-Ātrā saglabāšana: Ctrl+Shift+S (vai Cmd+Shift+S Mac datorā), vai labais klikšķis > «Saglabāt Gemini Mapēs».
+Ātrā saglabāšana: Ctrl+Shift+S (vai Cmd+Shift+S Mac datorā), vai labais klikšķis > «Saglabāt AI mapēs Gemini vajadzībām».
 Caur paplašinājumu: Noklikšķini uz ikonas, izvēlies mapi un saglabā.
 Mobilais: Atzīmē 📱 kājenē, lai sinhronizētu mapes ar tālruni.
 Atkārtota atvēršana: noklikšķiniet uz sarunas, lai pārietu uz cilni, kurā tā jau ir atvērta; Ctrl+klikšķis (vai Cmd+klikšķis Mac datorā) atkārtoti izmanto pēdējo cilni, nevis atver jaunu.
@@ -57,8 +57,10 @@ Balstīts uz Manifest V3: pats pārlūks nodrošina, ka nekad nevar tikt ielād�
 Katrs koda rindkopa ir publiski pieejama GitHub. Ikviens var klonēt repozitoriju, to lokāli uzbūvēt un salīdzināt iegūtos failus ar to, kas ir instalēts viņu pārlūkā — uzticēšanās nav nepieciešama.
 Pārlūkojiet kodu vai piedalieties: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI mapes Gemini vajadzībām ir neatkarīgs paplašinājums, kas nav saistīts ar Google un ko Google nav apstiprinājis vai sponsorējis. Gemini ir Google LLC preču zīme.
+
 🤖 PIEEJAMS ARĪ: AI mapes — VAIRĀKU PLATFORMU JAUNINĀJUMS
 
-Interesē Gemini Mapes, bet izmantojat arī citas AI sistēmas, piemēram, ChatGPT, Claude vai vietējo LLM? AI mapes ir dabiskais nākamais solis: viens paplašinājums sarunu organizēšanai visos jūsu AI rīkos, ar tādu pašu mapju sistēmu, uzvedņu bibliotēku un viena klikšķa ievietošanu, kas pieejams Gemini Mapes.
+Interesē AI mapes Gemini vajadzībām, bet izmantojat arī citas AI sistēmas, piemēram, ChatGPT, Claude vai vietējo LLM? AI mapes ir dabiskais nākamais solis: viens paplašinājums sarunu organizēšanai visos jūsu AI rīkos, ar tādu pašu mapju sistēmu, uzvedņu bibliotēku un viena klikšķa ievietošanu, kas pieejams AI mapes Gemini vajadzībām.
 
 👉 Instalēt AI mapes: __AF_STORE_URL__

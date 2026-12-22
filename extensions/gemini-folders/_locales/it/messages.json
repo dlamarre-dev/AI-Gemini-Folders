@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Cartelle Gemini: organizza chat e prompt"
+    "message": "Cartelle IA per Gemini: organizza conversazioni e prompt"
   },
   "extDesc": {
     "message": "Organizza le tue conversazioni Gemini in cartelle e gestisci una libreria di prompt."
   },
   "appTitle": {
-    "message": "Cartelle Gemini"
+    "message": "Cartelle IA per Gemini"
   },
   "searchPlaceholder": {
     "message": "Cerca una conversazione..."
@@ -105,7 +105,7 @@
     "message": "Dalla A alla Z"
   },
   "ctxMenuSave": {
-    "message": "Salva in Cartelle Gemini"
+    "message": "Salva in Cartelle IA per Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Nessuna cartella - Apri l'estensione)"
@@ -144,7 +144,7 @@
     "message": "⚡ Salvataggi Rapidi"
   },
   "toastSaved": {
-    "message": "Salvato in Cartelle Gemini!"
+    "message": "Salvato in Cartelle IA per Gemini!"
   },
   "btnOpenGroup": {
     "message": "Apri in un gruppo di schede"
@@ -180,7 +180,7 @@
     "message": "Crea una cartella sincronizzata nei preferiti di Chrome per accedere alle conversazioni dal telefono."
   },
   "reviewTitle": {
-    "message": "Ti piace Cartelle Gemini?"
+    "message": "Ti piace Cartelle IA per Gemini?"
   },
   "reviewMessage": {
     "message": "Il tuo supporto aiuta enormemente questo progetto open source!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Novità"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Cartelle per i tuoi prompt"
+  "whatsNewRenameTitle": {
+    "message": "Nuovo nome, stessa estensione"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Ora i tuoi prompt sono in cartelle e sottocartelle, proprio come le conversazioni. Li trovi in Generale, e quelli che avevi fissato in Importanti. Fissa una cartella per tenerla in cima."
+  "whatsNewRenameBody": {
+    "message": "Cartelle Gemini ora si chiama Cartelle IA per Gemini. Non cambia nient'altro: cartelle, conversazioni, prompt e impostazioni sono ancora qui e continuano a sincronizzarsi. Non devi fare nulla."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Scegli una cartella mentre salvi"
+  "whatsNewIconTitle": {
+    "message": "Una nuova icona"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Inserisci un titolo, poi scegli una cartella esistente tra i suggerimenti, oppure lascia il campo vuoto per salvare in Generale. Il pulsante delle cartelle accanto al pulsante di aggiunta crea cartelle e sottocartelle."
+  "whatsNewIconBody": {
+    "message": "Cerca l'icona della cartella nella barra degli strumenti. Se avevi fissato l'estensione, è ancora fissata."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Le tue cartelle e i tuoi titoli, ovunque"
+  "whatsNewWhyTitle": {
+    "message": "Perché il cambiamento?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Ora cartelle e titoli dei prompt si sincronizzano sempre. Il testo dei prompt si sincronizza solo nei browser in cui lo attivi, dal piè di pagina."
+  "whatsNewWhyBody": {
+    "message": "Gemini è un marchio di Google. Per rispettare le regole di Google, questa estensione indipendente, non affiliata a Google, ora ha un nome tutto suo. Funziona con Gemini esattamente come prima."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: riutilizza l'ultima scheda"

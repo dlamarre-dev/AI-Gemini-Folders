@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Folda za Gemini: panga gumzo na prompts"
+    "message": "Folda za AI kwa Gemini: panga gumzo na prompts"
   },
   "extDesc": {
     "message": "Panga mazungumzo yako ya Gemini katika folda na udhibiti maktaba ya prompt ya kibinafsi."
   },
   "appTitle": {
-    "message": "Folda za Gemini"
+    "message": "Folda za AI kwa Gemini"
   },
   "searchPlaceholder": {
     "message": "Tafuta mazungumzo..."
@@ -105,7 +105,7 @@
     "message": "A hadi Z"
   },
   "ctxMenuSave": {
-    "message": "Hifadhi kwenye Folda za Gemini"
+    "message": "Hifadhi kwenye Folda za AI kwa Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Hakuna folda - Fungua kiendelezi)"
@@ -144,7 +144,7 @@
     "message": "⚡ Hifadhi ya Haraka"
   },
   "toastSaved": {
-    "message": "Imehifadhiwa kwenye Folda za Gemini!"
+    "message": "Imehifadhiwa kwenye Folda za AI kwa Gemini!"
   },
   "btnOpenGroup": {
     "message": "Fungua katika Kikundi cha Vichupo"
@@ -180,7 +180,7 @@
     "message": "Inaunda folda iliyosawazishwa katika vipendwa vya Chrome ili ufikie mazungumzo yako kwenye simu yako."
   },
   "reviewTitle": {
-    "message": "Je, unafurahia Folda za Gemini?"
+    "message": "Je, unafurahia Folda za AI kwa Gemini?"
   },
   "reviewMessage": {
     "message": "Msaada wako unasaidia sana mradi huu wa chanzo wazi!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Yaliyo mapya"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Folda za vidokezo vyako"
+  "whatsNewRenameTitle": {
+    "message": "Jina jipya, kiendelezi kilekile"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Sasa vidokezo vyako viko kwenye folda na folda ndogo, kama mazungumzo yako. Utavipata katika Jumla, na vile ulivyobandika katika Muhimu. Bandika folda ili ibaki juu."
+  "whatsNewRenameBody": {
+    "message": "Folda za Gemini sasa kinaitwa Folda za AI kwa Gemini. Hakuna kingine kinachobadilika: folda, gumzo, prompts na mipangilio yako bado ipo na inaendelea kusawazishwa. Huhitaji kufanya chochote."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Chagua folda unapohifadhi"
+  "whatsNewIconTitle": {
+    "message": "Aikoni mpya"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Andika kichwa, kisha chagua folda iliyopo kutoka kwenye mapendekezo, au acha sehemu tupu ili kuhifadhi katika Jumla. Kitufe cha folda kilicho kando ya kitufe cha kuongeza huunda folda na folda ndogo."
+  "whatsNewIconBody": {
+    "message": "Tafuta aikoni ya folda kwenye upau wa zana. Ikiwa ulikuwa umekibandika kiendelezi, bado kimebandikwa."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Folda na vichwa vyako, kila mahali"
+  "whatsNewWhyTitle": {
+    "message": "Kwa nini mabadiliko haya?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Folda na vichwa vya vidokezo sasa husawazishwa kila wakati. Maandishi ya vidokezo vyako husawazishwa tu kwenye vivinjari ambapo umeuwasha usawazishaji huo, kutoka sehemu ya chini."
+  "whatsNewWhyBody": {
+    "message": "Gemini ni chapa ya biashara ya Google. Ili kuheshimu sheria za Google, kiendelezi hiki huru, kisichohusishwa na Google, sasa kina jina lake. Bado kinafanya kazi na Gemini kama awali."
   },
   "chatLinkReuseHint": {
     "message": "{k} + bofya: tumia tena kichupo cha mwisho"

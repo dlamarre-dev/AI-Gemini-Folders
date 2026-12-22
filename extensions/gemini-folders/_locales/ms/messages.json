@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Folder Gemini: atur sembang & prompt"
+    "message": "Folder AI untuk Gemini: atur sembang & prompt"
   },
   "extDesc": {
     "message": "Susun perbualan Gemini anda dalam folder dan urus pustaka gesaan peribadi."
   },
   "appTitle": {
-    "message": "Folder Gemini"
+    "message": "Folder AI untuk Gemini"
   },
   "searchPlaceholder": {
     "message": "Cari perbualan..."
@@ -105,7 +105,7 @@
     "message": "A hingga Z"
   },
   "ctxMenuSave": {
-    "message": "Simpan ke Folder Gemini"
+    "message": "Simpan ke Folder AI untuk Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Tiada folder – Buka sambungan)"
@@ -144,7 +144,7 @@
     "message": "⚡ Simpan Pantas"
   },
   "toastSaved": {
-    "message": "Disimpan ke Folder Gemini!"
+    "message": "Disimpan ke Folder AI untuk Gemini!"
   },
   "btnOpenGroup": {
     "message": "Buka dalam kumpulan tab"
@@ -180,7 +180,7 @@
     "message": "Mencipta folder tersinkron dalam kegemaran Chrome untuk mengakses perbualan pada telefon."
   },
   "reviewTitle": {
-    "message": "Adakah anda menyukai Gemini Folder?"
+    "message": "Adakah anda menyukai Folder AI untuk Gemini?"
   },
   "reviewMessage": {
     "message": "Sokongan anda amat membantu projek sumber terbuka ini!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Apa yang baharu"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Folder untuk prompt anda"
+  "whatsNewRenameTitle": {
+    "message": "Nama baharu, sambungan yang sama"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Prompt anda kini berada dalam folder dan subfolder, sama seperti perbualan anda. Anda akan menemuinya dalam Umum, dan prompt yang telah anda semat dalam Penting. Semat folder untuk mengekalkannya di bahagian atas."
+  "whatsNewRenameBody": {
+    "message": "Folder Gemini kini dinamakan Folder AI untuk Gemini. Tiada perkara lain yang berubah: folder, sembang, prompt dan tetapan anda masih ada dan terus disegerakkan. Anda tidak perlu melakukan apa-apa."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pilih folder semasa menyimpan"
+  "whatsNewIconTitle": {
+    "message": "Ikon baharu"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Berikan tajuk, kemudian pilih folder sedia ada daripada cadangan, atau biarkan medan kosong untuk menyimpan ke Umum. Butang folder di sebelah butang tambah mencipta folder dan subfolder."
+  "whatsNewIconBody": {
+    "message": "Cari ikon folder dalam bar alat anda. Jika anda telah menyematkan sambungan ini, ia masih disemat."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Folder dan tajuk anda, di mana-mana sahaja"
+  "whatsNewWhyTitle": {
+    "message": "Mengapa perubahan ini?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Folder dan tajuk prompt kini sentiasa disinkronkan. Teks prompt anda hanya disinkronkan pada pelayar yang anda aktifkan pilihan ini, di bahagian bawah tetingkap."
+  "whatsNewWhyBody": {
+    "message": "Gemini ialah tanda dagangan Google. Untuk mematuhi peraturan Google, sambungan bebas ini, yang tidak bergabung dengan Google, kini mempunyai namanya sendiri. Ia masih berfungsi dengan Gemini sama seperti sebelum ini."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: guna semula tab terakhir"

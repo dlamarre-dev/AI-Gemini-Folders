@@ -102,7 +102,7 @@
     "message": "A iki Ž"
   },
   "ctxMenuSave": {
-    "message": "Išsaugoti Gemini Aplankuose"
+    "message": "Išsaugoti AI aplankuose"
   },
   "ctxMenuNoFolder": {
     "message": "(Nėra aplankų – Atidaryti plėtinį)"
@@ -141,7 +141,7 @@
     "message": "⚡ Greitas išsaugojimas"
   },
   "toastSaved": {
-    "message": "Išsaugota Gemini Aplankuose!"
+    "message": "Išsaugota AI aplankuose!"
   },
   "btnOpenGroup": {
     "message": "Atidaryti skirtukų grupėje"

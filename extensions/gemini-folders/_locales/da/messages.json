@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini Mapper: organiser chats & prompts"
+    "message": "AI-mapper til Gemini: organiser chats & prompts"
   },
   "extDesc": {
     "message": "Organiser dine Gemini-samtaler i mapper og administrer et personligt prompt-bibliotek."
   },
   "appTitle": {
-    "message": "Gemini Mapper"
+    "message": "AI-mapper til Gemini"
   },
   "searchPlaceholder": {
     "message": "Søg efter en samtale..."
@@ -105,7 +105,7 @@
     "message": "A til Å"
   },
   "ctxMenuSave": {
-    "message": "Gem i Gemini Mapper"
+    "message": "Gem i AI-mapper til Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Ingen mapper – Åbn udvidelsen)"
@@ -144,7 +144,7 @@
     "message": "⚡ Hurtiggem"
   },
   "toastSaved": {
-    "message": "Gemt i Gemini Mapper!"
+    "message": "Gemt i AI-mapper til Gemini!"
   },
   "btnOpenGroup": {
     "message": "Åbn i fanegruppe"
@@ -180,7 +180,7 @@
     "message": "Opretter en synkroniseret mappe i dine Chrome-favoritter for adgang til samtaler på din telefon."
   },
   "reviewTitle": {
-    "message": "Nyder du Gemini Mapper?"
+    "message": "Nyder du AI-mapper til Gemini?"
   },
   "reviewMessage": {
     "message": "Din støtte hjælper dette open source-projekt enormt!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Nyheder"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mapper til dine prompts"
+  "whatsNewRenameTitle": {
+    "message": "Nyt navn, samme udvidelse"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Dine prompts ligger nu i mapper og undermapper, ligesom dine samtaler. Du finder dem i Generelt, og dem, du havde fastgjort, i Vigtigt. Fastgør en mappe for at holde den øverst."
+  "whatsNewRenameBody": {
+    "message": "Gemini Mapper hedder nu AI-mapper til Gemini. Intet andet ændrer sig: dine mapper, chats, prompts og indstillinger er der stadig og bliver ved med at synkronisere. Du behøver ikke gøre noget."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Vælg en mappe, når du gemmer"
+  "whatsNewIconTitle": {
+    "message": "Et nyt ikon"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Angiv en titel, og vælg derefter en eksisterende mappe blandt forslagene, eller lad feltet stå tomt for at gemme i Generelt. Mappeknappen ved siden af tilføj-knappen opretter mapper og undermapper."
+  "whatsNewIconBody": {
+    "message": "Kig efter mappeikonet på din værktøjslinje. Hvis du havde fastgjort udvidelsen, er den stadig fastgjort."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Dine mapper og titler overalt"
+  "whatsNewWhyTitle": {
+    "message": "Hvorfor ændringen?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Mapper og prompttitler synkroniseres nu altid. Teksten i dine prompts synkroniseres kun i de browsere, hvor du slår det til i sidefoden."
+  "whatsNewWhyBody": {
+    "message": "Gemini er et varemærke tilhørende Google. For at overholde Googles regler har denne uafhængige udvidelse, som ikke er tilknyttet Google, nu sit eget navn. Den fungerer med Gemini præcis som før."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: genbrug den seneste fane"

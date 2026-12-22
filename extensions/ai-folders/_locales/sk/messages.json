@@ -102,7 +102,7 @@
     "message": "Od A do Z"
   },
   "ctxMenuSave": {
-    "message": "Uložiť do Priečinkov Gemini"
+    "message": "Uložiť do AI priečinkov"
   },
   "ctxMenuNoFolder": {
     "message": "(Žiadne priečinky - Otvorte rozšírenie)"
@@ -141,7 +141,7 @@
     "message": "⚡ Rýchle uloženie"
   },
   "toastSaved": {
-    "message": "Uložené do Priečinkov Gemini!"
+    "message": "Uložené do AI priečinkov!"
   },
   "btnOpenGroup": {
     "message": "Otvoriť v skupine kariet"

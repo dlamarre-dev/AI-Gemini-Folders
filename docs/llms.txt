@@ -51,7 +51,7 @@ AI Folders solves the problem of losing track of conversations across multiple A
 
 ## Also available
 
-**Gemini Folders** — the single-site variant focused exclusively on Gemini conversations, with identical folder and prompt features.
+**AI Folders for Gemini** (formerly Gemini Folders) — the single-site variant focused exclusively on Gemini conversations, with identical folder and prompt features.
 
 - Chrome: https://chromewebstore.google.com/detail/gemini-folders/jffchdehoapigpmifkmleglfimjiilik
 - Firefox: https://addons.mozilla.org/firefox/addon/gemini_folders/

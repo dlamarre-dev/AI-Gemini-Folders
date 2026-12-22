@@ -1,7 +1,7 @@
 ﻿Käytätkö Google Geminiä päivittäin – töihin, koodaukseen, kirjoittamiseen tai tutkimukseen – mutta kirjoitatko samat promptit uudelleen ja uudelleen, kun parhaat keskustelusi katoavat loputtomaan historiaasi?
-Gemini-kansiot (Gemini Folders) on lisäosa, jota tarvitset.
+AI-kansiot Geminille (AI Folders for Gemini) on lisäosa, jota tarvitset.
 
-Gemini-kansiot on todellinen Gemini-ohjaamo: organisoi keskustelut kansioihin, rakenna uudelleenkäytettävien promptien kirjasto ja injektoi ne suoraan Geminiin yhdellä napsautuksella – ei kopiointia tai liittämistä.
+AI-kansiot Geminille on todellinen Gemini-ohjaamo: organisoi keskustelut kansioihin, rakenna uudelleenkäytettävien promptien kirjasto ja injektoi ne suoraan Geminiin yhdellä napsautuksella – ei kopiointia tai liittämistä.
 
 🌟 KESKUSTELUTILA
 
@@ -36,7 +36,7 @@ Gemini-kansiot on todellinen Gemini-ohjaamo: organisoi keskustelut kansioihin, r
 Keskustelutila:
 Avaa keskustelu osoitteessa gemini.google.com.
 Avaa paneeli: Ctrl+Shift+1 (tai Cmd+Shift+1 Macissa).
-Pikatallennus: Ctrl+Shift+S (tai Cmd+Shift+S Macissa) tai hiiren oikea painike > «Tallenna Gemini-kansioihin».
+Pikatallennus: Ctrl+Shift+S (tai Cmd+Shift+S Macissa) tai hiiren oikea painike > «Tallenna AI-kansiot Geminille -laajennukseen».
 Lisäosan kautta: Napsauta kuvaketta, valitse kansio ja tallenna.
 Mobiili: Merkitse 📱 alatunnisteessa synkronoidaksesi kansiot puhelimeesi.
 Käytä valintaruutuja joukotoimintoja varten, avaa kansiot välilehtiryhmien (📑) avulla, raahaa ja pudota järjestelläksesi uudelleen!
@@ -58,8 +58,10 @@ Rakennettu Manifest V3:lle: selain itse valvoo, että etäkoodia ei voi koskaan 
 Jokainen koodirivi on julkinen GitHubissa. Kuka tahansa voi kloonata repositorion, rakentaa sen paikallisesti ja verrata tuloksena saatuja tiedostoja selaimeen asennettuihin — luottamusta ei tarvita.
 Selaa koodia tai osallistu: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI-kansiot Geminille on itsenäinen laajennus, joka ei ole Googlen kumppani eikä Googlen hyväksymä tai sponsoroima. Gemini on Google LLC:n tavaramerkki.
+
 🤖 MYÖS SAATAVILLA: AI-kansiot — MONIALUSTAINEN PÄIVITYS
 
-Kiinnostuitko Gemini-kansiot-laajennuksesta, mutta käytätkö myös muita tekoälyjärjestelmiä, kuten ChatGPT:tä, Claudea tai paikallista LLM:ää? AI-kansiot on luonnollinen seuraava askel: yksi laajennus keskustelujen järjestämiseen kaikissa tekoälysovelluksissasi, samalla kansiojärjestelmällä, promptikirjastolla ja yhdellä napsautuksella tapahtuvalla syötöllä kuin Gemini-kansiot-laajennuksessa.
+Kiinnostuitko AI-kansiot Geminille-laajennuksesta, mutta käytätkö myös muita tekoälyjärjestelmiä, kuten ChatGPT:tä, Claudea tai paikallista LLM:ää? AI-kansiot on luonnollinen seuraava askel: yksi laajennus keskustelujen järjestämiseen kaikissa tekoälysovelluksissasi, samalla kansiojärjestelmällä, promptikirjastolla ja yhdellä napsautuksella tapahtuvalla syötöllä kuin AI-kansiot Geminille-laajennuksessa.
 
 👉 Asenna AI-kansiot: __AF_STORE_URL__

@@ -1,7 +1,7 @@
 ﻿Adakah anda menggunakan Google Gemini setiap hari – untuk kerja, pengekodan, penulisan atau penyelidikan – tetapi terus menaip semula prompt yang sama, manakala perbualan terbaik anda hilang dalam sejarah yang tidak berkesudahan?
-Folder Gemini (Gemini Folders) adalah sambungan yang anda perlukan.
+Folder AI untuk Gemini (AI Folders for Gemini) adalah sambungan yang anda perlukan.
 
-Folder Gemini menjadi cockpit Gemini sebenar anda: susun perbualan dalam folder, bina perpustakaan prompt yang boleh digunakan semula dan masukkannya terus ke Gemini dengan satu klik – tanpa salin dan tampal.
+Folder AI untuk Gemini menjadi cockpit Gemini sebenar anda: susun perbualan dalam folder, bina perpustakaan prompt yang boleh digunakan semula dan masukkannya terus ke Gemini dengan satu klik – tanpa salin dan tampal.
 
 🌟 MOD PERBUALAN
 
@@ -36,7 +36,7 @@ Folder Gemini menjadi cockpit Gemini sebenar anda: susun perbualan dalam folder,
 Mod Perbualan:
 Buka perbualan di gemini.google.com.
 Buka panel: Ctrl+Shift+1 (atau Cmd+Shift+1 di Mac).
-Simpan Pantas: Ctrl+Shift+S (atau Cmd+Shift+S pada Mac), atau klik kanan > «Simpan ke Folder Gemini».
+Simpan Pantas: Ctrl+Shift+S (atau Cmd+Shift+S pada Mac), atau klik kanan > «Simpan ke Folder AI untuk Gemini».
 Melalui sambungan: Klik ikon, pilih folder dan simpan.
 Mudah alih: Tandakan 📱 di pengaki untuk menyegerakkan folder ke telefon anda.
 Membuka semula: klik perbualan untuk beralih ke tab yang sudah memaparkannya; Ctrl+klik (atau Cmd+klik pada Mac) menggunakan semula tab terakhir anda dan bukan membuka tab baharu.
@@ -57,8 +57,10 @@ Dibina atas Manifest V3: pelayar itu sendiri menguatkuasakan bahawa tiada kod ja
 Setiap baris kod adalah awam di GitHub. Sesiapa boleh klon repositori, bina secara tempatan, dan bandingkan fail yang terhasil dengan apa yang dipasang dalam pelayar mereka — tiada kepercayaan buta diperlukan.
 Semak kod atau sumbang: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Folder AI untuk Gemini ialah sambungan bebas yang tidak bergabung dengan, disokong atau ditaja oleh Google. Gemini ialah tanda dagangan Google LLC.
+
 🤖 JUGA TERSEDIA: Folder AI — PENINGKATAN BERBILANG PLATFORM
 
-Berminat dengan Folder Gemini tetapi juga menggunakan sistem AI lain seperti ChatGPT, Claude atau LLM tempatan? Folder AI adalah langkah semula jadi seterusnya: satu sambungan untuk menyusun perbualan merentasi semua alat AI anda, dengan sistem folder, pustaka gesaan dan suntikan satu klik yang sama tersedia dalam Folder Gemini.
+Berminat dengan Folder AI untuk Gemini tetapi juga menggunakan sistem AI lain seperti ChatGPT, Claude atau LLM tempatan? Folder AI adalah langkah semula jadi seterusnya: satu sambungan untuk menyusun perbualan merentasi semua alat AI anda, dengan sistem folder, pustaka gesaan dan suntikan satu klik yang sama tersedia dalam Folder AI untuk Gemini.
 
 👉 Pasang Folder AI: __AF_STORE_URL__

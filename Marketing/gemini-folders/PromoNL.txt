@@ -1,7 +1,7 @@
 ﻿Gebruikt u Google Gemini elke dag — voor werk, code, schrijven of onderzoek — maar typt u steeds dezelfde prompts opnieuw, terwijl uw beste gesprekken verdwijnen in een eindeloze geschiedenis?
-Gemini-mappen (Gemini Folders) is de extensie die u nodig heeft.
+AI-mappen voor Gemini (AI Folders for Gemini) is de extensie die u nodig heeft.
 
-Gemini-mappen wordt uw echte Gemini-cockpit: organiseer gesprekken in mappen, bouw een bibliotheek van herbruikbare prompts en voeg ze met één klik direct in Gemini in — geen kopiëren en plakken vereist.
+AI-mappen voor Gemini wordt uw echte Gemini-cockpit: organiseer gesprekken in mappen, bouw een bibliotheek van herbruikbare prompts en voeg ze met één klik direct in Gemini in — geen kopiëren en plakken vereist.
 
 🌟 GESPREKSMODUS
 
@@ -36,7 +36,7 @@ Gemini-mappen wordt uw echte Gemini-cockpit: organiseer gesprekken in mappen, bo
 Gespreksmodus:
 Open een gesprek op gemini.google.com.
 Open het paneel: Ctrl+Shift+1 (of Cmd+Shift+1 op Mac).
-Snel opslaan: Ctrl+Shift+S (of Cmd+Shift+S op Mac), of rechtsklikken > "Opslaan in Gemini-mappen".
+Snel opslaan: Ctrl+Shift+S (of Cmd+Shift+S op Mac), of rechtsklikken > "Opslaan in AI-mappen voor Gemini".
 Via de extensie: Klik op het pictogram, kies een map en sla op.
 Mobiel: Vink 📱 aan in de voettekst om uw mappen op uw telefoon te synchroniseren.
 Gebruik selectievakjes voor bulkacties, open mappen als tabgroepen (📑), sleep en zet neer om te reorganiseren!
@@ -58,8 +58,10 @@ Gebouwd op Manifest V3: de browser zelf handhaaft dat er nooit externe code kan 
 Elke regel code is openbaar op GitHub. Iedereen kan de repository klonen, het lokaal bouwen en de resulterende bestanden vergelijken met wat in hun browser is geïnstalleerd — geen blind vertrouwen vereist.
 Bekijk de code of draag bij: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI-mappen voor Gemini is een onafhankelijke extensie, niet gelieerd aan, goedgekeurd of gesponsord door Google. Gemini is een handelsmerk van Google LLC.
+
 🤖 OOK BESCHIKBAAR: AI-mappen — DE MULTI-PLATFORM UPGRADE
 
-Geïnteresseerd in Gemini-mappen maar gebruik je ook andere AI-systemen zoals ChatGPT, Claude of een lokaal LLM? AI-mappen is de logische volgende stap: één extensie om gesprekken te organiseren in al je AI-tools, met hetzelfde mappensysteem, de promptbibliotheek en de invoeg-met-één-klik die beschikbaar zijn in Gemini-mappen.
+Geïnteresseerd in AI-mappen voor Gemini maar gebruik je ook andere AI-systemen zoals ChatGPT, Claude of een lokaal LLM? AI-mappen is de logische volgende stap: één extensie om gesprekken te organiseren in al je AI-tools, met hetzelfde mappensysteem, de promptbibliotheek en de invoeg-met-één-klik die beschikbaar zijn in AI-mappen voor Gemini.
 
 👉 AI-mappen installeren: __AF_STORE_URL__

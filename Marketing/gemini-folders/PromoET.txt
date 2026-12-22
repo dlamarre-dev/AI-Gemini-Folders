@@ -1,7 +1,7 @@
 ﻿Kasutad Google Gemini iga päev – töö, koodi kirjutamise, kirjutamise või uurimise jaoks – kuid kirjutad samu prompte uuesti ja uuesti, samal ajal kui sinu parimad vestlused kaovad lõpmatutesse ajaloohoidlatesse?
-Gemini Kaustad (Gemini Folders) on laiendus, mida vajad.
+AI kaustad Gemini jaoks (AI Folders for Gemini) on laiendus, mida vajad.
 
-Gemini Kaustadest saab sinu tõeline Gemini cockpit: korralda vestlused kaustadesse, loo korduvkasutatavate promptide kogu ja lisa need otse Geminisse ühe klikiga – kopeerimine ja kleepimine pole vajalik.
+AI kaustad Gemini jaoksest saab sinu tõeline Gemini cockpit: korralda vestlused kaustadesse, loo korduvkasutatavate promptide kogu ja lisa need otse Geminisse ühe klikiga – kopeerimine ja kleepimine pole vajalik.
 
 🌟 VESTLUSTE REŽIIM
 
@@ -36,7 +36,7 @@ Gemini Kaustadest saab sinu tõeline Gemini cockpit: korralda vestlused kaustade
 Vestluste režiim:
 Ava vestlus aadressil gemini.google.com.
 Avage paneel: Ctrl+Shift+1 (või Cmd+Shift+1 Macis).
-Kiirsalvestus: Ctrl+Shift+S (või Cmd+Shift+S Macis) või paremklõps > «Salvesta Gemini Kaustadesse».
+Kiirsalvestus: Ctrl+Shift+S (või Cmd+Shift+S Macis) või paremklõps > «Salvesta AI kaustad Gemini jaoksesse».
 Laienduse kaudu: Klõpsa ikooni, vali kaust ja salvesta.
 Mobiil: Märgi 📱 jaluses kaustade sünkroonimiseks telefoniga.
 Taasavamine: klõpsa vestlusel, et minna vahekaardile, kus see on juba avatud; Ctrl+klõps (või Cmd+klõps Macis) kasutab viimast vahekaarti uuesti, mitte ei ava uut.
@@ -57,8 +57,10 @@ Ehitatud Manifest V3-le: brauser ise jõustab, et kaugkoodi ei saa kunagi laadid
 Iga koodirida on GitHubis avalik. Igaüks saab repositooriumi kloonida, selle lokaalselt üles ehitada ja tulemusfaile oma brauserisse installituga võrrelda — usaldust pole vaja.
 Sirvi koodi või panusta: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+AI kaustad Gemini jaoks on sõltumatu laiendus, mis ei ole Google'iga seotud ega Google'i poolt heaks kiidetud ega sponsoreeritud. Gemini on Google LLC kaubamärk.
+
 🤖 SAADAVAL KA: AI kaustad — MITMIKPLATVORMI UUENDUS
 
-Huvitab teid Gemini Kaustad, kuid kasutate ka teisi AI-süsteeme, nagu ChatGPT, Claude või kohalik LLM? AI kaustad on loomulik järgmine samm: üks laiendus vestluste korraldamiseks kõigis oma AI-tööriistades, sama kaustasüsteemi, käskluste raamatukogu ja ühe klõpsuga sisestamisega, mis on saadaval Gemini Kaustad-s.
+Huvitab teid AI kaustad Gemini jaoks, kuid kasutate ka teisi AI-süsteeme, nagu ChatGPT, Claude või kohalik LLM? AI kaustad on loomulik järgmine samm: üks laiendus vestluste korraldamiseks kõigis oma AI-tööriistades, sama kaustasüsteemi, käskluste raamatukogu ja ühe klõpsuga sisestamisega, mis on saadaval AI kaustad Gemini jaoks-s.
 
 👉 Installi AI kaustad: __AF_STORE_URL__

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Mape Gemini: organizirajte pogovore in pozive"
+    "message": "Mape AI za Gemini: organizirajte pogovore in pozive"
   },
   "extDesc": {
     "message": "Organiziraj svoje pogovore Gemini v mape in upravljaj osebno knjižnico pozivov."
   },
   "appTitle": {
-    "message": "Mape Gemini"
+    "message": "Mape AI za Gemini"
   },
   "searchPlaceholder": {
     "message": "Išči pogovor..."
@@ -105,7 +105,7 @@
     "message": "A do Ž"
   },
   "ctxMenuSave": {
-    "message": "Shrani v Mape Gemini"
+    "message": "Shrani v Mape AI za Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Ni map – Odpri razširitev)"
@@ -144,7 +144,7 @@
     "message": "⚡ Hitro shranjevanje"
   },
   "toastSaved": {
-    "message": "Shranjeno v Mape Gemini!"
+    "message": "Shranjeno v Mape AI za Gemini!"
   },
   "btnOpenGroup": {
     "message": "Odpri v skupini zavihkov"
@@ -180,7 +180,7 @@
     "message": "Ustvari sinhronizirano mapo v priljubljenih Chrome za dostop do pogovorov na telefonu."
   },
   "reviewTitle": {
-    "message": "Ali ti je všeč Mape Gemini?"
+    "message": "Ali ti je všeč Mape AI za Gemini?"
   },
   "reviewMessage": {
     "message": "Tvoja podpora enormno pomaga temu odprtokodnemu projektu!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Kaj je novega"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mape za vaše pozive"
+  "whatsNewRenameTitle": {
+    "message": "Novo ime, ista razširitev"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaši pozivi so zdaj v mapah in podmapah, tako kot pogovori. Najdete jih v mapi Splošno, tiste, ki ste jih imeli pripete, pa v mapi Pomembno. Pripnite mapo, da ostane na vrhu."
+  "whatsNewRenameBody": {
+    "message": "Mape Gemini se zdaj imenuje Mape AI za Gemini. Nič drugega se ne spremeni: vaše mape, pogovori, pozivi in nastavitve so še vedno tu in se še naprej sinhronizirajo. Ničesar vam ni treba storiti."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Izberite mapo ob shranjevanju"
+  "whatsNewIconTitle": {
+    "message": "Nova ikona"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Vpišite naslov, nato izberite obstoječo mapo med predlogi ali pustite polje prazno, da shranite v mapo Splošno. Gumb za mapo ob gumbu za dodajanje ustvari mape in podmape."
+  "whatsNewIconBody": {
+    "message": "Poiščite ikono mape v orodni vrstici. Če ste razširitev pripeli, je še vedno pripeta."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše mape in naslovi, povsod"
+  "whatsNewWhyTitle": {
+    "message": "Zakaj ta sprememba?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Mape in naslovi pozivov se zdaj vedno sinhronizirajo. Besedilo pozivov se sinhronizira le v brskalnikih, v katerih to vklopite v nogi okna."
+  "whatsNewWhyBody": {
+    "message": "Gemini je blagovna znamka Googla. Da bi spoštovala Googlova pravila, ima ta neodvisna razširitev, ki ni povezana z Googlom, zdaj svoje ime. Z Geminijem deluje povsem enako kot prej."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: znova uporabi zadnji zavihek"

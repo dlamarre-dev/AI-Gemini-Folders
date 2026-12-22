@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini-Ordner: Chats & Prompts organisieren"
+    "message": "KI-Ordner für Gemini: Chats & Prompts organisieren"
   },
   "extDesc": {
     "message": "Organisiere deine Gemini-Unterhaltungen in Ordnern und verwalte eine persönliche Prompt-Bibliothek."
   },
   "appTitle": {
-    "message": "Gemini-Ordner"
+    "message": "KI-Ordner für Gemini"
   },
   "searchPlaceholder": {
     "message": "Unterhaltung suchen..."
@@ -105,7 +105,7 @@
     "message": "Von A bis Z"
   },
   "ctxMenuSave": {
-    "message": "In Gemini-Ordner speichern"
+    "message": "In KI-Ordner für Gemini speichern"
   },
   "ctxMenuNoFolder": {
     "message": "(Kein Ordner - Erweiterung öffnen)"
@@ -144,7 +144,7 @@
     "message": "⚡ Schnellspeicherungen"
   },
   "toastSaved": {
-    "message": "In Gemini-Ordner gespeichert!"
+    "message": "In KI-Ordner für Gemini gespeichert!"
   },
   "btnOpenGroup": {
     "message": "In Tab-Gruppe öffnen"
@@ -180,7 +180,7 @@
     "message": "Erstellt einen synchronisierten Ordner in Ihren Chrome-Favoriten, um auf Ihrem Telefon auf Ihre Unterhaltungen zuzugreifen."
   },
   "reviewTitle": {
-    "message": "Gefällt Ihnen Gemini-Ordner?"
+    "message": "Gefallen Ihnen die KI-Ordner für Gemini?"
   },
   "reviewMessage": {
     "message": "Ihre Unterstützung hilft diesem Open-Source-Projekt enorm!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Was ist neu"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Ordner für Ihre Prompts"
+  "whatsNewRenameTitle": {
+    "message": "Neuer Name, dieselbe Erweiterung"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Ihre Prompts liegen jetzt in Ordnern und Unterordnern, genau wie Ihre Unterhaltungen. Sie finden sie in Allgemein, die angehefteten in Wichtig. Heften Sie einen Ordner an, damit er oben bleibt."
+  "whatsNewRenameBody": {
+    "message": "Gemini-Ordner heißt jetzt KI-Ordner für Gemini. Sonst ändert sich nichts: Ihre Ordner, Chats, Prompts und Einstellungen sind alle noch da und werden weiter synchronisiert. Sie müssen nichts tun."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Ordner direkt beim Speichern wählen"
+  "whatsNewIconTitle": {
+    "message": "Ein neues Symbol"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Geben Sie einen Titel ein und wählen Sie dann einen vorhandenen Ordner aus den Vorschlägen, oder lassen Sie das Feld leer, um in Allgemein zu speichern. Die Ordner-Schaltfläche neben der Hinzufügen-Schaltfläche legt Ordner und Unterordner an."
+  "whatsNewIconBody": {
+    "message": "Suchen Sie das Ordnersymbol in Ihrer Symbolleiste. Wenn Sie die Erweiterung angeheftet hatten, ist sie weiterhin angeheftet."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Ihre Ordner und Titel, überall"
+  "whatsNewWhyTitle": {
+    "message": "Warum die Änderung?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Ordner und Prompt-Titel werden jetzt immer synchronisiert. Der Text Ihrer Prompts wird nur in den Browsern synchronisiert, in denen Sie dies in der Fußzeile einschalten."
+  "whatsNewWhyBody": {
+    "message": "Gemini ist eine Marke von Google. Um die Regeln von Google einzuhalten, trägt diese unabhängige Erweiterung, die nicht mit Google verbunden ist, jetzt einen eigenen Namen. Sie funktioniert mit Gemini genau wie bisher."
   },
   "chatLinkReuseHint": {
     "message": "{k} + Klick: letzten Tab wiederverwenden"

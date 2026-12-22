@@ -43,6 +43,10 @@ function loadBackground(ext, { version = manifestVersion(ext) } = {}) {
     unregisterContentScripts: jest.fn(async () => {}),
   };
   chrome.tabs.create = jest.fn();
+  // utils.js is an importScripts global in the real service worker; without it
+  // every onInstalled logs a caught ReferenceError. Migration itself is tested
+  // in storage-races.test.js, so here it simply has nothing to move.
+  global.migrateLegacyPrompts = (cb) => cb(null, false);
 
   require(`../extensions/${ext}/background.js`);
   expect(onInstalled).not.toBeNull();

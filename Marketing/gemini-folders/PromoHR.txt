@@ -1,7 +1,7 @@
 ﻿Koristiš li Google Gemini svaki dan – za posao, kodiranje, pisanje ili istraživanje – ali neprestano iznova tipkaš iste upite, dok ti se najbolji razgovori gube u beskonačnoj povijesti?
-Gemini Mape (Gemini Folders) je dodatak koji ti treba.
+UI mape za Gemini (AI Folders for Gemini) je dodatak koji ti treba.
 
-Gemini Mape postaju tvoj pravi Gemini cockpit: organiziraj razgovore u mape, izgradi knjižnicu upita za višekratnu upotrebu i ubacuj ih izravno u Gemini jednim klikom – bez kopiranja i lijepljenja.
+UI mape za Gemini postaju tvoj pravi Gemini cockpit: organiziraj razgovore u mape, izgradi knjižnicu upita za višekratnu upotrebu i ubacuj ih izravno u Gemini jednim klikom – bez kopiranja i lijepljenja.
 
 🌟 NAČIN RAZGOVORA
 
@@ -36,7 +36,7 @@ Gemini Mape postaju tvoj pravi Gemini cockpit: organiziraj razgovore u mape, izg
 Način razgovora:
 Otvori razgovor na gemini.google.com.
 Otvori ploču: Ctrl+Shift+1 (ili Cmd+Shift+1 na Macu).
-Brzo spremi: Ctrl+Shift+S (ili Cmd+Shift+S na Macu), ili desni klik > «Spremi u Gemini Mape».
+Brzo spremi: Ctrl+Shift+S (ili Cmd+Shift+S na Macu), ili desni klik > «Spremi u UI mape za Gemini».
 Putem dodatka: Klikni ikonu, odaberi mapu i spremi.
 Mobilno: Označi 📱 u podnožju za sinkronizaciju mapa s telefonom.
 Ponovno otvaranje: kliknite razgovor da prijeđete na karticu koja ga već prikazuje; Ctrl+klik (ili Cmd+klik na Macu) ponovno koristi posljednju karticu umjesto otvaranja nove.
@@ -57,8 +57,10 @@ Izgrađeno na Manifest V3: sam pregledník osigurava da se nikada ne može učit
 Svaki redak koda je javan na GitHub-u. Svatko može klonirati repozitorij, izgraditi ga lokalno i usporediti dobivene datoteke s onim što je instalirano u njihovom pregledniku — bez potrebe za povjerenjem.
 Pregledaj kod ili doprinesi: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+UI mape za Gemini je neovisno proširenje koje nije povezano s Googleom niti ga Google odobrava ili sponzorira. Gemini je zaštitni znak tvrtke Google LLC.
+
 🤖 DOSTUPNO I: UI mape — NADOGRADNJA ZA VIŠE PLATFORMI
 
-Zanima te Gemini Mape, ali koristiš i druge AI sustave poput ChatGPT-a, Claudea ili lokalnog LLM-a? UI mape su prirodni sljedeći korak: jedan dodatak za organiziranje razgovora u svim tvojim AI alatima, s istim sustavom mapa, bibliotekom upita i injektiranjem jednim klikom dostupnim u Gemini Mape.
+Zanima te UI mape za Gemini, ali koristiš i druge AI sustave poput ChatGPT-a, Claudea ili lokalnog LLM-a? UI mape su prirodni sljedeći korak: jedan dodatak za organiziranje razgovora u svim tvojim AI alatima, s istim sustavom mapa, bibliotekom upita i injektiranjem jednim klikom dostupnim u UI mape za Gemini.
 
 👉 Instaliraj UI mape: __AF_STORE_URL__

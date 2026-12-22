@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "תיקיות Gemini: ארגן שיחות ופרומפטים"
+    "message": "תיקיות AI ל-Gemini: ארגן שיחות ופרומפטים"
   },
   "extDesc": {
     "message": "ארגן את שיחות Gemini שלך בתיקיות ונהל ספריית פרומפטים אישית."
   },
   "appTitle": {
-    "message": "תיקיות Gemini"
+    "message": "תיקיות AI ל-Gemini"
   },
   "searchPlaceholder": {
     "message": "חיפוש שיחה..."
@@ -105,7 +105,7 @@
     "message": "א עד ת"
   },
   "ctxMenuSave": {
-    "message": "שמור בתיקיות Gemini"
+    "message": "שמור בתיקיות AI ל-Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(אין תיקיות – פתח את התוסף)"
@@ -144,7 +144,7 @@
     "message": "⚡ שמירה מהירה"
   },
   "toastSaved": {
-    "message": "נשמר בתיקיות Gemini!"
+    "message": "נשמר בתיקיות AI ל-Gemini!"
   },
   "btnOpenGroup": {
     "message": "פתח בקבוצת כרטיסיות"
@@ -180,7 +180,7 @@
     "message": "יוצר תיקייה מסונכרנת במועדפים של Chrome לגישה לשיחות מהטלפון."
   },
   "reviewTitle": {
-    "message": "נהנה מ-Gemini תיקיות?"
+    "message": "נהנה מתיקיות AI ל-Gemini?"
   },
   "reviewMessage": {
     "message": "התמיכה שלך עוזרת לפרויקט הקוד הפתוח הזה מאוד!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "מה חדש"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "תיקיות לפרומפטים שלכם"
+  "whatsNewRenameTitle": {
+    "message": "שם חדש, אותה תוספת"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "הפרומפטים שלכם נמצאים עכשיו בתיקיות ובתיקיות משנה, בדיוק כמו השיחות. תמצאו אותם בתיקייה כללי, ואת אלה שנעצתם בתיקייה חשוב. נעצו תיקייה כדי להשאיר אותה למעלה."
+  "whatsNewRenameBody": {
+    "message": "תיקיות Gemini נקראת עכשיו תיקיות AI ל-Gemini. שום דבר אחר לא משתנה: התיקיות, השיחות, הפרומפטים וההגדרות שלך נשארים וממשיכים להסתנכרן. אין צורך לעשות דבר."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "בחרו תיקייה בזמן השמירה"
+  "whatsNewIconTitle": {
+    "message": "סמל חדש"
   },
-  "whatsNewSaveFormBody": {
-    "message": "תנו כותרת, ואז בחרו תיקייה קיימת מההצעות, או השאירו את השדה ריק כדי לשמור בתיקייה כללי. לחצן התיקייה שליד לחצן ההוספה יוצר תיקיות ותיקיות משנה."
+  "whatsNewIconBody": {
+    "message": "חפשו את סמל התיקייה בסרגל הכלים. אם הצמדתם את התוספת, היא עדיין מוצמדת."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "התיקיות והכותרות שלכם, בכל מקום"
+  "whatsNewWhyTitle": {
+    "message": "למה השינוי?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "התיקיות וכותרות הפרומפטים מסונכרנות עכשיו תמיד. הטקסט של הפרומפטים מסתנכרן רק בדפדפנים שבהם הפעלתם זאת, בכותרת התחתונה."
+  "whatsNewWhyBody": {
+    "message": "Gemini הוא סימן מסחרי של Google. כדי לכבד את הכללים של Google, לתוספת העצמאית הזו, שאינה קשורה ל-Google, יש עכשיו שם משלה. היא ממשיכה לעבוד עם Gemini בדיוק כמו קודם."
   },
   "chatLinkReuseHint": {
     "message": "{k} + לחיצה: שימוש חוזר בלשונית האחרונה"

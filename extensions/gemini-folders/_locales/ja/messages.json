@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini フォルダ：会話とプロンプトを整理"
+    "message": "AI フォルダ（Gemini 用）：会話とプロンプトを整理"
   },
   "extDesc": {
     "message": "Gemini の会話をフォルダに整理し、個人用のプロンプトライブラリを管理します。"
   },
   "appTitle": {
-    "message": "Gemini フォルダ"
+    "message": "AI フォルダ（Gemini 用）"
   },
   "searchPlaceholder": {
     "message": "会話を検索..."
@@ -105,7 +105,7 @@
     "message": "名前順"
   },
   "ctxMenuSave": {
-    "message": "Gemini フォルダに保存"
+    "message": "AI フォルダ（Gemini 用）に保存"
   },
   "ctxMenuNoFolder": {
     "message": "(フォルダなし - 拡張機能を開く)"
@@ -144,7 +144,7 @@
     "message": "⚡ クイック保存"
   },
   "toastSaved": {
-    "message": "Gemini フォルダに保存しました！"
+    "message": "AI フォルダ（Gemini 用）に保存しました！"
   },
   "btnOpenGroup": {
     "message": "タブグループで開く"
@@ -180,7 +180,7 @@
     "message": "Chromeのお気に入りに同期されたフォルダを作成し、スマートフォンから会話にアクセスできるようにします。"
   },
   "reviewTitle": {
-    "message": "Gemini フォルダ をお楽しみですか？"
+    "message": "AI フォルダ（Gemini 用） をお楽しみですか？"
   },
   "reviewMessage": {
     "message": "皆様のサポートがこのオープンソースプロジェクトの大きな力になります！"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "新着情報"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "プロンプト用のフォルダ"
+  "whatsNewRenameTitle": {
+    "message": "新しい名前、同じ拡張機能"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "プロンプトが会話と同じように、フォルダとサブフォルダに整理されるようになりました。これまでのプロンプトは「一般」に、ピン留めしていたものは「重要」にあります。フォルダをピン留めすると先頭に固定できます。"
+  "whatsNewRenameBody": {
+    "message": "Gemini フォルダ は AI フォルダ（Gemini 用） という名前になりました。ほかは何も変わりません。フォルダ、会話、プロンプト、設定はすべてそのまま残り、引き続き同期されます。操作は不要です。"
   },
-  "whatsNewSaveFormTitle": {
-    "message": "保存時にフォルダを選択"
+  "whatsNewIconTitle": {
+    "message": "新しいアイコン"
   },
-  "whatsNewSaveFormBody": {
-    "message": "タイトルを入力し、候補から既存のフォルダを選ぶか、空欄のままにして「一般」に保存します。追加ボタンの横にあるフォルダボタンで、フォルダやサブフォルダを作成できます。"
+  "whatsNewIconBody": {
+    "message": "ツールバーでフォルダのアイコンを探してください。拡張機能を固定していた場合は、引き続き固定されています。"
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "フォルダとタイトルをどこでも"
+  "whatsNewWhyTitle": {
+    "message": "変更の理由"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "フォルダとプロンプトのタイトルは常に同期されるようになりました。プロンプトの本文は、フッターで同期をオンにしたブラウザーでのみ同期されます。"
+  "whatsNewWhyBody": {
+    "message": "Gemini は Google の商標です。Google の規則を守るため、Google と提携していないこの独立した拡張機能は、独自の名前を持つことになりました。Gemini ではこれまでどおりに動作します。"
   },
   "chatLinkReuseHint": {
     "message": "{k} + クリック: 最後のタブを再利用"

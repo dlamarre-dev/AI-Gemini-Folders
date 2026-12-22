@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Pastas Gemini: organize conversas e prompts"
+    "message": "Pastas IA para o Gemini: organize conversas e prompts"
   },
   "extDesc": {
     "message": "Organize as suas conversas Gemini em pastas e faça a gestão de uma biblioteca de prompts."
   },
   "appTitle": {
-    "message": "Pastas Gemini"
+    "message": "Pastas IA para o Gemini"
   },
   "searchPlaceholder": {
     "message": "Pesquisar uma conversa..."
@@ -105,7 +105,7 @@
     "message": "De A a Z"
   },
   "ctxMenuSave": {
-    "message": "Guardar nas Pastas Gemini"
+    "message": "Guardar nas Pastas IA para o Gemini"
   },
   "ctxMenuNoFolder": {
     "message": "(Nenhuma pasta - Abra a extensão)"
@@ -144,7 +144,7 @@
     "message": "⚡ Guardados Rápidos"
   },
   "toastSaved": {
-    "message": "Guardado nas Pastas Gemini!"
+    "message": "Guardado nas Pastas IA para o Gemini!"
   },
   "btnOpenGroup": {
     "message": "Abrir num grupo de separadores"
@@ -180,7 +180,7 @@
     "message": "Cria uma pasta sincronizada nos favoritos do Chrome para aceder às suas conversas no telemóvel."
   },
   "reviewTitle": {
-    "message": "Está a gostar das Pastas Gemini?"
+    "message": "Está a gostar das Pastas IA para o Gemini?"
   },
   "reviewMessage": {
     "message": "O seu apoio ajuda imenso este projeto de código aberto!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Novidades"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Pastas para os seus prompts"
+  "whatsNewRenameTitle": {
+    "message": "Novo nome, a mesma extensão"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Os seus prompts estão agora em pastas e subpastas, tal como as suas conversas. Vai encontrá-los em Geral, e os que tinha fixado em Importante. Fixe uma pasta para a manter no topo."
+  "whatsNewRenameBody": {
+    "message": "Pastas Gemini passa a chamar-se Pastas IA para o Gemini. Nada mais muda: as suas pastas, conversas, prompts e definições continuam aqui e continuam a sincronizar. Não precisa de fazer nada."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Escolha uma pasta ao guardar"
+  "whatsNewIconTitle": {
+    "message": "Um novo ícone"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Indique um título e escolha uma pasta existente nas sugestões, ou deixe o campo vazio para guardar em Geral. O botão de pasta ao lado do botão de adicionar cria pastas e subpastas."
+  "whatsNewIconBody": {
+    "message": "Procure o ícone de pasta na barra de ferramentas. Se tinha afixado a extensão, ela continua afixada."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "As suas pastas e títulos, em todo o lado"
+  "whatsNewWhyTitle": {
+    "message": "Porquê a mudança?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "As pastas e os títulos dos prompts são agora sempre sincronizados. O texto dos seus prompts só é sincronizado nos navegadores onde ativar esta opção, no rodapé."
+  "whatsNewWhyBody": {
+    "message": "Gemini é uma marca da Google. Para respeitar as regras da Google, esta extensão independente, que não é afiliada à Google, tem agora um nome próprio. Continua a funcionar com o Gemini exatamente como antes."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clique: reutilizar o último separador"

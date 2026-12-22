@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini-kansiot: järjestä chatit ja promptit"
+    "message": "AI-kansiot Geminille: järjestä chatit ja promptit"
   },
   "extDesc": {
     "message": "Järjestä Gemini-keskustelusi kansioihin ja hallitse omaa kehotekirjastoa."
   },
   "appTitle": {
-    "message": "Gemini-kansiot"
+    "message": "AI-kansiot Geminille"
   },
   "searchPlaceholder": {
     "message": "Hae keskustelua..."
@@ -105,7 +105,7 @@
     "message": "A–Ö"
   },
   "ctxMenuSave": {
-    "message": "Tallenna Gemini-kansioihin"
+    "message": "Tallenna AI-kansiot Geminille -laajennukseen"
   },
   "ctxMenuNoFolder": {
     "message": "(Ei kansioita – Avaa laajennus)"
@@ -144,7 +144,7 @@
     "message": "⚡ Pikatallennus"
   },
   "toastSaved": {
-    "message": "Tallennettu Gemini-kansioihin!"
+    "message": "Tallennettu AI-kansiot Geminille -laajennukseen!"
   },
   "btnOpenGroup": {
     "message": "Avaa välilehtiryhmässä"
@@ -180,7 +180,7 @@
     "message": "Luo synkronoitu kansio Chrome-suosikkeihin, jotta voit käyttää keskusteluja puhelimellasi."
   },
   "reviewTitle": {
-    "message": "Pidätkö Gemini-kansioista?"
+    "message": "Pidätkö AI-kansiot Geminille -laajennuksesta?"
   },
   "reviewMessage": {
     "message": "Tukesi auttaa tätä avoimen lähdekoodin projektia valtavasti!"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "Mitä uutta"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Kansiot prompteillesi"
+  "whatsNewRenameTitle": {
+    "message": "Uusi nimi, sama laajennus"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Promptisi ovat nyt kansioissa ja alikansioissa, aivan kuten keskustelusi. Löydät ne kansiosta Yleinen, ja kiinnittämäsi promptit kansiosta Tärkeät. Kiinnitä kansio pitääksesi sen ylimpänä."
+  "whatsNewRenameBody": {
+    "message": "Gemini-kansiot on nyt nimeltään AI-kansiot Geminille. Mikään muu ei muutu: kansiosi, keskustelusi, kehotteesi ja asetuksesi ovat tallessa ja synkronoituvat edelleen. Sinun ei tarvitse tehdä mitään."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Valitse kansio tallentaessasi"
+  "whatsNewIconTitle": {
+    "message": "Uusi kuvake"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Anna otsikko ja valitse sitten olemassa oleva kansio ehdotuksista, tai jätä kenttä tyhjäksi tallentaaksesi kansioon Yleinen. Lisäyspainikkeen vieressä oleva kansiopainike luo kansioita ja alikansioita."
+  "whatsNewIconBody": {
+    "message": "Etsi kansiokuvake työkalupalkista. Jos olit kiinnittänyt laajennuksen, se on yhä kiinnitetty."
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "Kansiosi ja otsikkosi kaikkialla"
+  "whatsNewWhyTitle": {
+    "message": "Miksi muutos?"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "Kansiot ja promptien otsikot synkronoidaan nyt aina. Promptiesi teksti synkronoidaan vain niissä selaimissa, joissa otat sen käyttöön alatunnisteesta."
+  "whatsNewWhyBody": {
+    "message": "Gemini on Googlen tavaramerkki. Googlen sääntöjen noudattamiseksi tällä itsenäisellä laajennuksella, joka ei ole Googlen kumppani, on nyt oma nimi. Se toimii Geminin kanssa täsmälleen kuten ennenkin."
   },
   "chatLinkReuseHint": {
     "message": "{k} + napsautus: käytä viimeistä välilehteä uudelleen"

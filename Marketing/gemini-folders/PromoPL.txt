@@ -1,7 +1,7 @@
 ﻿Używasz Google Gemini codziennie — do pracy, kodu, pisania lub badań — ale ciągle przepisujesz te same prompty, a Twoje najlepsze rozmowy znikają w nieskończonej historii?
-Foldery Gemini (Gemini Folders) to rozszerzenie, którego potrzebujesz.
+Foldery AI dla Gemini (AI Folders for Gemini) to rozszerzenie, którego potrzebujesz.
 
-Foldery Gemini stają się Twoim prawdziwym centrum sterowania Gemini: organizuj rozmowy w folderach, buduj bibliotekę wielokrotnego użytku promptów i wstrzykuj je bezpośrednio do Gemini jednym kliknięciem — bez kopiowania i wklejania.
+Foldery AI dla Gemini stają się Twoim prawdziwym centrum sterowania Gemini: organizuj rozmowy w folderach, buduj bibliotekę wielokrotnego użytku promptów i wstrzykuj je bezpośrednio do Gemini jednym kliknięciem — bez kopiowania i wklejania.
 
 🌟 TRYB KONWERSACJI
 
@@ -36,7 +36,7 @@ Foldery Gemini stają się Twoim prawdziwym centrum sterowania Gemini: organizuj
 Tryb konwersacji:
 Otwórz rozmowę na gemini.google.com.
 Otwórz panel: Ctrl+Shift+1 (lub Cmd+Shift+1 na Macu).
-Szybki zapis: Ctrl+Shift+S (lub Cmd+Shift+S na Mac), lub prawy przycisk > „Zapisz w Folderach Gemini".
+Szybki zapis: Ctrl+Shift+S (lub Cmd+Shift+S na Mac), lub prawy przycisk > „Zapisz w Folderach AI dla Gemini".
 Przez rozszerzenie: Kliknij ikonę, wybierz folder, zapisz.
 Mobilny: Aktywuj 📱 w stopce, aby synchronizować foldery z telefonem.
 Używaj pól wyboru do akcji zbiorczych, otwieraj foldery jako Grupy kart (📑), przeciągaj, aby reorganizować!
@@ -58,8 +58,10 @@ Zbudowane na Manifest V3: sama przeglądarka wymusza, że żaden zdalny kod nie 
 Każda linia kodu jest publiczna na GitHub. Każdy może sklonować repozytorium, zbudować je lokalnie i porównać wynikowe pliki z tym, co jest zainstalowane w przeglądarce — bez konieczności zaufania.
 Przeglądaj kod lub współtwórz: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Foldery AI dla Gemini to niezależne rozszerzenie, niepowiązane z Google ani niezatwierdzone czy sponsorowane przez Google. Gemini jest znakiem towarowym Google LLC.
+
 🤖 DOSTĘPNE RÓWNIEŻ: Foldery AI — ULEPSZENIE WIELOPLATFORMOWE
 
-Zainteresowany Foldery Gemini, ale używasz też innych systemów AI, takich jak ChatGPT, Claude lub lokalny LLM? Foldery AI to naturalny następny krok: jedno rozszerzenie do organizowania rozmów na wszystkich narzędziach AI, z tym samym systemem folderów, biblioteką podpowiedzi i wstawianiem jednym kliknięciem dostępnym w Foldery Gemini.
+Zainteresowany Foldery AI dla Gemini, ale używasz też innych systemów AI, takich jak ChatGPT, Claude lub lokalny LLM? Foldery AI to naturalny następny krok: jedno rozszerzenie do organizowania rozmów na wszystkich narzędziach AI, z tym samym systemem folderów, biblioteką podpowiedzi i wstawianiem jednym kliknięciem dostępnym w Foldery AI dla Gemini.
 
 👉 Zainstaluj Foldery AI: __AF_STORE_URL__

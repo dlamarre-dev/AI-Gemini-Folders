@@ -1,7 +1,7 @@
 ﻿Folosiți Google Gemini zilnic — pentru muncă, cod, scriere sau cercetare — dar tot reintroduceți aceleași prompturi, iar cele mai bune conversații dispar într-un istoric fără sfârșit?
-Foldere Gemini (Gemini Folders) este extensia de care aveți nevoie.
+Dosare IA pentru Gemini (AI Folders for Gemini) este extensia de care aveți nevoie.
 
-Foldere Gemini devine adevăratul dvs. cockpit Gemini: organizați conversațiile în foldere, construiți o bibliotecă de prompturi reutilizabile și injectați-le direct în Gemini cu un singur clic — fără copiere și lipire.
+Dosare IA pentru Gemini devine adevăratul dvs. cockpit Gemini: organizați conversațiile în foldere, construiți o bibliotecă de prompturi reutilizabile și injectați-le direct în Gemini cu un singur clic — fără copiere și lipire.
 
 🌟 MOD CONVERSAȚII
 
@@ -36,7 +36,7 @@ Foldere Gemini devine adevăratul dvs. cockpit Gemini: organizați conversațiil
 Mod conversații:
 Deschideți o conversație pe gemini.google.com.
 Deschideți panoul: Ctrl+Shift+1 (sau Cmd+Shift+1 pe Mac).
-Salvare rapidă: Ctrl+Shift+S (sau Cmd+Shift+S pe Mac), sau clic dreapta > „Salvează în Foldere Gemini".
+Salvare rapidă: Ctrl+Shift+S (sau Cmd+Shift+S pe Mac), sau clic dreapta > „Salvează în Dosare IA pentru Gemini".
 Prin extensie: Faceți clic pe pictogramă, alegeți un folder, salvați.
 Mobil: Activați 📱 din subsol pentru a sincroniza folderele cu telefonul.
 Folosiți casetele de bifare pentru acțiuni în bloc, deschideți foldere ca File de grup (📑), trageți pentru a reorganiza!
@@ -58,8 +58,10 @@ Construită pe Manifest V3: browserul însuși garantează că niciun cod de la 
 Fiecare linie de cod este publică pe GitHub. Oricine poate clona depozitul, îl poate compila local și poate compara fișierele rezultate cu ceea ce este instalat în browserul său — fără a fi necesară nicio încredere.
 Răsfoiți codul sau contribuiți: https://github.com/dlamarre-dev/AI-Gemini-Folders
 
+Dosare IA pentru Gemini este o extensie independentă, neafiliată, neaprobată și nesponsorizată de Google. Gemini este o marcă comercială a Google LLC.
+
 🤖 DE ASEMENEA DISPONIBIL: Dosare IA — ACTUALIZAREA MULTIPLATAFORMĂ
 
-Interesat de Foldere Gemini, dar folosiți și alte sisteme AI precum ChatGPT, Claude sau un LLM local? Dosare IA este pasul natural următor: o singură extensie pentru organizarea conversațiilor în toate instrumentele dvs. AI, cu același sistem de dosare, bibliotecă de prompturi și injecție cu un singur clic disponibile în Foldere Gemini.
+Interesat de Dosare IA pentru Gemini, dar folosiți și alte sisteme AI precum ChatGPT, Claude sau un LLM local? Dosare IA este pasul natural următor: o singură extensie pentru organizarea conversațiilor în toate instrumentele dvs. AI, cu același sistem de dosare, bibliotecă de prompturi și injecție cu un singur clic disponibile în Dosare IA pentru Gemini.
 
 👉 Instalează Dosare IA: __AF_STORE_URL__

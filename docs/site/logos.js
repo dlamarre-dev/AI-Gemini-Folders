@@ -50,5 +50,5 @@ window.AF_LOGOS = {
   edge: `<img src="/site/assets/edge.svg" alt="Microsoft Edge" class="logo-img">`,
 
   // Gemini Folders product mark (blue→violet four-point star)
-  geminiFolders: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="gfg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4a90e2"/><stop offset="100%" stop-color="#9013fe"/></linearGradient></defs><path d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z" fill="url(#gfg)"/></svg>`
+  geminiFolders: `<svg viewBox="-8 -6 144 142" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="gfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3646ad"/><stop offset="1" stop-color="#25318a"/></linearGradient></defs><path d="M 8 38 Q 8 28 18 28 H 48 Q 52 28 54 31 L 60 39 H 110 Q 120 39 120 49 V 110 Q 120 120 110 120 H 18 Q 8 120 8 110 Z" fill="url(#gfg)"/><path transform="translate(42 57) scale(1.8333)" d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z" fill="#fff"/></svg>`
 };

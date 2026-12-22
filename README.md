@@ -1,4 +1,4 @@
-# 📁 AI Folders & Gemini Folders - Browser Extensions
+# 📁 AI Folders & AI Folders for Gemini - Browser Extensions
 
 ![AI Folders Hero Image](Marketing/ai-folders/screenshots/Promo_1_en.png)
 
@@ -42,9 +42,11 @@ A family of lightweight, multilingual browser extensions to **organize your AI c
 
 ---
 
-## 📁 Gemini Folders *(Original)*
+## 📁 AI Folders for Gemini *(Original, formerly "Gemini Folders")*
 
-**Gemini Folders** is the original extension, purpose-built for **Google Gemini**. Lighter footprint, same core experience.
+**AI Folders for Gemini** is the original extension, purpose-built for **Google Gemini**. Lighter footprint, same core experience. It was called *Gemini Folders* until version 5.0.0, when it was renamed to comply with Google's trademark rules; same extension, same data.
+
+*AI Folders and AI Folders for Gemini are independent projects, not affiliated with, endorsed or sponsored by Google. Gemini is a trademark of Google LLC; other product names are trademarks of their respective owners.*
 
 [![Available in the Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Available-blue?logo=googlechrome)](https://chromewebstore.google.com/detail/gemini-folders/jffchdehoapigpmifkmleglfimjiilik)
 [![Available on Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Available-orange?logo=firefox)](https://addons.mozilla.org/firefox/addon/gemini_folders/)
@@ -100,7 +102,7 @@ A family of lightweight, multilingual browser extensions to **organize your AI c
 👉 **[Install for Mozilla Firefox](https://addons.mozilla.org/firefox/addon/ai_folders/)**
 👉 **[Install for Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/ikjbhgikmlcghjnbhaemgfhlbeaiddan)**
 
-**Gemini Folders:**
+**AI Folders for Gemini:**
 👉 **[Install for Google Chrome](https://chromewebstore.google.com/detail/gemini-folders/jffchdehoapigpmifkmleglfimjiilik)**
 👉 **[Install for Mozilla Firefox](https://addons.mozilla.org/firefox/addon/gemini_folders/)**
 👉 **[Install for Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/ggippfdnnpodobohgekkjlfdgnkbccge)**
@@ -119,13 +121,13 @@ This project uses a Python build pipeline to generate browser-specific versions 
    npm dependencies are installed automatically on first run. The test suite runs before every build.
 3. **For Chrome:** Go to `chrome://extensions/`, enable **Developer mode**, click **Load unpacked** and select:
    - AI Folders → `dist/ai-folders/chrome/`
-   - Gemini Folders → `dist/gemini-folders/chrome/`
+   - AI Folders for Gemini → `dist/gemini-folders/chrome/`
 4. **For Microsoft Edge:** Go to `edge://extensions/`, enable **Developer mode**, click **Load unpacked** and select:
    - AI Folders → `dist/ai-folders/edge/`
-   - Gemini Folders → `dist/gemini-folders/edge/`
+   - AI Folders for Gemini → `dist/gemini-folders/edge/`
 5. **For Firefox:** Go to `about:debugging` → **This Firefox** → **Load Temporary Add-on...** and select the `manifest.json` inside:
    - AI Folders → `dist/ai-folders/firefox/`
-   - Gemini Folders → `dist/gemini-folders/firefox/`
+   - AI Folders for Gemini → `dist/gemini-folders/firefox/`
 
 ---
 
@@ -145,7 +147,7 @@ This project uses a Python build pipeline to generate browser-specific versions 
 2. **Save a prompt:** Click **➕ Add Prompt**, enter a title, choose a folder (empty = General), type the text, hit **Save**.
 3. **Quick inject via trigger:** Type `#` to instantly see all your saved prompts, or keep typing to filter in real time. Use **↓ / ↑** to cycle through suggestions. Press **Space** on a unique match to autocomplete (suggestion panel stays stable), or on an exact match to inject. *(Perplexity, Meta AI, Baidu: suggestions disabled, type the exact prompt name and press Space.)*
 4. **Use a prompt via panel:** Click any saved prompt to expand it, then hit **▶** to inject it into the active AI tab.
-5. **New conversation:** *(AI Folders)* Use the per-service shortcut buttons in Prompt Mode (right-click the local-LLM button to set its URL). *(Gemini Folders)* Click 💬 to open a new Gemini conversation.
+5. **New conversation:** *(AI Folders)* Use the per-service shortcut buttons in Prompt Mode (right-click the local-LLM button to set its URL). *(AI Folders for Gemini)* Click 💬 to open a new Gemini conversation.
 6. Create prompt folders with the folder button next to **➕ Add Prompt**, drag prompts between them, pin folders with 📍, search and sort freely.
 
 ---
@@ -154,7 +156,7 @@ This project uses a Python build pipeline to generate browser-specific versions 
 
 Both extensions are built with privacy in mind.
 
-* **Gemini Folders** only requests access to `gemini.google.com`.
+* **AI Folders for Gemini** only requests access to `gemini.google.com`.
 * **AI Folders** requests access to the supported AI domains — and nothing else. The full host list, exactly as it stands in `manifest.json`:
 
 | Host permission | Service |

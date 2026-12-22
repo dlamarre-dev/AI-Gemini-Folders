@@ -1132,11 +1132,15 @@ async function compositeContextMenu(page, localeData, isRTL, outPath, panelPath 
   const SP_W = panelB64 ? SIDE_PANEL_W : 0;
   // Chrome titles the panel with the extension's full manifest name (extName,
   // "AI Folders: organize conversations & prompts"), not the short appTitle.
-  let spName = EXTENSION === 'ai-folders' ? 'AI Folders' : 'Gemini Folders';
+  let spName = EXTENSION === 'ai-folders' ? 'AI Folders' : 'AI Folders for Gemini';
+  // The menu item is the extension's real ctxMenuSave string, not the sample
+  // data's copy: that copy kept saying "Gemini Folders" after the 5.0.0 rename.
+  let ctxSaveLabel = localeData.ctxMenuSaveLabel;
   try {
     const msgs = JSON.parse(fs.readFileSync(path.resolve(__dirname,
       `../dist/${EXTENSION}/chrome/_locales/${localeId}/messages.json`), 'utf8'));
     if (msgs.extName && msgs.extName.message) spName = msgs.extName.message;
+    if (msgs.ctxMenuSave && msgs.ctxMenuSave.message) ctxSaveLabel = msgs.ctxMenuSave.message;
   } catch (_) {}
 
   // Root folders only: in the real menu a sub-folder is one level deeper, inside
@@ -1152,7 +1156,11 @@ async function compositeContextMenu(page, localeData, isRTL, outPath, panelPath 
     : '';
 
   // Context menu dimensions
-  const CTX_W      = 300;
+  // A real Chrome menu widens to its longest item instead of wrapping it, and
+  // "AI Folders for Gemini" made the save item long enough to wrap at 300 px in
+  // several locales. Estimate the label's width (wide scripts count double).
+  const labelUnits = [...ctxSaveLabel].reduce((n, ch) => n + (/[\u1100-\uFFFF]/.test(ch) ? 1.9 : 1), 0);
+  const CTX_W      = Math.max(300, Math.ceil(labelUnits * 7.4) + 96);
   const CTX_ITEM_H = 34;
   const CTX_SEP_H  = 9;
   const CTX_PAD_V  = 6;
@@ -1517,7 +1525,7 @@ async function compositeContextMenu(page, localeData, isRTL, outPath, panelPath 
   .ctx-item.inactive { color: #9aa0a6; }
   .ctx-item.active { background: rgba(138,180,248,0.15); color: #8ab4f8; font-weight: 500; }
   .ctx-sep { height: 1px; background: rgba(255,255,255,0.12); margin: ${Math.round(CTX_SEP_H / 2)}px 0; }
-  .ctx-label { display: flex; align-items: center; gap: 8px; }
+  .ctx-label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
   .ctx-arrow { display: flex; align-items: center; opacity: 0.8; }
 
   /* ── Submenu — dark mode, width fits content ────────────── */
@@ -1714,7 +1722,7 @@ async function compositeContextMenu(page, localeData, isRTL, outPath, panelPath 
     <div class="ctx-item"><span>${localeData.ctxPrint}</span></div>
     <div class="ctx-sep"></div>
     <div class="ctx-item active">
-      <span class="ctx-label">${iconImg}<span>${localeData.ctxMenuSaveLabel}</span></span>
+      <span class="ctx-label">${iconImg}<span>${ctxSaveLabel}</span></span>
       <span class="ctx-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="${ctxArrowPoints}"/></svg></span>
     </div>
   </div>

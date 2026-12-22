@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini 文件夹：整理对话与提示词"
+    "message": "AI 文件夹（适用于 Gemini）：整理对话与提示词"
   },
   "extDesc": {
     "message": "将您的 Gemini 对话整理到文件夹，并管理个人提示词库。"
   },
   "appTitle": {
-    "message": "Gemini 文件夹"
+    "message": "AI 文件夹（适用于 Gemini）"
   },
   "searchPlaceholder": {
     "message": "搜索对话..."
@@ -105,7 +105,7 @@
     "message": "按名称排序"
   },
   "ctxMenuSave": {
-    "message": "保存到 Gemini 文件夹"
+    "message": "保存到 AI 文件夹（适用于 Gemini）"
   },
   "ctxMenuNoFolder": {
     "message": "(没有文件夹 - 打开扩展程序)"
@@ -144,7 +144,7 @@
     "message": "⚡ 快速保存"
   },
   "toastSaved": {
-    "message": "已保存到 Gemini 文件夹！"
+    "message": "已保存到 AI 文件夹（适用于 Gemini）！"
   },
   "btnOpenGroup": {
     "message": "在标签组中打开"
@@ -180,7 +180,7 @@
     "message": "在 Chrome 收藏夹中创建一个同步的文件夹，以便在手机上访问您的对话。"
   },
   "reviewTitle": {
-    "message": "您喜欢 Gemini 文件夹吗？"
+    "message": "您喜欢 AI 文件夹（适用于 Gemini）吗？"
   },
   "reviewMessage": {
     "message": "您的支持对这个开源项目有巨大的帮助！"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "新功能"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "为提示词分文件夹"
+  "whatsNewRenameTitle": {
+    "message": "新名称，同一个扩展程序"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "您的提示词现在像对话一样存放在文件夹和子文件夹中。您可以在“常规”中找到它们，之前置顶的提示词则在“重要”中。置顶文件夹即可让它保持在顶部。"
+  "whatsNewRenameBody": {
+    "message": "Gemini 文件夹 现已更名为 AI 文件夹（适用于 Gemini）。其他一切不变：您的文件夹、对话、提示词和设置都还在，并继续同步。您无需执行任何操作。"
   },
-  "whatsNewSaveFormTitle": {
-    "message": "保存时选择文件夹"
+  "whatsNewIconTitle": {
+    "message": "新图标"
   },
-  "whatsNewSaveFormBody": {
-    "message": "输入标题，然后从建议中选择一个现有文件夹，或将该字段留空以保存到“常规”。添加按钮旁边的文件夹按钮可创建文件夹和子文件夹。"
+  "whatsNewIconBody": {
+    "message": "请在工具栏中寻找文件夹图标。如果您之前固定了此扩展程序，它仍然处于固定状态。"
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "文件夹和标题，随处可用"
+  "whatsNewWhyTitle": {
+    "message": "为什么更改？"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "文件夹和提示词标题现在始终同步。提示词的文本仅在您从页脚开启此功能的浏览器上同步。"
+  "whatsNewWhyBody": {
+    "message": "Gemini 是 Google 的商标。为遵守 Google 的规定，这款与 Google 无关联的独立扩展程序现在有了自己的名称。它在 Gemini 上的使用方式与之前完全相同。"
   },
   "chatLinkReuseHint": {
     "message": "{k} + 点击：复用上一个标签页"

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Gemini 資料夾：整理對話與提示詞"
+    "message": "AI 資料夾（適用於 Gemini）：整理對話與提示詞"
   },
   "extDesc": {
     "message": "將您的 Gemini 對話整理到資料夾，並管理個人提示詞庫。"
   },
   "appTitle": {
-    "message": "Gemini 資料夾"
+    "message": "AI 資料夾（適用於 Gemini）"
   },
   "searchPlaceholder": {
     "message": "搜尋對話..."
@@ -105,7 +105,7 @@
     "message": "A 到 Z"
   },
   "ctxMenuSave": {
-    "message": "儲存到 Gemini 資料夾"
+    "message": "儲存到 AI 資料夾（適用於 Gemini）"
   },
   "ctxMenuNoFolder": {
     "message": "（無資料夾 - 開啟擴充功能）"
@@ -144,7 +144,7 @@
     "message": "⚡ 快速儲存"
   },
   "toastSaved": {
-    "message": "已儲存到 Gemini 資料夾！"
+    "message": "已儲存到 AI 資料夾（適用於 Gemini）！"
   },
   "btnOpenGroup": {
     "message": "在分頁群組中開啟"
@@ -180,7 +180,7 @@
     "message": "在您的 Chrome 我的最愛中建立同步資料夾，以便在手機上存取您的對話。"
   },
   "reviewTitle": {
-    "message": "您喜歡 Gemini 資料夾嗎？"
+    "message": "您喜歡 AI 資料夾（適用於 Gemini）嗎？"
   },
   "reviewMessage": {
     "message": "您的支持對這個開源專案非常有幫助！"
@@ -302,23 +302,23 @@
   "whatsNewHeading": {
     "message": "新功能"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "為提示詞建立資料夾"
+  "whatsNewRenameTitle": {
+    "message": "新名稱，同一個擴充功能"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "您的提示詞現在像對話一樣存放在資料夾和子資料夾中。您可以在「一般」中找到它們，先前釘選的提示詞則在「重要」中。釘選資料夾即可讓它保持在頂部。"
+  "whatsNewRenameBody": {
+    "message": "Gemini 資料夾 現已更名為 AI 資料夾（適用於 Gemini）。其他一切不變：您的資料夾、對話、提示詞和設定都還在，並持續同步。您不需要做任何事。"
   },
-  "whatsNewSaveFormTitle": {
-    "message": "儲存時選擇資料夾"
+  "whatsNewIconTitle": {
+    "message": "新圖示"
   },
-  "whatsNewSaveFormBody": {
-    "message": "輸入標題，然後從建議中選擇現有的資料夾，或將欄位留空以儲存到「一般」。新增按鈕旁的資料夾按鈕可建立資料夾和子資料夾。"
+  "whatsNewIconBody": {
+    "message": "請在工具列中尋找資料夾圖示。如果您先前已釘選此擴充功能，它仍維持釘選。"
   },
-  "whatsNewPromptSyncTitle": {
-    "message": "資料夾和標題，隨處可用"
+  "whatsNewWhyTitle": {
+    "message": "為什麼更改？"
   },
-  "whatsNewPromptSyncBody": {
-    "message": "資料夾和提示詞標題現在一律同步。提示詞的文字只會在您從頁尾開啟此功能的瀏覽器上同步。"
+  "whatsNewWhyBody": {
+    "message": "Gemini 是 Google 的商標。為遵守 Google 的規定，這款與 Google 無關聯的獨立擴充功能現在有了自己的名稱。它在 Gemini 上的運作方式與之前完全相同。"
   },
   "chatLinkReuseHint": {
     "message": "{k} + 點擊：重複使用上一個分頁"
