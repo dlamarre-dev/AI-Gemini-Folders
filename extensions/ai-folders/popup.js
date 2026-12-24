@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         files: ['lz-string.min.js', 'prompt-trigger.js'],
       }).catch(() => {});
       // No script injection for the title — use the browser tab title directly
-      return currentTab.title || defaultTitle();
+      return { title: currentTab.title || defaultTitle(), url: currentTab.url };
     }
     try {
       const results = await chrome.scripting.executeScript({
@@ -234,9 +234,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         args: [currentSiteKey, null],
         func: extractAITitleLogic
       });
-      return results?.[0]?.result || defaultTitle();
+      return { title: results?.[0]?.result || defaultTitle(), url: currentTab.url };
     } catch (e) {
-      return defaultTitle();
+      return { title: defaultTitle(), url: currentTab.url };
     }
   });
   prefillTitle(false);
@@ -263,6 +263,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // supported AI site" would be wrong on a site we do support.
     canSave: canSaveSite,
     noSaveMessageKey: 'alertNoConversationUrl',
+    // A dropped link must open one conversation, not the site's home or its
+    // new-chat page (isConversationLink, utils.js).
+    isConversationLink: (url, siteKey) => isConversationLink(url, [SITES[siteKey]?.newConvUrl]),
+    titlePrefill: prefillTitle,
     tagSite: true,
   });
 

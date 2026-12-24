@@ -414,7 +414,10 @@ function extractAITitleLogic(siteKey, defaultFallback) {
 
   if (siteKey === 'gemini') {
     strategies = [
-      () => document.querySelector('[data-test-id="conversation-title"]')?.textContent?.trim() || null,
+      // The sidebar link for this very path first: it is keyed on the URL, so
+      // it cannot name another conversation. The title element is not: Gemini
+      // changes the address before it redraws, and read in between it still
+      // holds the previous conversation's title (same order as Gemini Folders).
       () => {
         const path = window.location.pathname;
         if (!path.includes('/app/')) return null;
@@ -424,6 +427,7 @@ function extractAITitleLogic(siteKey, defaultFallback) {
         }
         return null;
       },
+      () => document.querySelector('[data-test-id="conversation-title"]')?.textContent?.trim() || null,
       () => docTitle(new Set(['gemini', 'google gemini', 'discussions', 'chats',
         'nouvelle conversation', 'new conversation', 'new chat', ''])),
       () => firstMsg('[data-message-author-role="user"], user-query, message-content, .query-text'),

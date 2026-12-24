@@ -87,9 +87,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         args: [null],
         func: extractGeminiTitleLogic
       });
-      return results?.[0]?.result || defaultTitle();
+      return { title: results?.[0]?.result || defaultTitle(), url: currentTab.url };
     } catch (e) {
-      return defaultTitle();
+      return { title: defaultTitle(), url: currentTab.url };
     }
   });
   prefillTitle(false);
@@ -111,6 +111,13 @@ document.addEventListener('DOMContentLoaded', async () => {
       catch { return null; }
     },
     unsupportedMessageKey: 'alertNotGemini',
+    // A dropped link must open one conversation (/app/<id>, also under
+    // /u/<n>/ for a second account), not the home or new-chat page.
+    isConversationLink: (url) => {
+      try { return /\/app\/[^/]+/.test(new URL(url).pathname); }
+      catch { return false; }
+    },
+    titlePrefill: prefillTitle,
     tagSite: false,
   });
 

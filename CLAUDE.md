@@ -13,7 +13,7 @@ Two Manifest V3 browser extensions (Chrome, Edge **and** Firefox) that organize 
 conversations into folders and provide a reusable prompt library:
 
 - **AI Folders for Gemini (GF; "Gemini Folders" until 5.0.0)** — Google Gemini only.
-  Current version **5.0.0**. **Renamed after a trademark complaint**: on 21/12/2026
+  Current version **5.0.1** (5.0.1: save by drop, title re-read at Save — §7). **Renamed after a trademark complaint**: on 21/12/2026
   the Chrome Web Store relayed a GEMINI complaint from Tracer (Google's
   brand-enforcement vendor, case 705497408-1880139) against "Gemini" in the item
   title, with 7 days to comply. 5.0.0 is the answer, and its rules are permanent:
@@ -66,7 +66,8 @@ conversations into folders and provide a reusable prompt library:
   declared **before** the redirect lands, which is the whole lesson of #82 and of
   the Baidu move (§8): a manifest match pattern cannot follow a 302, so a host
   added only once users complain is a host that was broken for a month.
-  Current version **1.10.3** (1.10.3: ten locales whose context menu, toast or
+  Current version **1.10.4** (1.10.4: save by drop, title re-read at Save —
+  §7; 1.10.3: ten locales whose context menu, toast or
   review banner still called the product "Gemini" folders, copied from GF). The popup's per-site "new conversation" buttons
   are generated from the `SITES` registry (site-config.js) into wrapping
   grid rows — adding a site does not touch popup.html.
@@ -751,6 +752,38 @@ git checkout main && git pull --ff-only
   - an installed web app (PWA) window has no toolbar, so neither popup nor panel
     exists there; the `#` trigger still works since content scripts run.
   - a panel load counts as one `opens` (§9/§11), like a popup open.
+- **Saving: the title must describe the URL saved, and a link can be dropped**
+  (5.0.1 / 1.10.4, from a GF 4.9.0 uninstall comment: "I have to remember to
+  force refresh before clicking add convo. Plus I can't drag and drop").
+  - Save reads `tab.url` at the click but the title was prefilled earlier (at
+    open, or in the side panel 300 ms after a tab/URL change). Gemini changes the
+    address before it redraws, so a prefill read in between named the previous
+    conversation, and Gemini's `document.title` never changes to trigger a
+    re-read. `createTitlePrefill` now remembers the URL its title was read for
+    (`compute` resolves to `{ title, url }`) and `refreshIfStale(url)` re-reads,
+    **awaited before the write**, when the tab is elsewhere — never over a title
+    the user typed. Opening the add form also re-reads.
+  - Gemini's title strategies (GF `extractGeminiTitleLogic`, AF's `gemini`
+    branch) try **the sidebar link whose `href` is `location.pathname` first**:
+    keyed on the URL, it cannot name another conversation. The
+    `conversation-title` element is the fallback. That also fixes Ctrl+Shift+S
+    and the right-click save, which run the same function.
+  - **Drop**: a link dragged from the page onto a conversation folder saves it
+    there; onto the empty part of `#folderList`, into the default folder (a fresh
+    install has no folder to aim at). Side panel in practice: a popup closes as
+    soon as the page is clicked. `readDroppedLink` (utils.js) reads
+    `text/x-moz-url` (Firefox), `text/uri-list` (Chromium) or a lone URL in
+    `text/plain`; the title is the first line of the anchor's text in
+    `text/html`, block starts marked with line breaks because a parsed fragment
+    is never rendered and `textContent` runs "Name" and "Pinned" together.
+    **Our own rows are `<a>` and carry `text/uri-list` too**: `isExternalLinkDrag`
+    tells them apart by `dragState`, set on our dragstart — never by the types.
+    folders.js hands the link to `window.saveDroppedLink` (popup-core.js), which
+    runs the **same** site checks and the **same** write as Save
+    (`saveConversationEntry`: duplicates, `tagSite`, `countSave`, quota error).
+    A link to the site's home or new-chat page is ignored (`isConversationLink`
+    opt; GF requires `/app/<id>`). Prompt folders never take a link. Outside the
+    list the browser keeps its default, so a URL dropped on an input is pasted.
 - **Opening a saved conversation** (`openConversation` / `pickReusableTab`,
   folders.js): a plain click activates the tab already showing that URL instead of
   spawning a duplicate; **Ctrl/Cmd-click reuses the last tab the extension opened**

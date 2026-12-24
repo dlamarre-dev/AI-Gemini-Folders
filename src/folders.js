@@ -17,11 +17,42 @@ let globalDragWired = false;
 // the only place that reliably sees a drag ending outside the popup, where the
 // source element's own dragend may never run — a stale drag state would leave
 // the popup offering itself as a drop target during the next, unrelated drag.
+// A link dragged in from a web page (the site's sidebar or search results),
+// as opposed to one of our own rows: those set dragState on dragstart, and an
+// <a> row carries text/uri-list too, so the state is what tells them apart.
+// Only the side panel can receive one in practice: a popup closes as soon as
+// the page is clicked.
+function isExternalLinkDrag(e) {
+  if (dragState.kind !== null || !e.dataTransfer) return false;
+  const types = Array.from(e.dataTransfer.types || []);
+  return types.includes('text/uri-list') || types.includes('text/x-moz-url');
+}
+
+// Hands a dropped link to the save flow (initSaveConversation, popup-core.js);
+// null folder = the default folder, as an empty folder field means on Save.
+function dropExternalLink(e, folderName) {
+  e.preventDefault();
+  const link = readDroppedLink(e.dataTransfer);
+  if (link && window.saveDroppedLink) window.saveDroppedLink(link, folderName);
+}
+
+// Empty space of the conversation list: the default folder. Without it a fresh
+// install, which has no folder yet, would have nowhere to drop a link.
+function overConversationList(e) {
+  const list = document.getElementById(CONVERSATIONS.listId);
+  return !!(list && e.target instanceof Node && list.contains(e.target));
+}
+
 function wireGlobalDragHandlers() {
   if (globalDragWired) return;
   globalDragWired = true;
 
   document.addEventListener('dragover', (e) => {
+    if (isExternalLinkDrag(e) && overConversationList(e)) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      return;
+    }
     if (dragState.kind !== 'folder') return;
     // Also stops the browser from pasting the drag payload into whatever input
     // the pointer happens to be over.
@@ -31,6 +62,7 @@ function wireGlobalDragHandlers() {
 
   document.addEventListener('drop', (e) => {
     document.body.classList.remove('drop-to-root');
+    if (isExternalLinkDrag(e) && overConversationList(e)) { dropExternalLink(e, null); return; }
     if (dragState.kind !== 'folder') return;
     dropFolderAtRoot(e);
   });
@@ -252,6 +284,13 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     // this is the only place that can turn the popup-wide cue back off.
     document.body.classList.remove('drop-to-root');
     if (folderDiv.classList.contains('is-source-folder')) return;
+    // A link from the page lands on conversation folders only.
+    if (isExternalLinkDrag(e)) {
+      const ok = store.rowKind === 'chat';
+      e.dataTransfer.dropEffect = ok ? 'copy' : 'none';
+      folderDiv.classList.toggle('drag-over', ok);
+      return;
+    }
     // getData() is empty during dragover by spec, so the hover feedback reads
     // the module-level drag state instead of the payload.
     // A drag from the other tree (a prompt folder over a conversation folder)
@@ -276,6 +315,10 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     e.stopPropagation();
     folderDiv.classList.remove('drag-over');
     folderDiv.classList.remove('drag-invalid');
+    if (isExternalLinkDrag(e)) {
+      if (store.rowKind === 'chat') dropExternalLink(e, folderName);
+      return;
+    }
     const dragData = e.dataTransfer.getData('text/plain');
     if (!dragData) return;
     // A payload with no `kind` is a conversation: that is what the previous
