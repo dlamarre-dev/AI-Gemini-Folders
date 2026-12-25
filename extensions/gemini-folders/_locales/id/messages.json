@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Apa yang baru"
   },
+  "whatsNewDropTitle": {
+    "message": "Seret percakapan ke folder"
+  },
+  "whatsNewDropBody": {
+    "message": "Di panel samping, seret percakapan dari bilah sisi Gemini atau dari hasil penelusuran ke sebuah folder untuk menyimpannya di sana beserta judulnya. Lepaskan di bagian kosong daftar untuk menyimpannya ke Umum."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Atau dari bilah alamat"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Seret ikon di ujung kiri bilah alamat ke sebuah folder: percakapan yang terbuka di tab itu disimpan beserta judulnya. Ini juga berfungsi di tempat tautan halaman itu sendiri tidak bisa diseret."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Sejak versi 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nama baru, ekstensi yang sama"
   },

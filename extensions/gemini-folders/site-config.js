@@ -6,12 +6,8 @@
 // in order, falling back to defaultFallback if none yield a usable title.
 function extractGeminiTitleLogic(defaultFallback) {
   const strategies = [
-    // Plan A: Official title element at the top of the page
-    () => {
-      const el = document.querySelector('[data-test-id="conversation-title"]');
-      return el?.textContent?.trim() || null;
-    },
-    // Plan B: Sidebar link matching the current /app/<id> path
+    // Plan A: Sidebar link matching the current /app/<id> path. First because
+    // it is keyed on the URL, so it cannot name another conversation.
     () => {
       const path = window.location.pathname;
       if (!path.includes('/app/')) return null;
@@ -20,6 +16,13 @@ function extractGeminiTitleLogic(defaultFallback) {
         if (text.length > 1) return text;
       }
       return null;
+    },
+    // Plan B: Title element at the top of the page. Gemini changes the address
+    // before it redraws, and read in between this still holds the previous
+    // conversation's title -- the stale title reported against 4.9.0.
+    () => {
+      const el = document.querySelector('[data-test-id="conversation-title"]');
+      return el?.textContent?.trim() || null;
     },
     // Plan C: Document title (strip site suffix, ignore generic titles)
     () => {

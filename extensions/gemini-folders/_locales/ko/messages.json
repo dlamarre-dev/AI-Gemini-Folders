@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "새로운 기능"
   },
+  "whatsNewDropTitle": {
+    "message": "대화를 폴더로 끌어다 놓기"
+  },
+  "whatsNewDropBody": {
+    "message": "사이드 패널에서 Gemini 사이드바나 검색 결과의 대화를 폴더로 끌어다 놓으면 제목과 함께 그 폴더에 저장됩니다. 목록의 빈 곳에 놓으면 일반에 저장됩니다."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "또는 주소 표시줄에서"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "주소 표시줄 왼쪽 끝의 아이콘을 폴더로 끌어다 놓으면 그 탭에 열린 대화가 제목과 함께 저장됩니다. 페이지 자체의 링크를 끌 수 없는 곳에서도 작동합니다."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "버전 5.0.0부터"
+  },
   "whatsNewRenameTitle": {
     "message": "새 이름, 같은 확장 프로그램"
   },

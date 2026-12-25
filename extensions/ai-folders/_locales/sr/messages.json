@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Šta je novo"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Fascikle za vaše promptove"
+  "whatsNewDropTitle": {
+    "message": "Prevucite razgovor na fasciklu"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaši promptovi su sada u fasciklama i podfasciklama, baš kao i vaši razgovori. Naći ćete ih u fascikli Opšte, a one koje ste zakačili u fascikli Važno. Zakačite fasciklu da bi ostala na vrhu."
+  "whatsNewDropBody": {
+    "message": "U bočnoj tabli prevucite razgovor sa bočne trake sajta na fasciklu da biste ga tamo sačuvali sa naslovom. Otpustite ga na prazan deo liste da biste ga sačuvali u Opšte. Radi na uslugama Gemini, Mistral, Meta AI, DeepSeek i Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Izaberite fasciklu dok čuvate"
+  "whatsNewAddressBarTitle": {
+    "message": "Ili iz trake za adresu"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Unesite naslov, zatim izaberite postojeću fasciklu iz predloga ili ostavite polje prazno da biste sačuvali u Opšte. Dugme za fascikle pored dugmeta za dodavanje pravi fascikle i podfascikle."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše fascikle i naslovi, svuda"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Fascikle i naslovi promptova se sada uvek sinhronizuju. Tekst promptova se sinhronizuje samo u pregledačima u kojima to uključite, u podnožju."
+  "whatsNewAddressBarBody": {
+    "message": "Prevucite ikonu na levom kraju trake za adresu na fasciklu: razgovor otvoren na toj kartici čuva se sa naslovom. Radi i tamo gde se linkovi same stranice ne mogu prevući."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: ponovo koristi poslednju karticu"

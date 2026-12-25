@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Novetats"
   },
+  "whatsNewDropTitle": {
+    "message": "Arrossegueu una conversa a una carpeta"
+  },
+  "whatsNewDropBody": {
+    "message": "Al plafó lateral, arrossegueu una conversa de la barra lateral de Gemini o dels resultats de cerca fins a una carpeta per desar-la-hi amb el seu títol. Deixeu-la anar en una part buida de la llista per desar-la a General."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "O des de la barra d'adreces"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Arrossegueu la icona de l'extrem esquerre de la barra d'adreces fins a una carpeta: es desa la conversa oberta en aquesta pestanya, amb el seu títol. També funciona on no es poden arrossegar els enllaços de la mateixa pàgina."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Des de la versió 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nom nou, la mateixa extensió"
   },

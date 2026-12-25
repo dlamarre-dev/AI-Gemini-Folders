@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Novidades"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Pastas para seus prompts"
+  "whatsNewDropTitle": {
+    "message": "Arraste uma conversa para uma pasta"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Seus prompts agora ficam em pastas e subpastas, assim como suas conversas. Você vai encontrá-los em Geral, e os que estavam fixados em Importante. Fixe uma pasta para mantê-la no topo."
+  "whatsNewDropBody": {
+    "message": "No painel lateral, arraste uma conversa da barra lateral do site para uma pasta para salvá-la lá com o título. Solte-a em uma parte vazia da lista para salvá-la em Geral. Funciona no Gemini, Mistral, Meta AI, DeepSeek e Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Escolha uma pasta ao salvar"
+  "whatsNewAddressBarTitle": {
+    "message": "Ou pela barra de endereço"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Dê um título e escolha uma pasta existente entre as sugestões, ou deixe o campo vazio para salvar em Geral. O botão de pasta ao lado do botão de adicionar cria pastas e subpastas."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Suas pastas e títulos, em todo lugar"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Pastas e títulos de prompts agora são sempre sincronizados. O texto dos seus prompts só é sincronizado nos navegadores em que você ativar essa opção, no rodapé."
+  "whatsNewAddressBarBody": {
+    "message": "Arraste o ícone na ponta esquerda da barra de endereço para uma pasta: a conversa aberta nessa guia é salva com o título. Isso também funciona onde os links da própria página não podem ser arrastados."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clique: reutilizar a última aba"

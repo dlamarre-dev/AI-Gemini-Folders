@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Kas nauja"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Aplankai jūsų promptams"
+  "whatsNewDropTitle": {
+    "message": "Nutempkite pokalbį į aplanką"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Jūsų promptai dabar laikomi aplankuose ir poaplankiuose, kaip ir pokalbiai. Juos rasite aplanke Bendra, o prisegtuosius – aplanke Svarbūs. Prisekite aplanką, kad jis liktų viršuje."
+  "whatsNewDropBody": {
+    "message": "Šoniniame skydelyje nutempkite pokalbį iš svetainės šoninės juostos į aplanką – jis bus išsaugotas ten su pavadinimu. Paleiskite jį tuščioje sąrašo vietoje, kad išsaugotumėte aplanke „Bendra“. Tai veikia su Gemini, Mistral, Meta AI, DeepSeek ir Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pasirinkite aplanką išsaugodami"
+  "whatsNewAddressBarTitle": {
+    "message": "Arba iš adreso juostos"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Įveskite pavadinimą, tada pasiūlymuose pasirinkite esamą aplanką arba palikite lauką tuščią, kad išsaugotumėte aplanke Bendra. Aplanko mygtukas šalia pridėjimo mygtuko kuria aplankus ir poaplankius."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Jūsų aplankai ir pavadinimai visur"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Aplankai ir promptų pavadinimai dabar sinchronizuojami visada. Promptų tekstas sinchronizuojamas tik tose naršyklėse, kuriose tai įjungiate poraštėje."
+  "whatsNewAddressBarBody": {
+    "message": "Nutempkite piktogramą kairiajame adreso juostos krašte į aplanką – toje kortelėje atidarytas pokalbis išsaugomas su pavadinimu. Tai veikia ir ten, kur pačio puslapio nuorodų nutempti negalima."
   },
   "chatLinkReuseHint": {
     "message": "{k} + spustelėjimas: naudoti paskutinį skirtuką"

@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Kaj je novega"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mape za vaše pozive"
+  "whatsNewDropTitle": {
+    "message": "Povlecite pogovor v mapo"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaši pozivi so zdaj v mapah in podmapah, tako kot pogovori. Najdete jih v mapi Splošno, tiste, ki ste jih imeli pripete, pa v mapi Pomembno. Pripnite mapo, da ostane na vrhu."
+  "whatsNewDropBody": {
+    "message": "V stranski plošči povlecite pogovor iz stranske vrstice spletnega mesta v mapo, da ga shranite tja skupaj z naslovom. Spustite ga na prazen del seznama, da ga shranite v mapo Splošno. Deluje v storitvah Gemini, Mistral, Meta AI, DeepSeek in Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Izberite mapo ob shranjevanju"
+  "whatsNewAddressBarTitle": {
+    "message": "Ali iz naslovne vrstice"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Vpišite naslov, nato izberite obstoječo mapo med predlogi ali pustite polje prazno, da shranite v mapo Splošno. Gumb za mapo ob gumbu za dodajanje ustvari mape in podmape."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše mape in naslovi, povsod"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Mape in naslovi pozivov se zdaj vedno sinhronizirajo. Besedilo pozivov se sinhronizira le v brskalnikih, v katerih to vklopite v nogi okna."
+  "whatsNewAddressBarBody": {
+    "message": "Povlecite ikono na levem koncu naslovne vrstice v mapo: pogovor, odprt na tem zavihku, se shrani skupaj z naslovom. Deluje tudi tam, kjer povezav same strani ni mogoče povleči."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: znova uporabi zadnji zavihek"

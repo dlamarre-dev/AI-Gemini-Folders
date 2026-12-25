@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Was ist neu"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Ordner für Ihre Prompts"
+  "whatsNewDropTitle": {
+    "message": "Unterhaltung auf einen Ordner ziehen"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Ihre Prompts liegen jetzt in Ordnern und Unterordnern, genau wie Ihre Unterhaltungen. Sie finden sie in Allgemein, die angehefteten in Wichtig. Heften Sie einen Ordner an, damit er oben bleibt."
+  "whatsNewDropBody": {
+    "message": "Ziehen Sie im Seitenbereich eine Unterhaltung aus der Seitenleiste der Website auf einen Ordner, um sie dort mit ihrem Titel zu speichern. Lassen Sie sie auf einer freien Stelle der Liste los, um sie in „Allgemein“ zu speichern. Das funktioniert bei Gemini, Mistral, Meta AI, DeepSeek und Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Ordner direkt beim Speichern wählen"
+  "whatsNewAddressBarTitle": {
+    "message": "Oder aus der Adressleiste"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Geben Sie einen Titel ein und wählen Sie dann einen vorhandenen Ordner aus den Vorschlägen, oder lassen Sie das Feld leer, um in Allgemein zu speichern. Die Ordner-Schaltfläche neben der Hinzufügen-Schaltfläche legt Ordner und Unterordner an."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Ihre Ordner und Titel, überall"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Ordner und Prompt-Titel werden jetzt immer synchronisiert. Der Text Ihrer Prompts wird nur in den Browsern synchronisiert, in denen Sie dies in der Fußzeile einschalten."
+  "whatsNewAddressBarBody": {
+    "message": "Ziehen Sie das Symbol ganz links in der Adressleiste auf einen Ordner: Die in diesem Tab geöffnete Unterhaltung wird mit ihrem Titel gespeichert. Das klappt auch dort, wo sich die Links der Seite selbst nicht ziehen lassen."
   },
   "chatLinkReuseHint": {
     "message": "{k} + Klick: letzten Tab wiederverwenden"

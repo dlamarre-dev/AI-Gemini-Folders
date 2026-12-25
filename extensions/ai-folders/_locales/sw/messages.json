@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Yaliyo mapya"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Folda za vidokezo vyako"
+  "whatsNewDropTitle": {
+    "message": "Buruta mazungumzo hadi kwenye folda"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Sasa vidokezo vyako viko kwenye folda na folda ndogo, kama mazungumzo yako. Utavipata katika Jumla, na vile ulivyobandika katika Muhimu. Bandika folda ili ibaki juu."
+  "whatsNewDropBody": {
+    "message": "Kwenye paneli ya pembeni, buruta mazungumzo kutoka kwenye utepe wa pembeni wa tovuti hadi kwenye folda ili kuyahifadhi hapo pamoja na kichwa chake. Yaachilie kwenye sehemu tupu ya orodha ili kuyahifadhi katika Jumla. Hii inafanya kazi kwenye Gemini, Mistral, Meta AI, DeepSeek na Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Chagua folda unapohifadhi"
+  "whatsNewAddressBarTitle": {
+    "message": "Au kutoka kwenye upau wa anwani"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Andika kichwa, kisha chagua folda iliyopo kutoka kwenye mapendekezo, au acha sehemu tupu ili kuhifadhi katika Jumla. Kitufe cha folda kilicho kando ya kitufe cha kuongeza huunda folda na folda ndogo."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Folda na vichwa vyako, kila mahali"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Folda na vichwa vya vidokezo sasa husawazishwa kila wakati. Maandishi ya vidokezo vyako husawazishwa tu kwenye vivinjari ambapo umeuwasha usawazishaji huo, kutoka sehemu ya chini."
+  "whatsNewAddressBarBody": {
+    "message": "Buruta aikoni iliyo upande wa kushoto kabisa wa upau wa anwani hadi kwenye folda: mazungumzo yaliyo wazi kwenye kichupo hicho yanahifadhiwa pamoja na kichwa chake. Hii inafanya kazi pia pale ambapo viungo vya ukurasa wenyewe haviwezi kuburutwa."
   },
   "chatLinkReuseHint": {
     "message": "{k} + bofya: tumia tena kichupo cha mwisho"

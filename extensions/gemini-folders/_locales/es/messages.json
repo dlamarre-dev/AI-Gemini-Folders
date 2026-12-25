@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Novedades"
   },
+  "whatsNewDropTitle": {
+    "message": "Arrastra una conversación a una carpeta"
+  },
+  "whatsNewDropBody": {
+    "message": "En el panel lateral, arrastra una conversación desde la barra lateral de Gemini o desde los resultados de búsqueda hasta una carpeta para guardarla allí con su título. Suéltala en una parte vacía de la lista para guardarla en General."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "O desde la barra de direcciones"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Arrastra el icono del extremo izquierdo de la barra de direcciones hasta una carpeta: se guarda la conversación abierta en esa pestaña, con su título. También funciona donde los enlaces de la propia página no se pueden arrastrar."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Desde la versión 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nuevo nombre, la misma extensión"
   },

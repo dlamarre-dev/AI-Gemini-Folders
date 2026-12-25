@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "What's new"
   },
+  "whatsNewDropTitle": {
+    "message": "Drag a conversation onto a folder"
+  },
+  "whatsNewDropBody": {
+    "message": "In the side panel, drag a conversation from Gemini's sidebar or search results onto a folder to save it there with its title. Drop it on an empty part of the list to save it to General."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Or from the address bar"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Drag the icon at the left end of the address bar onto a folder: the conversation open in that tab is saved, with its title. This also works where the page's own links cannot be dragged."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Since version 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "New name, same extension"
   },

@@ -3,11 +3,12 @@
 // and touch neither the network nor storage — a tab the user did not ask for that
 // phoned home would be indefensible.
 //
-// Two sets of cards, exactly one shown:
-// - AI Folders 1.10.0's release cards — prompt folders, the folder picker in the
-//   save forms, what syncs now — in AI Folders' locales only since GF 5.0.0;
+// Two sets of cards:
+// - the 5.1.0 / 1.11.0 release cards — drop a conversation onto a folder, or
+//   the address bar's site icon — in both extensions;
 // - Gemini Folders 5.0.0's identity cards — renamed "AI Folders for Gemini" after a
-//   GEMINI trademark complaint — in Gemini Folders' locales only. The presence of
+//   GEMINI trademark complaint — in Gemini Folders' locales only, shown after the
+//   release cards under "Since version 5.0.0". The presence of
 //   whatsNewRenameTitle is what selects them.
 const fs = require('fs');
 const path = require('path');
@@ -16,16 +17,16 @@ const ROOT = path.join(__dirname, '..');
 const HTML = fs.readFileSync(path.join(ROOT, 'src/whats-new.html'), 'utf8');
 
 const SHARED_KEYS = ['whatsNewHeading'];
-const RELEASE_KEYS = [
-  'whatsNewPromptFoldersTitle', 'whatsNewPromptFoldersBody',
-  'whatsNewSaveFormTitle', 'whatsNewSaveFormBody', 'whatsNewPromptSyncTitle', 'whatsNewPromptSyncBody',
-];
+const RELEASE_KEYS = ['whatsNewDropTitle', 'whatsNewDropBody', 'whatsNewAddressBarTitle', 'whatsNewAddressBarBody'];
+// Identical in both extensions; whatsNewDropBody is not (Gemini's sidebar and
+// search results vs. the list of sites that let a link be dragged).
+const RELEASE_SHARED_KEYS = ['whatsNewDropTitle', 'whatsNewAddressBarTitle', 'whatsNewAddressBarBody'];
 const IDENTITY_KEYS = [
-  'whatsNewRenameTitle', 'whatsNewRenameBody', 'whatsNewIconTitle', 'whatsNewIconBody',
+  'whatsNewIdentityHeading', 'whatsNewRenameTitle', 'whatsNewRenameBody', 'whatsNewIconTitle', 'whatsNewIconBody',
   'whatsNewWhyTitle', 'whatsNewWhyBody',
 ];
-const CARD_IDS = ['nFoldersTitle', 'nFoldersBody', 'nSaveTitle', 'nSaveBody', 'nSyncTitle', 'nSyncBody'];
-const IDENTITY_IDS = ['nRenameTitle', 'nRenameBody', 'nIconTitle', 'nIconBody', 'nWhyTitle', 'nWhyBody'];
+const CARD_IDS = ['nDropTitle', 'nDropBody', 'nAddressTitle', 'nAddressBody'];
+const IDENTITY_IDS = ['nIdentityHeading', 'nRenameTitle', 'nRenameBody', 'nIconTitle', 'nIconBody', 'nWhyTitle', 'nWhyBody'];
 // Earlier releases' cards (1.7.0 / 4.6.0, the 1.8.0 / 4.7.0 side panel, then
 // 1.9.0 / 4.8.0's sub-folders, steadier panel and lighter look).
 // Their strings must not linger in 86 files.
@@ -34,11 +35,14 @@ const RETIRED_KEYS = [
   'whatsNewBaiduTitle', 'whatsNewBaiduBody', 'whatsNewPanelTitle', 'whatsNewPanelBody',
   'whatsNewNestTitle', 'whatsNewNestBody', 'whatsNewScrollTitle', 'whatsNewScrollBody',
   'whatsNewHoverTitle', 'whatsNewHoverBody',
+  // 1.10.0 / 4.9.0: prompt folders, the folder picker, what syncs.
+  'whatsNewPromptFoldersTitle', 'whatsNewPromptFoldersBody',
+  'whatsNewSaveFormTitle', 'whatsNewSaveFormBody', 'whatsNewPromptSyncTitle', 'whatsNewPromptSyncBody',
 ];
 
 // By default the mock answers every key with its own name, except the identity
 // keys, which only Gemini Folders' locales carry: identity: true plays Gemini Folders.
-function load({ lang = 'en', missingI18n = false, messages, version = '1.10.0', identity = false } = {}) {
+function load({ lang = 'en', missingI18n = false, messages, version = '1.11.0', identity = false } = {}) {
   jest.resetModules();
   chrome.i18n.getUILanguage = jest.fn(() => lang);
   chrome.i18n.getMessage = missingI18n
@@ -82,30 +86,35 @@ describe('what\'s-new page rendering', () => {
     expect(txt('nVersion')).toBe('v4.9.0');
   });
 
-  test('three cards: prompt folders, the folder picker, what syncs', () => {
+  test('two cards: drop onto a folder, and the address bar', () => {
     load();
-    expect(document.querySelectorAll('.step')).toHaveLength(3);
+    expect(document.querySelectorAll('.step')).toHaveLength(2);
     for (const id of CARD_IDS) expect(document.getElementById(id)).not.toBeNull();
   });
 
   test('AI Folders shows its release cards and no identity card', () => {
     load();
-    expect(document.getElementById('cardsIdentity')).toBeNull();
+    expect(document.getElementById('identitySection')).toBeNull();
     for (const id of IDENTITY_IDS) expect(document.getElementById(id)).toBeNull();
   });
 
-  test('Gemini Folders shows the three identity cards and nothing else', () => {
-    load({ identity: true, version: '5.0.0' });
-    expect(document.getElementById('cardsRelease')).toBeNull();
-    expect(document.querySelectorAll('.step')).toHaveLength(3);
+  // Someone updating from 4.x may never have seen 5.0.0's page: the rename is
+  // still explained, after this release's own cards.
+  test('Gemini Folders shows the release cards, then the 5.0.0 rename under its heading', () => {
+    load({ identity: true, version: '5.1.0' });
+    expect(document.querySelectorAll('.step')).toHaveLength(5);
+    for (const id of CARD_IDS) expect(txt(id)).toBe(RELEASE_KEYS[CARD_IDS.indexOf(id)]);
     for (const id of IDENTITY_IDS) expect(txt(id)).toBe(IDENTITY_KEYS[IDENTITY_IDS.indexOf(id)]);
+    const release = document.getElementById('cardsRelease');
+    const identity = document.getElementById('identitySection');
+    expect(release.compareDocumentPosition(identity) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // The new toolbar icon is shown as itself, so it can be recognized.
     expect(document.querySelector('#cardsIdentity img.new-icon').getAttribute('src')).toBe('icon.svg');
   });
 
   test('the identity cards have no English fallback, so a broken locale never announces a rename', () => {
     load({ missingI18n: true });
-    expect(document.getElementById('cardsIdentity')).toBeNull();
+    expect(document.getElementById('identitySection')).toBeNull();
     const src = fs.readFileSync(path.join(ROOT, 'src/whats-new.js'), 'utf8');
     const fallback = src.match(/const FALLBACK = \{[\s\S]*?\n\};/)[0];
     for (const key of IDENTITY_KEYS) expect(fallback).not.toContain(key);
@@ -123,10 +132,10 @@ describe('what\'s-new page rendering', () => {
   test('a locale that fails to load still renders readable English, never blanks', () => {
     load({ missingI18n: true });
     expect(txt('nHeading')).toBe("What's new");
-    expect(txt('nFoldersTitle')).toBe('Folders for your prompts');
-    expect(txt('nFoldersBody')).toContain('Important');
-    expect(txt('nSaveTitle')).toBe('Choose a folder as you save');
-    expect(txt('nSyncBody')).toContain('footer');
+    expect(txt('nDropTitle')).toBe('Drag a conversation onto a folder');
+    expect(txt('nDropBody')).toContain('side panel');
+    expect(txt('nAddressTitle')).toBe('Or from the address bar');
+    expect(txt('nAddressBody')).toContain('address bar');
     expect(txt('nCta')).toBe('Got it');
   });
 
@@ -182,14 +191,19 @@ describe('what\'s-new strings ship in every locale', () => {
     });
   }
 
-  test('the release cards live in AI Folders only, the identity cards in Gemini Folders only', () => {
+  test('the release cards live in both extensions, the identity cards in Gemini Folders only', () => {
     for (const locale of localesOf('ai-folders')) {
       const af = read('ai-folders', locale);
       const gf = read('gemini-folders', locale);
       for (const key of RELEASE_KEYS) {
         expect(af[key] && af[key].message.trim()).toBeTruthy();
-        expect(gf[key]).toBeUndefined();
+        expect(gf[key] && gf[key].message.trim()).toBeTruthy();
       }
+      for (const key of RELEASE_SHARED_KEYS) expect(gf[key].message).toBe(af[key].message);
+      // Each drop card names only what its own product can take a link from.
+      expect(gf.whatsNewDropBody.message).not.toContain('Mistral');
+      expect(af.whatsNewDropBody.message).toContain('Mistral');
+      expect(gf.whatsNewIdentityHeading.message).toContain('5.0.0');
       for (const key of IDENTITY_KEYS) {
         expect(gf[key] && gf[key].message.trim()).toBeTruthy();
         expect(af[key]).toBeUndefined();

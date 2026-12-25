@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Co nowego"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Foldery na prompty"
+  "whatsNewDropTitle": {
+    "message": "Przeciągnij konwersację do folderu"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Twoje prompty są teraz w folderach i podfolderach, tak jak rozmowy. Znajdziesz je w folderze Ogólne, a te przypięte w folderze Ważne. Przypnij folder, aby był zawsze na górze."
+  "whatsNewDropBody": {
+    "message": "W panelu bocznym przeciągnij konwersację z paska bocznego witryny do folderu, aby zapisać ją tam razem z tytułem. Upuść ją w pustej części listy, aby zapisać ją w folderze Ogólne. Działa to w Gemini, Mistral, Meta AI, DeepSeek i Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Wybierz folder podczas zapisywania"
+  "whatsNewAddressBarTitle": {
+    "message": "Albo z paska adresu"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Podaj tytuł, a następnie wybierz istniejący folder z podpowiedzi albo zostaw pole puste, aby zapisać w folderze Ogólne. Przycisk folderu obok przycisku dodawania tworzy foldery i podfoldery."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Twoje foldery i tytuły wszędzie"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Foldery i tytuły promptów są teraz zawsze synchronizowane. Tekst promptów synchronizuje się tylko w przeglądarkach, w których włączysz to w stopce."
+  "whatsNewAddressBarBody": {
+    "message": "Przeciągnij ikonę z lewego końca paska adresu do folderu: konwersacja otwarta w tej karcie zostanie zapisana razem z tytułem. Działa to także tam, gdzie linków samej strony nie da się przeciągnąć."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknięcie: użyj ponownie ostatniej karty"

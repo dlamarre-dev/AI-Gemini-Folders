@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Novità"
   },
+  "whatsNewDropTitle": {
+    "message": "Trascina una conversazione su una cartella"
+  },
+  "whatsNewDropBody": {
+    "message": "Nel pannello laterale, trascina una conversazione dalla barra laterale di Gemini o dai risultati di ricerca su una cartella per salvarla lì con il suo titolo. Rilasciala in una parte vuota dell'elenco per salvarla in Generale."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Oppure dalla barra degli indirizzi"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Trascina l'icona all'estremità sinistra della barra degli indirizzi su una cartella: la conversazione aperta in quella scheda viene salvata con il suo titolo. Funziona anche dove i link della pagina stessa non si possono trascinare."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Dalla versione 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nuovo nome, stessa estensione"
   },

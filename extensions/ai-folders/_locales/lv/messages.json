@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Kas jauns"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mapes jūsu uzvednēm"
+  "whatsNewDropTitle": {
+    "message": "Velciet sarunu uz mapi"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Jūsu uzvednes tagad atrodas mapēs un apakšmapēs, tāpat kā sarunas. Tās atradīsiet mapē Vispārīgi, bet piespraustās — mapē Svarīgi. Piespraudiet mapi, lai tā paliktu augšā."
+  "whatsNewDropBody": {
+    "message": "Sānu panelī velciet sarunu no vietnes sānjoslas uz mapi, lai saglabātu to tur kopā ar nosaukumu. Nometiet to tukšā saraksta daļā, lai saglabātu mapē Vispārīgi. Tas darbojas ar Gemini, Mistral, Meta AI, DeepSeek un Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Izvēlieties mapi saglabājot"
+  "whatsNewAddressBarTitle": {
+    "message": "Vai no adreses joslas"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Ierakstiet nosaukumu, tad ieteikumos izvēlieties esošu mapi vai atstājiet lauku tukšu, lai saglabātu mapē Vispārīgi. Mapes poga blakus pievienošanas pogai izveido mapes un apakšmapes."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Jūsu mapes un nosaukumi visur"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Mapes un uzvedņu nosaukumi tagad tiek sinhronizēti vienmēr. Uzvedņu teksts tiek sinhronizēts tikai tajos pārlūkos, kuros to ieslēdzat kājenē."
+  "whatsNewAddressBarBody": {
+    "message": "Velciet ikonu adreses joslas kreisajā malā uz mapi: šajā cilnē atvērtā saruna tiek saglabāta kopā ar nosaukumu. Tas darbojas arī tur, kur pašas lapas saites nevar vilkt."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klikšķis: izmantot pēdējo cilni"

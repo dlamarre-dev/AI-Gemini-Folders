@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Novetats"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Carpetes per als vostres prompts"
+  "whatsNewDropTitle": {
+    "message": "Arrossegueu una conversa a una carpeta"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Ara els vostres prompts són en carpetes i subcarpetes, igual que les converses. Els trobareu a General, i els que teníeu fixats, a Importants. Fixeu una carpeta per mantenir-la a dalt de tot."
+  "whatsNewDropBody": {
+    "message": "Al plafó lateral, arrossegueu una conversa de la barra lateral del lloc fins a una carpeta per desar-la-hi amb el seu títol. Deixeu-la anar en una part buida de la llista per desar-la a General. Funciona a Gemini, Mistral, Meta AI, DeepSeek i Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Trieu una carpeta en desar"
+  "whatsNewAddressBarTitle": {
+    "message": "O des de la barra d'adreces"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Escriviu un títol i trieu una carpeta existent dels suggeriments, o deixeu el camp buit per desar a General. El botó de carpeta, al costat del botó d'afegir, crea carpetes i subcarpetes."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Les vostres carpetes i títols, a tot arreu"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Les carpetes i els títols dels prompts ara se sincronitzen sempre. El text dels prompts només se sincronitza als navegadors on ho activeu, des del peu."
+  "whatsNewAddressBarBody": {
+    "message": "Arrossegueu la icona de l'extrem esquerre de la barra d'adreces fins a una carpeta: es desa la conversa oberta en aquesta pestanya, amb el seu títol. També funciona on no es poden arrossegar els enllaços de la mateixa pàgina."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilitza la darrera pestanya"

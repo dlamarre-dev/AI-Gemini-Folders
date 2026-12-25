@@ -1517,6 +1517,73 @@ function currentModifierKeyLabel() {
     chrome.i18n.getMessage("keyCtrl"));
 }
 
+// A link dragged in from a web page onto the list (side panel): the site's own
+// sidebar or search results. Returns { url, title } or null. The browser puts a
+// dragged <a> on the data transfer in several shapes and each engine favours a
+// different one: Firefox's text/x-moz-url is "url\ntitle", Chromium gives
+// text/uri-list (comment lines start with #) plus a text/html fragment holding
+// the anchor itself. A bare URL typed or selected as text/plain is the last
+// resort. URLs arrive absolute, so a relative href on the page is no concern.
+// The title is the first non-empty line of the link text: a site's sidebar
+// entry often carries a second line (a date, a menu label) after the name.
+function readDroppedLink(dataTransfer) {
+  if (!dataTransfer || typeof dataTransfer.getData !== 'function') return null;
+  const get = (type) => { try { return dataTransfer.getData(type) || ''; } catch { return ''; } };
+  // An icon drawn with a ligature font is text: Gemini's search results put
+  // "chat_bubble" before the conversation's name. Such a name is one
+  // lower-case snake_case word, which a title practically never is.
+  const isIconName = (line) => /^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test(line);
+  const firstLine = (text) => (text || '').split(/\r?\n/).map(l => l.trim())
+    .find(l => l && !isIconName(l)) || '';
+  let url = '';
+  let title = '';
+  const moz = get('text/x-moz-url');
+  if (moz) {
+    const lines = moz.split(/\r?\n/);
+    url = (lines[0] || '').trim();
+    title = firstLine(lines.slice(1).join('\n'));
+  }
+  if (!url) {
+    url = get('text/uri-list').split(/\r?\n/).map(l => l.trim()).find(l => l && !l.startsWith('#')) || '';
+  }
+  if (!url) {
+    const plain = get('text/plain').trim();
+    if (/^https?:\/\/\S+$/i.test(plain)) url = plain;
+  }
+  if (!url || !isSafeUrl(url)) return null;
+  if (!title && typeof DOMParser !== 'undefined') {
+    const html = get('text/html');
+    if (html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const root = doc.querySelector('a[href]') || doc.body;
+      // A parsed fragment is never rendered, so innerText is no better than
+      // textContent, which runs blocks together ("NamePinned"). Mark each
+      // block's start with a line break so firstLine can keep the name alone.
+      if (root) {
+        root.querySelectorAll('mat-icon, [class*="material-icons"], [class*="material-symbols"], [class*="google-symbols"], svg')
+          .forEach(el => el.remove());
+        root.querySelectorAll('div, p, li, br, h1, h2, h3, h4, h5, h6, section, header, footer')
+          .forEach(el => el.before(doc.createTextNode('\n')));
+        title = firstLine(root.textContent);
+      }
+    }
+  }
+  return { url, title };
+}
+
+// Does this address point at one conversation rather than at the site's home or
+// new-chat page? Only a drop needs to ask: the Save button reads the tab the
+// user is looking at, while a dragged link can be any link on the page. Every
+// home address is compared after normalizeUrl, so a tracking parameter or a
+// trailing fragment cannot make the home page look like a conversation.
+function isConversationLink(url, homeUrls) {
+  let parsed;
+  try { parsed = new URL(url); } catch { return false; }
+  const target = normalizeUrl(url);
+  const homes = [parsed.origin + '/', ...(homeUrls || []).filter(Boolean)];
+  return !homes.some(h => normalizeUrl(h) === target);
+}
+
 // Query parameters that ARE a conversation's identity on some site, so
 // normalizeUrl keeps them; every other parameter is noise (tracking, UI state)
 // and is dropped. Duck.ai (12/2026, #131) serves every chat on one path and tells
@@ -2110,6 +2177,8 @@ function buildUninstallUrl(base, opts) {
 if (typeof module !== 'undefined') {
   module.exports = {
     EMOJI_PREFIX_REGEX,
+    readDroppedLink,
+    isConversationLink,
     assembleChunks,
     makeChunks,
     sortFolderNames,

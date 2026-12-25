@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Quoi de neuf"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Des dossiers pour vos prompts"
+  "whatsNewDropTitle": {
+    "message": "Glissez une conversation sur un dossier"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vos prompts sont maintenant rangés dans des dossiers et des sous-dossiers, comme vos conversations. Vous les trouverez dans Général, et ceux que vous aviez épinglés dans Important. Épinglez un dossier pour le garder en haut."
+  "whatsNewDropBody": {
+    "message": "Dans le panneau latéral, glissez une conversation de la barre latérale du site sur un dossier pour l'y enregistrer avec son titre. Déposez-la dans une partie vide de la liste pour l'enregistrer dans Général. Cela fonctionne sur Gemini, Mistral, Meta AI, DeepSeek et Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Choisissez un dossier en enregistrant"
+  "whatsNewAddressBarTitle": {
+    "message": "Ou depuis la barre d'adresse"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Donnez un titre, puis choisissez un dossier existant parmi les suggestions, ou laissez le champ vide pour enregistrer dans Général. Le bouton Dossier, à côté du bouton d'ajout, crée des dossiers et des sous-dossiers."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vos dossiers et vos titres, partout"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Les dossiers et les titres des prompts sont maintenant toujours synchronisés. Le texte de vos prompts n'est synchronisé que dans les navigateurs où vous l'activez, depuis le pied de page."
+  "whatsNewAddressBarBody": {
+    "message": "Glissez l'icône à gauche de la barre d'adresse sur un dossier : la conversation ouverte dans cet onglet est enregistrée, avec son titre. Cela fonctionne aussi là où les liens de la page elle-même ne peuvent pas être glissés."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic : réutiliser le dernier onglet"

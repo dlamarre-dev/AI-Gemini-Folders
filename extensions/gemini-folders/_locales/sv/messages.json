@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Nyheter"
   },
+  "whatsNewDropTitle": {
+    "message": "Dra en konversation till en mapp"
+  },
+  "whatsNewDropBody": {
+    "message": "I sidopanelen kan du dra en konversation från Geminis sidofält eller sökresultat till en mapp för att spara den där med sin titel. Släpp den på en tom del av listan för att spara den i Allmänt."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Eller från adressfältet"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Dra ikonen längst till vänster i adressfältet till en mapp: konversationen som är öppen på fliken sparas med sin titel. Det fungerar också där sidans egna länkar inte går att dra."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Sedan version 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nytt namn, samma tillägg"
   },

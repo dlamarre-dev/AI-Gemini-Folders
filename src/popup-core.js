@@ -111,10 +111,16 @@ function setupClearableSearch(input) {
 }
 window.setupClearableSearch = setupClearableSearch;
 
-// Wires the "Save current conversation" button. The per-extension differences
-// are injected via opts:
+// Wires the "Save current conversation" button and the drop of a link onto the
+// list. The per-extension differences are injected via opts:
 //   opts.getSiteKey(tab)       -> a site key string, or null when unsupported
+//                                 (called with { url } for a dropped link)
 //   opts.unsupportedMessageKey -> i18n key for the "wrong site" alert
+//   opts.canSave(siteKey)      -> optional: false for a `noSave` site
+//   opts.noSaveMessageKey      -> its message
+//   opts.isConversationLink(url, siteKey) -> optional: false for a dropped link
+//                                 that is the site's home, not a conversation
+//   opts.titlePrefill          -> the createTitlePrefill runner of this popup
 //   opts.tagSite               -> when true, stamps the entry with `site: siteKey`
 //                                 (AF tags per-service; GF stores no tag)
 function initSaveConversation(opts) {
@@ -125,6 +131,7 @@ function initSaveConversation(opts) {
   const statusDiv = document.getElementById('status');
   const toggleAddPanelBtn = document.getElementById('toggleAddPanelBtn');
   const addConversationPanel = document.getElementById('addConversationPanel');
+  const prefill = opts.titlePrefill;
 
   if (window.attachFolderPicker) {
     window.attachFolderPicker(folderNameInput, () => new Promise((resolve) => {
@@ -136,20 +143,33 @@ function initSaveConversation(opts) {
     }));
   }
 
-  let isSaving = false;
-  saveBtn.addEventListener('click', async () => {
-    if (isSaving) return;
-    isSaving = true;
+  // Opening the form is the moment its title is read, so it is recomputed
+  // then: in the side panel the last prefill may date from before Gemini drew
+  // the conversation the user is now looking at. initPopupCommon's toggle
+  // listener runs first, so the panel's new state is already applied here.
+  if (prefill && toggleAddPanelBtn) {
+    toggleAddPanelBtn.addEventListener('click', () => {
+      if (addConversationPanel.style.display !== 'none') prefill(false);
+    });
+  }
 
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    const siteKey = opts.getSiteKey(tab);
+  const flashStatus = (messageKey, fallback, ms = 4000) => {
+    setIconLabel(statusDiv, 'warning', chrome.i18n.getMessage(messageKey) || fallback);
+    statusDiv.style.color = 'red';
+    statusDiv.style.display = "block";
+    setTimeout(() => { statusDiv.style.display = "none"; statusDiv.style.color = ''; setIconLabel(statusDiv, 'checkCircle', chrome.i18n.getMessage("statusSaved")); }, ms);
+  };
+
+  // The site checks shared by the button and a drop. Resolves to the site key,
+  // or to null once the user has been told why not.
+  const checkSite = async (url) => {
+    const siteKey = opts.getSiteKey({ url });
     if (!siteKey) {
       await window.showCustomModal({
         title: chrome.i18n.getMessage(opts.unsupportedMessageKey) || "Please use this extension on a supported AI site.",
         type: 'alert'
       });
-      isSaving = false;
-      return;
+      return null;
     }
     // A supported site can still be unsaveable (`noSave`, as Duck.ai was in
     // 09-12/2026): one address for every chat, so there is no conversation to
@@ -163,73 +183,115 @@ function initSaveConversation(opts) {
         type: 'alert',
         icon: 'warning'
       });
-      isSaving = false;
-      return;
+      return null;
     }
+    return siteKey;
+  };
 
-    const typedFolder = folderNameInput.value.trim();
-    const finalChatTitle = chatTitleInput.value.trim() || chrome.i18n.getMessage("defaultTitle");
-    const chatUrl = tab.url;
-
-    const flashStatus = (messageKey, fallback, ms = 4000, fill = (text) => text) => {
-      setIconLabel(statusDiv, 'warning', fill(chrome.i18n.getMessage(messageKey) || fallback));
-      statusDiv.style.color = 'red';
-      statusDiv.style.display = "block";
-      setTimeout(() => { statusDiv.style.display = "none"; statusDiv.style.color = ''; setIconLabel(statusDiv, 'checkCircle', chrome.i18n.getMessage("statusSaved")); }, ms);
-    };
-
+  // The one write path for a conversation, from the Save button or from a drop.
+  // `typedFolder` names an EXISTING folder -- by name, or by path
+  // ("Clients/Acme") as the picker offers it; empty means the default folder,
+  // created if missing, so a first save never stops at "pick a folder" on a
+  // fresh install. A drop names its folder by its exact key instead
+  // (`exactFolder`), which no path parsing may reinterpret. Calls done(true)
+  // once written, done(false) otherwise.
+  const saveConversationEntry = ({ typedFolder, exactFolder, url, title, siteKey }, done) => {
     loadData({ folders: {}, folderParents: {} }, (data) => {
-      let folders = data.folders;
+      const folders = data.folders;
       const folderParents = data.folderParents || {};
-
-      // The box names an EXISTING folder — by name, or by path ("Clients/Acme")
-      // as the picker offers it. A save no longer creates folders: typing a new
-      // name there and getting a folder by accident was the error-prone part.
-      // Empty means the default folder, which is created if it is missing, so a
-      // first save never stops at "pick a folder" on a fresh install.
-      const target = resolveExistingFolder(folders, folderParents, typedFolder);
+      const target = exactFolder && hasEntry(folders, exactFolder)
+        ? { name: exactFolder }
+        : resolveExistingFolder(folders, folderParents, typedFolder || '');
       if (target.notFound) {
         flashStatus("errorFolderNotFound", 'No folder by that name. Pick one from the list, or create it with the folder button.');
-        isSaving = false;
-        return;
+        return done(false);
       }
       const folderName = target.empty ? chrome.i18n.getMessage("defaultFolder") : target.name;
       if (!hasEntry(folders, folderName)) folders[folderName] = [];
 
-      const cleanTargetUrl = normalizeUrl(chatUrl);
-      const isDuplicate = folders[folderName].some(chat => normalizeUrl(chat.url) === cleanTargetUrl);
-      if (isDuplicate) {
+      const cleanTargetUrl = normalizeUrl(url);
+      if (folders[folderName].some(chat => normalizeUrl(chat.url) === cleanTargetUrl)) {
         // Writing unchanged data back counted as a content save: it bumped
         // usageStats.saves — the 's' the uninstall survey reports and the
         // anti-churn baselines read — and rebuilt the whole bookmark tree for
         // nothing. The background quick-save handlers already skip the write here.
-        isSaving = false;
         flashStatus("toastAlreadySaved", 'Already saved!', 2000);
-        return;
+        return done(false);
       }
 
-      const chatEntry = { title: finalChatTitle, url: chatUrl, timestamp: Date.now() };
+      const chatEntry = { title: title || chrome.i18n.getMessage("defaultTitle"), url, timestamp: Date.now() };
       if (opts.tagSite) chatEntry.site = siteKey;
       folders[folderName].push(chatEntry);
 
       saveData({ folders }, (err) => {
-        isSaving = false;
         if (err) {
           flashStatus("storageFullError", 'Storage full — not saved.');
-          return;
+          return done(false);
         }
-        folderNameInput.value = "";
-        addConversationPanel.style.display = 'none';
-        setIconLabel(toggleAddPanelBtn, 'add', chrome.i18n.getMessage("btnToggleAdd"));
-        searchInput.value = "";
+        setIconLabel(statusDiv, 'checkCircle', chrome.i18n.getMessage("statusSaved"));
         statusDiv.style.display = "block";
         setTimeout(() => { statusDiv.style.display = "none"; }, 2000);
         // Expand the parent too, or a conversation saved into a sub-folder
         // lands inside a collapsed folder and looks lost.
         if (window.displayFolders) window.displayFolders(folderOpenPath(folders, folderParents, folderName));
+        done(true);
       }, { countSave: true });
     });
+  };
+
+  let isSaving = false;
+  saveBtn.addEventListener('click', async () => {
+    if (isSaving) return;
+    isSaving = true;
+
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const siteKey = await checkSite(tab?.url);
+    if (!siteKey) { isSaving = false; return; }
+
+    // The URL is read now; the title was read earlier. If the tab has moved to
+    // another conversation since (a single-page site changes its address
+    // before it redraws), read the title again for this URL before writing,
+    // or one conversation's address is saved under another's name.
+    if (prefill && prefill.refreshIfStale) await prefill.refreshIfStale(tab.url);
+
+    saveConversationEntry({
+      typedFolder: folderNameInput.value.trim(),
+      url: tab.url,
+      title: chatTitleInput.value.trim(),
+      siteKey,
+    }, (saved) => {
+      isSaving = false;
+      if (!saved) return;
+      folderNameInput.value = "";
+      addConversationPanel.style.display = 'none';
+      setIconLabel(toggleAddPanelBtn, 'add', chrome.i18n.getMessage("btnToggleAdd"));
+      searchInput.value = "";
+    });
   });
+
+  // A conversation link dragged from the page (side panel: the site's sidebar
+  // or its search results) and dropped on a folder, or anywhere else in the
+  // list for the default folder. folders.js stays site-agnostic and hands the
+  // link over here, where the same checks and the same write as Save apply.
+  window.saveDroppedLink = async (link, folderName) => {
+    if (!link || !link.url) return;
+    const siteKey = await checkSite(link.url);
+    if (!siteKey) return;
+    // A link to the site's home or new-chat page (the logo, "New chat") has no
+    // conversation behind it. Ignored: no existing message describes it, and
+    // "use a supported site" would be wrong on the very site being used.
+    if (opts.isConversationLink && !opts.isConversationLink(link.url, siteKey)) return;
+    // The address bar's site icon is the one drag every site allows (ChatGPT
+    // and Claude switch it off on their own links), and it carries no title.
+    // When the link is the active tab, read the title the way Save does.
+    let title = link.title;
+    if (prefill && prefill.titleFor) {
+      const own = await prefill.titleFor(link.url);
+      const generic = chrome.i18n.getMessage('defaultTitle');
+      if (own && (own !== generic || !title)) title = own;
+    }
+    saveConversationEntry({ exactFolder: folderName || null, url: link.url, title, siteKey }, () => {});
+  };
 }
 window.initSaveConversation = initSaveConversation;
 
@@ -363,8 +425,12 @@ function watchActiveTab(onChange) {
 
 // Title prefill that a tab change may redo, but never over what the user typed
 // for the current tab: typing marks the field, a tab change clears the mark.
+// `compute` resolves to a title, or to { title, url } naming the address the
+// title was read for; the runner remembers that address so refreshIfStale(url)
+// can tell, at Save time, whether the field still describes the tab.
 function createTitlePrefill(input, compute) {
   let userTyped = false;
+  let readFor = null;
   input.addEventListener('input', () => { userTyped = true; });
   const run = async (fromTabChange) => {
     if (fromTabChange) userTyped = false;
@@ -372,7 +438,28 @@ function createTitlePrefill(input, compute) {
     let value;
     try { value = await compute(); } catch (e) { value = undefined; }
     if (userTyped || value === undefined) return;
-    input.value = value;
+    if (value && typeof value === 'object') {
+      readFor = value.url || null;
+      value = value.title;
+    } else {
+      readFor = null;
+    }
+    input.value = value || '';
+  };
+  // Waits for a fresh read when the field was filled for another address. A
+  // title the user typed is theirs and is never replaced.
+  run.refreshIfStale = async (url) => {
+    if (userTyped || !url) return;
+    if (readFor && normalizeUrl(readFor) === normalizeUrl(url)) return;
+    await run(false);
+  };
+  // The title of the active tab if it shows `url`, else null. Leaves the field
+  // alone: a dropped link is not what the user is typing a title for.
+  run.titleFor = async (url) => {
+    let value;
+    try { value = await compute(); } catch (e) { return null; }
+    if (!value || typeof value !== 'object' || !value.url || !url) return null;
+    return normalizeUrl(value.url) === normalizeUrl(url) ? (value.title || null) : null;
   };
   return run;
 }

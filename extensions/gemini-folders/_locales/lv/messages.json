@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Kas jauns"
   },
+  "whatsNewDropTitle": {
+    "message": "Velciet sarunu uz mapi"
+  },
+  "whatsNewDropBody": {
+    "message": "Sānu panelī velciet sarunu no Gemini sānjoslas vai meklēšanas rezultātiem uz mapi, lai saglabātu to tur kopā ar nosaukumu. Nometiet to tukšā saraksta daļā, lai saglabātu mapē Vispārīgi."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Vai no adreses joslas"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Velciet ikonu adreses joslas kreisajā malā uz mapi: šajā cilnē atvērtā saruna tiek saglabāta kopā ar nosaukumu. Tas darbojas arī tur, kur pašas lapas saites nevar vilkt."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Kopš versijas 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Jauns nosaukums, tas pats paplašinājums"
   },

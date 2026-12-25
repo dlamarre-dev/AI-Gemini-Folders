@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Újdonságok"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mappák a promptjaihoz"
+  "whatsNewDropTitle": {
+    "message": "Húzzon egy beszélgetést egy mappára"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Promptjai mostantól mappákban és almappákban vannak, akárcsak a beszélgetései. Az Általános mappában találja őket, a rögzítetteket pedig a Fontos mappában. Rögzítsen egy mappát, hogy a lista tetején maradjon."
+  "whatsNewDropBody": {
+    "message": "Az oldalpanelen húzzon egy beszélgetést a webhely oldalsávjáról egy mappára, és a címével együtt oda kerül. Ha a lista egy üres részén engedi el, az Általános mappába kerül. Ez a Gemini, a Mistral, a Meta AI, a DeepSeek és a Copilot esetében működik."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Válasszon mappát mentéskor"
+  "whatsNewAddressBarTitle": {
+    "message": "Vagy a címsorból"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Adjon meg egy nevet, majd válasszon egy meglévő mappát a javaslatok közül, vagy hagyja üresen a mezőt, hogy az Általános mappába mentsen. A hozzáadás gomb melletti mappa gomb mappákat és almappákat hoz létre."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Mappái és promptnevei mindenhol"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "A mappák és a promptok nevei mostantól mindig szinkronizálódnak. A promptok szövege csak azokban a böngészőkben szinkronizálódik, ahol ezt a láblécben bekapcsolja."
+  "whatsNewAddressBarBody": {
+    "message": "Húzza a címsor bal szélén lévő ikont egy mappára: az adott lapon megnyitott beszélgetés a címével együtt mentődik. Akkor is működik, ha magának az oldalnak a hivatkozásait nem lehet húzni."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kattintás: az utolsó lap újrahasználata"

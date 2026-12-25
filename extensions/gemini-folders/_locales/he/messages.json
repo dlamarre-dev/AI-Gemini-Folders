@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "מה חדש"
   },
+  "whatsNewDropTitle": {
+    "message": "גררו שיחה לתיקייה"
+  },
+  "whatsNewDropBody": {
+    "message": "בחלונית הצד, גררו שיחה מסרגל הצד של Gemini או מתוצאות החיפוש אל תיקייה כדי לשמור אותה שם עם הכותרת שלה. שחררו אותה בחלק ריק של הרשימה כדי לשמור אותה בתיקייה כללי."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "או משורת הכתובת"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "גררו את הסמל שליד הכתובת בשורת הכתובת אל תיקייה: השיחה הפתוחה בכרטיסייה הזו נשמרת עם הכותרת שלה. זה עובד גם במקומות שבהם אי אפשר לגרור את הקישורים של הדף עצמו."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "מאז גרסה 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "שם חדש, אותה תוספת"
   },

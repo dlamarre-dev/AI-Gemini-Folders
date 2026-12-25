@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Što je novo"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mape za vaše upite"
+  "whatsNewDropTitle": {
+    "message": "Povucite razgovor na mapu"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaši se upiti sada nalaze u mapama i podmapama, baš kao vaši razgovori. Pronaći ćete ih u mapi Opće, a one koje ste prikvačili u mapi Važno. Prikvačite mapu da ostane na vrhu."
+  "whatsNewDropBody": {
+    "message": "Na bočnoj ploči povucite razgovor s bočne trake web-mjesta na mapu kako biste ga ondje spremili s naslovom. Ispustite ga na prazan dio popisa da biste ga spremili u mapu Opće. Radi na servisima Gemini, Mistral, Meta AI, DeepSeek i Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Odaberite mapu pri spremanju"
+  "whatsNewAddressBarTitle": {
+    "message": "Ili iz adresne trake"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Upišite naslov, zatim odaberite postojeću mapu među prijedlozima ili ostavite polje prazno za spremanje u mapu Opće. Gumb za mapu pokraj gumba za dodavanje stvara mape i podmape."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše mape i naslovi, posvuda"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Mape i naslovi upita sada se uvijek sinkroniziraju. Tekst vaših upita sinkronizira se samo u preglednicima u kojima to uključite, u podnožju."
+  "whatsNewAddressBarBody": {
+    "message": "Povucite ikonu na lijevom kraju adresne trake na mapu: razgovor otvoren u toj kartici sprema se s naslovom. Radi i ondje gdje se poveznice same stranice ne mogu povući."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: ponovno koristi posljednju karticu"

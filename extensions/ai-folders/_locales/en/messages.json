@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "What's new"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Folders for your prompts"
+  "whatsNewDropTitle": {
+    "message": "Drag a conversation onto a folder"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Your prompts now live in folders and sub-folders, just like your conversations. You will find them in General, and the ones you had pinned in Important. Pin a folder to keep it on top."
+  "whatsNewDropBody": {
+    "message": "In the side panel, drag a conversation from the site's sidebar onto a folder to save it there with its title. Drop it on an empty part of the list to save it to General. This works on Gemini, Mistral, Meta AI, DeepSeek and Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Choose a folder as you save"
+  "whatsNewAddressBarTitle": {
+    "message": "Or from the address bar"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Give a title, then pick an existing folder from the suggestions, or leave the field empty to save to General. The folder button next to the add button creates folders and sub-folders."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Your folders and titles, everywhere"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Folders and prompt titles now always sync. The text of your prompts syncs only on the browsers where you turn it on, from the footer."
+  "whatsNewAddressBarBody": {
+    "message": "Drag the icon at the left end of the address bar onto a folder: the conversation open in that tab is saved, with its title. This also works where the page's own links cannot be dragged."
   },
   "chatLinkReuseHint": {
     "message": "{k}-click: reuse the last tab"

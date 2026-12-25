@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Kas nauja"
   },
+  "whatsNewDropTitle": {
+    "message": "Nutempkite pokalbį į aplanką"
+  },
+  "whatsNewDropBody": {
+    "message": "Šoniniame skydelyje nutempkite pokalbį iš Gemini šoninės juostos arba paieškos rezultatų į aplanką – jis bus išsaugotas ten su pavadinimu. Paleiskite jį tuščioje sąrašo vietoje, kad išsaugotumėte aplanke „Bendra“."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Arba iš adreso juostos"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Nutempkite piktogramą kairiajame adreso juostos krašte į aplanką – toje kortelėje atidarytas pokalbis išsaugomas su pavadinimu. Tai veikia ir ten, kur pačio puslapio nuorodų nutempti negalima."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Nuo 5.0.0 versijos"
+  },
   "whatsNewRenameTitle": {
     "message": "Naujas pavadinimas, tas pats plėtinys"
   },

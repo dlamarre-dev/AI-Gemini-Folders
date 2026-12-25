@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Čo je nové"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Priečinky pre vaše prompty"
+  "whatsNewDropTitle": {
+    "message": "Presuňte konverzáciu do priečinka"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Vaše prompty sú teraz v priečinkoch a podpriečinkoch, rovnako ako konverzácie. Nájdete ich v priečinku Všeobecné a tie, ktoré ste mali pripnuté, v priečinku Dôležité. Pripnite priečinok, aby zostal navrchu."
+  "whatsNewDropBody": {
+    "message": "V bočnom paneli presuňte konverzáciu z bočného panela webu na priečinok a uloží sa doň aj s názvom. Keď ju pustíte na prázdne miesto zoznamu, uloží sa do priečinka Všeobecné. Funguje to na Gemini, Mistral, Meta AI, DeepSeek a Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pri ukladaní vyberte priečinok"
+  "whatsNewAddressBarTitle": {
+    "message": "Alebo z panela s adresou"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Zadajte názov a potom vyberte existujúci priečinok z návrhov, alebo nechajte pole prázdne a uložte do priečinka Všeobecné. Tlačidlo priečinka vedľa tlačidla pridania vytvára priečinky a podpriečinky."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Vaše priečinky a názvy všade"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Priečinky a názvy promptov sa teraz synchronizujú vždy. Text promptov sa synchronizuje len v prehliadačoch, v ktorých to zapnete v pätičke."
+  "whatsNewAddressBarBody": {
+    "message": "Presuňte ikonu na ľavom okraji panela s adresou na priečinok: konverzácia otvorená na tejto karte sa uloží aj s názvom. Funguje to aj tam, kde sa odkazy samotnej stránky presúvať nedajú."
   },
   "chatLinkReuseHint": {
     "message": "{k} + kliknutie: použiť poslednú kartu"

@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Mis on uut"
   },
+  "whatsNewDropTitle": {
+    "message": "Lohistage vestlus kausta"
+  },
+  "whatsNewDropBody": {
+    "message": "Lohistage külgpaneelil vestlus Gemini külgribalt või otsingutulemustest kausta ja see salvestatakse sinna koos pealkirjaga. Kui lohistate selle loendi tühjale alale, salvestatakse see kausta Üldine."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Või aadressiribalt"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Lohistage aadressiriba vasakus servas olev ikoon kausta: sellel vahekaardil avatud vestlus salvestatakse koos pealkirjaga. See töötab ka seal, kus lehe enda linke lohistada ei saa."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Alates versioonist 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Uus nimi, sama laiendus"
   },

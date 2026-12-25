@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "新功能"
   },
+  "whatsNewDropTitle": {
+    "message": "將對話拖曳到資料夾"
+  },
+  "whatsNewDropBody": {
+    "message": "在側邊面板中，將 Gemini 側邊欄或搜尋結果中的對話拖曳到資料夾上，即可連同標題儲存到該資料夾。放到清單的空白處，則會儲存到「一般」。"
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "也可以從網址列拖曳"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "將網址列最左側的圖示拖曳到資料夾上，即可連同標題儲存該分頁中開啟的對話。即使頁面本身的連結無法拖曳，這個方法也有效。"
+  },
+  "whatsNewIdentityHeading": {
+    "message": "自 5.0.0 版起"
+  },
   "whatsNewRenameTitle": {
     "message": "新名稱，同一個擴充功能"
   },

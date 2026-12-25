@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Ano ang bago"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mga folder para sa iyong mga prompt"
+  "whatsNewDropTitle": {
+    "message": "I-drag ang isang pag-uusap sa isang folder"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Nasa mga folder at subfolder na ngayon ang iyong mga prompt, gaya ng iyong mga pag-uusap. Makikita mo sila sa Pangkalahatan, at ang mga naka-pin mo dati sa Mahalaga. I-pin ang isang folder para manatili ito sa itaas."
+  "whatsNewDropBody": {
+    "message": "Sa side panel, i-drag ang isang pag-uusap mula sa sidebar ng site papunta sa isang folder para i-save ito roon kasama ang pamagat nito. Bitawan ito sa bakanteng bahagi ng listahan para i-save ito sa Pangkalahatan. Gumagana ito sa Gemini, Mistral, Meta AI, DeepSeek at Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pumili ng folder habang nagse-save"
+  "whatsNewAddressBarTitle": {
+    "message": "O mula sa address bar"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Maglagay ng pamagat, saka pumili ng kasalukuyang folder mula sa mga mungkahi, o iwanang blangko ang field para mag-save sa Pangkalahatan. Ang button ng folder sa tabi ng add button ay gumagawa ng mga folder at subfolder."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Ang iyong mga folder at pamagat, kahit saan"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Laging naka-sync na ngayon ang mga folder at pamagat ng prompt. Ang teksto ng iyong mga prompt ay nagsi-sync lang sa mga browser kung saan mo ito in-on, mula sa footer."
+  "whatsNewAddressBarBody": {
+    "message": "I-drag ang icon sa kaliwang dulo ng address bar papunta sa isang folder: mase-save ang pag-uusap na bukas sa tab na iyon, kasama ang pamagat nito. Gumagana rin ito kung saan hindi mai-drag ang mga link ng mismong page."
   },
   "chatLinkReuseHint": {
     "message": "{k} + click: gamitin muli ang huling tab"

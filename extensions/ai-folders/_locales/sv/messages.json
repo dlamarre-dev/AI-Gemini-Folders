@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Nyheter"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mappar för dina prompter"
+  "whatsNewDropTitle": {
+    "message": "Dra en konversation till en mapp"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Dina prompter ligger nu i mappar och undermappar, precis som dina konversationer. Du hittar dem i Allmänt, och de du hade fäst i Viktigt. Fäst en mapp för att hålla den överst."
+  "whatsNewDropBody": {
+    "message": "I sidopanelen kan du dra en konversation från webbplatsens sidofält till en mapp för att spara den där med sin titel. Släpp den på en tom del av listan för att spara den i Allmänt. Det fungerar på Gemini, Mistral, Meta AI, DeepSeek och Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Välj en mapp när du sparar"
+  "whatsNewAddressBarTitle": {
+    "message": "Eller från adressfältet"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Ange en titel och välj sedan en befintlig mapp bland förslagen, eller lämna fältet tomt för att spara i Allmänt. Mappknappen bredvid lägg till-knappen skapar mappar och undermappar."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Dina mappar och titlar, överallt"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Mappar och prompttitlar synkroniseras nu alltid. Texten i dina prompter synkroniseras bara i de webbläsare där du slår på det, i sidfoten."
+  "whatsNewAddressBarBody": {
+    "message": "Dra ikonen längst till vänster i adressfältet till en mapp: konversationen som är öppen på fliken sparas med sin titel. Det fungerar också där sidans egna länkar inte går att dra."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klick: återanvänd den senaste fliken"

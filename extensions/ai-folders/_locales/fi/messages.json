@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Mitä uutta"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Kansiot prompteillesi"
+  "whatsNewDropTitle": {
+    "message": "Vedä keskustelu kansioon"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Promptisi ovat nyt kansioissa ja alikansioissa, aivan kuten keskustelusi. Löydät ne kansiosta Yleinen, ja kiinnittämäsi promptit kansiosta Tärkeät. Kiinnitä kansio pitääksesi sen ylimpänä."
+  "whatsNewDropBody": {
+    "message": "Vedä sivupaneelissa keskustelu sivuston sivupalkista kansioon, niin se tallentuu sinne otsikkoineen. Pudota se luettelon tyhjään kohtaan, niin se tallentuu kansioon Yleinen. Tämä toimii palveluissa Gemini, Mistral, Meta AI, DeepSeek ja Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Valitse kansio tallentaessasi"
+  "whatsNewAddressBarTitle": {
+    "message": "Tai osoiteriviltä"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Anna otsikko ja valitse sitten olemassa oleva kansio ehdotuksista, tai jätä kenttä tyhjäksi tallentaaksesi kansioon Yleinen. Lisäyspainikkeen vieressä oleva kansiopainike luo kansioita ja alikansioita."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Kansiosi ja otsikkosi kaikkialla"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Kansiot ja promptien otsikot synkronoidaan nyt aina. Promptiesi teksti synkronoidaan vain niissä selaimissa, joissa otat sen käyttöön alatunnisteesta."
+  "whatsNewAddressBarBody": {
+    "message": "Vedä osoiterivin vasemmassa reunassa oleva kuvake kansioon: välilehdellä avoinna oleva keskustelu tallentuu otsikkoineen. Tämä toimii myös silloin, kun sivun omia linkkejä ei voi vetää."
   },
   "chatLinkReuseHint": {
     "message": "{k} + napsautus: käytä viimeistä välilehteä uudelleen"

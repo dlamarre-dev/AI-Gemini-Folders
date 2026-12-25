@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Čo je nové"
   },
+  "whatsNewDropTitle": {
+    "message": "Presuňte konverzáciu do priečinka"
+  },
+  "whatsNewDropBody": {
+    "message": "V bočnom paneli presuňte konverzáciu z bočného panela Gemini alebo z výsledkov vyhľadávania na priečinok a uloží sa doň aj s názvom. Keď ju pustíte na prázdne miesto zoznamu, uloží sa do priečinka Všeobecné."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Alebo z panela s adresou"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Presuňte ikonu na ľavom okraji panela s adresou na priečinok: konverzácia otvorená na tejto karte sa uloží aj s názvom. Funguje to aj tam, kde sa odkazy samotnej stránky presúvať nedajú."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Od verzie 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nový názov, rovnaké rozšírenie"
   },

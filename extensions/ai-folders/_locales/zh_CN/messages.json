@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "新功能"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "为提示词分文件夹"
+  "whatsNewDropTitle": {
+    "message": "将对话拖到文件夹上"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "您的提示词现在像对话一样存放在文件夹和子文件夹中。您可以在“常规”中找到它们，之前置顶的提示词则在“重要”中。置顶文件夹即可让它保持在顶部。"
+  "whatsNewDropBody": {
+    "message": "在扩展的侧边栏中，将网站侧栏中的对话拖到某个文件夹上，即可连同标题保存到该文件夹。将其放到列表的空白处，则保存到“常规”。适用于 Gemini、Mistral、Meta AI、DeepSeek 和 Copilot。"
   },
-  "whatsNewSaveFormTitle": {
-    "message": "保存时选择文件夹"
+  "whatsNewAddressBarTitle": {
+    "message": "也可以从地址栏拖动"
   },
-  "whatsNewSaveFormBody": {
-    "message": "输入标题，然后从建议中选择一个现有文件夹，或将该字段留空以保存到“常规”。添加按钮旁边的文件夹按钮可创建文件夹和子文件夹。"
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "文件夹和标题，随处可用"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "文件夹和提示词标题现在始终同步。提示词的文本仅在您从页脚开启此功能的浏览器上同步。"
+  "whatsNewAddressBarBody": {
+    "message": "将地址栏最左侧的图标拖到某个文件夹上，即可连同标题保存该标签页中打开的对话。即使页面本身的链接无法拖动，此方法也有效。"
   },
   "chatLinkReuseHint": {
     "message": "{k} + 点击：复用上一个标签页"

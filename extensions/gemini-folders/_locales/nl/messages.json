@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Wat is er nieuw"
   },
+  "whatsNewDropTitle": {
+    "message": "Sleep een gesprek naar een map"
+  },
+  "whatsNewDropBody": {
+    "message": "Sleep in het zijpaneel een gesprek uit de zijbalk van Gemini of uit de zoekresultaten naar een map om het daar met de titel op te slaan. Laat het los op een leeg deel van de lijst om het in Algemeen op te slaan."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Of vanuit de adresbalk"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Sleep het pictogram helemaal links in de adresbalk naar een map: het gesprek dat in dat tabblad openstaat, wordt met de titel opgeslagen. Dit werkt ook waar de links van de pagina zelf niet te slepen zijn."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Sinds versie 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nieuwe naam, dezelfde extensie"
   },

@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Wat is er nieuw"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mappen voor uw prompts"
+  "whatsNewDropTitle": {
+    "message": "Sleep een gesprek naar een map"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Uw prompts staan nu in mappen en submappen, net als uw gesprekken. U vindt ze in Algemeen, en de prompts die u had vastgezet in Belangrijk. Zet een map vast om hem bovenaan te houden."
+  "whatsNewDropBody": {
+    "message": "Sleep in het zijpaneel een gesprek uit de zijbalk van de site naar een map om het daar met de titel op te slaan. Laat het los op een leeg deel van de lijst om het in Algemeen op te slaan. Dit werkt op Gemini, Mistral, Meta AI, DeepSeek en Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Kies een map bij het opslaan"
+  "whatsNewAddressBarTitle": {
+    "message": "Of vanuit de adresbalk"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Geef een titel en kies dan een bestaande map uit de suggesties, of laat het veld leeg om in Algemeen op te slaan. Met de mapknop naast de knop Toevoegen maakt u mappen en submappen aan."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Uw mappen en titels, overal"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Mappen en prompttitels worden nu altijd gesynchroniseerd. De tekst van uw prompts wordt alleen gesynchroniseerd in de browsers waarin u dat onderaan het venster inschakelt."
+  "whatsNewAddressBarBody": {
+    "message": "Sleep het pictogram helemaal links in de adresbalk naar een map: het gesprek dat in dat tabblad openstaat, wordt met de titel opgeslagen. Dit werkt ook waar de links van de pagina zelf niet te slepen zijn."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: laatste tabblad hergebruiken"

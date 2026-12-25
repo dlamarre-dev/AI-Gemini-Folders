@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Co je nového"
   },
+  "whatsNewDropTitle": {
+    "message": "Přetáhněte konverzaci do složky"
+  },
+  "whatsNewDropBody": {
+    "message": "V bočním panelu přetáhněte konverzaci z postranního panelu Gemini nebo z výsledků hledání na složku a uloží se do ní i s názvem. Když ji pustíte na prázdné místo seznamu, uloží se do složky Obecné."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Nebo z adresního řádku"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Přetáhněte ikonu na levém okraji adresního řádku na složku: konverzace otevřená v této kartě se uloží i s názvem. Funguje to i tam, kde odkazy na samotné stránce přetáhnout nejdou."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Od verze 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nový název, stejné rozšíření"
   },

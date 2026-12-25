@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Yaliyo mapya"
   },
+  "whatsNewDropTitle": {
+    "message": "Buruta mazungumzo hadi kwenye folda"
+  },
+  "whatsNewDropBody": {
+    "message": "Kwenye paneli ya pembeni, buruta mazungumzo kutoka kwenye utepe wa pembeni wa Gemini au matokeo ya utafutaji hadi kwenye folda ili kuyahifadhi hapo pamoja na kichwa chake. Yaachilie kwenye sehemu tupu ya orodha ili kuyahifadhi katika Jumla."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Au kutoka kwenye upau wa anwani"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Buruta aikoni iliyo upande wa kushoto kabisa wa upau wa anwani hadi kwenye folda: mazungumzo yaliyo wazi kwenye kichupo hicho yanahifadhiwa pamoja na kichwa chake. Hii inafanya kazi pia pale ambapo viungo vya ukurasa wenyewe haviwezi kuburutwa."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Tangu toleo 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Jina jipya, kiendelezi kilekile"
   },
