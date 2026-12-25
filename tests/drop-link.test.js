@@ -72,6 +72,28 @@ describe('readDroppedLink', () => {
   });
 });
 
+describe('readDroppedLink: icon fonts are not titles', () => {
+  const dt = (data) => ({ getData: (t) => data[t] || '' });
+  const url = 'https://gemini.google.com/app/abc';
+
+  // Gemini's search results: the row starts with a Material icon whose
+  // ligature name is its text content.
+  test('an icon element in the link is skipped', () => {
+    const html = `<a href="${url}"><mat-icon class="mat-icon google-symbols">chat_bubble</mat-icon><span>Trip to Lisbon</span></a>`;
+    expect(readDroppedLink(dt({ 'text/uri-list': url, 'text/html': html })).title).toBe('Trip to Lisbon');
+  });
+
+  test('a bare ligature name on its own line is skipped too', () => {
+    const html = `<a href="${url}"><div>chat_bubble</div><div>Trip to Lisbon</div></a>`;
+    expect(readDroppedLink(dt({ 'text/uri-list': url, 'text/html': html })).title).toBe('Trip to Lisbon');
+    expect(readDroppedLink(dt({ 'text/x-moz-url': `${url}\nchat_bubble\nTrip to Lisbon` })).title).toBe('Trip to Lisbon');
+  });
+
+  test('an ordinary one-word title is kept', () => {
+    expect(readDroppedLink(dt({ 'text/x-moz-url': `${url}\nbudget` })).title).toBe('budget');
+  });
+});
+
 describe('isConversationLink', () => {
   test('the home page and the new-chat page are not conversations', () => {
     expect(isConversationLink('https://claude.ai/', ['https://claude.ai/new'])).toBe(false);

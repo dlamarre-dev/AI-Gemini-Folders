@@ -1529,7 +1529,12 @@ function currentModifierKeyLabel() {
 function readDroppedLink(dataTransfer) {
   if (!dataTransfer || typeof dataTransfer.getData !== 'function') return null;
   const get = (type) => { try { return dataTransfer.getData(type) || ''; } catch { return ''; } };
-  const firstLine = (text) => (text || '').split(/\r?\n/).map(l => l.trim()).find(Boolean) || '';
+  // An icon drawn with a ligature font is text: Gemini's search results put
+  // "chat_bubble" before the conversation's name. Such a name is one
+  // lower-case snake_case word, which a title practically never is.
+  const isIconName = (line) => /^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test(line);
+  const firstLine = (text) => (text || '').split(/\r?\n/).map(l => l.trim())
+    .find(l => l && !isIconName(l)) || '';
   let url = '';
   let title = '';
   const moz = get('text/x-moz-url');
@@ -1555,6 +1560,8 @@ function readDroppedLink(dataTransfer) {
       // textContent, which runs blocks together ("NamePinned"). Mark each
       // block's start with a line break so firstLine can keep the name alone.
       if (root) {
+        root.querySelectorAll('mat-icon, [class*="material-icons"], [class*="material-symbols"], [class*="google-symbols"], svg')
+          .forEach(el => el.remove());
         root.querySelectorAll('div, p, li, br, h1, h2, h3, h4, h5, h6, section, header, footer')
           .forEach(el => el.before(doc.createTextNode('\n')));
         title = firstLine(root.textContent);

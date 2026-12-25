@@ -789,7 +789,15 @@ git checkout main && git pull --ff-only
     `-webkit-user-drag: none`, and Claude also cancels `mousedown`, so no native
     drag ever starts and nothing reaches any drop target. **Do not re-enable it
     from a content script**: it would fight each site's own drag (moving chats
-    into projects) and break on their next redesign. The universal path is the
+    into projects) and break on their next redesign. Grok, Perplexity, Qwen and
+    Open WebUI do start a drag, but their own: Grok's source is a `<button>`
+    and the event is stopped, Perplexity carries only an empty
+    `application/vnd.pdnd` (Atlassian's pragmatic drag-and-drop), Qwen an
+    `application/json` holding `[object Object]`, Open WebUI nothing readable.
+    No URL leaves any of them, so there is nothing to accept. Gemini's search
+    results do carry the link, with a Material icon in front of the name: the
+    title reader drops icon elements and skips a lone snake_case line
+    (`chat_bubble`), a ligature name rather than a title. The universal path is the
     **address bar's site icon**, which drags on every site but carries no title:
     when the dropped URL is the active tab's, `saveDroppedLink` takes the title
     from `prefill.titleFor(url)` — the same read as Save, without touching the
