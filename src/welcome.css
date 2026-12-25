@@ -263,6 +263,17 @@ img { max-width: 100%; display: block; }
    installed version; and two small illustrations are local to this page. */
 .cards .step-title::before { content: none; }
 
+/* Gemini Folders: the heading over the 5.0.0 rename cards, which follow this
+   release's own. Quieter than the h1, so the release reads first. */
+.cards-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 36px 0 12px;
+}
+
 .version-chip {
   margin-inline-start: 2px;
   padding: 2px 8px;

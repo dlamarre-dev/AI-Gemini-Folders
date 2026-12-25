@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Nyheder"
   },
+  "whatsNewDropTitle": {
+    "message": "Træk en samtale over i en mappe"
+  },
+  "whatsNewDropBody": {
+    "message": "I sidepanelet kan du trække en samtale fra Geminis sidebjælke eller søgeresultater over i en mappe for at gemme den der med sin titel. Slip den på en tom del af listen for at gemme den i Generelt."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Eller fra adresselinjen"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Træk ikonet yderst til venstre i adresselinjen over i en mappe: samtalen, der er åben i fanen, gemmes med sin titel. Det virker også, hvor selve sidens links ikke kan trækkes."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Siden version 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nyt navn, samme udvidelse"
   },

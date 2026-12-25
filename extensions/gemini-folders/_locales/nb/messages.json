@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Hva er nytt"
   },
+  "whatsNewDropTitle": {
+    "message": "Dra en samtale til en mappe"
+  },
+  "whatsNewDropBody": {
+    "message": "I sidepanelet kan du dra en samtale fra sidefeltet i Gemini eller fra søkeresultatene til en mappe for å lagre den der med tittelen. Slipp den på en tom del av listen for å lagre den i Generelt."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Eller fra adressefeltet"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Dra ikonet helt til venstre i adressefeltet til en mappe: samtalen som er åpen i fanen, lagres med tittelen. Det fungerer også der lenkene på selve siden ikke kan dras."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Siden versjon 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nytt navn, samme utvidelse"
   },

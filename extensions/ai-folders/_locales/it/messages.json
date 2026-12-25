@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Novità"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Cartelle per i tuoi prompt"
+  "whatsNewDropTitle": {
+    "message": "Trascina una conversazione su una cartella"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Ora i tuoi prompt sono in cartelle e sottocartelle, proprio come le conversazioni. Li trovi in Generale, e quelli che avevi fissato in Importanti. Fissa una cartella per tenerla in cima."
+  "whatsNewDropBody": {
+    "message": "Nel pannello laterale, trascina una conversazione dalla barra laterale del sito su una cartella per salvarla lì con il suo titolo. Rilasciala in una parte vuota dell'elenco per salvarla in Generale. Funziona su Gemini, Mistral, Meta AI, DeepSeek e Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Scegli una cartella mentre salvi"
+  "whatsNewAddressBarTitle": {
+    "message": "Oppure dalla barra degli indirizzi"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Inserisci un titolo, poi scegli una cartella esistente tra i suggerimenti, oppure lascia il campo vuoto per salvare in Generale. Il pulsante delle cartelle accanto al pulsante di aggiunta crea cartelle e sottocartelle."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Le tue cartelle e i tuoi titoli, ovunque"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Ora cartelle e titoli dei prompt si sincronizzano sempre. Il testo dei prompt si sincronizza solo nei browser in cui lo attivi, dal piè di pagina."
+  "whatsNewAddressBarBody": {
+    "message": "Trascina l'icona all'estremità sinistra della barra degli indirizzi su una cartella: la conversazione aperta in quella scheda viene salvata con il suo titolo. Funziona anche dove i link della pagina stessa non si possono trascinare."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: riutilizza l'ultima scheda"

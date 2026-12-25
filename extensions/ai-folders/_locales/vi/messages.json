@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Có gì mới"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Thư mục cho prompt của bạn"
+  "whatsNewDropTitle": {
+    "message": "Kéo một cuộc trò chuyện vào thư mục"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Giờ đây prompt của bạn nằm trong thư mục và thư mục con, giống như các cuộc trò chuyện. Bạn sẽ tìm thấy chúng trong Chung, còn những prompt đã ghim nằm trong Quan trọng. Ghim một thư mục để giữ nó ở đầu."
+  "whatsNewDropBody": {
+    "message": "Trong bảng điều khiển bên, hãy kéo một cuộc trò chuyện từ thanh bên của trang web vào một thư mục để lưu vào đó kèm tiêu đề. Thả vào phần trống của danh sách để lưu vào Chung. Tính năng này hoạt động trên Gemini, Mistral, Meta AI, DeepSeek và Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Chọn thư mục khi lưu"
+  "whatsNewAddressBarTitle": {
+    "message": "Hoặc từ thanh địa chỉ"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Nhập tiêu đề, rồi chọn một thư mục có sẵn trong các gợi ý, hoặc để trống ô để lưu vào Chung. Nút thư mục cạnh nút thêm dùng để tạo thư mục và thư mục con."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Thư mục và tiêu đề của bạn, ở mọi nơi"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Thư mục và tiêu đề prompt giờ luôn được đồng bộ. Nội dung prompt chỉ được đồng bộ trên những trình duyệt mà bạn bật tính năng này, ở chân trang."
+  "whatsNewAddressBarBody": {
+    "message": "Kéo biểu tượng ở đầu bên trái thanh địa chỉ vào một thư mục: cuộc trò chuyện đang mở trong thẻ đó sẽ được lưu kèm tiêu đề. Cách này dùng được cả khi không thể kéo các liên kết của chính trang."
   },
   "chatLinkReuseHint": {
     "message": "{k} + nhấp: dùng lại thẻ cuối cùng"

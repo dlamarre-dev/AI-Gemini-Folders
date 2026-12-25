@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Novidades"
   },
+  "whatsNewDropTitle": {
+    "message": "Arraste uma conversa para uma pasta"
+  },
+  "whatsNewDropBody": {
+    "message": "No painel lateral, arraste uma conversa da barra lateral do Gemini ou dos resultados da pesquisa para uma pasta para a guardar aí com o respetivo título. Largue-a numa parte vazia da lista para a guardar em Geral."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Ou a partir da barra de endereço"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Arraste o ícone na extremidade esquerda da barra de endereço para uma pasta: a conversa aberta nesse separador é guardada com o respetivo título. Também funciona onde as ligações da própria página não podem ser arrastadas."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Desde a versão 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Novo nome, a mesma extensão"
   },

@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Hva er nytt"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mapper til promptene dine"
+  "whatsNewDropTitle": {
+    "message": "Dra en samtale til en mappe"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Promptene dine ligger nå i mapper og undermapper, akkurat som samtalene dine. Du finner dem i Generelt, og de du hadde festet, i Viktig. Fest en mappe for å holde den øverst."
+  "whatsNewDropBody": {
+    "message": "I sidepanelet kan du dra en samtale fra nettstedets sidefelt til en mappe for å lagre den der med tittelen. Slipp den på en tom del av listen for å lagre den i Generelt. Det fungerer på Gemini, Mistral, Meta AI, DeepSeek og Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Velg mappe når du lagrer"
+  "whatsNewAddressBarTitle": {
+    "message": "Eller fra adressefeltet"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Gi en tittel, og velg deretter en eksisterende mappe blant forslagene, eller la feltet stå tomt for å lagre i Generelt. Mappeknappen ved siden av legg til-knappen oppretter mapper og undermapper."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Mappene og titlene dine, overalt"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Mapper og prompttitler synkroniseres nå alltid. Teksten i promptene dine synkroniseres bare i nettleserne der du slår det på, nederst i vinduet."
+  "whatsNewAddressBarBody": {
+    "message": "Dra ikonet helt til venstre i adressefeltet til en mappe: samtalen som er åpen i fanen, lagres med tittelen. Det fungerer også der lenkene på selve siden ikke kan dras."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klikk: gjenbruk den siste fanen"

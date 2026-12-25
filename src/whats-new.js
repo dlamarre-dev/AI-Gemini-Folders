@@ -13,14 +13,14 @@ const TEXT = {
   nCta: 'welcomeCta',            // reused: the same "Got it" button
 };
 
-// AI Folders' release cards (1.10.0), in AI Folders' _locales.
+// The release cards (5.1.0 / 1.11.0), in both extensions' _locales.
+// whatsNewDropBody differs per product (Gemini's sidebar and search results;
+// the sites where AI Folders can take a dragged link); the others are identical.
 const RELEASE_TEXT = {
-  nFoldersTitle: 'whatsNewPromptFoldersTitle',
-  nFoldersBody: 'whatsNewPromptFoldersBody',
-  nSaveTitle: 'whatsNewSaveFormTitle',
-  nSaveBody: 'whatsNewSaveFormBody',
-  nSyncTitle: 'whatsNewPromptSyncTitle',
-  nSyncBody: 'whatsNewPromptSyncBody',
+  nDropTitle: 'whatsNewDropTitle',
+  nDropBody: 'whatsNewDropBody',
+  nAddressTitle: 'whatsNewAddressBarTitle',
+  nAddressBody: 'whatsNewAddressBarBody',
 };
 
 // Gemini Folders' identity cards (5.0.0): the rename to "AI Folders for Gemini"
@@ -29,6 +29,7 @@ const RELEASE_TEXT = {
 // whatsNewRenameTitle is what selects this set, so a fallback would make AI Folders
 // announce a rename that never happened to it.
 const IDENTITY_TEXT = {
+  nIdentityHeading: 'whatsNewIdentityHeading',
   nRenameTitle: 'whatsNewRenameTitle',
   nRenameBody: 'whatsNewRenameBody',
   nIconTitle: 'whatsNewIconTitle',
@@ -39,17 +40,13 @@ const IDENTITY_TEXT = {
 
 const FALLBACK = {
   whatsNewHeading: "What's new",
-  whatsNewPromptFoldersTitle: 'Folders for your prompts',
-  whatsNewPromptFoldersBody: 'Your prompts now live in folders and sub-folders, just like your '
-    + 'conversations. You will find them in General, and the ones you had pinned in Important. '
-    + 'Pin a folder to keep it on top.',
-  whatsNewSaveFormTitle: 'Choose a folder as you save',
-  whatsNewSaveFormBody: 'Give a title, then pick an existing folder from the suggestions, or leave '
-    + 'the field empty to save to General. The folder button next to the add button creates '
-    + 'folders and sub-folders.',
-  whatsNewPromptSyncTitle: 'Your folders and titles, everywhere',
-  whatsNewPromptSyncBody: 'Folders and prompt titles now always sync. The text of your prompts '
-    + 'syncs only on the browsers where you turn it on, from the footer.',
+  whatsNewDropTitle: 'Drag a conversation onto a folder',
+  whatsNewDropBody: 'In the side panel, drag a conversation from the site onto a folder to save '
+    + 'it there with its title. Drop it on an empty part of the list to save it to General.',
+  whatsNewAddressBarTitle: 'Or from the address bar',
+  whatsNewAddressBarBody: 'Drag the icon at the left end of the address bar onto a folder: the '
+    + 'conversation open in that tab is saved, with its title. This also works where the '
+    + "page's own links cannot be dragged.",
   welcomeCta: 'Got it',
 };
 
@@ -66,11 +63,11 @@ function applyI18n() {
     document.body.setAttribute('dir', 'rtl');
   }
 
-  // Exactly one set of cards survives. Removed rather than hidden, so nothing
-  // empty is left for a screen reader to announce.
+  // The release cards always; Gemini Folders' rename section after them. Removed
+  // rather than hidden, so nothing empty is left for a screen reader to announce.
   const identity = !!chrome.i18n.getMessage('whatsNewRenameTitle');
-  document.getElementById(identity ? 'cardsRelease' : 'cardsIdentity')?.remove();
-  const text = { ...TEXT, ...(identity ? IDENTITY_TEXT : RELEASE_TEXT) };
+  if (!identity) document.getElementById('identitySection')?.remove();
+  const text = { ...TEXT, ...RELEASE_TEXT, ...(identity ? IDENTITY_TEXT : {}) };
 
   for (const [id, key] of Object.entries(text)) {
     const el = document.getElementById(id);

@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Što je novo"
   },
+  "whatsNewDropTitle": {
+    "message": "Povucite razgovor na mapu"
+  },
+  "whatsNewDropBody": {
+    "message": "Na bočnoj ploči povucite razgovor s bočne trake usluge Gemini ili iz rezultata pretraživanja na mapu kako biste ga ondje spremili s naslovom. Ispustite ga na prazan dio popisa da biste ga spremili u mapu Opće."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Ili iz adresne trake"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Povucite ikonu na lijevom kraju adresne trake na mapu: razgovor otvoren u toj kartici sprema se s naslovom. Radi i ondje gdje se poveznice same stranice ne mogu povući."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Od verzije 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Novo ime, isto proširenje"
   },

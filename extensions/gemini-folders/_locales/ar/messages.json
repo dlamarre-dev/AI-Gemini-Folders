@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "ما الجديد"
   },
+  "whatsNewDropTitle": {
+    "message": "اسحب محادثة إلى مجلد"
+  },
+  "whatsNewDropBody": {
+    "message": "في اللوحة الجانبية، اسحب محادثة من الشريط الجانبي في Gemini أو من نتائج البحث إلى مجلد لحفظها فيه مع عنوانها. أفلتها في جزء فارغ من القائمة لحفظها في «عام»."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "أو من شريط العناوين"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "اسحب الرمز المجاور للعنوان في شريط العناوين إلى مجلد: تُحفظ المحادثة المفتوحة في علامة التبويب تلك مع عنوانها. يعمل ذلك أيضًا حيث لا يمكن سحب روابط الصفحة نفسها."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "منذ الإصدار 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "اسم جديد، والإضافة نفسها"
   },

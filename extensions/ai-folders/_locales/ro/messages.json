@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Ce este nou"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Foldere pentru prompturile tale"
+  "whatsNewDropTitle": {
+    "message": "Trage o conversație pe un folder"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Prompturile tale stau acum în foldere și subfoldere, la fel ca și conversațiile. Le găsești în General, iar pe cele fixate în Important. Fixează un folder pentru a-l păstra în partea de sus."
+  "whatsNewDropBody": {
+    "message": "În panoul lateral, trage o conversație din bara laterală a site-ului pe un folder ca s-o salvezi acolo cu titlul ei. Las-o într-o zonă goală a listei ca s-o salvezi în General. Funcționează pe Gemini, Mistral, Meta AI, DeepSeek și Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Alege un folder când salvezi"
+  "whatsNewAddressBarTitle": {
+    "message": "Sau din bara de adrese"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Dă un titlu, apoi alege un folder existent din sugestii sau lasă câmpul gol pentru a salva în General. Butonul de folder de lângă butonul de adăugare creează foldere și subfoldere."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Folderele și titlurile tale, peste tot"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Folderele și titlurile prompturilor se sincronizează acum mereu. Textul prompturilor se sincronizează doar în browserele în care activezi opțiunea, din subsolul ferestrei."
+  "whatsNewAddressBarBody": {
+    "message": "Trage pictograma din capătul stâng al barei de adrese pe un folder: conversația deschisă în fila respectivă se salvează cu titlul ei. Funcționează și acolo unde linkurile paginii nu pot fi trase."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilizează ultima filă"

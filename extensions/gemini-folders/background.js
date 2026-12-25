@@ -151,7 +151,7 @@ function openWelcomeTab(reason) {
 // version must still show them to someone who skipped straight to it — AMO and the
 // stores serve only the latest version, so 1.9.1 -> 1.10.1 never passes through
 // 1.10.0 — while someone who already had the notes version sees nothing new.
-const WHATS_NEW_VERSION = '5.0.0';
+const WHATS_NEW_VERSION = '5.1.0';
 
 // -1 / 0 / 1 on dotted numeric versions ('1.10.0' > '1.9.1'); missing parts are 0.
 function compareVersions(a, b) {

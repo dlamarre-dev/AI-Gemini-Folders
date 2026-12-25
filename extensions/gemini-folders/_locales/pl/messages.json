@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Co nowego"
   },
+  "whatsNewDropTitle": {
+    "message": "Przeciągnij konwersację do folderu"
+  },
+  "whatsNewDropBody": {
+    "message": "W panelu bocznym przeciągnij konwersację z paska bocznego Gemini lub z wyników wyszukiwania do folderu, aby zapisać ją tam razem z tytułem. Upuść ją w pustej części listy, aby zapisać ją w folderze Ogólne."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Albo z paska adresu"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Przeciągnij ikonę z lewego końca paska adresu do folderu: konwersacja otwarta w tej karcie zostanie zapisana razem z tytułem. Działa to także tam, gdzie linków samej strony nie da się przeciągnąć."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Od wersji 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nowa nazwa, to samo rozszerzenie"
   },

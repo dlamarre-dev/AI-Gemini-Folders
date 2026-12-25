@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Mitä uutta"
   },
+  "whatsNewDropTitle": {
+    "message": "Vedä keskustelu kansioon"
+  },
+  "whatsNewDropBody": {
+    "message": "Vedä sivupaneelissa keskustelu Geminin sivupalkista tai hakutuloksista kansioon, niin se tallentuu sinne otsikkoineen. Pudota se luettelon tyhjään kohtaan, niin se tallentuu kansioon Yleinen."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Tai osoiteriviltä"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Vedä osoiterivin vasemmassa reunassa oleva kuvake kansioon: välilehdellä avoinna oleva keskustelu tallentuu otsikkoineen. Tämä toimii myös silloin, kun sivun omia linkkejä ei voi vetää."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Versiosta 5.0.0 alkaen"
+  },
   "whatsNewRenameTitle": {
     "message": "Uusi nimi, sama laajennus"
   },

@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Yenilikler"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "İstemleriniz için klasörler"
+  "whatsNewDropTitle": {
+    "message": "Bir konuşmayı klasöre sürükleyin"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "İstemleriniz artık tıpkı konuşmalarınız gibi klasörlerde ve alt klasörlerde. Onları Genel klasöründe, sabitlediklerinizi ise Önemli klasöründe bulacaksınız. Bir klasörü en üstte tutmak için sabitleyin."
+  "whatsNewDropBody": {
+    "message": "Yan panelde, sitenin kenar çubuğundaki bir konuşmayı bir klasörün üzerine sürükleyerek başlığıyla birlikte oraya kaydedin. Listenin boş bir yerine bırakırsanız Genel klasörüne kaydedilir. Bu, Gemini, Mistral, Meta AI, DeepSeek ve Copilot'ta çalışır."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Kaydederken bir klasör seçin"
+  "whatsNewAddressBarTitle": {
+    "message": "Ya da adres çubuğundan"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Bir başlık girin, ardından önerilerden mevcut bir klasör seçin ya da Genel klasörüne kaydetmek için alanı boş bırakın. Ekle düğmesinin yanındaki klasör düğmesi klasör ve alt klasör oluşturur."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Klasörleriniz ve başlıklarınız her yerde"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Klasörler ve istem başlıkları artık her zaman senkronize edilir. İstemlerinizin metni yalnızca alt bilgiden açtığınız tarayıcılarda senkronize edilir."
+  "whatsNewAddressBarBody": {
+    "message": "Adres çubuğunun sol ucundaki simgeyi bir klasörün üzerine sürükleyin: o sekmede açık olan konuşma başlığıyla birlikte kaydedilir. Sayfanın kendi bağlantılarının sürüklenemediği yerlerde de çalışır."
   },
   "chatLinkReuseHint": {
     "message": "{k} + tıklama: son sekmeyi yeniden kullan"

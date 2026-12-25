@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Was ist neu"
   },
+  "whatsNewDropTitle": {
+    "message": "Unterhaltung auf einen Ordner ziehen"
+  },
+  "whatsNewDropBody": {
+    "message": "Ziehen Sie im Seitenbereich eine Unterhaltung aus der Seitenleiste von Gemini oder aus den Suchergebnissen auf einen Ordner, um sie dort mit ihrem Titel zu speichern. Lassen Sie sie auf einer freien Stelle der Liste los, um sie in „Allgemein“ zu speichern."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Oder aus der Adressleiste"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Ziehen Sie das Symbol ganz links in der Adressleiste auf einen Ordner: Die in diesem Tab geöffnete Unterhaltung wird mit ihrem Titel gespeichert. Das klappt auch dort, wo sich die Links der Seite selbst nicht ziehen lassen."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Seit Version 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Neuer Name, dieselbe Erweiterung"
   },

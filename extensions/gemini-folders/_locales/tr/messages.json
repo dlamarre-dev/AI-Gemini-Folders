@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Yenilikler"
   },
+  "whatsNewDropTitle": {
+    "message": "Bir konuşmayı klasöre sürükleyin"
+  },
+  "whatsNewDropBody": {
+    "message": "Yan panelde, Gemini'nin kenar çubuğundaki veya arama sonuçlarındaki bir konuşmayı bir klasörün üzerine sürükleyerek başlığıyla birlikte oraya kaydedin. Listenin boş bir yerine bırakırsanız Genel klasörüne kaydedilir."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Ya da adres çubuğundan"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Adres çubuğunun sol ucundaki simgeyi bir klasörün üzerine sürükleyin: o sekmede açık olan konuşma başlığıyla birlikte kaydedilir. Sayfanın kendi bağlantılarının sürüklenemediği yerlerde de çalışır."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "5.0.0 sürümünden beri"
+  },
   "whatsNewRenameTitle": {
     "message": "Yeni ad, aynı uzantı"
   },

@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Novedades"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Carpetas para tus prompts"
+  "whatsNewDropTitle": {
+    "message": "Arrastra una conversación a una carpeta"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Tus prompts ahora están en carpetas y subcarpetas, igual que tus conversaciones. Los encontrarás en General, y los que tenías fijados, en Importantes. Fija una carpeta para mantenerla arriba."
+  "whatsNewDropBody": {
+    "message": "En el panel lateral, arrastra una conversación desde la barra lateral del sitio hasta una carpeta para guardarla allí con su título. Suéltala en una parte vacía de la lista para guardarla en General. Funciona en Gemini, Mistral, Meta AI, DeepSeek y Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Elige una carpeta al guardar"
+  "whatsNewAddressBarTitle": {
+    "message": "O desde la barra de direcciones"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Escribe un título y elige una carpeta existente entre las sugerencias, o deja el campo vacío para guardar en General. El botón de carpeta, junto al botón de añadir, crea carpetas y subcarpetas."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Tus carpetas y títulos, en todas partes"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Las carpetas y los títulos de los prompts ahora se sincronizan siempre. El texto de tus prompts solo se sincroniza en los navegadores donde lo actives, desde el pie del panel."
+  "whatsNewAddressBarBody": {
+    "message": "Arrastra el icono del extremo izquierdo de la barra de direcciones hasta una carpeta: se guarda la conversación abierta en esa pestaña, con su título. También funciona donde los enlaces de la propia página no se pueden arrastrar."
   },
   "chatLinkReuseHint": {
     "message": "{k} + clic: reutilizar la última pestaña"

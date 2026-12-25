@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Có gì mới"
   },
+  "whatsNewDropTitle": {
+    "message": "Kéo một cuộc trò chuyện vào thư mục"
+  },
+  "whatsNewDropBody": {
+    "message": "Trong bảng điều khiển bên, hãy kéo một cuộc trò chuyện từ thanh bên của Gemini hoặc từ kết quả tìm kiếm vào một thư mục để lưu vào đó kèm tiêu đề. Thả vào phần trống của danh sách để lưu vào Chung."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Hoặc từ thanh địa chỉ"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Kéo biểu tượng ở đầu bên trái thanh địa chỉ vào một thư mục: cuộc trò chuyện đang mở trong thẻ đó sẽ được lưu kèm tiêu đề. Cách này dùng được cả khi không thể kéo các liên kết của chính trang."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Kể từ phiên bản 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Tên mới, vẫn là tiện ích ấy"
   },

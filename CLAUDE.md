@@ -13,7 +13,7 @@ Two Manifest V3 browser extensions (Chrome, Edge **and** Firefox) that organize 
 conversations into folders and provide a reusable prompt library:
 
 - **AI Folders for Gemini (GF; "Gemini Folders" until 5.0.0)** — Google Gemini only.
-  Current version **5.0.1** (5.0.1: save by drop, title re-read at Save — §7). **Renamed after a trademark complaint**: on 21/12/2026
+  Current version **5.1.0** (5.1.0: save by drop, title re-read at Save — §7; what's-new page §10b). **Renamed after a trademark complaint**: on 21/12/2026
   the Chrome Web Store relayed a GEMINI complaint from Tracer (Google's
   brand-enforcement vendor, case 705497408-1880139) against "Gemini" in the item
   title, with 7 days to comply. 5.0.0 is the answer, and its rules are permanent:
@@ -66,8 +66,8 @@ conversations into folders and provide a reusable prompt library:
   declared **before** the redirect lands, which is the whole lesson of #82 and of
   the Baidu move (§8): a manifest match pattern cannot follow a 302, so a host
   added only once users complain is a host that was broken for a month.
-  Current version **1.10.4** (1.10.4: save by drop, title re-read at Save —
-  §7; 1.10.3: ten locales whose context menu, toast or
+  Current version **1.11.0** (1.11.0: save by drop, title re-read at Save —
+  §7, what's-new page §10b; 1.10.3: ten locales whose context menu, toast or
   review banner still called the product "Gemini" folders, copied from GF). The popup's per-site "new conversation" buttons
   are generated from the `SITES` registry (site-config.js) into wrapping
   grid rows — adding a site does not touch popup.html.
@@ -753,7 +753,7 @@ git checkout main && git pull --ff-only
     exists there; the `#` trigger still works since content scripts run.
   - a panel load counts as one `opens` (§9/§11), like a popup open.
 - **Saving: the title must describe the URL saved, and a link can be dropped**
-  (5.0.1 / 1.10.4, from a GF 4.9.0 uninstall comment: "I have to remember to
+  (5.1.0 / 1.11.0, from a GF 4.9.0 uninstall comment: "I have to remember to
   force refresh before clicking add convo. Plus I can't drag and drop").
   - Save reads `tab.url` at the click but the title was prefilled earlier (at
     open, or in the side panel 300 ms after a tab/URL change). Gemini changes the
@@ -1178,19 +1178,26 @@ and `welcomeCta` rather than adding keys, and shows the installed version from
   would reopen the tab on every dev cycle, and so would reinstalling over the same
   version. This is the one deliberate difference from the welcome page, which needs
   no flag because a fresh install happens once.
-- **GF 5.0.0 shows the one per-product set, `#cardsIdentity`**: the rename
+- **5.1.0 / 1.11.0 release cards (`#cardsRelease`, both extensions)**: drop a
+  conversation onto a folder (`whatsNewDrop*`) and the address bar's site icon
+  (`whatsNewAddressBar*`). `whatsNewDropBody` is per product — GF names
+  Gemini's sidebar and search results, AF the sites whose links can be dragged
+  (§7) — the other three keys are byte-identical. The default folder's name is
+  written into the translation, as `whatsNewSaveFormBody` did.
+- **GF also keeps the 5.0.0 rename (`#identitySection`)**, after the release
+  cards under `whatsNewIdentityHeading` ("Since version 5.0.0"): the rename
   (`whatsNewRename*`), the new icon shown as itself (`whatsNewIcon*` — someone
   who no longer recognizes the toolbar button may think the extension is gone)
-  and why (`whatsNewWhy*`). Its keys live in GF's 43 locales **only**, with
-  **no English fallback**, because their presence is what selects the set:
-  `whats-new.js` removes `#cardsRelease` when `whatsNewRenameTitle` resolves,
-  and `#cardsIdentity` otherwise. GF dropped the 4.9.0 release keys at the same
-  time (one set at a time); AF keeps them. When either extension next ships
-  notes, replace its set and delete the other's markup if it is no longer used.
-- **One release's cards at a time, and the old cards go.** 4.9.0 / 1.10.0 show
-  three: prompt folders (`whatsNewPromptFolders*`), the folder picker in the
-  save forms (`whatsNewSaveForm*`) and what syncs now (`whatsNewPromptSync*`),
-  all product-neutral and byte-identical in AF and GF. They replaced 4.8.0 /
+  and why (`whatsNewWhy*`). Kept on the maintainer's request: someone updating
+  from 4.x straight to 5.1.0 never saw 5.0.0's page. Its keys live in GF's 43
+  locales **only**, with **no English fallback**, because their presence is
+  what selects the section: `whats-new.js` removes `#identitySection` when
+  `whatsNewRenameTitle` does not resolve. Drop it from GF's next notes once
+  4.x has aged out.
+- **One release's cards at a time, and the old cards go.** 5.1.0 / 1.11.0's
+  two replaced 4.9.0 / 1.10.0's three: prompt folders (`whatsNewPromptFolders*`),
+  the folder picker in the save forms (`whatsNewSaveForm*`) and what syncs now
+  (`whatsNewPromptSync*`). Those replaced 4.8.0 /
   1.9.0's three (`whatsNewNest*`, `whatsNewScroll*`, `whatsNewHover*`), which
   replaced 4.7.0 / 1.8.0's side-panel card; every retired key left all 86
   locale files, as the 1.7.0 cards

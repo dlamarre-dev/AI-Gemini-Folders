@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Ce este nou"
   },
+  "whatsNewDropTitle": {
+    "message": "Trage o conversație pe un folder"
+  },
+  "whatsNewDropBody": {
+    "message": "În panoul lateral, trage o conversație din bara laterală Gemini sau din rezultatele căutării pe un folder ca s-o salvezi acolo cu titlul ei. Las-o într-o zonă goală a listei ca s-o salvezi în General."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Sau din bara de adrese"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Trage pictograma din capătul stâng al barei de adrese pe un folder: conversația deschisă în fila respectivă se salvează cu titlul ei. Funcționează și acolo unde linkurile paginii nu pot fi trase."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Începând cu versiunea 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nume nou, aceeași extensie"
   },

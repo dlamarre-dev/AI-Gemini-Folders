@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Nyheder"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Mapper til dine prompts"
+  "whatsNewDropTitle": {
+    "message": "Træk en samtale over i en mappe"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Dine prompts ligger nu i mapper og undermapper, ligesom dine samtaler. Du finder dem i Generelt, og dem, du havde fastgjort, i Vigtigt. Fastgør en mappe for at holde den øverst."
+  "whatsNewDropBody": {
+    "message": "I sidepanelet kan du trække en samtale fra webstedets sidebjælke over i en mappe for at gemme den der med sin titel. Slip den på en tom del af listen for at gemme den i Generelt. Det virker på Gemini, Mistral, Meta AI, DeepSeek og Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Vælg en mappe, når du gemmer"
+  "whatsNewAddressBarTitle": {
+    "message": "Eller fra adresselinjen"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Angiv en titel, og vælg derefter en eksisterende mappe blandt forslagene, eller lad feltet stå tomt for at gemme i Generelt. Mappeknappen ved siden af tilføj-knappen opretter mapper og undermapper."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Dine mapper og titler overalt"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Mapper og prompttitler synkroniseres nu altid. Teksten i dine prompts synkroniseres kun i de browsere, hvor du slår det til i sidefoden."
+  "whatsNewAddressBarBody": {
+    "message": "Træk ikonet yderst til venstre i adresselinjen over i en mappe: samtalen, der er åben i fanen, gemmes med sin titel. Det virker også, hvor selve sidens links ikke kan trækkes."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: genbrug den seneste fane"

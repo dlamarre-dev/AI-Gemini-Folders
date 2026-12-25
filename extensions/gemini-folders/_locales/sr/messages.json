@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Šta je novo"
   },
+  "whatsNewDropTitle": {
+    "message": "Prevucite razgovor na fasciklu"
+  },
+  "whatsNewDropBody": {
+    "message": "U bočnoj tabli prevucite razgovor sa bočne trake usluge Gemini ili iz rezultata pretrage na fasciklu da biste ga tamo sačuvali sa naslovom. Otpustite ga na prazan deo liste da biste ga sačuvali u Opšte."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Ili iz trake za adresu"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Prevucite ikonu na levom kraju trake za adresu na fasciklu: razgovor otvoren na toj kartici čuva se sa naslovom. Radi i tamo gde se linkovi same stranice ne mogu prevući."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Od verzije 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Novo ime, isto proširenje"
   },

@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Ano ang bago"
   },
+  "whatsNewDropTitle": {
+    "message": "I-drag ang isang pag-uusap sa isang folder"
+  },
+  "whatsNewDropBody": {
+    "message": "Sa side panel, i-drag ang isang pag-uusap mula sa sidebar ng Gemini o sa mga resulta ng paghahanap papunta sa isang folder para i-save ito roon kasama ang pamagat nito. Bitawan ito sa bakanteng bahagi ng listahan para i-save ito sa Pangkalahatan."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "O mula sa address bar"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "I-drag ang icon sa kaliwang dulo ng address bar papunta sa isang folder: mase-save ang pag-uusap na bukas sa tab na iyon, kasama ang pamagat nito. Gumagana rin ito kung saan hindi mai-drag ang mga link ng mismong page."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Mula sa bersyon 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Bagong pangalan, parehong extension"
   },

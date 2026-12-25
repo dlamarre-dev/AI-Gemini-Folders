@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Újdonságok"
   },
+  "whatsNewDropTitle": {
+    "message": "Húzzon egy beszélgetést egy mappára"
+  },
+  "whatsNewDropBody": {
+    "message": "Az oldalpanelen húzzon egy beszélgetést a Gemini oldalsávjáról vagy a keresési találatok közül egy mappára, és a címével együtt oda kerül. Ha a lista egy üres részén engedi el, az Általános mappába kerül."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Vagy a címsorból"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Húzza a címsor bal szélén lévő ikont egy mappára: az adott lapon megnyitott beszélgetés a címével együtt mentődik. Akkor is működik, ha magának az oldalnak a hivatkozásait nem lehet húzni."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Az 5.0.0-s verzió óta"
+  },
   "whatsNewRenameTitle": {
     "message": "Új név, ugyanaz a bővítmény"
   },

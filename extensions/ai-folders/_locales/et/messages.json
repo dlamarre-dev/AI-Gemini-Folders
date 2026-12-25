@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Mis on uut"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Kaustad teie promptidele"
+  "whatsNewDropTitle": {
+    "message": "Lohistage vestlus kausta"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Teie promptid on nüüd kaustades ja alamkaustades, täpselt nagu vestlused. Leiate need kaustast Üldine ja kinnitatud promptid kaustast Olulised. Kinnitage kaust, et see jääks üles."
+  "whatsNewDropBody": {
+    "message": "Lohistage külgpaneelil vestlus saidi külgribalt kausta ja see salvestatakse sinna koos pealkirjaga. Kui lohistate selle loendi tühjale alale, salvestatakse see kausta Üldine. See töötab saitidel Gemini, Mistral, Meta AI, DeepSeek ja Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Valige kaust salvestamisel"
+  "whatsNewAddressBarTitle": {
+    "message": "Või aadressiribalt"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Sisestage pealkiri ja valige soovitustest olemasolev kaust või jätke väli tühjaks, et salvestada kausta Üldine. Lisamisnupu kõrval olev kaustanupp loob kaustu ja alamkaustu."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Teie kaustad ja pealkirjad igal pool"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Kaustad ja promptide pealkirjad sünkroonitakse nüüd alati. Promptide tekst sünkroonitakse ainult nendes brauserites, kus selle jaluses sisse lülitate."
+  "whatsNewAddressBarBody": {
+    "message": "Lohistage aadressiriba vasakus servas olev ikoon kausta: sellel vahekaardil avatud vestlus salvestatakse koos pealkirjaga. See töötab ka seal, kus lehe enda linke lohistada ei saa."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klõps: kasuta viimast vahekaarti"

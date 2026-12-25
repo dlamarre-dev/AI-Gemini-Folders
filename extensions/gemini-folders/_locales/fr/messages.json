@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "Quoi de neuf"
   },
+  "whatsNewDropTitle": {
+    "message": "Glissez une conversation sur un dossier"
+  },
+  "whatsNewDropBody": {
+    "message": "Dans le panneau latéral, glissez une conversation de la barre latérale de Gemini ou des résultats de recherche sur un dossier pour l'y enregistrer avec son titre. Déposez-la dans une partie vide de la liste pour l'enregistrer dans Général."
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "Ou depuis la barre d'adresse"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "Glissez l'icône à gauche de la barre d'adresse sur un dossier : la conversation ouverte dans cet onglet est enregistrée, avec son titre. Cela fonctionne aussi là où les liens de la page elle-même ne peuvent pas être glissés."
+  },
+  "whatsNewIdentityHeading": {
+    "message": "Depuis la version 5.0.0"
+  },
   "whatsNewRenameTitle": {
     "message": "Nouveau nom, même extension"
   },

@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "新功能"
   },
+  "whatsNewDropTitle": {
+    "message": "将对话拖到文件夹上"
+  },
+  "whatsNewDropBody": {
+    "message": "在扩展的侧边栏中，将 Gemini 侧栏或搜索结果中的对话拖到某个文件夹上，即可连同标题保存到该文件夹。将其放到列表的空白处，则保存到“常规”。"
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "也可以从地址栏拖动"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "将地址栏最左侧的图标拖到某个文件夹上，即可连同标题保存该标签页中打开的对话。即使页面本身的链接无法拖动，此方法也有效。"
+  },
+  "whatsNewIdentityHeading": {
+    "message": "自 5.0.0 版起"
+  },
   "whatsNewRenameTitle": {
     "message": "新名称，同一个扩展程序"
   },

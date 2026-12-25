@@ -1,5 +1,5 @@
 // Saving a conversation by dropping a link from the page, and the title that
-// must describe the address actually saved (GF 5.0.1 / AF 1.10.4).
+// must describe the address actually saved (GF 5.1.0 / AF 1.11.0).
 //
 // Both came from one uninstall comment against GF 4.9.0: "I have to remember to
 // force refresh before clicking add convo. Plus I can't drag and drop,

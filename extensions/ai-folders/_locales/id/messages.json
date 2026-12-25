@@ -350,23 +350,17 @@
   "whatsNewHeading": {
     "message": "Apa yang baru"
   },
-  "whatsNewPromptFoldersTitle": {
-    "message": "Folder untuk prompt Anda"
+  "whatsNewDropTitle": {
+    "message": "Seret percakapan ke folder"
   },
-  "whatsNewPromptFoldersBody": {
-    "message": "Prompt Anda kini tersimpan dalam folder dan subfolder, sama seperti percakapan Anda. Anda akan menemukannya di Umum, dan yang dulu Anda sematkan di Penting. Sematkan folder agar tetap di atas."
+  "whatsNewDropBody": {
+    "message": "Di panel samping, seret percakapan dari bilah sisi situs ke sebuah folder untuk menyimpannya di sana beserta judulnya. Lepaskan di bagian kosong daftar untuk menyimpannya ke Umum. Ini berfungsi di Gemini, Mistral, Meta AI, DeepSeek, dan Copilot."
   },
-  "whatsNewSaveFormTitle": {
-    "message": "Pilih folder saat menyimpan"
+  "whatsNewAddressBarTitle": {
+    "message": "Atau dari bilah alamat"
   },
-  "whatsNewSaveFormBody": {
-    "message": "Beri judul, lalu pilih folder yang ada dari saran, atau biarkan kolom kosong untuk menyimpan ke Umum. Tombol folder di samping tombol tambah membuat folder dan subfolder."
-  },
-  "whatsNewPromptSyncTitle": {
-    "message": "Folder dan judul Anda, di mana saja"
-  },
-  "whatsNewPromptSyncBody": {
-    "message": "Folder dan judul prompt kini selalu disinkronkan. Teks prompt Anda hanya disinkronkan di peramban tempat Anda mengaktifkannya, dari footer."
+  "whatsNewAddressBarBody": {
+    "message": "Seret ikon di ujung kiri bilah alamat ke sebuah folder: percakapan yang terbuka di tab itu disimpan beserta judulnya. Ini juga berfungsi di tempat tautan halaman itu sendiri tidak bisa diseret."
   },
   "chatLinkReuseHint": {
     "message": "{k} + klik: gunakan kembali tab terakhir"

@@ -302,6 +302,21 @@
   "whatsNewHeading": {
     "message": "新着情報"
   },
+  "whatsNewDropTitle": {
+    "message": "会話をフォルダにドラッグ"
+  },
+  "whatsNewDropBody": {
+    "message": "サイドパネルで、Gemini のサイドバーや検索結果から会話をフォルダにドラッグすると、タイトル付きでそこに保存されます。リストの空いている部分にドロップすると「一般」に保存されます。"
+  },
+  "whatsNewAddressBarTitle": {
+    "message": "アドレスバーからも"
+  },
+  "whatsNewAddressBarBody": {
+    "message": "アドレスバーの左端にあるアイコンをフォルダにドラッグすると、そのタブで開いている会話がタイトル付きで保存されます。ページ内のリンクをドラッグできないサイトでも使えます。"
+  },
+  "whatsNewIdentityHeading": {
+    "message": "バージョン 5.0.0 から"
+  },
   "whatsNewRenameTitle": {
     "message": "新しい名前、同じ拡張機能"
   },
