@@ -794,7 +794,9 @@ git checkout main && git pull --ff-only
     and the event is stopped, Perplexity carries only an empty
     `application/vnd.pdnd` (Atlassian's pragmatic drag-and-drop), Qwen an
     `application/json` holding `[object Object]`, Open WebUI nothing readable.
-    No URL leaves any of them, so there is nothing to accept. Gemini's search
+    No URL leaves any of them, so there is nothing to accept. **Dragging a
+    sidebar link works** on Gemini, Mistral, Meta AI, DeepSeek and Copilot
+    (tested 12/2026, Chrome side panel and Firefox sidebar). Gemini's search
     results do carry the link, with a Material icon in front of the name: the
     title reader drops icon elements and skips a lone snake_case line
     (`chat_bubble`), a ligature name rather than a title. The universal path is the
