@@ -275,6 +275,11 @@ function buildFolderElement(folderName, ctx, depth = 1) {
   folderDiv.dataset.folderName = folderName;
 
   folderDiv.addEventListener('dragover', (e) => {
+    // Something dragged from the page that is not a link this folder takes
+    // (Perplexity's or Qwen's own sidebar drag, selected text, an image, a
+    // link over a prompt folder): no highlight and no preventDefault, so the
+    // browser shows its "no drop" cursor and the panel does not react at all.
+    if (dragState.kind === null && !(isExternalLinkDrag(e) && store.rowKind === 'chat')) return;
     e.preventDefault();
     // Hovering a sub-folder must highlight the sub-folder, not both cards. The
     // parent already received dragleave when the pointer entered the child, so
@@ -284,11 +289,10 @@ function buildFolderElement(folderName, ctx, depth = 1) {
     // this is the only place that can turn the popup-wide cue back off.
     document.body.classList.remove('drop-to-root');
     if (folderDiv.classList.contains('is-source-folder')) return;
-    // A link from the page lands on conversation folders only.
+    // A link from the page (conversation folders only, checked above).
     if (isExternalLinkDrag(e)) {
-      const ok = store.rowKind === 'chat';
-      e.dataTransfer.dropEffect = ok ? 'copy' : 'none';
-      folderDiv.classList.toggle('drag-over', ok);
+      e.dataTransfer.dropEffect = 'copy';
+      folderDiv.classList.add('drag-over');
       return;
     }
     // getData() is empty during dragover by spec, so the hover feedback reads

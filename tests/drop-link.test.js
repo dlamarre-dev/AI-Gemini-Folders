@@ -374,6 +374,18 @@ describe('folders.js: dropping a link from the page', () => {
     expect(window.saveDroppedLink).not.toHaveBeenCalled();
   });
 
+  // Perplexity and Qwen start their own sidebar drag with no URL in it
+  // (application/vnd.pdnd, application/json): the panel must not react.
+  test('a drag from the page that carries no link is not offered a drop', () => {
+    for (const data of [{ 'application/vnd.pdnd': '' }, { 'application/json': '{}' }, { 'text/plain': 'some text' }]) {
+      for (const target of [folderEl('Clients'), document.getElementById('folderList')]) {
+        const over = fire(target, 'dragover', data);
+        expect(over.defaultPrevented).toBe(false);
+      }
+      expect(folderEl('Clients').classList.contains('drag-over')).toBe(false);
+    }
+  });
+
   // Our own rows are <a> elements, so they carry text/uri-list too: the drag
   // state set on dragstart is what keeps a move from becoming a second save.
   test('a drag of our own row is a move, not a link from the page', () => {
