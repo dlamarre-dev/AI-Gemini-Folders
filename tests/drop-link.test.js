@@ -229,6 +229,38 @@ describe('initSaveConversation: Save re-reads a stale title, a drop saves', () =
     expect(stored.defaultFolder).toEqual([expect.objectContaining({ title: 'defaultTitle' })]);
   });
 
+  // ChatGPT and Claude make their sidebar links undraggable; the address bar's
+  // site icon still drags, but carries no title. The active tab supplies it.
+  test('a drop of the active tab\'s address takes the title Save would use', async () => {
+    const compute = jest.fn(async () => ({ title: 'Read from page', url: 'https://gemini.google.com/app/x' }));
+    const input = document.getElementById('chatTitle');
+    input.value = 'typed by user';
+    const run = window.createTitlePrefill(input, compute);
+    wire({ titlePrefill: run });
+    await window.saveDroppedLink({ url: 'https://gemini.google.com/app/x?hl=fr', title: '' }, 'Work');
+    await flush();
+    expect(stored.Work).toEqual([expect.objectContaining({ title: 'Read from page' })]);
+    expect(input.value).toBe('typed by user');
+  });
+
+  test('a drop of another conversation keeps the link\'s own title', async () => {
+    const run = window.createTitlePrefill(document.getElementById('chatTitle'),
+      async () => ({ title: 'Active tab', url: 'https://gemini.google.com/app/other' }));
+    wire({ titlePrefill: run });
+    await window.saveDroppedLink({ url: 'https://gemini.google.com/app/x', title: 'Dropped' }, 'Work');
+    await flush();
+    expect(stored.Work).toEqual([expect.objectContaining({ title: 'Dropped' })]);
+  });
+
+  test('a page read that fell back to the generic title does not replace a real link title', async () => {
+    const run = window.createTitlePrefill(document.getElementById('chatTitle'),
+      async () => ({ title: 'defaultTitle', url: 'https://gemini.google.com/app/x' }));
+    wire({ titlePrefill: run });
+    await window.saveDroppedLink({ url: 'https://gemini.google.com/app/x', title: 'Dropped' }, 'Work');
+    await flush();
+    expect(stored.Work).toEqual([expect.objectContaining({ title: 'Dropped' })]);
+  });
+
   test('a link already in the folder is not written again', async () => {
     stored.Work = [{ title: 'Old', url: 'https://gemini.google.com/app/x', timestamp: 1 }];
     wire();

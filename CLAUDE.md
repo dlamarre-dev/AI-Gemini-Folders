@@ -784,6 +784,17 @@ git checkout main && git pull --ff-only
     A link to the site's home or new-chat page is ignored (`isConversationLink`
     opt; GF requires `/app/<id>`). Prompt folders never take a link. Outside the
     list the browser keeps its default, so a URL dropped on an input is pasted.
+  - **ChatGPT and Claude cannot be dragged from, by their choice** (measured
+    12/2026): their sidebar links carry `draggable="false"` and
+    `-webkit-user-drag: none`, and Claude also cancels `mousedown`, so no native
+    drag ever starts and nothing reaches any drop target. **Do not re-enable it
+    from a content script**: it would fight each site's own drag (moving chats
+    into projects) and break on their next redesign. The universal path is the
+    **address bar's site icon**, which drags on every site but carries no title:
+    when the dropped URL is the active tab's, `saveDroppedLink` takes the title
+    from `prefill.titleFor(url)` — the same read as Save, without touching the
+    field — and keeps the link's own title only if that read fell back to
+    `defaultTitle`.
 - **Opening a saved conversation** (`openConversation` / `pickReusableTab`,
   folders.js): a plain click activates the tab already showing that URL instead of
   spawning a duplicate; **Ctrl/Cmd-click reuses the last tab the extension opened**

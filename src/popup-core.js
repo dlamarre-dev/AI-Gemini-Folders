@@ -281,7 +281,16 @@ function initSaveConversation(opts) {
     // conversation behind it. Ignored: no existing message describes it, and
     // "use a supported site" would be wrong on the very site being used.
     if (opts.isConversationLink && !opts.isConversationLink(link.url, siteKey)) return;
-    saveConversationEntry({ exactFolder: folderName || null, url: link.url, title: link.title, siteKey }, () => {});
+    // The address bar's site icon is the one drag every site allows (ChatGPT
+    // and Claude switch it off on their own links), and it carries no title.
+    // When the link is the active tab, read the title the way Save does.
+    let title = link.title;
+    if (prefill && prefill.titleFor) {
+      const own = await prefill.titleFor(link.url);
+      const generic = chrome.i18n.getMessage('defaultTitle');
+      if (own && (own !== generic || !title)) title = own;
+    }
+    saveConversationEntry({ exactFolder: folderName || null, url: link.url, title, siteKey }, () => {});
   };
 }
 window.initSaveConversation = initSaveConversation;
@@ -443,6 +452,14 @@ function createTitlePrefill(input, compute) {
     if (userTyped || !url) return;
     if (readFor && normalizeUrl(readFor) === normalizeUrl(url)) return;
     await run(false);
+  };
+  // The title of the active tab if it shows `url`, else null. Leaves the field
+  // alone: a dropped link is not what the user is typing a title for.
+  run.titleFor = async (url) => {
+    let value;
+    try { value = await compute(); } catch (e) { return null; }
+    if (!value || typeof value !== 'object' || !value.url || !url) return null;
+    return normalizeUrl(value.url) === normalizeUrl(url) ? (value.title || null) : null;
   };
   return run;
 }
