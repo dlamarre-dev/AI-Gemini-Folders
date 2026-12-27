@@ -12,6 +12,7 @@ Thư mục AI cho Gemini trở thành buồng lái Gemini thực sự của bạ
 📑 Tích hợp Nhóm tab: Mở toàn bộ thư mục chỉ với một cú nhấp dưới dạng Nhóm tab Chrome gốc có màu sắc.
 😃 Emoji thư mục tùy chỉnh: Bắt đầu tên thư mục bằng emoji (vd: "💻 Code") để thay thế biểu tượng thư mục mặc định.
 🖱️ Kéo & Thả: Sắp xếp lại không gian làm việc bằng cách kéo cuộc trò chuyện giữa các thư mục.
+🔗 Lưu bằng cách thả liên kết: Trong bảng điều khiển bên, kéo một cuộc trò chuyện từ thanh bên của Gemini hoặc kết quả tìm kiếm vào một thư mục để lưu vào đó. Biểu tượng trang web ở bên trái thanh địa chỉ cũng dùng được.
 🗂️ Thư mục con: Kéo một thư mục lên thư mục khác để đặt vào bên trong. Mở thư mục cha dưới dạng nhóm thẻ và mọi thứ bên trong cũng mở theo.
 📱 Đồng bộ di động: Một nút chuyển đổi tạo thư mục gương trong dấu trang Chrome, tái tạo hoàn hảo cấu trúc thư mục và thứ tự sắp xếp tùy chỉnh trên điện thoại.
 🗜️ Nén siêu hiệu quả: Tự động nén dữ liệu (LZString) để tối đa hóa bộ nhớ gốc của Chrome và lưu hàng trăm cuộc trò chuyện.

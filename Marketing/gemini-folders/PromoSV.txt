@@ -12,6 +12,7 @@ AI-mappar för Gemini blir din verkliga Gemini-cockpit: organisera konversatione
 📑 Flikgruppsintegration: Öppna en hel mapp med ett klick som en inbyggd, färgkodad Chrome-flikgrupp.
 😃 Anpassade mappemojis: Starta mappnamnet med en emoji (t.ex. «💻 Kod») för att ersätta standardmappikonen.
 🖱️ Dra och släpp: Flytta konversationer intuitivt mellan mappar.
+🔗 Spara genom att släppa en länk: Dra en konversation från Geminis sidofält eller sökresultat till en mapp i sidopanelen för att spara den där. Webbplatsens ikon till vänster i adressfältet fungerar också.
 🗂️ Undermappar: Dra en mapp ovanpå en annan för att lägga den inuti. Öppna den överordnade mappen som en flikgrupp så öppnas allt innehåll med den.
 📱 Mobilsynkronisering: En knapp skapar en spegelmapp i dina Chrome-bokmärken, som perfekt återger din mappstruktur och sorteringsordning på telefonen.
 🗜️ Ultraeffektiv komprimering: Komprimerar data automatiskt (LZString) för att maximera Chromes inbyggda lagringskapacitet.

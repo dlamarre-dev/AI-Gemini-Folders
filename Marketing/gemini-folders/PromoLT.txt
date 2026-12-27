@@ -12,6 +12,7 @@ AI aplankai, skirti Gemini tampa tikru tavo Gemini cockpit: tvarkyk pokalbius ap
 📑 Skirtukų grupės integracija: Atidaryti visą aplanką vienu spustelėjimu kaip natyvią, spalvinę „Chrome" skirtukų grupę.
 😃 Tinkintos aplanko emocijos: Pradėk aplanko pavadinimą nuo emocijų (pvz. «💻 Kodas»), kad pakeistum numatytąją aplanko piktogramą.
 🖱️ Vilkimas ir nuleidimas: Perkėlk pokalbius tarp aplankų.
+🔗 Išsaugokite nuvilkdami nuorodą: Šoniniame skydelyje nuvilkite pokalbį iš Gemini šoninės juostos arba paieškos rezultatų ant aplanko, kad jį ten išsaugotumėte. Veikia ir svetainės piktograma adreso juostos kairėje.
 🗂️ Poaplankiai: Vilkite vieną aplanką ant kito, kad įdėtumėte jį į vidų. Atverkite pirminį aplanką kaip kortelių grupę – atsivers visas jo turinys.
 📱 Mobiliojo ryšio sinchronizavimas: Atspindi aplankų struktūrą „Chrome" žymėse, kad galėtum pasiekti iš telefono.
 🗜️ Itin efektyvus suspaudimas: Automatiškai suspaudžia duomenis (LZString), kad maksimaliai išnaudotų „Chrome" saugyklą.

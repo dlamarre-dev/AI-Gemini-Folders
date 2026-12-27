@@ -12,6 +12,7 @@ Mape AI za Gemini postanejo tvoj pravi Gemini cockpit: organiziraj pogovore v ma
 📑 Integracija skupin zavihkov: Odpri celotno mapo z enim klikom kot izvorno, barvno kodirano skupino zavihkov Chrome.
 😃 Prilagojeni emoji map: Začni ime mape z emojijem (npr. «💻 Koda»), da zamenjal privzeto ikono mape.
 🖱️ Povleci in spusti: Premakni pogovore med mapami.
+🔗 Shranjevanje s spuščanjem povezave: V stranski plošči povlecite pogovor iz stranske vrstice Gemini ali iz rezultatov iskanja na mapo, da ga shranite vanjo. Deluje tudi ikona spletnega mesta levo v naslovni vrstici.
 🗂️ Podmape: Povlecite mapo na drugo, da jo postavite vanjo. Odprite nadrejeno mapo kot skupino zavihkov in odprlo se bo vse, kar vsebuje.
 📱 Mobilna sinhronizacija: Zrcali strukturo map v zaznamkih Chrome za dostop s telefona.
 🗜️ Izjemno učinkovita stiskanje: Samodejno stisne podatke (LZString) za maksimiziranje shrambe Chrome.

@@ -12,6 +12,7 @@ VI fascikle za Gemini postaju tvoj pravi Gemini cockpit: organizuj razgovore u f
 📑 Integracija grupa kartica: Otvori cijeli folder jednim klikom kao nativnu, šifriranu bojom grupu kartica Chrome.
 😃 Prilagođeni emoji foldera: Počni naziv foldera s emojijem (npr. «💻 Kod»), da zamijeniš podrazumijevanu ikonu foldera.
 🖱️ Prevuci i ispusti: Premještaj razgovore između foldera.
+🔗 Čuvanje prevlačenjem linka: U bočnoj tabli prevucite razgovor sa bočne trake Geminija ili iz rezultata pretrage na fasciklu da biste ga tamo sačuvali. Radi i ikona sajta levo u traci za adresu.
 🗂️ Podfascikle: Prevucite jednu fasciklu na drugu da biste je smestili unutra. Otvorite nadređenu fasciklu kao grupu kartica i otvoriće se sve što sadrži.
 📱 Mobilna sinhronizacija: Zrcali strukturu foldera u Chrome obeleživačima za pristup s telefona.
 🗜️ Izuzetno efikasna kompresija: Automatski komprimuje podatke (LZString) za maksimiziranje skladišta Chrome.

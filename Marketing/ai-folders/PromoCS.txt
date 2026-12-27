@@ -15,6 +15,7 @@ AI složky se nativně integrují se všemi hlavními AI chatovacími asistenty,
 📑 Integrace skupin karet: Otevřete celou složku jedním kliknutím jako nativní barevnou skupinu karet Chrome.
 😃 Vlastní emoji: Začněte název složky emojí (např. „💻 Kód") a výchozí ikona se nahradí.
 🖱️ Přetažení: Přeorganizujte pracovní prostor přetažením konverzací mezi složkami.
+🔗 Uložení přetažením odkazu: V bočním panelu přetáhněte konverzaci z postranního panelu webu na složku a uložte ji tam – na webech, které to umožňují, například v Gemini. Na každém webu funguje i ikona vlevo v adresním řádku.
 🗂️ Podsložky: Přetáhněte složku na jinou a vnořte ji dovnitř. Otevřete nadřazenou složku jako skupinu panelů a otevře se s ní vše, co obsahuje.
 📱 Mobilní synchronizace: Přepínač vytvoří zrcadlovou složku v záložkách Chrome, která dokonale reprodukuje strukturu složek a pořadí řazení v telefonu.
 🗜️ Ultraefektivní komprese: Automaticky komprimuje data (LZString), čímž maximalizuje nativní úložiště Chrome a umožňuje uložit stovky konverzací.

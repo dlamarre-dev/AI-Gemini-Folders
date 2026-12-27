@@ -12,6 +12,7 @@ UI mape za Gemini postaju tvoj pravi Gemini cockpit: organiziraj razgovore u map
 📑 Integracija grupa kartica: Otvori cijelu mapu jednim klikom kao izvornu, bojama kodiranu grupu kartica Chrome.
 😃 Prilagođeni emoji mape: Počni naziv mape s emojijem (npr. «💻 Kod»), da zamijeniš zadanu ikonu mape.
 🖱️ Povuci i ispusti: Premještaj razgovore između mapa.
+🔗 Spremanje ispuštanjem poveznice: Na bočnoj ploči povucite razgovor s bočne trake Geminija ili iz rezultata pretraživanja na mapu kako biste ga ondje spremili. Radi i ikona web-mjesta lijevo u adresnoj traci.
 🗂️ Podmape: Povucite mapu na drugu kako biste je smjestili unutra. Otvorite nadređenu mapu kao grupu kartica i otvorit će se sve što sadrži.
 📱 Mobilna sinkronizacija: Zrcali strukturu mapa u Chrome oznakama za pristup s telefona.
 🗜️ Iznimno učinkovita kompresija: Automatski komprimira podatke (LZString) za maksimiziranje pohrane Chrome.
