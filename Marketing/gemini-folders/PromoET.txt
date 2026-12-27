@@ -12,6 +12,7 @@ AI kaustad Gemini jaoksest saab sinu tõeline Gemini cockpit: korralda vestlused
 📑 Vahekaardi grupi integratsioon: Ava terve kaust ühe klikiga natiivsena, värvikodeeritud Chrome'i vahekaardi grupina.
 😃 Kohandatud kausta emojid: Alusta kausta nime emojiga (nt «💻 Kood»), et asendada vaikimisi kausta ikoon.
 🖱️ Lohista ja kukuta: Liiguta vestlusi kaustade vahel.
+🔗 Salvesta lingi kukutamisega: Lohista külgpaneelil vestlus Gemini külgribalt või otsingutulemustest kausta peale, et see sinna salvestada. Ka saidi ikoon aadressiriba vasakus servas töötab.
 🗂️ Alamkaustad: Lohista üks kaust teise peale, et see sinna paigutada. Ava ülemkaust vahekaardirühmana ja kogu selle sisu avaneb koos sellega.
 📱 Mobiilsünkroonimine: Peegeldab sinu kaustade struktuuri Chrome'i järjehoidjates telefonis juurdepääsuks.
 🗜️ Ülitõhus pakkimine: Pakkib andmed automaatselt (LZString), et maksimeerida Chrome'i salvestusruumi.
