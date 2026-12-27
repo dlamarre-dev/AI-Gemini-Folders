@@ -36,8 +36,14 @@ describe('the Gemini Folders name after the trademark complaint', () => {
     expect(m.extName.message.startsWith(m.appTitle.message)).toBe(true);
   });
 
-  test.each(locales)('%s: the store title fits the 75-character cap', (locale) => {
-    expect([...read(locale).extName.message].length).toBeLessThanOrEqual(75);
+  // Chrome takes 75 characters, but addons.mozilla.org refuses a localized name over
+  // 50 (the Greek 5.0.0/5.1.0 title, 55, was rejected at upload), and the stores read
+  // the same extName. Both extensions, since the publisher fills AMO from it.
+  test.each(locales)('%s: the store title fits AMO\'s 50-character cap', (locale) => {
+    expect([...read(locale).extName.message].length).toBeLessThanOrEqual(50);
+    const af = JSON.parse(fs.readFileSync(
+      path.join(ROOT, 'extensions/ai-folders/_locales', locale, 'messages.json'), 'utf8'));
+    expect([...af.extName.message].length).toBeLessThanOrEqual(50);
   });
 
   test('the bookmark mirror keeps its pre-5.0.0 name', () => {
